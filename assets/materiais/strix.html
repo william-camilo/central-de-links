@@ -64,9 +64,33 @@ th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;
     <p>O Strix coloca vários agentes de IA para atacar a sua própria aplicação: um faz o reconhecimento, outro tenta explorar as falhas, outro valida se o problema é real. No fim você recebe as vulnerabilidades encontradas, com prova de que existem e a orientação de como corrigir.</p>
 <p>Ele cobre as falhas mais comuns da lista OWASP Top 10, como injeção de código, controle de acesso quebrado e XSS, e funciona com sites, APIs e código-fonte.</p>
   </section>
-  <section class="section">
-    <div class="label">O que dá pra fazer</div>
-    <h2>Usos práticos</h2><p>Revise dependências, permissões e segredos no código antes de publicar. Documente cada achado, priorize correções conforme o risco e valide as mudanças em testes controlados.</p></section>
+  <section class="section" id="revisao-defensiva">
+    <h2>Passo a passo de revisão defensiva</h2>
+    <p>Use a comparação da mudança com a versão de referência, o arquivo de versões fixadas das dependências e os testes do projeto. Valide as correções em ambiente local ou de homologação, com dados fictícios.</p>
+
+    <h3>1. Revisão de código</h3>
+    <ol>
+      <li>Abra o diff da mudança. Localize os arquivos alterados e os pontos do sistema que chamam o código afetado.</li>
+      <li>Siga os dados da entrada até a gravação ou a resposta. Confirme que o servidor valida os dados e verifica permissões antes de ler ou alterar informações protegidas.</li>
+      <li>Revise configurações e registros de erro em busca de segredos e dados pessoais expostos. Para cada achado, anote o arquivo, a linha, o impacto e a correção proposta.</li>
+    </ol>
+
+    <h3>2. Análise de dependências</h3>
+    <ol>
+      <li>Compare a lista de dependências e o arquivo que fixa as versões. Identifique os pacotes adicionados ou atualizados, inclusive os instalados por outros pacotes.</li>
+      <li>Execute a auditoria do gerenciador do projeto. Em um projeto npm com <code>package-lock.json</code>, use <code>npm audit</code>. Com as dependências instaladas, use <code>npm explain NOME_DO_PACOTE</code> para descobrir como a dependência sinalizada entrou no projeto.</li>
+      <li>Confira a versão encontrada e a versão corrigida no aviso oficial. Priorize os problemas que afetam o uso real do projeto. Atualize para uma versão corrigida e compatível e revise as mudanças no arquivo de versões.</li>
+    </ol>
+
+    <h3>3. Validação das correções</h3>
+    <ol>
+      <li>Crie um teste de regressão para a regra corrigida e confirme que ele detecta o problema na versão anterior. Use dados fictícios e resultados esperados explícitos.</li>
+      <li>Rode o teste na versão corrigida e depois execute a suíte do projeto. Se houve atualização de dependência, repita a auditoria e confira o aviso original.</li>
+      <li>Registre a versão validada, o teste executado e o resultado. Mantenha os achados pendentes visíveis para a decisão de publicação.</li>
+    </ol>
+
+    <div class="tip"><strong>Exemplo de validação.</strong> Em um teste com dois usuários fictícios, confirme que o titular consegue alterar o próprio registro. Confirme também que a tentativa do outro usuário é recusada e que o registro continua intacto.</div>
+  </section>
 </main>
 
 

@@ -108,7 +108,14 @@ cd ~/.claude/skills/gstack && ./setup</pre></div>
 /plugin menu</pre></div>
     <p>No menu, escolha os plugins que quiser instalar.</p>
 
-    <h3>10. Strix: segurança de aplicações com IA</h3><p>Ferramentas automatizadas podem sinalizar problemas para revisão. Confirme os achados, corrija a causa e documente o teste que protege contra regressões.</p>
+    <h3>10. Strix: segurança de aplicações com IA</h3>
+    <p>Use os achados de segurança como ponto de partida para esta revisão antes de colocar o projeto em produção.</p>
+    <ol>
+      <li><strong>Revisão de código.</strong> Abra o diff e siga os fluxos alterados, incluindo os pontos do sistema que chamam o código novo. Confirme que o servidor valida as entradas, verifica permissões e evita registrar segredos. Anote os achados com arquivo, linha e impacto.</li>
+      <li><strong>Análise de dependências.</strong> Compare os pacotes declarados com o arquivo de versões fixadas e rode a auditoria do projeto. Em npm, use <code>npm audit</code>. Confira se a versão sinalizada está realmente instalada, identifique a versão corrigida e revise o que mudou após atualizar.</li>
+      <li><strong>Validação das correções.</strong> Em homologação, use dados fictícios para testar um caso permitido e um caso que deve ser recusado. Rode a suíte do projeto e repita a auditoria quando houver atualização de pacotes. Antes de publicar, registre as evidências e os achados pendentes.</li>
+    </ol>
+    <p><a href="https://central-de-links-black.vercel.app/#/materiais/repositorios/strix" target="_blank" rel="noopener noreferrer">Abrir o roteiro detalhado no guia do Strix</a></p>
   </section>
   <section class="section">
     <div class="label">Cuidados</div>
