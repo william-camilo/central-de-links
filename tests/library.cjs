@@ -20,7 +20,7 @@ let revision = 0, conflictNext = false, failRest = false, writes = 0;
 
 const server = http.createServer((request,response)=>{
   const name = new URL(request.url,'http://localhost').pathname;
-  if(!['/','/index.html','/layout.css','/pilot-guides.js','/github-library.js'].includes(name)){response.writeHead(404);response.end();return;}
+  if(!['/','/index.html','/layout.css','/pilot-guides.js','/github-library.js','/central-materials.js'].includes(name)){response.writeHead(404);response.end();return;}
   response.setHeader('Content-Type',name.endsWith('.js')?'application/javascript':name.endsWith('.css')?'text/css':'text/html; charset=utf-8');
   response.end(fs.readFileSync(path.join(root,name==='/'?'index.html':name.slice(1))));
 });
@@ -75,6 +75,28 @@ const server = http.createServer((request,response)=>{
     await guest.page.goto(base+'/#/relatorio/__uncategorized');
     await guest.page.locator('.paper-item').waitFor();
     assert.equal(await guest.page.locator('.paper-item').count(),1);
+    await guest.context.route('https://central-material-gmia.vercel.app/guias/**/conteudo', route=>route.fulfill({contentType:'text/html',body:'<h1>Leitura incorporada</h1>'}));
+    await guest.page.locator('.sidebar [href="#/materiais"]').click();
+    await guest.page.locator('#material-count').waitFor();
+    assert.equal(await guest.page.locator('.material-card').count(),196);
+    assert.equal(await guest.page.locator('.material-filters a').count(),17);
+    await guest.page.locator('.material-filters [href="#/materiais/claude"]').click();
+    await guest.page.locator('.material-filters [aria-current=page][href="#/materiais/claude"]').waitFor();
+    assert.equal(await guest.page.locator('.material-card').count(),59);
+    await guest.page.getByRole('searchbox',{name:'Buscar materiais'}).fill('100 comandos');
+    assert.equal(await guest.page.locator('.material-card').count(),1);
+    await guest.page.getByRole('link',{name:'100 comandos do Claude Code',exact:true}).click();
+    assert.equal(new URL(guest.page.url()).origin,base);
+    const guide = 'https://central-material-gmia.vercel.app/guias/100-comandos-do-claude-code';
+    await guest.page.frameLocator('.material-frame').getByRole('heading',{name:'Leitura incorporada'}).waitFor();
+    assert.equal(await guest.page.locator('.material-frame').getAttribute('src'),guide+'/conteudo');
+    assert.equal(await guest.page.getByRole('link',{name:'Baixar material'}).getAttribute('href'),guide+'/download');
+    await guest.page.getByRole('link',{name:'Voltar para Claude'}).click();
+    await guest.page.locator('.material-filters [aria-current=page][href="#/materiais/claude"]').waitFor();
+    await guest.page.setViewportSize({width:390,height:844});
+    await guest.page.locator('#mobile-nav [href="#/materiais"]').click();
+    await guest.page.locator('.material-filters [aria-current=page][href="#/materiais"]').waitFor();
+    assert.equal(await guest.page.locator('.material-card').count(),196);
     links.pop();await guest.context.close();
     const first=await device(),page=first.page;
     assert.equal(await page.locator('.library-card').count(),12);
@@ -91,7 +113,9 @@ const server = http.createServer((request,response)=>{
     await page.locator('[data-filter-type=all]').click();
     await page.locator('[data-favorite="link-0"]').click();
     await page.waitForFunction(()=>document.querySelector('[data-favorite="link-0"]').getAttribute('aria-pressed')==='true');
-    await page.locator('.sidebar [href="#/favoritos"]').click();assert.equal(await page.locator('.library-card').count(),1);
+    await page.locator('.sidebar [href="#/favoritos"]').click();
+    await page.locator('.sidebar [href="#/favoritos"][aria-current=page]').waitFor();
+    assert.equal(await page.locator('.library-card').count(),1);
     await page.locator('.sidebar [href="#/pastas"]').click();
     await page.locator('#home [data-new-folder]').first().click();
     await page.locator('#folder-name').fill('Projeto pessoal');await page.locator('#folder-form [type=submit]').click();
@@ -110,6 +134,7 @@ const server = http.createServer((request,response)=>{
     const pdf=await download;assert.match(pdf.suggestedFilename(),/\.pdf$/);assert.equal(await pdf.failure(),null);
     const second=await device();
     await second.page.locator('.sidebar [href="#/favoritos"]').click();
+    await second.page.locator('.sidebar [href="#/favoritos"][aria-current=page]').waitFor();
     assert.equal(await second.page.locator('.library-card').count(),1);
     await second.page.goto(base+'/#/link/link-0');
     await second.page.locator('#link-tags').waitFor();assert.equal(await second.page.locator('#link-tags').inputValue(),'referência, automóveis');
