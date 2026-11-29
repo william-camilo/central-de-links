@@ -1,4 +1,4 @@
-window.CENTRAL_MATERIALS = {
+var CENTRAL_MATERIALS = {
   categories: [
     ["chatgpt", "ChatGPT"],
     ["claude", "Claude"],
@@ -216,3 +216,5 @@ window.CENTRAL_MATERIALS = {
     ["claude", "Claude + Cowork", "claude-cowork"]
   ]
 };
+
+if (typeof module === 'object' && module.exports) module.exports = CENTRAL_MATERIALS;

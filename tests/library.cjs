@@ -82,9 +82,13 @@ const server = http.createServer((request,response)=>{
     await guest.page.locator('#material-count').waitFor();
     assert.equal(await guest.page.locator('.material-card').count(),196);
     assert.equal(await guest.page.locator('.material-filters a').count(),17);
+    const materialsZip = guest.page.getByRole('link',{name:'Baixar todos em ZIP'});
+    assert.equal(await materialsZip.getAttribute('href'),'/materiais-de-ia.zip');
+    assert.equal(await materialsZip.getAttribute('download'),'');
     await guest.page.locator('.material-filters [href="#/materiais/claude"]').click();
     await guest.page.locator('.material-filters [aria-current=page][href="#/materiais/claude"]').waitFor();
     assert.equal(await guest.page.locator('.material-card').count(),59);
+    assert.equal(await materialsZip.getAttribute('href'),'/materiais-de-ia.zip');
     await guest.page.getByRole('searchbox',{name:'Buscar materiais'}).fill('100 comandos');
     assert.equal(await guest.page.locator('.material-card').count(),1);
     await guest.page.getByRole('link',{name:'100 comandos do Claude Code',exact:true}).click();

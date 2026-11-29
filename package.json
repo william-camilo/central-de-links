@@ -1,0 +1,10 @@
+{
+  "name": "central-de-links",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs"
+  },
+  "devDependencies": {
+    "fflate": "0.8.3"
+  }
+}

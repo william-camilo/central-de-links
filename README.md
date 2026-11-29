@@ -1,6 +1,6 @@
 # Central de Links
 
-App de leitura ao vivo dos links organizados pelo bot do Telegram [@WillexLinkBot](https://t.me/WillexLinkBot). O frontend é estático: `index.html` contém a aplicação, `layout.css` define o layout responsivo inspirado no Fast Summ e `pilot-guides.js` contém as fichas do piloto. O build apenas copia esses três arquivos para `dist/`, sem dependências. As operações protegidas usam Edge Functions no Supabase.
+App de leitura ao vivo dos links organizados pelo bot do Telegram [@WillexLinkBot](https://t.me/WillexLinkBot). O frontend é estático: `index.html` contém a aplicação, `layout.css` define o layout responsivo inspirado no Fast Summ e `pilot-guides.js` contém as fichas do piloto. O build copia os arquivos do site para `dist/` e monta o ZIP dos materiais de IA a partir do catálogo. As operações protegidas usam Edge Functions no Supabase.
 
 ## Telas
 
@@ -42,7 +42,7 @@ A chave `anon` embutida no `index.html` **não é um segredo** — ela só abre 
 
 ## Deploy
 
-No Vercel, `vercel.json` configura "Other", executa `node build.cjs` e publica somente `dist/`. As fontes de Edge Functions, testes e documentação não são servidas pelo site. Para outro host estático, execute o mesmo comando e publique essa pasta.
+No Vercel, `vercel.json` configura "Other", executa `node build.cjs` e publica somente `dist/`. As fontes de Edge Functions, testes e documentação não são servidas pelo site. Para outro host estático, instale a dependência de build com `npm ci`, execute `npm run build` e publique `dist/`.
 
 ## Validação
 
@@ -70,4 +70,4 @@ O backend tem testes de validação e conflito: `node --test tests/organization.
 - A ficha dos comandos de imagem do ChatGPT inclui três exemplos antes/depois com uma pessoa fictícia, prompt completo usado e download das imagens. O plano para gerar exemplos dos novos links está em `docs/prompt-examples-automation.md`; essa automação ainda não está ativada.
 - Filtros de análise distinguem aguardando/em andamento, analisado, indisponível/falha e revisão. Revisão inclui classificação sinalizada e roteiros parciais do piloto.
 
-Verificações locais: `node tests/discovery.cjs`, `node --test tests/organization.mjs` e `node build.cjs`. A suíte `tests/library.cjs` exige um navegador Playwright instalado.
+Verificações locais: `node tests/discovery.cjs`, `node --test tests/organization.mjs` e `npm run build` após `npm ci`. A suíte `tests/library.cjs` exige um navegador Playwright instalado.

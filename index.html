@@ -918,7 +918,7 @@ function renderMaterials(categoryId, slug){
   var items = catalog.items.filter(function(item){return categoryId==='todos'||item[0]===categoryId;});
   var counts = new Map([['todos',catalog.items.length]]);
   catalog.items.forEach(function(item){counts.set(item[0],(counts.get(item[0])||0)+1);});
-  homeEl.innerHTML='<section class="materials"'+materialRoute+'><div class="section-heading"><div class="section-title"><h1>Materiais de IA</h1><span class="count-chip">'+catalog.items.length+' materiais</span></div></div>'
+  homeEl.innerHTML='<section class="materials"'+materialRoute+'><div class="section-heading"><div class="section-title"><h1>Materiais de IA</h1><span class="count-chip">'+catalog.items.length+' materiais</span></div><a class="btn-soft primary" href="/materiais-de-ia.zip" download>Baixar todos em ZIP</a></div>'
     +'<nav class="material-filters" aria-label="Categorias dos materiais">'
     +[['todos','Todos']].concat(catalog.categories).map(function(category){
       var id = category[0];
