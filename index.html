@@ -901,19 +901,17 @@ function renderMaterials(categoryId, slug){
   var names = new Map(catalog.categories);
   var categoryPath = '#/materiais'+(categoryId==='todos'?'':'/'+encodeURIComponent(categoryId));
   var materialRoute = ' data-material-route="'+esc(location.hash)+'"';
-  var attribution = '<p class="theme-description">Fonte: <a href="'+esc(catalog.origin)+'" target="_blank" rel="noopener noreferrer">Central de Material, de Guilherme Morais</a></p>';
   if(slug){
-    var item = catalog.items.find(function(item){return item[2]==='guias/'+slug;});
+    var item = catalog.items.find(function(item){return item[2]===slug;});
     if(!item){homeEl.innerHTML=stateBlock('Material não encontrado. <a href="#/materiais">Ver todos os materiais</a>');return;}
-    var title = item[1], url = catalog.origin+item[2], reference = item[3];
+    var title = item[1], url = '/assets/materiais/'+encodeURIComponent(item[2])+'.html', reference = item[3];
     var referenceLabel = reference && new URL(reference).hostname==='github.com'?'GitHub':'Abrir referência';
     homeEl.innerHTML='<article class="materials"'+materialRoute+'>'
       +'<a class="text-action" href="'+categoryPath+'">Voltar para '+esc(names.get(categoryId)||'Todos')+'</a>'
       +'<div class="section-heading"><div class="section-title"><h1>'+esc(title)+'</h1><a class="count-chip" href="#/materiais/'+encodeURIComponent(item[0])+'">'+esc(names.get(item[0]))+'</a></div></div>'
-      +attribution
-      +'<div class="material-actions"><a class="btn-soft primary" href="'+esc(url)+'/download">Baixar material</a>'
+      +'<div class="material-actions"><a class="btn-soft primary" href="'+esc(url)+'" download>Baixar material</a>'
       +(reference?'<a class="btn-soft" href="'+esc(safeUrl(reference))+'" target="_blank" rel="noopener noreferrer">'+referenceLabel+'</a>':'')
-      +'</div><iframe class="material-frame" src="'+esc(url)+'/conteudo" title="'+esc(title)+'" referrerpolicy="no-referrer" allow="clipboard-write" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></article>';
+      +'</div><iframe class="material-frame" src="'+esc(url)+'" title="'+esc(title)+'" sandbox="allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox"></iframe></article>';
     return;
   }
 
@@ -921,7 +919,7 @@ function renderMaterials(categoryId, slug){
   var counts = new Map([['todos',catalog.items.length]]);
   catalog.items.forEach(function(item){counts.set(item[0],(counts.get(item[0])||0)+1);});
   homeEl.innerHTML='<section class="materials"'+materialRoute+'><div class="section-heading"><div class="section-title"><h1>Materiais de IA</h1><span class="count-chip">'+catalog.items.length+' materiais</span></div></div>'
-    +attribution+'<nav class="material-filters" aria-label="Categorias dos materiais">'
+    +'<nav class="material-filters" aria-label="Categorias dos materiais">'
     +[['todos','Todos']].concat(catalog.categories).map(function(category){
       var id = category[0];
       return '<a class="btn-soft" href="#/materiais'+(id==='todos'?'':'/'+encodeURIComponent(id))+'"'+(id===categoryId?' aria-current="page"':'')+'>'+esc(category[1])+' <span>'+counts.get(id)+'</span></a>';
@@ -936,7 +934,7 @@ function renderMaterials(categoryId, slug){
     var visible = items.filter(function(item){return matchesQuery(normalizeSearch([item[1],item[2],names.get(item[0])].join(' ')),terms);});
     document.getElementById('material-count').textContent=visible.length+(visible.length===1?' material':' materiais');
     results.innerHTML=visible.length?visible.map(function(item){
-      var materialPath = '#/materiais/'+encodeURIComponent(categoryId)+'/'+encodeURIComponent(item[2].slice('guias/'.length));
+      var materialPath = '#/materiais/'+encodeURIComponent(categoryId)+'/'+encodeURIComponent(item[2]);
       return '<article class="library-card material-card"><span class="analysis-badge">'+esc(names.get(item[0]))+'</span><h3><a href="'+materialPath+'">'+esc(item[1])+'</a></h3></article>';
     }).join(''):stateBlock('Nenhum material encontrado.');
   }

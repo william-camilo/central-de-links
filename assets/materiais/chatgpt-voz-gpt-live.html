@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: conversa por voz no ChatGPT com o GPT-Live</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="badge">Guia gratuito · ChatGPT</div>
+<h1>Conversa por voz no ChatGPT com o <span>GPT-Live</span></h1>
+<p class="sub">No dia 11 de dezembro de 2026 a voz antiga do ChatGPT sai do ar. Aqui tá o que muda, quem tem acesso e 6 prompts de voz pra usar no trabalho.</p>
+<div class="meta"><span><strong>5</strong> etapas</span><span><strong>6</strong> prompts de voz</span><span>Funciona no <strong>plano grátis</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>A voz do ChatGPT agora é uma só</h2>
+<p>No dia 10 de novembro de 2026 a OpenAI avisou que vai aposentar as vozes <strong>Avançada</strong> e <strong>Padrão</strong> do ChatGPT em <strong>11 de dezembro de 2026</strong>. A partir daí, a conversa por voz roda no <strong>GPT-Live</strong>, o modelo de voz lançado em 8 de julho.</p>
+<p>O GPT-Live ouve e fala ao mesmo tempo. Na prática, tu pode interromper no meio da resposta, pedir pra ele falar mais devagar, fazer uma pausa pra pensar ou pedir pra ele ficar quieto e só ouvir. Quando a pergunta pede busca na web ou raciocínio mais pesado, ele passa o trabalho pra outro modelo em segundo plano e continua conversando contigo.</p>
+<div class="tip"><strong>Quem tem acesso:</strong> o GPT-Live chegou pra usuários do mundo todo no app do iPhone, do Android e no site chatgpt.com. No plano Free o padrão é o GPT-Live-1 mini. Nos planos Go, Plus e Pro o padrão é o GPT-Live-1.</div>
+<div class="warn"><strong>O que ainda fica na voz antiga:</strong> vídeo ao vivo e compartilhamento de tela continuam na voz Avançada até o GPT-Live ganhar esses recursos, segundo a OpenAI. A empresa não deu data.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Do primeiro toque à conversa útil</h2>
+<ol class="steps">
+<li><strong>Atualiza o app.</strong> Abre a loja do celular e confere se o ChatGPT tá na versão mais nova. No computador, usa o chatgpt.com.</li>
+<li><strong>Toca no botão Voz.</strong> Ele fica ao lado da caixa de mensagem. A conversa começa assim que tu fala.</li>
+<li><strong>Escolhe o nível de raciocínio.</strong> A OpenAI oferece Instantâneo pra resposta rápida e Médio ou Alto quando tu quer que ele pense mais antes de responder.</li>
+<li><strong>Fala do jeito que tu fala com uma pessoa.</strong> Interrompe, corrige, pede exemplo. Se precisar pensar, pede pra ele esperar.</li>
+<li><strong>Confere o que importa.</strong> A conversa fica salva no histórico. Antes de usar um número, nome ou data que saiu da conversa, abre o texto e confere.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Prompts de voz</div>
+<h2>Fala isso pro ChatGPT e troca os colchetes</h2>
+<p>Pode ler em voz alta ou colar no chat antes de tocar no botão Voz.</p>
+<h3>Prompt 1 · Ensaio de venda</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Quero treinar uma conversa de venda. Tu vai ser um cliente que tem interesse em [produto ou serviço], mas acha caro e tá comparando com a concorrência. Faz objeções reais, uma de cada vez, e espera minha resposta. No fim, me diz em que momento eu perdi força e o que eu podia ter falado.</pre></div>
+<h3>Prompt 2 · Preparar reunião no caminho</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Daqui a pouco eu tenho uma reunião com [quem] sobre [assunto]. Me faz cinco perguntas, uma por vez, pra eu organizar o que quero falar. Depois resume em três frases o meu objetivo, o meu argumento principal e o que eu vou pedir no final.</pre></div>
+<h3>Prompt 3 · Treino de idioma</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Vamos conversar em [inglês ou espanhol] sobre [tema do meu trabalho]. Fala devagar, usa frases curtas e, quando eu errar, me corrige de forma rápida e segue a conversa. A cada cinco minutos me dá duas expressões novas pra eu usar.</pre></div>
+<h3>Prompt 4 · Tradução numa conversa</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Agora tu vai ser intérprete. Tudo que eu falar em português tu repete em [idioma], e tudo que a outra pessoa falar em [idioma] tu repete em português. Não acrescenta nada e não resume.</pre></div>
+<h3>Prompt 5 · Ideia solta vira plano</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Vou te contar uma ideia do jeito que ela tá na minha cabeça, sem ordem. Só escuta até eu falar "pronto". Depois me devolve a ideia organizada em objetivo, primeiros passos, o que eu preciso decidir e o maior risco.</pre></div>
+<h3>Prompt 6 · Atendimento difícil</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Faz o papel de um cliente irritado porque [problema]. Começa reclamando. Eu vou atender. Quando a conversa terminar, me diz o que acalmou o cliente, o que piorou a situação e uma frase melhor pra cada erro.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de usar no trabalho</h2>
+<ul>
+<li><strong>Sotaque e fluência:</strong> a própria OpenAI avisa que, em alguns idiomas, o modelo pode ter sotaque não nativo ou falhas de fluência. Em conversa importante com fornecedor, confirma por escrito o que foi combinado.</li>
+<li><strong>Dado de cliente:</strong> evita falar CPF, telefone, dados de saúde ou contrato em voz alta pra IA. Se precisar do caso real, troca o nome e os números.</li>
+<li><strong>Ao volante, não:</strong> conversa por voz no carro só com o celular no suporte e sem tirar a atenção da via.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> conversa com informação de cliente segue a política da tua empresa. Na dúvida, ensaia com dados fictícios.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://x.com/OpenAINewsroom/status/2120277245713654201" target="_blank" rel="noopener noreferrer">OpenAI Newsroom no X, 10/11/2026</a>, <a href="https://openai.com/pt-BR/index/introducing-gpt-live/" target="_blank" rel="noopener noreferrer">OpenAI, "Apresentamos o GPT-Live", 08/07/2026</a> e <a href="https://www.androidauthority.com/openai-retiring-chatgpt-advanced-standard-voice-3733978/" target="_blank" rel="noopener noreferrer">Android Authority</a>.</p>
+</section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: ChatGPT vira scanner de documentos · Central GMIA</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · ChatGPT</div>
+<h1>Teu celular virou scanner. <span>Escaneia, junta num PDF e conversa</span> com o documento</h1>
+<p class="sub">O ChatGPT ganhou a opção Scan na câmera: tu fotografa várias páginas, ele junta tudo num PDF só e já pode resumir, achar prazo e organizar o que tá escrito.</p>
+<div class="meta"><span><strong>6</strong> passos</span><span><strong>6</strong> prompts prontos</span><span>Lançado em <strong>1º de outubro</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>A câmera do ChatGPT agora escaneia várias páginas</h2>
+<p>Segundo as notas de lançamento da OpenAI de <strong>1º de outubro de 2026</strong>, a câmera do ChatGPT ganhou a opção <strong>Scan</strong>. Tu captura uma página depois da outra e o ChatGPT junta tudo automaticamente num <strong>PDF único</strong>.</p>
+<p>Na prática, contrato, boleto, nota fiscal, apostila ou aquele papel da escola viram um arquivo organizado em segundos. E como o PDF já fica na conversa, dá pra pedir resumo, tabela ou lista de prazos na hora.</p>
+<div class="tip"><strong>Onde funciona:</strong> a OpenAI diz que o recurso está chegando no <strong>iPhone</strong> (iOS) em liberação gradual. Se ainda não apareceu pra ti, atualiza o app e tenta de novo nos próximos dias. No Android, o caminho alternativo está mais abaixo.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Do papel ao PDF em 6 passos</h2>
+<ol class="steps">
+<li><strong>Atualiza o app do ChatGPT.</strong> Recurso novo só aparece na versão mais recente da App Store.</li>
+<li><strong>Abre a câmera dentro do ChatGPT.</strong> No campo de mensagem, toca no ícone da câmera.</li>
+<li><strong>Toca nos três pontinhos e escolhe Scan.</strong> É esse o caminho que a própria OpenAI descreve nas notas de lançamento.</li>
+<li><strong>Fotografa página por página.</strong> Papel numa mesa escura, boa luz e celular paralelo ao papel deixam o texto bem mais legível.</li>
+<li><strong>Finaliza e confere o PDF.</strong> O ChatGPT junta as páginas num arquivo só. Abre e vê se nenhuma página saiu cortada ou tremida.</li>
+<li><strong>Manda um dos prompts abaixo junto com o PDF.</strong> Aí o arquivo deixa de ser só uma digitalização e vira resumo, tabela ou lista de tarefas.</li>
+</ol>
+<div class="tip"><strong>No Android ou no computador:</strong> fotografa as páginas com a câmera normal (ou usa um PDF que tu já tem), anexa na conversa pelo clipe e usa os mesmos prompts. O resultado da conversa é o mesmo, só falta a junção automática em PDF.</div>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>Copia, troca os colchetes e usa</h2>
+<p>Manda o prompt na mesma conversa em que o PDF escaneado está. Funcionam também com PDF que tu já tem no celular.</p>
+<h3>Prompt 1 · Resumo em linguagem simples</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Lê o documento que eu escaneei e me explica em linguagem simples, como se eu nunca tivesse visto esse tipo de documento. Me dá: 1) do que ele trata em 3 linhas, 2) o que eu preciso fazer, 3) o que pode dar problema se eu ignorar. Se alguma parte estiver ilegível, me avisa qual página.</pre></div>
+<h3>Prompt 2 · Prazos e valores</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Encontra todas as datas, prazos e valores em dinheiro desse documento. Monta uma tabela com: o que é, data ou valor, página onde aparece. Não invente nada que não esteja escrito. Se um valor estiver difícil de ler, marca com "conferir".</pre></div>
+<h3>Prompt 3 · Contrato antes de assinar</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Esse é um contrato de [tipo: aluguel, prestação de serviço, compra]. Eu sou [a parte que contrata ou a que presta]. Lista as cláusulas que falam de multa, rescisão, reajuste e renovação automática, cita o número de cada uma e explica em uma frase o que ela significa pra mim. No fim, me dá 5 perguntas pra eu fazer antes de assinar.</pre></div>
+<h3>Prompt 4 · Nota ou recibo vira planilha</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Escaneei [número] notas fiscais e recibos de [mês]. Extrai de cada um: data, estabelecimento, descrição, valor total. Me devolve numa tabela pronta pra colar no Excel ou no Google Planilhas, com uma linha de total no final.</pre></div>
+<h3>Prompt 5 · Apostila vira material de estudo</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Esse é um material de estudo sobre [assunto]. Faz um resumo por tópicos, depois cria 10 perguntas de múltipla escolha com gabarito no final. Usa só o que está no documento.</pre></div>
+<h3>Prompt 6 · Checklist de documentos</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Esse documento é uma lista de exigências de [onde: banco, cartório, escola, órgão público]. Transforma em um checklist com caixinhas, separando o que eu preciso levar, o que preciso assinar e o que tem prazo. Coloca o prazo do lado de cada item.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Ideias de uso</div>
+<h2>Onde isso economiza tempo no dia a dia</h2>
+<ul>
+<li><strong>Casa:</strong> contrato de aluguel, conta de luz, manual de eletrodoméstico, boletim da escola.</li>
+<li><strong>Trabalho:</strong> ata de reunião escrita à mão, proposta de fornecedor, nota de despesa pra reembolso.</li>
+<li><strong>Estudo:</strong> apostila, capítulo de livro que tu tem em papel, prova antiga pra revisar.</li>
+<li><strong>Organização:</strong> juntar todos os documentos de uma viagem ou de um processo num PDF só.</li>
+</ul>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de confiar na resposta</h2>
+<ul>
+<li><strong>Confere número, data e valor.</strong> Foto tremida e letra pequena confundem a leitura. O que for decidir dinheiro ou prazo passa pelo teu olho no documento original.</li>
+<li><strong>Contrato e documento jurídico:</strong> a IA ajuda a entender e a montar perguntas. A decisão de assinar, com valor alto ou dúvida séria, vale passar por um advogado.</li>
+<li><strong>Dado pessoal:</strong> evita escanear documento com CPF, RG, dados bancários ou dados de saúde sem necessidade. Se precisar, cobre essas partes antes de fotografar.</li>
+<li><strong>Documento de cliente ou da empresa:</strong> segue a política da tua empresa antes de subir qualquer arquivo numa IA.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> documento com dado de outra pessoa (cliente, funcionário, paciente) precisa de base legal pra ser tratado. Na dúvida, testa com um documento teu ou com dados fictícios.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener">OpenAI, notas de lançamento do ChatGPT (1º de outubro de 2026)</a>.</p>
+</section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

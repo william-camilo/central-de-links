@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arena: 100 agentes do Claude brigando pela melhor resposta</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Repositório gratuito · Claude Code</div>
+<h1>Arena: <span>100 agentes do Claude</span> brigando pela melhor resposta</h1>
+<p class="sub">Uma skill do Claude Code que coloca 100 versões do Claude na mesma tarefa, cada uma com uma estratégia diferente, e faz elas se enfrentarem num chaveamento até sobrar uma resposta. Aqui tá como instalar, como usar e 10 perguntas de negócio prontas pra rodar.</p>
+<div class="meta"><span><strong>100</strong> agentes por padrão</span><span><strong>16</strong> no modo --quick</span><span>Licença <strong>MIT</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que faz</div>
+<h2>Um torneio em vez de pedir de novo</h2>
+<p>Sabe quando o Claude te dá uma resposta ruim e tu fica pedindo "tenta de novo"? A Arena, criada por Jake Schincariol, troca isso por um torneio. O comando <strong>/arena</strong> cria 100 subagentes e dá a mesma tarefa, palavra por palavra, pra todos. Cada um recebe uma carta de estratégia diferente: um jeito de raciocinar, um fluxo de trabalho e uma prioridade.</p>
+<ol class="steps">
+<li><strong>Cada um escreve sua solução.</strong> As cartas combinam 15 modos de raciocínio, 12 fluxos e 12 estratégias, e nenhum agente repete a carta de outro.</li>
+<li><strong>Eles se enfrentam em duplas.</strong> Cada lado ataca a solução do outro, apontando erro, requisito esquecido ou caso que quebra.</li>
+<li><strong>Cada um se defende e corrige.</strong> Aceita o ataque e conserta, ou rebate com prova.</li>
+<li><strong>Um juiz dá a nota.</strong> Critérios: correção (30), completude (25), resistência aos ataques (20), especificidade (15) e clareza (10). Quem perde sai.</li>
+<li><strong>Repete até sobrar um.</strong> 100 viram 50, depois 25, 13, 7, 4, 2 e 1.</li>
+</ol>
+<p>No fim tu recebe a solução vencedora, os ataques que ela aguentou e quantas rodadas levou. Se tu partiu de uma resposta que não gostou, um último juiz compara as duas sem saber qual é qual e te diz o placar, mesmo quando a antiga ganha.</p>
+<div class="tip"><strong>Não mexe nos teus arquivos:</strong> todo subagente escreve dentro da pasta .arena. A resposta vencedora volta pra ti, e aplicar ou não é decisão tua.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Instalando a Arena</h2>
+<p>Precisa do Claude Code (a skill cria subagentes) e do Python 3.8 ou mais novo. Não tem nada pra instalar com pip.</p>
+<h3>Jeito 1 · Pedindo pro Claude Code</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>https://github.com/Jakeschincariol/arena-skill
+
+Install this skill, then confirm /arena works.</pre></div>
+<h3>Jeito 2 · Copiando a pasta</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>git clone https://github.com/Jakeschincariol/arena-skill.git
+cp -r arena-skill/skills/arena ~/.claude/skills/</pre></div>
+<p>Assim o comando fica <strong>/arena</strong>. Pra valer só num projeto, copia a mesma pasta pra .claude/skills dentro do projeto.</p>
+<h3>Jeito 3 · Como plugin</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/plugin marketplace add Jakeschincariol/arena-skill
+/plugin install arena-skill@arena-skill</pre></div>
+<p>Instalada como plugin, ela aparece como <strong>/arena-skill:arena</strong>.</p>
+</section>
+
+<section class="section">
+<div class="label">Como usar</div>
+<h2>Os comandos</h2>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/arena
+/arena --quick escreve o título da minha página de vendas
+/arena --agents 32 [tarefa]
+/arena --seed 7 [tarefa]</pre></div>
+<table>
+<tr><th>Opção</th><th>O que faz</th></tr>
+<tr><td>sem nada</td><td>Pega teu último pedido como tarefa e a resposta que tu não gostou como a que precisa ser vencida.</td></tr>
+<tr><td>--quick</td><td>16 agentes. É o modo do dia a dia.</td></tr>
+<tr><td>--agents N</td><td>Escolhe quantos agentes. O padrão é 100.</td></tr>
+<tr><td>--seed S</td><td>Mesma semente, mesmas cartas e mesmo chaveamento. As respostas podem mudar.</td></tr>
+</table>
+<div class="tip"><strong>Dica de permissão:</strong> cada subagente grava um arquivo na pasta .arena. No modo de permissão padrão isso vira uma aprovação por arquivo. O README recomenda rodar no modo de aceitar edições (Shift+Tab).</div>
+</section>
+
+<section class="section">
+<div class="label">Aviso de gasto</div>
+<h2>A skill é grátis, o uso é teu</h2>
+<p>Cada subagente consome do teu limite do Claude. Pelo README:</p>
+<table>
+<tr><th>Agentes</th><th>Rodadas</th><th>Chamadas de subagente</th></tr>
+<tr><td>100 (padrão)</td><td>7</td><td>595</td></tr>
+<tr><td>64</td><td>6</td><td>379</td></tr>
+<tr><td>32</td><td>5</td><td>187</td></tr>
+<tr><td>16 (--quick)</td><td>4</td><td>91</td></tr>
+<tr><td>8</td><td>3</td><td>43</td></tr>
+</table>
+<div class="warn"><strong>Começa pelo --quick.</strong> 100 agentes são 595 chamadas, e quanto maior a tarefa, mais cada chamada gasta. O Claude Code roda no máximo 10 ferramentas ao mesmo tempo por padrão, então a rodada completa vai em 70 levas e demora. Guarda os 100 pra resposta que importa de verdade.</div>
+<p>Outros pontos do README: os subagentes não veem tua conversa, só o arquivo de tarefa que a skill escreve. Se um requisito não entrou nesse arquivo, os 100 erram junto. E tarefa vaga gera resposta vaga, só que em 100 versões.</p>
+</section>
+
+<section class="section">
+<div class="label">Perguntas prontas</div>
+<h2>10 perguntas de negócio pra colocar na Arena</h2>
+<p>Troca o que está entre colchetes. Quanto mais contexto tu der, melhor: público, prazo, tom, o que não pode mudar.</p>
+<h3>1 · Título da página de vendas</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/arena --quick Escreve o título e o subtítulo da página de vendas do meu [produto ou serviço]. Público: [quem compra]. Dor principal: [dor]. Resultado que entrego: [resultado]. Tom: [tom]. Máximo de 12 palavras no título.</pre></div>
+<h3>2 · Plano de lançamento</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/arena --quick Monta o plano de 7 dias pra lançar [produto]. Tenho [horas] horas por dia, [tamanho] de audiência no [canal] e nenhum orçamento pra anúncio. Quero o que fazer em cada dia, com o conteúdo de cada post.</pre></div>
+<h3>3 · Objeção de "tá caro"</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/arena --quick Escreve a melhor resposta pra quando um cliente diz "tá caro" pro meu [produto ou serviço]. O que ele recebe: [entregas]. Quem é o cliente: [perfil]. A resposta tem que caber numa mensagem de WhatsApp e não pode dar desconto.</pre></div>
+<h3>4 · Cliente que sumiu</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/arena --quick Escreve a mensagem pra reativar clientes que compraram de mim e não voltam há [tempo]. Negócio: [negócio]. O que eles compravam: [produto]. Uma mensagem curta, sem parecer cobrança, que termine com uma pergunta.</pre></div>
+<h3>5 · Abordagem fria</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/arena --quick Escreve a primeira mensagem de direct pra [tipo de empresa ou pessoa] que nunca ouviu falar de mim. Eu ofereço [serviço] e o resultado é [resultado]. Até 4 linhas, sem link na primeira mensagem.</pre></div>
+<h3>6 · Sequência de boas-vindas</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/arena --quick Escreve 5 e-mails de boas-vindas pra quem entrou na minha lista pelo material [nome do material]. Objetivo do último e-mail: [objetivo]. Tom: [tom]. Assunto e texto de cada um.</pre></div>
+<h3>7 · Qual projeto fazer primeiro</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/arena --quick Tenho 3 projetos e só [horas] horas por semana: [projeto A], [projeto B], [projeto C]. Meu objetivo nos próximos 90 dias é [objetivo]. Diz qual fazer primeiro, por quê, e o que eu corto.</pre></div>
+<h3>8 · Pacotes do serviço</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/arena --quick Organiza meu serviço de [serviço] em 3 pacotes (básico, intermediário e completo). Hoje eu entrego: [lista do que faço]. Para cada pacote: nome, para quem é e o que inclui. Não define valores.</pre></div>
+<h3>9 · Resposta pra reclamação</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/arena --quick Escreve a resposta pra esta reclamação de cliente: [cola a reclamação, sem nome e telefone]. O que aconteceu de verdade: [fatos]. O que eu posso oferecer: [opções]. Tom calmo, sem culpar o cliente, até 6 linhas.</pre></div>
+<h3>10 · Nome do produto</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/arena --quick Cria o nome do meu novo [produto]. O que ele faz: [descrição]. Público: [público]. Tem que ser fácil de falar em voz alta, em português, com no máximo 3 palavras. Entrega o nome vencedor e o motivo.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de rodar</h2>
+<ul>
+<li><strong>Uso do plano:</strong> confere quanto do teu limite sobra antes de rodar 100 agentes.</li>
+<li><strong>Resposta vencedora:</strong> é a mais forte que o torneio achou. Os juízes também são o Claude, então tu ainda revisa antes de usar.</li>
+<li><strong>Dado sensível:</strong> a tarefa vira um arquivo na pasta .arena do teu computador. Tira nome e telefone de cliente antes.</li>
+</ul>
+<p style="font-size:.85rem;color:var(--muted)">Fonte: <a href="https://github.com/Jakeschincariol/arena-skill" target="_blank" rel="noopener noreferrer">GitHub, Jakeschincariol/arena-skill</a> (README, SKILL.md e rubric.md).</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

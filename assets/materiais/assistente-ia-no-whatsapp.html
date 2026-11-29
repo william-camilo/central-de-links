@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: Assistente de IA no WhatsApp</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Assistentes de IA</div>
+<h1>Um assistente de IA <span>morando no teu WhatsApp</span></h1>
+<p class="sub">Os assistentes pessoais que funcionam por mensagem, como começar a testar sem instalar nada, mensagens prontas pra mandar e os cuidados antes de dar acesso ao teu e-mail e à tua agenda.</p>
+<div class="meta"><span><strong>3</strong> assistentes com WhatsApp</span><span><strong>6</strong> mensagens prontas</span><span>Começa <strong>de graça</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que tá acontecendo</div>
+<h2>O assistente sai do app e entra na conversa</h2>
+<p>No dia 10 de outubro de 2026 o TechCrunch publicou uma lista com 22 assistentes de IA que funcionam dentro de apps de mensagem. A ideia é simples: tu salva o contato, manda mensagem como mandaria pra uma pessoa e ele resolve tarefa do dia a dia.</p>
+<p>Lembrar compromisso, organizar a agenda, responder e-mail, pesquisar restaurante, montar lista de compras. Alguns se conectam ao Gmail e ao Google Agenda pra agir por ti, e parte deles diz pedir confirmação antes das ações importantes.</p>
+<p>A maioria nasceu nos Estados Unidos e roda no iMessage. Neste guia ficam só os que dizem funcionar no <strong>WhatsApp</strong>, que é onde o brasileiro já vive.</p>
+<div class="tip"><strong>Antes de tudo:</strong> o WhatsApp já tem a Meta AI dentro do próprio app, de graça. Os assistentes deste guia vão além: guardam memória sobre ti, se conectam ao teu e-mail e à tua agenda e executam tarefas.</div>
+</section>
+
+<section class="section">
+<div class="label">As opções</div>
+<h2>Os 3 que funcionam no WhatsApp</h2>
+<h3>Rene · rene.co</h3>
+<p>Assistente geral. Pesquisa na internet, reserva mesa depois de pedir tua confirmação, faz triagem de e-mail, remarca compromisso, cria site, slide e imagem e lembra datas importantes. Conecta com Gmail, Google Agenda, Outlook, Notion e Slack. Funciona no WhatsApp e no Telegram. Começa de graça, sem cartão. A empresa diz que não vende teus dados nem usa o que tu compartilha pra treinar IA.</p>
+<h3>Folk · folk.com</h3>
+<p>Mais voltado pra rotina pessoal. Manda lembrete de academia e de estudo, registra refeição a partir de uma foto, guarda o que tu conta e ajuda a achar assinatura esquecida e cobrança duplicada. Funciona no WhatsApp, no iMessage e no Telegram. Começa de graça, e o TechCrunch cita um plano Pro pago.</p>
+<h3>Tab · tab.bot</h3>
+<p>Saiu do modo secreto em 7 de outubro de 2026. Faz compra de mercado, acha presente, reserva viagem e faz ligação, com número de telefone próprio. Funciona no iMessage e no WhatsApp. Segundo a empresa, nada irreversível acontece sem a tua aprovação. O preço não foi divulgado.</p>
+<div class="warn"><strong>Brasil e português:</strong> nenhum dos três diz oficialmente em quais países funciona nem se atende em português. Os modelos de IA por trás costumam entender português, mas compra, reserva e ligação dependem de serviços que podem não existir aqui. Testa com tarefa simples primeiro.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Do primeiro oi à primeira tarefa</h2>
+<ol class="steps">
+<li><strong>Entra pelo site oficial.</strong> Digita o endereço (rene.co, folk.com ou tab.bot) direto no navegador e usa o botão de WhatsApp da própria página. Desconfia de número que chegar por outro lugar.</li>
+<li><strong>Manda o primeiro oi.</strong> Diz que vai falar em português e pergunta o que ele consegue fazer. A resposta já mostra se ele funciona bem no Brasil.</li>
+<li><strong>Testa sem conectar nada.</strong> Pede lembrete, pesquisa e lista. Só isso já mostra se vale a pena.</li>
+<li><strong>Conecta uma coisa por vez.</strong> Se gostou, liga a agenda primeiro. E-mail fica pra depois, quando tu já confia no jeito que ele trabalha.</li>
+<li><strong>Define a regra de confirmação.</strong> Avisa que nada sai da tua conta (e-mail, compra, convite) sem o teu "pode".</li>
+<li><strong>Revisa depois de uma semana.</strong> Vê o que ele acertou, o que errou e desconecta o que não usou.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Mensagens prontas</div>
+<h2>Copia, troca os colchetes e manda</h2>
+<h3>Mensagem 1 · Combinado inicial</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Oi! Vamos conversar sempre em português do Brasil. Moro em [cidade] e meu fuso é o de Brasília. Antes de enviar e-mail, aceitar convite, comprar ou marcar qualquer coisa em meu nome, me mostra o que vai fazer e espera eu responder "pode". Me conta em 5 linhas o que você consegue fazer por mim.</pre></div>
+<h3>Mensagem 2 · Lembrete que não falha</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Me lembra de [tarefa] [dia] às [horário]. Se eu não responder em 30 minutos, me lembra de novo uma vez.</pre></div>
+<h3>Mensagem 3 · Resumo do dia</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Todo dia às [horário], me manda um resumo com meus compromissos de amanhã, o que ficou pendente hoje e um lembrete do que é mais importante.</pre></div>
+<h3>Mensagem 4 · Pesquisa com decisão</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Procura 3 opções de [restaurante / hotel / serviço] em [bairro ou cidade] pra [ocasião], até [faixa de preço]. Me manda nome, endereço, nota e um motivo pra escolher cada um. Não reserva nada ainda.</pre></div>
+<h3>Mensagem 5 · E-mail em rascunho</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Escreve um rascunho de e-mail pra [pessoa] sobre [assunto], num tom [direto / cordial]. Me mostra aqui antes. Não envia.</pre></div>
+<h3>Mensagem 6 · Memória útil</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Guarda isso: [aniversário de alguém / preferência / informação recorrente]. Me avisa [quanto tempo] antes quando for relevante.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de dar a chave da tua vida digital</h2>
+<ul>
+<li><strong>Acesso é poder:</strong> quem lê teu e-mail e tua agenda vê contrato, cliente, senha de reset e conversa pessoal. Conecta só o que precisa e revisa as permissões na conta Google depois.</li>
+<li><strong>Dado de outras pessoas:</strong> não manda CPF, documento, dado de saúde ou conversa de cliente pro assistente. Se é dado de terceiro, a responsabilidade pela LGPD continua tua.</li>
+<li><strong>Dinheiro só com confirmação:</strong> não cadastra cartão enquanto não entender como o serviço cobra e pede aprovação.</li>
+<li><strong>Produto novo muda rápido:</strong> são empresas jovens, em beta ou recém-lançadas. Recurso, preço e disponibilidade podem mudar de uma semana pra outra.</li>
+<li><strong>IA erra:</strong> horário, endereço e preço que ele trouxer, confere na fonte antes de sair de casa.</li>
+</ul>
+<div class="warn"><strong>Golpe no WhatsApp:</strong> desconfia de qualquer mensagem que peça senha, código de verificação do WhatsApp ou Pix. Isso é sinal clássico de golpe, venha de quem vier.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://techcrunch.com/2026/10/10/all-the-ai-agents-that-can-live-in-your-text-messages/" target="_blank" rel="noopener noreferrer">TechCrunch, 10/10/2026</a>, <a href="https://techcrunch.com/2026/10/07/another-personal-ai-assistant-has-launched-meet-tab-which-emerged-from-stealth-with-a-300m-valuation/" target="_blank" rel="noopener noreferrer">TechCrunch sobre o Tab, 07/10/2026</a>, <a href="https://rene.co/" target="_blank" rel="noopener noreferrer">rene.co</a> e <a href="https://www.folk.com/" target="_blank" rel="noopener noreferrer">folk.com</a>.</p>
+</section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

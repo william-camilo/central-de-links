@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: 32 repositórios do GitHub pro teu Claude Code</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="badge">Guia gratuito · Claude Code</div>
+  <h1><span>32 repositórios</span> do GitHub pra instalar no teu Claude Code</h1>
+  <p class="sub">A lista completa do vídeo, com o link oficial de cada repositório, o que ele faz e um passo a passo pra instalar qualquer um deles.</p>
+  <div class="meta"><span><strong>32</strong> repositórios</span><span>Links oficiais</span><span>Passo a passo</span></div>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">Antes de começar</div>
+    <h2>Não instale os 32 de uma vez</h2>
+    <p>Cada skill, plugin ou servidor MCP ocupa contexto do Claude. Escolha os 3 ou 4 que resolvem o teu problema de hoje, teste, e só depois acrescente outros.</p>
+    <p>Leia o README de cada repositório antes de instalar: é lá que está o comando atualizado e o que ele pede de acesso.</p>
+  </section>
+  <section class="section">
+    <div class="label">Passo a passo</div>
+    <h2>Como instalar qualquer um deles</h2>
+    <p><strong>1.</strong> Abra o Claude Code na pasta do teu projeto.</p>
+    <p><strong>2.</strong> Cole o link do repositório com este pedido:</p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>https://github.com/DONO/REPOSITORIO
+
+Leia o README deste repositório e instale ele no meu Claude Code seguindo as instruções oficiais. Antes de rodar qualquer comando, me mostre o que vai fazer.</pre></div>
+    <p><strong>3.</strong> Reinicie o Claude Code e teste com uma tarefa simples.</p>
+    <h3>Repositórios que são plugin</h3>
+    <p>Quando o README mostrar um marketplace de plugins, a instalação fica neste formato:</p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>/plugin marketplace add DONO/REPOSITORIO
+/plugin install NOME-DO-PLUGIN</pre></div>
+    <h3>Repositórios que são servidor MCP</h3>
+    <p>Context7, Playwright MCP, Serena e GitHub MCP são servidores MCP. O comando é o <code>claude mcp add</code> que aparece no README de cada um.</p>
+  </section>
+  <section class="section">
+    <div class="label">A lista</div>
+    <h2>Os 32, na ordem do vídeo</h2>
+    <table><tr><th>#</th><th>Repositório</th><th>O que faz</th></tr>
+    <tr><td>1</td><td><strong>Context7</strong><br><a href="https://github.com/upstash/context7" target="_blank" rel="noopener">github.com/upstash/context7</a></td><td>Documentação de código atualizada para LLMs e editores com IA</td></tr><tr><td>2</td><td><strong>Superpowers</strong><br><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">github.com/obra/superpowers</a></td><td>Framework de skills para agentes e um método de desenvolvimento que funciona</td></tr><tr><td>3</td><td><strong>Claude-Mem</strong><br><a href="https://github.com/thedotmack/claude-mem" target="_blank" rel="noopener">github.com/thedotmack/claude-mem</a></td><td>Contexto que persiste entre as sessões: guarda tudo o que o agente faz</td></tr><tr><td>4</td><td><strong>Playwright MCP</strong><br><a href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener">github.com/microsoft/playwright-mcp</a></td><td>Servidor MCP do Playwright</td></tr><tr><td>5</td><td><strong>Repomix</strong><br><a href="https://github.com/yamadashy/repomix" target="_blank" rel="noopener">github.com/yamadashy/repomix</a></td><td>Junta o repositório inteiro em um único arquivo fácil para a IA ler</td></tr><tr><td>6</td><td><strong>Anthropic Skills</strong><br><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">github.com/anthropics/skills</a></td><td>Repositório público de skills para agentes</td></tr><tr><td>7</td><td><strong>Serena</strong><br><a href="https://github.com/oraios/serena" target="_blank" rel="noopener">github.com/oraios/serena</a></td><td>Kit MCP para programar, com busca e edição semântica: a IDE do teu agente</td></tr><tr><td>8</td><td><strong>Claude Code Router</strong><br><a href="https://github.com/musistudio/claude-code-router" target="_blank" rel="noopener">github.com/musistudio/claude-code-router</a></td><td>Um painel local para todo agente de IA: alterna entre modelos e orquestra ferramentas</td></tr><tr><td>9</td><td><strong>Everything Claude Code</strong><br><a href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener">github.com/affaan-m/ECC</a></td><td>Sistema de otimização do agente: skills, memória, segurança e pesquisa</td></tr><tr><td>10</td><td><strong>Firecrawl</strong><br><a href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener">github.com/firecrawl/firecrawl</a></td><td>Dá aos teus agentes de IA dados da web e muito mais</td></tr><tr><td>11</td><td><strong>Planning with Files</strong><br><a href="https://github.com/OthmanAdi/planning-with-files" target="_blank" rel="noopener">github.com/OthmanAdi/planning-with-files</a></td><td>Planejamento em arquivos para agentes de código e tarefas longas</td></tr><tr><td>12</td><td><strong>GitHub MCP</strong><br><a href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener">github.com/github/github-mcp-server</a></td><td>Servidor MCP oficial do GitHub</td></tr><tr><td>13</td><td><strong>UI UX Pro Max</strong><br><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener">github.com/nextlevelbuilder/ui-ux-pro-max-skill</a></td><td>Skill de IA com inteligência de design para criar UI/UX profissional</td></tr><tr><td>14</td><td><strong>Beads</strong><br><a href="https://github.com/gastownhall/beads" target="_blank" rel="noopener">github.com/gastownhall/beads</a></td><td>Um upgrade de memória para o teu agente de código</td></tr><tr><td>15</td><td><strong>Karpathy Skills</strong><br><a href="https://github.com/multica-ai/andrej-karpathy-skills" target="_blank" rel="noopener">github.com/multica-ai/andrej-karpathy-skills</a></td><td>Um CLAUDE.md que melhora o Claude Code, tirado das observações do Andrej Karpathy</td></tr><tr><td>16</td><td><strong>Vibe Kanban</strong><br><a href="https://github.com/BloopAI/vibe-kanban" target="_blank" rel="noopener">github.com/BloopAI/vibe-kanban</a></td><td>Tira muito mais do Claude Code, do Codex ou de qualquer agente de código</td></tr><tr><td>17</td><td><strong>gstack</strong><br><a href="https://github.com/garrytan/gstack" target="_blank" rel="noopener">github.com/garrytan/gstack</a></td><td>O setup exato do Claude Code do Garry Tan</td></tr><tr><td>18</td><td><strong>CC Switch</strong><br><a href="https://github.com/farion1231/cc-switch" target="_blank" rel="noopener">github.com/farion1231/cc-switch</a></td><td>Assistente de desktop tudo-em-um para Claude Code, Codex, OpenCode e mais</td></tr><tr><td>19</td><td><strong>Taste Skill</strong><br><a href="https://github.com/Leonxlnx/taste-skill" target="_blank" rel="noopener">github.com/Leonxlnx/taste-skill</a></td><td>Skills que dão bom gosto aos agentes: direção de arte e imagens de referência</td></tr><tr><td>20</td><td><strong>Claude HUD</strong><br><a href="https://github.com/jarrodwatts/claude-hud" target="_blank" rel="noopener">github.com/jarrodwatts/claude-hud</a></td><td>Plugin que mostra o que está acontecendo: contexto, ferramentas e agentes</td></tr><tr><td>21</td><td><strong>Matt Pocock Skills</strong><br><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">github.com/mattpocock/skills</a></td><td>Skills para engenheiros de verdade, direto da pasta .agents dele</td></tr><tr><td>22</td><td><strong>Graphify</strong><br><a href="https://github.com/Graphify-Labs/graphify" target="_blank" rel="noopener">github.com/Graphify-Labs/graphify</a></td><td>Transforma qualquer código, com docs e configs, num grafo de conhecimento</td></tr><tr><td>23</td><td><strong>wshobson Agents</strong><br><a href="https://github.com/wshobson/agents" target="_blank" rel="noopener">github.com/wshobson/agents</a></td><td>Plugins, agentes, skills e comandos para Claude Code, Codex, Cursor e mais</td></tr><tr><td>24</td><td><strong>Headroom</strong><br><a href="https://github.com/headroomlabs-ai/headroom" target="_blank" rel="noopener">github.com/headroomlabs-ai/headroom</a></td><td>Comprime saídas, logs e arquivos antes de chegarem ao LLM</td></tr><tr><td>25</td><td><strong>Caveman</strong><br><a href="https://github.com/JuliusBrussee/caveman" target="_blank" rel="noopener">github.com/JuliusBrussee/caveman</a></td><td>Por que usar muito token se pouco token resolve? Skill que corta tokens</td></tr><tr><td>26</td><td><strong>RTK</strong><br><a href="https://github.com/rtk-ai/rtk" target="_blank" rel="noopener">github.com/rtk-ai/rtk</a></td><td>Proxy de terminal que reduz o consumo de tokens nos comandos do dia a dia</td></tr><tr><td>27</td><td><strong>Ponytail</strong><br><a href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener">github.com/DietrichGebert/ponytail</a></td><td>Faz o teu agente pensar como o dev sênior mais preguiçoso da sala</td></tr><tr><td>28</td><td><strong>Claude Plugins</strong><br><a href="https://github.com/anthropics/claude-plugins-official" target="_blank" rel="noopener">github.com/anthropics/claude-plugins-official</a></td><td>Diretório oficial da Anthropic com plugins de alta qualidade para o Claude Code</td></tr><tr><td>29</td><td><strong>System Prompts</strong><br><a href="https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools" target="_blank" rel="noopener">github.com/x1xhlol/system-prompts-and-models-of-ai-tools</a></td><td>Prompts de sistema e modelos de ferramentas de IA</td></tr><tr><td>30</td><td><strong>Awesome Claude Code</strong><br><a href="https://github.com/hesreallyhim/awesome-claude-code" target="_blank" rel="noopener">github.com/hesreallyhim/awesome-claude-code</a></td><td>Uma seleção dos melhores recursos para agentes e Claude Code</td></tr><tr><td>31</td><td><strong>Awesome MCP Servers</strong><br><a href="https://github.com/punkpeye/awesome-mcp-servers" target="_blank" rel="noopener">github.com/punkpeye/awesome-mcp-servers</a></td><td>Uma coleção de servidores MCP</td></tr><tr><td>32</td><td><strong>Awesome Claude Skills</strong><br><a href="https://github.com/ComposioHQ/awesome-claude-skills" target="_blank" rel="noopener">github.com/ComposioHQ/awesome-claude-skills</a></td><td>Lista de skills, recursos e ferramentas para personalizar o Claude</td></tr>
+    </table>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

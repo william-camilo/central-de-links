@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 macetes de trocar a URL do GitHub</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.need{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:10px;padding:.9rem 1.1rem;margin:0 0 1.4rem;font-size:.93rem;color:#CFCFCF}
+.need strong{color:var(--green)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.9rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.toc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.toc a{background:var(--card);border:1px solid var(--border);border-radius:100px;padding:.35rem .85rem;font-size:.8rem;color:var(--text);text-decoration:none}
+.toc a:hover{border-color:var(--accent)}
+.swap{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;margin:.6rem 0 1.2rem;font-family:var(--mono);font-size:.84rem;line-height:1.9;overflow-x:auto;word-break:break-word}
+.swap .de{color:var(--muted)}
+.swap .para{color:var(--text)}
+.swap b{color:var(--orange);font-weight:500}
+.tag{display:inline-block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;border-radius:100px;padding:.15rem .6rem;margin-left:.4rem;vertical-align:middle}
+.tag.of{color:var(--green);border:1px solid var(--green)}
+.tag.ter{color:var(--orange);border:1px solid var(--orange)}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Material gratuito · GitHub</div>
+<h1>10 macetes de trocar a <span>URL do GitHub</span></h1>
+<p class="sub">Troca uma palavra no endereço do repositório e ele vira prompt pra recriar o projeto, diagrama da arquitetura, texto pronto pra IA, wiki, editor de código, podcast e mais. Cada macete com o antes e depois da URL, quando usar e o cuidado com repositório privado.</p>
+<div class="meta"><span><strong>10</strong> macetes</span><span><strong>2</strong> bônus</span><span>Todos testados em <strong>16/10/2026</strong></span></div>
+</header>
+<main class="wrap">
+
+<section class="section">
+<div class="label">Antes de começar</div>
+<h2>Como funciona a troca</h2>
+<p>Todo repositório do GitHub tem um endereço no formato <strong>github.com/dono/repositório</strong>. Esses sites usam o mesmo formato: você troca só o domínio (ou um pedaço dele) e mantém o resto. Pra ficar fácil de comparar, todos os exemplos usam o repositório do <a href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener">n8n</a>, que é público.</p>
+<div class="swap"><span class="de">Antes:&nbsp; https://github.com/n8n-io/n8n</span><br><span class="para">Depois: https://git<b>reverse</b>.com/n8n-io/n8n</span></div>
+<div class="tbl"><table>
+<tr><th>#</th><th>Troca</th><th>O que você ganha</th><th>Quem faz</th></tr>
+<tr><td><a href="#m1">1</a></td><td>hub → reverse</td><td>Prompt pra recriar o projeto</td><td>Terceiro</td></tr>
+<tr><td><a href="#m2">2</a></td><td>hub → diagram</td><td>Diagrama da arquitetura</td><td>Terceiro</td></tr>
+<tr><td><a href="#m3">3</a></td><td>hub → ingest</td><td>Repositório inteiro em texto pra IA</td><td>Terceiro</td></tr>
+<tr><td><a href="#m4">4</a></td><td>github.com → deepwiki.com</td><td>Wiki com chat sobre o código</td><td>Terceiro (Cognition)</td></tr>
+<tr><td><a href="#m5">5</a></td><td>g → u (uithub)</td><td>Código em formato pra IA</td><td>Terceiro</td></tr>
+<tr><td><a href="#m6">6</a></td><td>tecla . ou github.dev</td><td>Editor VS Code no navegador</td><td>Oficial do GitHub</td></tr>
+<tr><td><a href="#m7">7</a></td><td>github → github1s</td><td>Navegar o código como no VS Code</td><td>Terceiro</td></tr>
+<tr><td><a href="#m8">8</a></td><td>hub → podcast</td><td>Podcast explicando o projeto</td><td>Terceiro</td></tr>
+<tr><td><a href="#m9">9</a></td><td>github.com → gitmcp.io</td><td>Servidor MCP do repositório</td><td>Terceiro</td></tr>
+<tr><td><a href="#m10">10</a></td><td>github.com → star-history.com</td><td>Histórico de estrelas e ranking</td><td>Terceiro</td></tr>
+</table></div>
+<div class="warn"><strong>Repositório privado:</strong> só o macete 6 é do próprio GitHub. Todos os outros são sites de terceiros: quando você cola um link ou um token, o código passa pelo servidor deles. Em repositório da empresa ou de cliente, só usa se tiver autorização, e prefere token com permissão mínima e prazo curto.</div>
+</section>
+
+<section class="section" id="m1">
+<div class="label">Macete 1 · Do vídeo</div>
+<h2>GitReverse: prompt pra recriar o projeto <span class="tag ter">Terceiro</span></h2>
+<p>Lê os dados do repositório, a lista de arquivos da pasta principal e o README, e usa uma IA pra escrever um único prompt curto, do jeito que uma pessoa pediria pra uma ferramenta como Cursor ou Claude Code construir aquele projeto do zero.</p>
+<div class="swap"><span class="de">Antes:&nbsp; https://github.com/n8n-io/n8n</span><br><span class="para">Depois: https://git<b>reverse</b>.com/n8n-io/n8n</span></div>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>https://gitreverse.com/n8n-io/n8n</pre></div>
+<p>No teste com o n8n, o prompt começou pedindo uma plataforma de automação de fluxos, open source, com editor visual de nós, integrações, código próprio em JavaScript ou Python e agentes de IA. O site também aceita o endereço de um site comum, além de repositório.</p>
+<div class="need"><strong>Quando usar:</strong> viu um projeto legal e quer fazer a tua versão. Copia o prompt, cola no Claude Code ou no Cursor e ajusta pro teu caso.</div>
+<div class="tip"><strong>Saiba disso:</strong> o prompt sai da leitura do README e da pasta principal, então ele resume a ideia e não copia o código. O projeto é open source (licença MIT) e trabalha com repositórios públicos.</div>
+</section>
+
+<section class="section" id="m2">
+<div class="label">Macete 2 · Do vídeo</div>
+<h2>GitDiagram: o mapa da arquitetura <span class="tag ter">Terceiro</span></h2>
+<p>Gera um diagrama da estrutura do projeto a partir da árvore de arquivos, do README e de uma amostra do código. Cada caixa do diagrama é clicável e leva pro arquivo ou pasta no GitHub.</p>
+<div class="swap"><span class="de">Antes:&nbsp; https://github.com/n8n-io/n8n</span><br><span class="para">Depois: https://git<b>diagram</b>.com/n8n-io/n8n</span></div>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>https://gitdiagram.com/n8n-io/n8n</pre></div>
+<div class="need"><strong>Quando usar:</strong> antes de mexer num projeto grande, pra entender quais partes existem e onde cada uma mora. Bom também pra explicar um sistema pra alguém que não programa.</div>
+<div class="tip"><strong>Saiba disso:</strong> o próprio site avisa que o diagrama é uma visão feita por IA e que vale conferir no código. Repositório privado funciona com um token do GitHub (botão <strong>Private Repos</strong> no topo). O código do GitDiagram é aberto, com licença MIT.</div>
+</section>
+
+<section class="section" id="m3">
+<div class="label">Macete 3</div>
+<h2>Gitingest: o repositório inteiro em texto <span class="tag ter">Terceiro</span></h2>
+<p>Transforma o repositório num texto único com resumo, árvore de pastas e o conteúdo dos arquivos, mostrando também a contagem de tokens. É o formato certo pra colar numa IA e perguntar sobre o código.</p>
+<div class="swap"><span class="de">Antes:&nbsp; https://github.com/n8n-io/n8n</span><br><span class="para">Depois: https://git<b>ingest</b>.com/n8n-io/n8n</span></div>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>https://gitingest.com/n8n-io/n8n</pre></div>
+<div class="need"><strong>Quando usar:</strong> quer que o ChatGPT, o Claude ou o Gemini leiam o projeto todo de uma vez. Em repositório grande, filtra por tamanho de arquivo ou por pasta antes de copiar, senão passa do limite da conversa.</div>
+<p>Depois de copiar o texto, cola junto com este prompt:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Abaixo está o conteúdo de um repositório inteiro (resumo, árvore de pastas e arquivos). Me explica em português simples:
+1. O que o projeto faz e pra quem serve.
+2. As 5 pastas ou arquivos mais importantes e o papel de cada um.
+3. Como eu rodo isso na minha máquina, passo a passo.
+4. O que eu precisaria mudar pra [descreve tua ideia].
+Se alguma coisa não estiver no texto, diz que não encontrou em vez de supor.
+
+[cola aqui o texto do Gitingest]</pre></div>
+<div class="tip"><strong>Privado e linha de comando:</strong> pra repositório privado, o Gitingest pede um token pessoal do GitHub e diz que não guarda o token. Se não quiser mandar o código pra fora, instala a versão de terminal (<code>pip install gitingest</code>) e roda na tua máquina. Código aberto, licença MIT.</div>
+</section>
+
+<section class="section" id="m4">
+<div class="label">Macete 4</div>
+<h2>DeepWiki: uma wiki com chat sobre o código <span class="tag ter">Terceiro</span></h2>
+<p>Feito pela Cognition, a empresa do Devin. Monta uma documentação estilo Wikipédia do repositório, com páginas por assunto e diagramas, e deixa você fazer perguntas sobre o código.</p>
+<div class="swap"><span class="de">Antes:&nbsp; https://<b>github.com</b>/n8n-io/n8n</span><br><span class="para">Depois: https://<b>deepwiki.com</b>/n8n-io/n8n</span></div>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>https://deepwiki.com/n8n-io/n8n</pre></div>
+<div class="need"><strong>Quando usar:</strong> o README é fraco ou o projeto é grande demais pra ler. Você pula direto pra parte que interessa e pergunta "onde fica a parte de login?" ou "como funciona o agendamento?".</div>
+<div class="tip"><strong>Saiba disso:</strong> segundo a Cognition, a versão pública é gratuita pra repositórios públicos. Repositório privado só com conta paga do Devin.</div>
+</section>
+
+<section class="section" id="m5">
+<div class="label">Macete 5</div>
+<h2>uithub: o código em formato pra IA <span class="tag ter">Terceiro</span></h2>
+<p>Mostra o conteúdo do repositório num formato pensado pra colar em modelo de linguagem. A troca é a mais curta da lista: muda o <strong>g</strong> de github por <strong>u</strong>.</p>
+<div class="swap"><span class="de">Antes:&nbsp; https://<b>g</b>ithub.com/n8n-io/n8n</span><br><span class="para">Depois: https://<b>u</b>ithub.com/n8n-io/n8n</span></div>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>https://uithub.com/n8n-io/n8n</pre></div>
+<div class="need"><strong>Quando usar:</strong> mesma ideia do Gitingest. Vale testar os dois e ficar com o que entregar o texto mais limpo pro teu caso.</div>
+<div class="warn"><strong>Mudou:</strong> no teste de 16/10/2026, o uithub pediu login com a conta do GitHub pra mostrar o conteúdo ("Sign in with GitHub"). Se você não quer ligar tua conta a um site de terceiro, usa o Gitingest.</div>
+</section>
+
+<section class="section" id="m6">
+<div class="label">Macete 6</div>
+<h2>Tecla ponto: o editor do GitHub no navegador <span class="tag of">Oficial</span></h2>
+<p>Esse é do próprio GitHub. Com o repositório aberto, aperta a tecla <strong>.</strong> (ponto) e ele abre no github.dev, um editor igual ao VS Code dentro do navegador, de graça pra todo mundo. Dá pra navegar, buscar, editar arquivos e fazer commit.</p>
+<div class="swap"><span class="de">Antes:&nbsp; https://github.<b>com</b>/n8n-io/n8n</span><br><span class="para">Depois: https://github.<b>dev</b>/n8n-io/n8n</span></div>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>https://github.dev/n8n-io/n8n</pre></div>
+<div class="need"><strong>Quando usar:</strong> corrigir um texto, um README ou um arquivo de configuração sem clonar nada. Também serve pra ler código com busca e abas, bem melhor do que clicar arquivo por arquivo.</div>
+<div class="tip"><strong>Limite:</strong> o github.dev não tem computador por trás. Não roda o código e não tem terminal. Precisa estar logado no GitHub. Pra rodar o projeto, clona na tua máquina ou testa o bônus do StackBlitz lá embaixo.</div>
+</section>
+
+<section class="section" id="m7">
+<div class="label">Macete 7</div>
+<h2>GitHub1s: navegar como no VS Code, sem login <span class="tag ter">Terceiro</span></h2>
+<p>Abre o repositório num explorador de código baseado no VS Code. A troca é colocar <strong>1s</strong> depois de github. Repositório público abre sem login, e tudo é só leitura.</p>
+<div class="swap"><span class="de">Antes:&nbsp; https://github.com/n8n-io/n8n</span><br><span class="para">Depois: https://github<b>1s</b>.com/n8n-io/n8n</span></div>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>https://github1s.com/n8n-io/n8n</pre></div>
+<div class="need"><strong>Quando usar:</strong> quer explorar o código de um projeto público com árvore de pastas e busca, sem entrar na tua conta. Pra editar, usa o macete 6.</div>
+<div class="tip"><strong>Privado:</strong> funciona se você conectar a conta do GitHub ou passar um token. Como é site de terceiro, só faz isso com repositório que você pode expor. Código aberto, licença MIT.</div>
+</section>
+
+<section class="section" id="m8">
+<div class="label">Macete 8</div>
+<h2>GitPodcast: o projeto explicado em áudio <span class="tag ter">Terceiro</span></h2>
+<p>Transforma o repositório num episódio de podcast que explica o projeto. Tem a versão básica, de uns 5 minutos, e a aprofundada, de uns 10 minutos, que pede login.</p>
+<div class="swap"><span class="de">Antes:&nbsp; https://github.com/n8n-io/n8n</span><br><span class="para">Depois: https://git<b>podcast</b>.com/n8n-io/n8n</span></div>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>https://gitpodcast.com/n8n-io/n8n</pre></div>
+<div class="need"><strong>Quando usar:</strong> entender um projeto no carro ou na academia, ou mostrar pra alguém do time que não vai ler código.</div>
+<div class="tip"><strong>Saiba disso:</strong> o áudio é gerado por IA (o código aberto do projeto cita OpenAI ou Gemini pro roteiro e Azure pra voz). O site tem limite de uso por minuto. Código aberto, licença MIT.</div>
+</section>
+
+<section class="section" id="m9">
+<div class="label">Macete 9</div>
+<h2>GitMCP: o repositório vira servidor MCP <span class="tag ter">Terceiro</span></h2>
+<p>Cria na hora um servidor MCP remoto pra qualquer repositório público. Você liga esse endereço no Claude, no Cursor ou em outra ferramenta com MCP, e a IA passa a consultar a documentação e o código daquele projeto antes de responder, em vez de chutar de memória.</p>
+<div class="swap"><span class="de">Antes:&nbsp; https://<b>github.com</b>/n8n-io/n8n</span><br><span class="para">Depois: https://<b>gitmcp.io</b>/n8n-io/n8n</span></div>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>https://gitmcp.io/n8n-io/n8n</pre></div>
+<p>No Cursor, coloca no arquivo <strong>~/.cursor/mcp.json</strong> (configuração copiada do README oficial do GitMCP, trocando dono e repositório):</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>{
+  "mcpServers": {
+    "gitmcp": {
+      "url": "https://gitmcp.io/n8n-io/n8n"
+    }
+  }
+}</pre></div>
+<p>No Claude Code, o mesmo endereço entra como servidor remoto (testado em 16/10/2026):</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>claude mcp add --transport http n8n-docs https://gitmcp.io/n8n-io/n8n</pre></div>
+<div class="need"><strong>Quando usar:</strong> a IA erra o jeito de usar uma biblioteca nova ou pouco conhecida. Com o GitMCP ligado, ela lê a documentação do repositório certo.</div>
+<div class="tip"><strong>Saiba disso:</strong> o GitMCP se descreve como serviço gratuito e funciona com repositórios públicos. Existe também o endereço genérico <strong>gitmcp.io/docs</strong>, em que a IA escolhe o repositório na hora. Código aberto, licença Apache 2.0.</div>
+</section>
+
+<section class="section" id="m10">
+<div class="label">Macete 10</div>
+<h2>Star History: o projeto está crescendo? <span class="tag ter">Terceiro</span></h2>
+<p>Mostra o gráfico de estrelas ao longo do tempo, a posição no ranking geral, estrelas novas da semana, forks e contribuidores.</p>
+<div class="swap"><span class="de">Antes:&nbsp; https://<b>github.com</b>/n8n-io/n8n</span><br><span class="para">Depois: https://<b>star-history.com</b>/n8n-io/n8n</span></div>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>https://star-history.com/n8n-io/n8n</pre></div>
+<p>No teste de 16/10/2026, a página do n8n mostrava 207,6 mil estrelas, posição 28 no ranking e 978 estrelas novas na semana.</p>
+<div class="need"><strong>Quando usar:</strong> antes de apostar numa ferramenta open source. Projeto com estrelas e commits subindo tem mais chance de continuar vivo. Pico rápido seguido de silêncio é sinal de cuidado.</div>
+<div class="tip"><strong>Comparar:</strong> o Star History tem a opção <strong>Star Compare</strong>, que coloca mais de um repositório lado a lado. Bom pra escolher entre duas ferramentas parecidas.</div>
+</section>
+
+<section class="section">
+<div class="label">Bônus</div>
+<h2>Mais 2 trocas que funcionam</h2>
+<h3>Git History: a história de um arquivo, commit por commit</h3>
+<p>Abre um arquivo no GitHub e troca <strong>github.com</strong> por <strong>github.githistory.xyz</strong>. Você vê cada versão daquele arquivo em animação, com quem mudou e quando. Também funciona com GitLab e Bitbucket.</p>
+<div class="swap"><span class="de">Antes:&nbsp; https://<b>github.com</b>/n8n-io/n8n/blob/master/README.md</span><br><span class="para">Depois: https://<b>github.githistory.xyz</b>/n8n-io/n8n/blob/master/README.md</span></div>
+<h3>StackBlitz: rodar o projeto no navegador</h3>
+<p>Troca <strong>github.com</strong> por <strong>stackblitz.com/github</strong>. O StackBlitz abre o projeto e procura o script <strong>dev</strong> ou <strong>start</strong> do package.json pra rodar. Funciona melhor com projeto JavaScript pequeno, como um site ou um app de exemplo.</p>
+<div class="swap"><span class="de">Antes:&nbsp; https://<b>github.com</b>/dono/repositorio</span><br><span class="para">Depois: https://<b>stackblitz.com/github</b>/dono/repositorio</span></div>
+</section>
+
+<section class="section">
+<div class="label">Combo</div>
+<h2>Os 3 juntos pra estudar um projeto em 15 minutos</h2>
+<ol class="steps">
+<li><strong>Star History</strong> (macete 10) pra ver se o projeto está vivo.</li>
+<li><strong>GitDiagram</strong> (macete 2) pra entender as partes.</li>
+<li><strong>Gitingest</strong> (macete 3) + o prompt do macete 3 pra tirar as dúvidas com a tua IA.</li>
+<li>Gostou? <strong>GitReverse</strong> (macete 1) e você já sai com o prompt pra montar a tua versão.</li>
+</ol>
+<p>Prompt pra adaptar o resultado do GitReverse ao teu negócio:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Abaixo está um prompt que descreve um projeto open source. Quero construir uma versão menor pro meu caso: [descreve teu negócio e o problema].
+1. Reescreve o prompt mantendo só o que eu preciso pra primeira versão.
+2. Lista o que deixei de fora e por quê.
+3. Sugere a stack mais simples pra eu rodar sozinho.
+Depois me pergunta o que faltar antes de começar a construir.
+
+[cola aqui o prompt do GitReverse]</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de colar o link</h2>
+<ul>
+<li><strong>Terceiro vê o que você manda:</strong> 9 dos 10 macetes são sites independentes. Repositório público já é público, então o risco é baixo. Repositório privado, de empresa ou de cliente, só com autorização.</li>
+<li><strong>Token com o mínimo:</strong> quando um site pedir token do GitHub, cria um token fine-grained só com leitura do repositório que precisa e com validade curta. Apaga depois em <strong>Settings → Developer settings</strong>.</li>
+<li><strong>IA erra:</strong> diagrama, wiki, podcast e prompt são gerados por IA a partir de uma amostra do código. Confere no código antes de tomar decisão.</li>
+<li><strong>Licença do projeto:</strong> recriar com o GitReverse é pra aprender e fazer a tua versão. Se for copiar código, respeita a licença do repositório original.</li>
+<li><strong>Site pode mudar:</strong> esses serviços são gratuitos ou têm plano grátis hoje, mas podem mudar regra, limite ou preço. Todos foram testados em 16/10/2026.</li>
+</ul>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://github.com/filiksyos/gitreverse" target="_blank" rel="noopener">GitReverse</a>, <a href="https://github.com/ahmedkhaleel2004/gitdiagram" target="_blank" rel="noopener">GitDiagram</a>, <a href="https://github.com/coderamp-labs/gitingest" target="_blank" rel="noopener">Gitingest</a>, <a href="https://cognition.com/blog/deepwiki" target="_blank" rel="noopener">DeepWiki (blog da Cognition)</a>, <a href="https://uithub.com/" target="_blank" rel="noopener">uithub</a>, <a href="https://docs.github.com/en/codespaces/the-githubdev-web-based-editor" target="_blank" rel="noopener">github.dev (docs do GitHub)</a>, <a href="https://github.com/conwnet/github1s" target="_blank" rel="noopener">GitHub1s</a>, <a href="https://github.com/BandarLabs/gitpodcast" target="_blank" rel="noopener">GitPodcast</a>, <a href="https://github.com/idosal/git-mcp" target="_blank" rel="noopener">GitMCP</a>, <a href="https://www.star-history.com/" target="_blank" rel="noopener">Star History</a>, <a href="https://github.com/pomber/git-history" target="_blank" rel="noopener">Git History</a>, <a href="https://developer.stackblitz.com/guides/integration/open-from-github" target="_blank" rel="noopener">StackBlitz (abrir do GitHub)</a> e <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">MCP no Claude Code</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

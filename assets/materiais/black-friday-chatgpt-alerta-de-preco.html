@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black Friday com o ChatGPT sem cair em desconto falso · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · ChatGPT</div>
+<h1>Black Friday com o ChatGPT <span>sem cair em desconto falso</span></h1>
+<p class="sub">O GPT-6.2 chegou na aba de conversa do ChatGPT e pode se oferecer pra te avisar quando um preço cair. Aqui tá como usar, os pedidos prontos pra checar cada oferta e os cuidados antes de pagar.</p>
+<div class="meta"><span><strong>5</strong> passos</span><span><strong>6</strong> pedidos prontos</span><span>Funciona no <strong>grátis e no pago</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>Um ChatGPT que fica de olho no preço</h2>
+<p>No dia 23 de novembro de 2026 a OpenAI começou a liberar o <strong>GPT-6.2</strong> na aba de conversa do ChatGPT. Segundo as notas de versão oficiais, se você pergunta se um produto tá em promoção, o ChatGPT pode se oferecer pra te avisar quando o preço cair.</p>
+<p>A mesma atualização melhorou a comparação de opções (preço, localização, prós e contras) e a leitura de detalhes pequenos em foto, como texto de etiqueta.</p>
+<div class="tip"><strong>Quem tem acesso:</strong> a liberação começou pelos planos Plus, Pro, Business e Enterprise, de forma gradual no mundo todo. No Enterprise depende do administrador. Quem usa o plano grátis ainda não tem o modelo novo, e todos os pedidos deste guia funcionam do mesmo jeito no grátis.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Do produto ao aviso de preço</h2>
+<ol class="steps">
+<li><strong>Abre uma conversa nova no ChatGPT.</strong> Se o teu plano já recebeu a atualização, o modelo aparece como GPT-6.2 no seletor de modelo.</li>
+<li><strong>Manda o produto.</strong> Cola o link da loja ou escreve o nome exato com modelo, cor e tamanho. Foto da etiqueta também serve.</li>
+<li><strong>Pergunta se tá em promoção.</strong> Usa o Pedido 1. É essa pergunta que faz o ChatGPT oferecer o aviso de queda de preço.</li>
+<li><strong>Aceita o aviso, se ele oferecer.</strong> O recurso tá chegando aos poucos e pode não aparecer pra toda loja. Se não aparecer, usa o Pedido 6 pra montar tua própria lista de preços alvo.</li>
+<li><strong>Confere o preço final na loja.</strong> Antes de pagar, abre a página oficial da loja e confere valor, frete e prazo com teus próprios olhos.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Pedidos prontos</div>
+<h2>Copia, troca os colchetes e usa</h2>
+<p>Funcionam no ChatGPT, no Gemini e no Claude, no plano grátis ou no pago.</p>
+<h3>Pedido 1 · Tá em promoção de verdade?</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Quero comprar [produto, com modelo e versão] nesta Black Friday. Esse preço de [valor] na loja [nome da loja] está mesmo em promoção? Compara com o preço dessa loja e de outras lojas conhecidas nos últimos meses. Se você não encontrar o histórico, me diga que não encontrou e não estime. Se puder, me avise quando o preço cair.</pre></div>
+<h3>Pedido 2 · Comparar com concorrentes</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Compara [produto] com dois concorrentes da mesma faixa de preço. Monta uma tabela com: o que cada um entrega, garantia, avaliação de quem comprou, frete e prazo. No fim, me diga o que eu perco escolhendo o mais barato.</pre></div>
+<h3>Pedido 3 · Custo total da compra</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Calcula o custo total de comprar [produto] em [loja 1] e em [loja 2], somando frete, parcelamento com juros e cashback, se houver. Me mostra a conta passo a passo e marca o que você não conseguiu confirmar.</pre></div>
+<h3>Pedido 4 · A loja é confiável?</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Recebi essa oferta: [cola o link ou o texto do anúncio]. Me diga quais sinais de golpe aparecem aqui (endereço do site, preço fora da realidade, pressa, pagamento só por Pix) e como confirmo se a loja é a oficial.</pre></div>
+<h3>Pedido 5 · Lista de compras dentro do orçamento</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Tenho [valor] pra gastar nesta Black Friday. Minha lista é: [itens, em ordem de prioridade]. Me ajuda a decidir o que comprar agora, o que vale esperar e onde eu corto se o dinheiro não fechar.</pre></div>
+<h3>Pedido 6 · Meu preço alvo</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Pra cada item da minha lista [itens], me diga um preço alvo realista pra esta Black Friday, com base no histórico que você encontrar, e o preço a partir do qual não vale a pena comprar agora. Organiza numa tabela.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de pagar</h2>
+<ul>
+<li><strong>A IA pode errar preço:</strong> valor, frete e estoque mudam toda hora na Black Friday. O preço que vale é o da página oficial da loja no momento da compra.</li>
+<li><strong>Histórico pode faltar:</strong> nem toda loja tem histórico público. Quando o ChatGPT não acha, ele precisa dizer isso. Se a resposta parecer chute, pede a fonte.</li>
+<li><strong>Link de anúncio:</strong> oferta que chega por mensagem ou anúncio pode levar pra site falso. Digita o endereço da loja direto no navegador.</li>
+<li><strong>Recurso em liberação:</strong> o aviso de preço tá chegando aos poucos. Se não aparecer pra você, a lista de preços alvo resolve.</li>
+</ul>
+<div class="warn"><strong>Dados pessoais:</strong> nunca cole número de cartão, senha, CPF ou código de confirmação em nenhuma IA. O ChatGPT ajuda a decidir; o pagamento você faz só na loja oficial.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener noreferrer">OpenAI, notas de versão do ChatGPT, 23/11/2026</a>, <a href="https://www.macrumors.com/2026/11/23/openai-gpt-6-2-sol-chatgpt/" target="_blank" rel="noopener noreferrer">MacRumors, 23/11/2026</a> e <a href="https://www.digitaltrends.com/computing/chatgpt-is-getting-a-chat-tuned-gpt-6-2-sol-and-it-can-offer-to-watch-for-a-price-drop/" target="_blank" rel="noopener noreferrer">Digital Trends, 23/11/2026</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

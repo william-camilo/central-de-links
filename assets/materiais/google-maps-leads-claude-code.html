@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: Google Maps vira lista de leads no Claude Code</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Repositórios</div>
+<h1>Google Maps vira <span>lista de leads no Claude Code</span></h1>
+<p class="sub">O Google Maps Scraper (gosom) pega os resultados de uma busca no mapa e salva numa planilha. Aqui tem o que ele faz, como rodar com Docker, como usar como skill do Claude Code e os cuidados com LGPD.</p>
+<div class="meta"><span><strong>MIT</strong> licença</span><span>Roda no <strong>teu computador</strong></span><span>Comandos <strong>copiáveis</strong></span></div>
+<a class="btn" href="#docker">Começar</a>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que é</div>
+<h2>Uma busca no mapa vira planilha</h2>
+<p>Você escreve buscas como "dentista em Curitiba" e ele percorre os resultados do Google Maps e salva cada empresa num CSV: nome, telefone, endereço, site, horário, avaliação e outros campos. Com a opção <code>-email</code> ligada, ele visita o site de cada empresa procurando e-mail (vem desligada por padrão). Repositório: <a href="https://github.com/gosom/google-maps-scraper" target="_blank" rel="noopener noreferrer">github.com/gosom/google-maps-scraper</a>.</p>
+<ul>
+<li>Precisa do <strong>Docker</strong> instalado (ou do Go, se for compilar).</li>
+<li>Pra usar pelo Claude, precisa do <strong>Claude Code</strong> e do Node.js (pro <code>npx</code>).</li>
+</ul>
+</section>
+<section class="section" id="docker">
+<div class="label">Passo 1 · Docker</div>
+<h2>Rodar pela linha de comando</h2>
+<ol class="steps">
+<li><strong>Cria um arquivo</strong> <code>example-queries.txt</code> com uma busca por linha, por exemplo <code>dentista em Curitiba</code>.</li>
+<li><strong>Cria a pasta de saída e roda</strong> (comando do README):
+<div class="code"><button class="copy" type="button">Copiar</button><pre>mkdir -p gmaps-output
+
+docker run \
+  -v gmaps-playwright-cache:/opt \
+  -v "$PWD/example-queries.txt:/queries.txt:ro" \
+  -v "$PWD/gmaps-output:/out" \
+  gosom/google-maps-scraper \
+  -input /queries.txt \
+  -results /out/results.csv \
+  -depth 1 \
+  -exit-on-inactivity 3m</pre></div></li>
+<li><strong>Quer e-mail também?</strong> Acrescenta <code>-email</code> no fim do comando. Fica mais lento, porque ele abre o site de cada empresa.</li>
+<li><strong>Abre</strong> <code>gmaps-output/results.csv</code> no Google Planilhas ou no Excel.</li>
+</ol>
+<div class="tip"><strong>Prefere tela?</strong> O projeto tem uma interface web local:
+<div class="code"><button class="copy" type="button">Copiar</button><pre>mkdir -p gmapsdata
+
+docker run \
+  -v "$PWD/gmapsdata:/gmapsdata" \
+  -p 8080:8080 \
+  gosom/google-maps-scraper \
+  -data-folder /gmapsdata</pre></div>
+Depois abre <code>http://localhost:8080</code> no navegador.</div>
+</section>
+<section class="section" id="skill">
+<div class="label">Passo 2 · Claude Code</div>
+<h2>Usar como skill e pedir em português</h2>
+<p>O README tem uma seção de skill pra agentes de IA. Instala com:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>npx skills add gosom/google-maps-scraper</pre></div>
+<p>Depois, no Claude Code, pede direto:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Usa a skill do google-maps-scraper pra buscar "dentista em Curitiba", profundidade 1, com e-mail. Salva o CSV na pasta leads/ e me mostra quantas empresas vieram, quantas têm site e quantas têm e-mail.</pre></div>
+</section>
+<section class="section">
+<div class="label">Passo 3 · Usar bem</div>
+<h2>Da planilha pro primeiro contato</h2>
+<ol class="steps">
+<li><strong>Filtra:</strong> pede pro Claude separar empresas com avaliação baixa ou sem site. Elas costumam precisar mais de ajuda.</li>
+<li><strong>Personaliza:</strong> uma mensagem por empresa, citando algo real dela (o site, as avaliações), em vez de disparo em massa.</li>
+<li><strong>Registra:</strong> anota quem você contatou e quem pediu pra não receber mais mensagem.</li>
+</ol>
+</section>
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>LGPD, termos de uso e segurança</h2>
+<ul>
+<li><strong>LGPD vale pra dado de empresa também</strong> quando ele identifica uma pessoa (e-mail com nome, celular do dono). Use só pra contato comercial legítimo, ofereça saída fácil e apague quem pedir.</li>
+<li><strong>Termos do Google:</strong> raspar o Google Maps pode contrariar os termos de serviço dele. A licença MIT cobre o código, não o uso dos dados. O próprio projeto pede que você siga a documentação e as regras aplicáveis.</li>
+<li><strong>Nada de spam:</strong> envio em massa sem consentimento queima o teu domínio e o teu número.</li>
+<li><strong>Roda local:</strong> o CSV fica no teu computador. Não sobe a lista em ferramenta que você não conhece.</li>
+</ul>
+</section>
+<section class="section"><p style="font-size:.85rem;color:var(--muted)">Fonte: README do repositório <a href="https://github.com/gosom/google-maps-scraper" target="_blank" rel="noopener noreferrer">gosom/google-maps-scraper</a>, conferido em 06/11/2026. Comandos mudam com o tempo; na dúvida, vale o README.</p></section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

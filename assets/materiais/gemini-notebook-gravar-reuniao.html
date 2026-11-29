@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grava a reunião e transforma em ata com o Gemini Notebook · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Gemini Notebook</div>
+<h1>Grava a reunião no celular e transforma em <span>ata pronta</span> com o Gemini Notebook</h1>
+<p class="sub">O app do Gemini Notebook (o antigo NotebookLM) agora grava até 1 hora de áudio ao vivo e já usa a gravação como fonte. Aqui tá o passo a passo e os prompts pra sair da reunião com resumo, decisões e tarefas.</p>
+<div class="meta"><span><strong>5</strong> etapas</span><span><strong>5</strong> prompts prontos</span><span>Até <strong>1 hora</strong> por gravação</span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>O gravador agora fica dentro do app</h2>
+<p>No dia 27 de outubro de 2026 o perfil oficial do Gemini Notebook anunciou que o app de celular passou a gravar <strong>até 1 hora de áudio ao vivo</strong>. A gravação vira fonte do caderno na hora, sem app de gravador separado e sem subir arquivo depois.</p>
+<p>Dá pra gravar aula, reunião de equipe, conversa com fornecedor ou só as tuas ideias faladas. Depois é só perguntar pro caderno o que foi decidido, quem ficou com cada tarefa e o que ficou em aberto.</p>
+<div class="tip"><strong>Onde funciona:</strong> no app do Gemini Notebook pra Android e iPhone. Segundo a imprensa, precisa de Android 10 ou mais novo, ou iOS 17 ou mais novo. A liberação é gradual, então pode demorar uns dias pra aparecer no teu celular.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Da reunião à ata</h2>
+<ol class="steps">
+<li><strong>Atualiza o app.</strong> Abre a loja do celular, procura Gemini Notebook e instala a versão mais nova.</li>
+<li><strong>Escolhe onde a gravação vai morar.</strong> Pra um caderno novo, toca no ícone de microfone na tela inicial. Pra um caderno que já existe (por exemplo, "Reuniões de outubro"), abre ele, vai em Fontes e toca no microfone.</li>
+<li><strong>Avisa quem tá na sala e grava.</strong> A tela mostra a onda do som e o tempo. Dá pra pausar e voltar sem perder o que já foi gravado.</li>
+<li><strong>Finaliza no botão de confirmar.</strong> A gravação sobe e a transcrição aparece como fonte do caderno. Reunião com mais de 1 hora vira duas gravações.</li>
+<li><strong>Pergunta pro caderno.</strong> Usa os prompts abaixo. Dica do próprio Google: junta a gravação com foto das tuas anotações em papel pra ter o contexto completo.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>Copia, troca os colchetes e usa</h2>
+<p>Funcionam no chat do caderno, com a gravação marcada como fonte.</p>
+<h3>Prompt 1 · Ata da reunião</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Com base só na gravação desta reunião, escreve a ata com: assunto principal, decisões tomadas, tarefas com o nome do responsável e o prazo citado, e pontos que ficaram em aberto. Se algum responsável ou prazo não foi dito, escreve "não definido". Não invente nada que não esteja na gravação.</pre></div>
+<h3>Prompt 2 · Mensagem pro time</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Transforma a ata desta reunião numa mensagem curta de WhatsApp pro time, com as tarefas de cada pessoa em uma linha e o próximo encontro, se foi marcado. Tom: [direto / leve].</pre></div>
+<h3>Prompt 3 · Conferência de números</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Lista todos os números, valores, datas e nomes citados na gravação, com o trecho em que cada um aparece. Quero conferir antes de mandar a ata.</pre></div>
+<h3>Prompt 4 · Aula ou palestra</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Resume esta aula em [número] tópicos, explica com palavras simples os 3 conceitos mais importantes e cria 5 perguntas pra eu testar se entendi. Usa só o que foi falado na gravação.</pre></div>
+<h3>Prompt 5 · Conversa com cliente ou fornecedor</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Desta conversa com [cliente / fornecedor], separa: o que a pessoa pediu, as objeções ou dúvidas que ela levantou, o que eu prometi entregar e o próximo passo combinado. No fim, sugere uma mensagem de acompanhamento pra eu mandar amanhã.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Jeitos de usar</div>
+<h2>Onde isso economiza tempo</h2>
+<ul>
+<li><strong>Reunião semanal:</strong> um caderno por mês, uma gravação por reunião. No fim do mês dá pra perguntar o que foi decidido e não saiu do papel.</li>
+<li><strong>Treinamento de equipe:</strong> grava a explicação uma vez e o time tira dúvida perguntando pro caderno.</li>
+<li><strong>Ideia no carro:</strong> grava as tuas ideias faladas e pede pro caderno organizar em lista de tarefas.</li>
+</ul>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de apertar o microfone</h2>
+<ul>
+<li><strong>Consentimento:</strong> avisa e pede autorização de quem vai ser gravado. A regra muda de lugar pra lugar e a confiança do time vale mais que a ata.</li>
+<li><strong>Fica só o texto:</strong> segundo a imprensa, o app guarda a transcrição como fonte. Se tu precisa do áudio original, grava também em outro lugar.</li>
+<li><strong>Idioma:</strong> testa numa conversa curta em português antes de usar numa reunião importante.</li>
+<li><strong>Revisão é tua:</strong> a IA pode errar nome, número e prazo. Confere com o Prompt 3 antes de mandar a ata.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> evita gravar dado pessoal de cliente (CPF, telefone, saúde, contrato) sem base legal e sem avisar. Conversa sensível segue a política da tua empresa.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://x.com/Gemini_Notebook/status/2115199172836302964" target="_blank" rel="noopener noreferrer">Gemini Notebook no X, 27/10/2026</a>, <a href="https://www.digitaltrends.com/computing/gemini-notebook-live-audio-recording-mobile/" target="_blank" rel="noopener noreferrer">Digital Trends, 28/10/2026</a> e <a href="https://www.freepressjournal.in/tech/gemini-notebook-now-records-up-to-an-hour-of-audio-on-mobile-how-to-use-it" target="_blank" rel="noopener noreferrer">Free Press Journal</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9 tipos de carrossel que viralizam · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Guia gratuito · Conteúdo pro Instagram</div>
+  <h1>9 tipos de carrossel <span>que viralizam</span></h1>
+  <p class="sub">A estrutura de cada formato, slide por slide, pra você parar de travar na hora de montar o próximo post.</p>
+  <div class="meta"><span><strong>9</strong> formatos</span><span>Estrutura <strong>slide por slide</strong></span><span><strong>Prompt</strong> pronto no final</span></div>
+  <a class="btn" href="#prompt">Pular pro prompt ↓</a>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">Como usar</div>
+    <h2>Primeiro o formato, depois o texto</h2>
+    <p>Quase todo carrossel que viraliza cabe em um destes 9 formatos. O que muda de um pro outro é o papel de cada slide. Escolha o formato pela ideia que você quer passar e só então escreva.</p>
+    <div class="grid">
+      <div class="card"><h4>Quer ensinar</h4><p>Passo a passo, lista ou salvar pra depois.</p></div>
+      <div class="card"><h4>Quer gerar conexão</h4><p>Storytelling ou estudo de caso.</p></div>
+      <div class="card"><h4>Quer gerar conversa</h4><p>Opinião forte, notícia ou isso x aquilo.</p></div>
+      <div class="card"><h4>Quer mostrar algo bonito</h4><p>Vitrine, com pouco ou nenhum texto.</p></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="label">Tipo 1</div>
+    <h2>Passo a passo</h2>
+    <p>Pra ensinar um <strong>processo</strong>.</p>
+    <ol class="steps"><li><strong>Gancho</strong>: a capa, com a promessa do post</li><li><strong>O contexto</strong>: Mostre o jeito antigo e por que o seu ganha. Visual: a dor.</li><li><strong>Passo 1</strong>: Diga o passo e explique em 1 ou 2 linhas. Visual: o passo.</li><li><strong>Passo 2</strong>: Mesmo formato. Visual: o passo.</li><li><strong>Passo 3</strong>: Mesmo formato. Visual: o passo.</li><li><strong>Passo 4</strong>: Mesmo formato. Visual: o passo.</li><li><strong>O resultado</strong>: A recompensa. Antes e depois, com números.</li><li><strong>CTA</strong>: peça o comentário, o salvamento ou o seguir</li></ol>
+  </section>
+  <section class="section">
+    <div class="label">Tipo 2</div>
+    <h2>Lista</h2>
+    <p>Quando <strong>cada slide é um item</strong>.</p>
+    <ol class="steps"><li><strong>Gancho</strong>: a capa, com a promessa do post</li><li><strong>Item 1</strong>: O mais forte. Por que importa, em uma linha. Visual: foto do item.</li><li><strong>Item 2</strong>: Mesmo layout, uma linha. Foto nova, mesmo template.</li><li><strong>Item 3</strong>: Mesmo layout. Cada slide funciona sozinho como print.</li><li><strong>Último item</strong>: Guarde uma bomba pro fim. Visual: a foto mais impactante.</li><li><strong>CTA</strong>: peça o comentário, o salvamento ou o seguir</li></ol>
+  </section>
+  <section class="section">
+    <div class="label">Tipo 3</div>
+    <h2>Storytelling</h2>
+    <p>Pra contar uma <strong>história pessoal</strong>.</p>
+    <ol class="steps"><li><strong>Gancho</strong>: a capa, com a promessa do post</li><li><strong>O começo</strong>: Tudo começou assim. Um momento por slide. Visual: foto da época.</li><li><strong>A tensão</strong>: O que deu errado, cru, em 1 ou 2 linhas. Foto real, nada de banco de imagem.</li><li><strong>A virada</strong>: Anos depois. O momento em que tudo mudou.</li><li><strong>O resultado</strong>: Onde você está hoje. Visual: prints como prova.</li><li><strong>A lição</strong>: Dê nome a ela e diga o que significa pra quem lê.</li><li><strong>CTA</strong>: peça o comentário, o salvamento ou o seguir</li></ol>
+  </section>
+  <section class="section">
+    <div class="label">Tipo 4</div>
+    <h2>Opinião forte</h2>
+    <p>Pra defender <strong>uma opinião polêmica</strong>.</p>
+    <ol class="steps"><li><strong>Gancho</strong>: a capa, com a promessa do post</li><li><strong>A tese</strong>: Sustente rápido, definida em uma linha. Mesma imagem, frase nova.</li><li><strong>Ponto 1</strong>: Eles contra você. Um ponto por slide, um tema visual só.</li><li><strong>Ponto 2</strong>: Prova ou dado. Frases curtas, letra grande, mesmo fundo.</li><li><strong>O fechamento</strong>: A frase pra compartilhar. Uma metáfora que gruda.</li><li><strong>CTA</strong>: peça o comentário, o salvamento ou o seguir</li></ol>
+  </section>
+  <section class="section">
+    <div class="label">Tipo 5</div>
+    <h2>Estudo de caso</h2>
+    <p>Pra <strong>destrinchar um resultado</strong> e mostrar como chegou lá.</p>
+    <ol class="steps"><li><strong>Gancho</strong>: a capa, com a promessa do post</li><li><strong>O resultado</strong>: Números primeiro: quem, o quê, quanto. Foto da marca ou do fundador.</li><li><strong>O começo</strong>: 3 a 5 tópicos curtos com seta. Visual: o produto.</li><li><strong>Por que funcionou</strong>: Um motivo e um insight em 2 ou 3 linhas. Produto em uso.</li><li><strong>Contra o rival</strong>: Mesmo começo, outro resultado. Duas fotos lado a lado.</li><li><strong>As lições</strong>: 01, 02, 03: o que dá pra copiar. Numeradas, uma por slide.</li><li><strong>CTA</strong>: peça o comentário, o salvamento ou o seguir</li></ol>
+  </section>
+  <section class="section">
+    <div class="label">Tipo 6</div>
+    <h2>Salvar pra depois</h2>
+    <p>Funciona <strong>como checklist</strong>, feito pra ser salvo.</p>
+    <ol class="steps"><li><strong>Gancho</strong>: a capa, com a promessa do post</li><li><strong>Seção 1</strong>: Dê nome a ela. 5 ou 6 itens de uma linha: nome e pra que serve.</li><li><strong>Seção 2</strong>: Mesmo layout. Lista numerada, fácil de escanear, grade limpa.</li><li><strong>Seção 3</strong>: Só o que você usaria de verdade. Logos ou ícones pequenos.</li><li><strong>Seção 4</strong>: Conteúdo denso gera salvamento. Mesma grade.</li><li><strong>Seção 5</strong>: Marque o que é gratuito. Mesma grade.</li><li><strong>O resumo</strong>: Tudo num slide só, a cola completa. Já anuncie a parte 2.</li><li><strong>CTA</strong>: peça o comentário, o salvamento ou o seguir</li></ol>
+  </section>
+  <section class="section">
+    <div class="label">Tipo 7</div>
+    <h2>Notícia</h2>
+    <p>Pra algo que <strong>acabou de sair</strong>.</p>
+    <ol class="steps"><li><strong>Gancho</strong>: a capa, com a promessa do post</li><li><strong>Por que importa</strong>: O contexto e por que a pessoa deve ligar. Slide de texto grande.</li><li><strong>O que mudou</strong>: Em palavras simples, com nome da ferramenta e data. Visual: o anúncio.</li><li><strong>Como usar</strong>: 1, 2, 3. Uma ação por slide, com prints.</li><li><strong>Sua opinião</strong>: O que isso significa. O ângulo que ninguém pegou.</li><li><strong>CTA</strong>: peça o comentário, o salvamento ou o seguir</li></ol>
+  </section>
+  <section class="section">
+    <div class="label">Tipo 8</div>
+    <h2>Vitrine</h2>
+    <p>Pra <strong>imagens que dão gosto de olhar</strong>.</p>
+    <ol class="steps"><li><strong>Gancho</strong>: a capa, com a promessa do post</li><li><strong>Foto 2</strong>: A próxima melhor imagem. Sem texto, deixe respirar.</li><li><strong>O detalhe</strong>: Um close. Sem texto.</li><li><strong>Novo olhar</strong>: Outro ângulo, mesmo enquadramento.</li><li><strong>Em uso</strong>: O produto no contexto. Legenda pequena opcional. A história e os créditos vão na legenda do post.</li><li><strong>CTA</strong>: peça o comentário, o salvamento ou o seguir</li></ol>
+  </section>
+  <section class="section">
+    <div class="label">Tipo 9</div>
+    <h2>Isso x aquilo</h2>
+    <p>Pra <strong>antes e depois</strong> ou faça e não faça.</p>
+    <ol class="steps"><li><strong>Gancho</strong>: a capa, com a promessa do post</li><li><strong>O veredito</strong>: Diga quem ganha e prove logo abaixo. Os dois lado a lado.</li><li><strong>Par 1</strong>: Em cima o jeito antigo, embaixo o jeito novo. Tela dividida.</li><li><strong>Par 2</strong>: Mesmo formato, com prova nas duas metades.</li><li><strong>Par 3</strong>: Mesmo formato. Um X de um lado e um check do outro.</li><li><strong>Par 4</strong>: Mesma divisão em todos os slides.</li><li><strong>CTA</strong>: peça o comentário, o salvamento ou o seguir</li></ol>
+  </section>
+  <section class="section" id="prompt">
+    <div class="label">Prompt</div>
+    <h2>Monte o rascunho em minutos</h2>
+    <p>Cole no ChatGPT ou no Claude e troque o que está entre colchetes.</p>
+    <div class="code"><button class="copy">Copiar</button><pre>Você é um estrategista de conteúdo pro Instagram. Quero um carrossel sobre [TEMA] pra [PÚBLICO]. Escolha o melhor destes 9 formatos e diga por quê: passo a passo, lista, storytelling, opinião forte, estudo de caso, salvar pra depois, notícia, vitrine, isso x aquilo. Depois escreva o carrossel slide por slide seguindo a estrutura do formato escolhido: o texto de cada slide em no máximo 2 linhas, a sugestão de visual de cada slide, 3 opções de gancho pra capa e a chamada final pedindo um comentário.</pre></div>
+  </section>
+  <section class="section">
+    <div class="label">Dica</div>
+    <h2>Regras que valem pros 9</h2>
+    <ol class="steps">
+      <li><strong>Um slide, uma ideia.</strong> Se precisa de mais de 2 linhas, divida em dois slides.</li>
+      <li><strong>Mesmo layout do começo ao fim.</strong> A pessoa entende o padrão e desliza mais rápido.</li>
+      <li><strong>Guarde algo forte pro final.</strong> O último item ou a lição seguram a pessoa até o CTA.</li>
+      <li><strong>Peça uma ação só no CTA.</strong> Comentar, salvar ou seguir.</li>
+    </ol>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

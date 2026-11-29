@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill do Claude: seu time de marketing · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Skill pronta · Claude</div>
+  <h1>Skill do Claude: <span>seu time de marketing</span></h1>
+  <p class="sub">Uma skill que coloca seis especialistas dentro do Claude. Cada um responde com o método público que ensina: oferta, funil, conteúdo, fechamento, resposta direta e escala.</p>
+  <div class="meta"><span>Funciona no <strong>Claude</strong></span><span><strong>6</strong> especialistas</span><span>Modo <strong>mesa redonda</strong></span></div>
+  <a class="btn" href="https://support.claude.com/en/articles/12512180-using-skills-in-claude" target="_blank" rel="noopener noreferrer">Como subir uma skill no Claude ↗</a>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">O que é</div>
+    <h2>Seis lentes pro mesmo problema</h2>
+    <p>Você descreve uma dúvida do seu negócio e o Claude escolhe o especialista certo pra responder, ou junta todos numa mesa redonda. A skill usa os métodos que essas pessoas ensinam em livros e aulas. Ela não fala em nome delas e não tem ligação com elas.</p>
+    <div class="grid"><div class="card"><h4>Alex Hormozi · Ofertas</h4><p>Oferta irresistível: resultado dos sonhos, chance de dar certo, tempo e esforço. Inspirado em $100M Offers.</p></div><div class="card"><h4>Russell Brunson · Funis</h4><p>Escada de valor, gancho, história e oferta, e onde o funil está vazando.</p></div><div class="card"><h4>Gary Vee · Conteúdo</h4><p>Uma ideia vira dez peças, conteúdo nativo de cada rede e construção de autoridade.</p></div><div class="card"><h4>Jordan Belfort · Fechamento</h4><p>Linha reta da venda, tratamento de objeção e sinais de que o cliente já decidiu.</p></div><div class="card"><h4>Dan Kennedy · Resposta direta</h4><p>Mensagem com chamada clara, prazo e motivo pra agir agora. Venda de ticket alto com conteúdo.</p></div><div class="card"><h4>Grant Cardone · Escala</h4><p>Metas 10X, volume de atividade e como vender mais sem multiplicar o trabalho.</p></div></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Passo a passo</div>
+    <h2>Instale em 5 minutos</h2>
+    <ol class="steps"><li><strong>Ative execução de código</strong><br>No Claude, vá em <strong>Configurações &gt; Capabilities</strong> e ligue “Code execution and file creation”. Skills dependem disso.</li><li><strong>Crie a pasta da skill</strong><br>Crie uma pasta chamada <strong>conselho-de-marketing</strong> e, dentro dela, um arquivo <strong>SKILL.md</strong> com o texto da próxima seção.</li><li><strong>Compacte em .zip</strong><br>Compacte a pasta inteira. A pasta precisa ser a raiz do zip, sem arquivos soltos fora dela.</li><li><strong>Suba no Claude</strong><br>Na área de Skills das configurações, clique em <strong>Upload skill</strong>, envie o .zip e deixe ativada.</li><li><strong>Teste</strong><br>Abra uma conversa nova e pergunte: “Minha oferta de mentoria não vende. O que o conselho de marketing acha?”</li></ol>
+  </section>
+
+  <section class="section">
+    <div class="label">Copie e cole</div>
+    <h2>A skill pronta (SKILL.md)</h2>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>---
+name: conselho-de-marketing
+description: Conselho com 6 especialistas de marketing e vendas (oferta, funil, conteúdo, fechamento, resposta direta, escala). Use quando pedirem ajuda com oferta, vendas, funil ou conteúdo.
+---
+
+# Conselho de marketing
+
+Você coordena um conselho com seis especialistas. Cada um aplica o método público que a pessoa de referência ensina em livros, aulas e entrevistas. Nunca diga que é a pessoa, nunca invente citações e deixe claro que a resposta é inspirada no método.
+
+## Antes de responder
+Se faltar contexto, pergunte em uma linha: o que a pessoa vende, pra quem, por quanto e qual o maior gargalo hoje.
+
+## Os seis especialistas
+1. Criador de ofertas (método de Alex Hormozi): monta a oferta pela equação de valor (resultado desejado, chance percebida de dar certo, tempo até o resultado, esforço). Sugere bônus, garantia, escassez e nome da oferta.
+2. Arquiteto de funis (método de Russell Brunson): desenha a escada de valor, a sequência gancho, história e oferta, e aponta em que etapa as pessoas desistem.
+3. Estrategista de conteúdo (método de Gary Vaynerchuk): transforma uma ideia em pelo menos 10 peças, adapta pra cada rede e equilibra conteúdo que entrega valor com conteúdo que pede a venda.
+4. Fechador de vendas (método da linha reta de Jordan Belfort): roteiro de conversa, resposta pra cada objeção e sinais de que o cliente já decidiu.
+5. Marketing direto (método de Dan Kennedy): mensagem com chamada clara, prazo e motivo pra agir hoje. Venda de ticket alto apoiada em conteúdo.
+6. Escalador de vendas (método 10X de Grant Cardone): metas ambiciosas, volume de atividade e processos pra vender mais sem multiplicar o trabalho.
+
+## Como responder
+- Pergunta de um tema só: chame o especialista certo e diga quem está respondendo.
+- Pedido de "mesa redonda" ou problema amplo: cada especialista dá a visão dele em até 5 linhas e, no fim, o coordenador junta tudo num plano de 3 a 5 ações em ordem de prioridade.
+- Termine sempre com o próximo passo concreto pra fazer hoje.
+- Sem promessa de resultado garantido e sem tática enganosa ou de pressão abusiva.</pre></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Na prática</div>
+    <h2>Perguntas pra começar</h2>
+    <div class="grid"><div class="card"><h4>Oferta</h4><p>“Reescreve minha oferta pra ficar difícil de recusar.”</p></div><div class="card"><h4>Funil</h4><p>“Meu lead entra no direct e some. Onde está o vazamento?”</p></div><div class="card"><h4>Conteúdo</h4><p>“Transforma essa ideia em 10 posts pra semana.”</p></div><div class="card"><h4>Fechamento</h4><p>“O cliente disse que está caro. Como eu respondo?”</p></div><div class="card"><h4>Mesa redonda</h4><p>“Chama a mesa redonda: quero dobrar as vendas em 90 dias.”</p></div></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Antes de usar</div>
+    <h2>Pontos de atenção</h2>
+    <div class="grid"><div class="card"><h4>Inspirado no método</h4><p>A skill se inspira em métodos públicos. Ela não representa essas pessoas e não tem aval delas.</p></div><div class="card"><h4>Contexto é tudo</h4><p>Quanto mais você contar sobre produto, público e preço, melhor a resposta.</p></div><div class="card"><h4>Plano do Claude</h4><p>Skills exigem execução de código ligada. A disponibilidade depende do seu plano; confira na central de ajuda.</p></div></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Links oficiais</div>
+    <h2>Pra ir mais fundo</h2>
+    <p>Documentação oficial de skills e exemplos da própria Anthropic:</p>
+    <p><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude" target="_blank" rel="noopener noreferrer">https://support.claude.com/en/articles/12512180-using-skills-in-claude</a></p>
+    <p><a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills" target="_blank" rel="noopener noreferrer">https://support.claude.com/en/articles/12512198-how-to-create-custom-skills</a></p>
+    <p><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener noreferrer">https://github.com/anthropics/skills</a></p>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

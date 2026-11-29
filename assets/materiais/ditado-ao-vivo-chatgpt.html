@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ditado ao Vivo do ChatGPT · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="badge">Guia gratuito · ChatGPT</div>
+<h1>Fala que o <span>ChatGPT escreve</span> enquanto você fala</h1>
+<p class="sub">Como usar o novo Ditado ao Vivo do ChatGPT pra transformar ideia, reunião e mensagem em texto pronto, com pedidos prontos pra copiar e os cuidados de privacidade.</p>
+<div class="meta"><span><strong>6</strong> passos</span><span><strong>6</strong> pedidos prontos</span><span>Funciona em <strong>todos os planos</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>O ditado ficou ao vivo e sem limite de tempo</h2>
+<p>No dia 18 de novembro de 2026 a OpenAI lançou o <strong>Ditado ao Vivo</strong> (Live Dictation) no ChatGPT. Agora a tua fala vira texto na tela enquanto você ainda tá falando, e você não fica esperando a transcrição terminar pra ver o resultado.</p>
+<p>A OpenAI também tirou o antigo limite de 10 minutos de gravação. Dá pra falar o tempo que precisar e só depois decidir o que fazer com o texto.</p>
+<div class="tip"><strong>Quem tem acesso:</strong> segundo as notas de lançamento da OpenAI, o recurso está sendo liberado no mundo todo pra todos os planos do ChatGPT, no iPhone, no Android, na web e no aplicativo de computador. A liberação é gradual: se ainda não apareceu pra você, atualiza o app e tenta de novo nos próximos dias.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Do microfone ao texto pronto</h2>
+<ol class="steps">
+<li><strong>Atualiza o app.</strong> No celular, atualiza o ChatGPT na loja. No computador, usa o site chatgpt.com ou o app mais recente.</li>
+<li><strong>Toca no ícone de microfone.</strong> Ele fica dentro da caixa de mensagem, ao lado do botão de enviar.</li>
+<li><strong>Fala do jeito que vem.</strong> Não precisa falar bonito nem em ordem. Pode pensar alto, voltar atrás e completar depois.</li>
+<li><strong>Acompanha o texto na tela.</strong> Toca ou clica na onda sonora pra mostrar ou esconder o texto enquanto fala.</li>
+<li><strong>Revisa antes de enviar.</strong> O texto transcrito fica na caixa de mensagem e você pode editar o que quiser antes de mandar.</li>
+<li><strong>Pede o formato final.</strong> No fim da fala, diz o que você quer que o ChatGPT faça com aquilo, usando um dos pedidos abaixo.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Pedidos prontos</div>
+<h2>Fala, cola um desses no fim e envia</h2>
+<p>Você pode falar o pedido em voz alta no final do ditado ou colar o texto abaixo depois da transcrição. Troca o que está entre colchetes.</p>
+<h3>Pedido 1 · Organizar o pensamento</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Organiza o que eu falei em tópicos curtos, na ordem que faz mais sentido. No final, lista as tarefas que apareceram, com quem faz e até quando, se eu tiver dito. Não invente nada que eu não falei.</pre></div>
+<h3>Pedido 2 · Resumo de reunião que você acabou de ter</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Acabei de sair de uma reunião e contei acima o que aconteceu. Monta um resumo com: decisões tomadas, pendências, responsáveis e próximos passos. Depois escreve uma mensagem curta pra eu mandar pro grupo com esse resumo.</pre></div>
+<h3>Pedido 3 · Mensagem ou e-mail</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Transforma o que eu falei numa mensagem de [WhatsApp / e-mail] pra [quem vai receber], com tom [educado / direto / amigável], em no máximo [número] linhas. Me dá duas versões.</pre></div>
+<h3>Pedido 4 · Roteiro de vídeo ou post</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Usa o que eu falei como base e monta um roteiro de [vídeo curto / post] com gancho na primeira frase, três ideias principais e uma chamada no final. Mantém o meu jeito de falar.</pre></div>
+<h3>Pedido 5 · Lista de tarefas da semana</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Eu despejei acima tudo que tá na minha cabeça. Separa em: urgente, importante e pode esperar. Depois sugere a ordem pra eu fazer amanhã de manhã.</pre></div>
+<h3>Pedido 6 · Estudo e revisão</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Expliquei acima, com as minhas palavras, o que eu entendi sobre [assunto]. Aponta o que eu falei certo, o que ficou confuso e o que está errado. Depois me faz três perguntas pra testar se eu aprendi.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Macetes</div>
+<h2>Pra o ditado render mais</h2>
+<div class="grid">
+<div class="card"><h4>Fala o objetivo primeiro</h4><p>Começa com "isso aqui vai virar um e-mail pro cliente" e depois despeja o conteúdo. O resultado sai mais certeiro.</p></div>
+<div class="card"><h4>Nomes e números</h4><p>Nome próprio, sigla e valor costumam sair errados. Confere esses pontos antes de enviar.</p></div>
+<div class="card"><h4>Lugar calmo</h4><p>Barulho de fundo atrapalha a transcrição. Fala perto do microfone e sem música tocando.</p></div>
+<div class="card"><h4>Fala longa em partes</h4><p>Sem o limite de tempo dá pra falar muito. Mesmo assim, dividir por assunto deixa a revisão mais fácil.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Privacidade antes de sair falando</h2>
+<ul>
+<li><strong>O áudio fica guardado com o chat:</strong> segundo a OpenAI, o áudio do ditado é mantido enquanto a conversa estiver no teu histórico. Se você apaga a conversa, o áudio é apagado em até 30 dias, salvo exceções de segurança ou legais.</li>
+<li><strong>Dá pra parar de compartilhar o áudio:</strong> em Configurações, na parte de Controles de dados, desativa a opção "Incluir suas gravações de áudio" ou a opção "Melhorar o modelo para todos".</li>
+<li><strong>Dado de outra pessoa:</strong> evita ditar CPF, telefone, endereço, dado de saúde ou informação de cliente. Se precisar, troca por nomes genéricos.</li>
+<li><strong>Revisão é tua:</strong> a transcrição pode errar palavra. Lê o texto antes de enviar, principalmente quando for mandar pra alguém.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> se você usa o ChatGPT no trabalho, segue a política de dados da tua empresa. Na dúvida, não dita informação pessoal de terceiros.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener noreferrer">OpenAI, notas de lançamento do ChatGPT, 18/11/2026</a>, <a href="https://help.openai.com/pt-br/articles/12168547-voice-dictation-faq" target="_blank" rel="noopener noreferrer">OpenAI, Ditado por voz: FAQ</a> e <a href="https://9to5mac.com/2026/11/18/chatgpt-app-gains-enhanced-live-dictation-streaming-without-10-minute-limit/" target="_blank" rel="noopener noreferrer">9to5Mac, 18/11/2026</a>.</p>
+</section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

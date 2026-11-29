@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Completo: Claude Code</title>
+<style>
+  :root {
+    --bg: #0A0A0A;
+    --bg-card: #111111;
+    --bg-card-hover: #161616;
+    --border: #1E1E1E;
+    --text: #E8E8E8;
+    --text-muted: #888888;
+    --accent: #E5342B;
+    --accent-orange: #FF8A3D;
+    --accent-green: #34D399;
+    --accent-blue: #60A5FA;
+    --accent-purple: #A78BFA;
+    --font: 'Inter', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.75; font-size: 17px; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--accent); color: white; }
+
+  .nav { position: fixed; top: 0; left: 0; right: 0; background: rgba(10,10,10,0.92); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); z-index: 100; padding: 0 2rem; }
+  .nav-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .nav-brand { font-weight: 800; font-size: 0.85rem; letter-spacing: 0.05em; color: var(--accent); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.82rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6rem 2rem 4rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -40%; left: 50%; transform: translateX(-50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(229,52,43,0.08) 0%, transparent 70%); pointer-events: none; }
+  .hero-badge { display: inline-block; padding: 0.35rem 1rem; border: 1px solid var(--accent); border-radius: 100px; font-size: 0.75rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2rem; }
+  .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -0.03em; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { font-size: 1.15rem; color: var(--text-muted); max-width: 600px; line-height: 1.7; }
+  .hero-meta { margin-top: 3rem; display: flex; gap: 2rem; font-size: 0.8rem; color: var(--text-muted); }
+  .hero-meta strong { color: var(--text); }
+
+  .toc { max-width: 900px; margin: 0 auto; padding: 4rem 2rem; }
+  .toc h2 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 2rem; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.75rem; }
+  .toc-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--text); font-size: 0.9rem; font-weight: 500; transition: all 0.2s; }
+  .toc-item:hover { background: var(--bg-card-hover); border-color: var(--accent); }
+  .toc-num { color: var(--accent); font-weight: 800; font-size: 0.8rem; font-family: var(--mono); min-width: 2rem; }
+
+  .section { max-width: 900px; margin: 0 auto; padding: 5rem 2rem; border-top: 1px solid var(--border); }
+  .section-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 0.75rem; }
+  .section h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 800; line-height: 1.2; margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+  .section h3 { font-size: 1.25rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1rem; color: var(--text); }
+  .section h4 { font-size: 1.05rem; font-weight: 600; margin-top: 2rem; margin-bottom: 0.75rem; color: var(--accent-orange); }
+  .section p { margin-bottom: 1.25rem; color: var(--text); }
+
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 1.75rem; margin: 1.5rem 0; }
+  .card.accent { border-left: 3px solid var(--accent); }
+  .card.orange { border-left: 3px solid var(--accent-orange); }
+  .card.green { border-left: 3px solid var(--accent-green); }
+  .card.blue { border-left: 3px solid var(--accent-blue); }
+  .card.purple { border-left: 3px solid var(--accent-purple); }
+  .card-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; }
+  .card.accent .card-title { color: var(--accent); }
+  .card.orange .card-title { color: var(--accent-orange); }
+  .card.green .card-title { color: var(--accent-green); }
+  .card.blue .card-title { color: var(--accent-blue); }
+  .card.purple .card-title { color: var(--accent-purple); }
+
+  pre { background: #0D0D0D; border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; overflow-x: auto; font-family: var(--mono); font-size: 0.85rem; line-height: 1.6; margin: 1.25rem 0; color: #C9D1D9; }
+  code { font-family: var(--mono); font-size: 0.88em; background: rgba(229,52,43,0.1); padding: 0.15em 0.4em; border-radius: 4px; color: var(--accent); }
+  pre code { background: none; padding: 0; color: inherit; }
+
+  .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th { text-align: left; padding: 0.75rem 1rem; background: var(--bg-card); border-bottom: 2px solid var(--accent); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:hover td { background: var(--bg-card); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0; }
+
+  .prompt-box { border: 2px dashed var(--accent); border-radius: 10px; padding: 1.5rem; margin: 1.5rem 0; background: rgba(229,52,43,0.03); }
+  .prompt-box .label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 0.75rem; }
+  .prompt-box p { margin-bottom: 0.5rem; font-size: 0.95rem; }
+
+  .step { display: flex; gap: 1.25rem; margin: 1.75rem 0; align-items: flex-start; }
+  .step-num { min-width: 36px; height: 36px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0; margin-top: 0.15rem; }
+  .step-content h4 { margin-top: 0; color: var(--text); font-size: 1rem; }
+  .step-content p { color: var(--text-muted); font-size: 0.95rem; }
+
+  .footer { border-top: 1px solid var(--border); padding: 3rem 2rem; text-align: center; color: var(--text-muted); font-size: 0.82rem; }
+  .divider { height: 1px; background: var(--border); margin: 3rem 0; }
+
+  @media (max-width: 768px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-meta { flex-direction: column; gap: 0.5rem; }
+    .toc-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">Claude Code — Guia Definitivo</div>
+    <div class="nav-links">
+      <a href="#cc1">O que é</a>
+      <a href="#cc3">Instalação</a>
+      <a href="#cc5">Comandos</a>
+      <a href="#cc7">CLAUDE.md</a>
+      <a href="#cc9">MCP</a>
+      <a href="#cc11">Skills</a>
+      <a href="#cc13">Auto Mode</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">Guia Completo · Edição 2026</div>
+  <h1>Domine o <span>Claude Code</span></h1>
+  <p>O agente de código que vive no seu terminal. Lê repositórios inteiros, edita arquivos, roda testes, cria PRs e automatiza seu fluxo de desenvolvimento com linguagem natural.</p>
+  <div class="hero-meta">
+    <span>Atualizado <strong>Agosto 2026</strong></span>
+
+  </div>
+</header>
+
+<!-- TOC -->
+<section class="toc">
+  <h2>Índice de capítulos</h2>
+  <div class="toc-grid">
+    <a href="#cc1" class="toc-item"><span class="toc-num">01</span> O que é o Claude Code</a>
+    <a href="#cc2" class="toc-item"><span class="toc-num">02</span> Claude Code vs Cowork vs Chat</a>
+    <a href="#cc3" class="toc-item"><span class="toc-num">03</span> Instalação e configuração</a>
+    <a href="#cc4" class="toc-item"><span class="toc-num">04</span> Onde rodar: Terminal, VS Code, JetBrains, Desktop</a>
+    <a href="#cc5" class="toc-item"><span class="toc-num">05</span> Comandos essenciais (slash commands)</a>
+    <a href="#cc6" class="toc-item"><span class="toc-num">06</span> Modos de permissão</a>
+    <a href="#cc7" class="toc-item"><span class="toc-num">07</span> CLAUDE.md: a memória do projeto</a>
+    <a href="#cc8" class="toc-item"><span class="toc-num">08</span> Skills: expertise reutilizável</a>
+    <a href="#cc9" class="toc-item"><span class="toc-num">09</span> MCP Servers no Claude Code</a>
+    <a href="#cc10" class="toc-item"><span class="toc-num">10</span> Subagents: delegando tarefas</a>
+    <a href="#cc11" class="toc-item"><span class="toc-num">11</span> Hooks: automações por evento</a>
+    <a href="#cc12" class="toc-item"><span class="toc-num">12</span> Auto Mode e Plan Mode</a>
+    <a href="#cc13" class="toc-item"><span class="toc-num">13</span> Computer Use no Code</a>
+    <a href="#cc14" class="toc-item"><span class="toc-num">14</span> Git: commits, PRs e reviews</a>
+    <a href="#cc15" class="toc-item"><span class="toc-num">15</span> Testes e debugging</a>
+    <a href="#cc16" class="toc-item"><span class="toc-num">16</span> Headless Mode e SDK</a>
+    <a href="#cc17" class="toc-item"><span class="toc-num">17</span> Remote Sessions</a>
+    <a href="#cc18" class="toc-item"><span class="toc-num">18</span> Workflows reais</a>
+    <a href="#cc19" class="toc-item"><span class="toc-num">19</span> Erros comuns</a>
+    <a href="#cc20" class="toc-item"><span class="toc-num">20</span> Referência rápida de comandos</a>
+    <a href="#cc21" class="toc-item"><span class="toc-num">21</span> Próximos passos</a>
+  </div>
+</section>
+
+<!-- CAP 1 -->
+<section class="section" id="cc1">
+  <div class="section-label">Capítulo 01</div>
+  <h2>O que é o Claude Code</h2>
+
+  <p>Claude Code é uma ferramenta de código da Anthropic que funciona como um agente de desenvolvimento. Ele roda no terminal (ou integrado a editores como VS Code e JetBrains) e entende repositórios inteiros de código. Você descreve o que quer em linguagem natural, e o Claude Code lê os arquivos relevantes, planeja as mudanças, edita o código, roda testes, faz commits e abre pull requests.</p>
+
+  <p>A diferença entre o Claude Code e um simples autocomplete de código (como o antigo Copilot) é que o Claude Code age como um desenvolvedor autônomo. Ele entende contexto: a arquitetura do projeto, as dependências, os testes existentes, as convenções de nomenclatura. Quando você pede "adicione autenticação JWT neste endpoint", ele não só escreve o código, mas identifica onde inserir, quais arquivos precisam ser alterados, se existem testes para atualizar, e propõe as mudanças de forma coerente com o resto do projeto.</p>
+
+  <p>O Claude Code roda atualmente sobre os modelos Opus 4.8 (o mais capaz) e Sonnet 4.6 (mais rápido para tarefas simples). As ferramentas internas incluem: leitura de arquivos, edição de arquivos, execução de comandos shell, navegação no histórico do Git, e integração com servidores MCP para conectar serviços externos.</p>
+
+  <div class="card accent">
+    <div class="card-title">Posição no ecossistema Claude</div>
+    <p>O Claude Desktop tem três abas: Chat (conversa), Cowork (agente para não-devs) e Code (agente para desenvolvedores). O Code é a aba voltada para quem trabalha com código e se sente confortável no terminal. O modelo por baixo é o mesmo, mas a superfície, as permissões e as ferramentas são otimizadas para fluxos de desenvolvimento.</p>
+  </div>
+</section>
+
+<!-- CAP 2 -->
+<section class="section" id="cc2">
+  <div class="section-label">Capítulo 02</div>
+  <h2>Claude Code vs Cowork vs Chat</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Aspecto</th>
+          <th>Chat</th>
+          <th>Cowork</th>
+          <th>Code</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Público</strong></td>
+          <td>Qualquer pessoa</td>
+          <td>Profissionais não-dev</td>
+          <td>Desenvolvedores</td>
+        </tr>
+        <tr>
+          <td><strong>Interface</strong></td>
+          <td>Web, app, desktop</td>
+          <td>Desktop (aba Cowork)</td>
+          <td>Terminal, VS Code, JetBrains, Desktop</td>
+        </tr>
+        <tr>
+          <td><strong>Acesso a arquivos</strong></td>
+          <td>Upload individual</td>
+          <td>Pastas autorizadas</td>
+          <td>Repositório inteiro</td>
+        </tr>
+        <tr>
+          <td><strong>Executa comandos</strong></td>
+          <td>Sandbox limitado</td>
+          <td>Tarefas de arquivo</td>
+          <td>Shell completo (build, test, deploy)</td>
+        </tr>
+        <tr>
+          <td><strong>Git</strong></td>
+          <td>Não</td>
+          <td>Não</td>
+          <td>Commits, branches, PRs, blame, review</td>
+        </tr>
+        <tr>
+          <td><strong>Autonomia</strong></td>
+          <td>Resposta por resposta</td>
+          <td>Multi-step com aprovação</td>
+          <td>Auto Mode: executa ciclos completos sozinho</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CAP 3 -->
+<section class="section" id="cc3">
+  <div class="section-label">Capítulo 03</div>
+  <h2>Instalação e configuração</h2>
+
+  <h3>Método 1: npm (recomendado)</h3>
+  <pre><code>npm install -g @anthropic-ai/claude-code</code></pre>
+  <p>Requer Node.js instalado. Após a instalação, rode <code>claude</code> no terminal e siga a autenticação com sua conta Anthropic.</p>
+
+  <h3>Método 2: Claude Desktop</h3>
+  <p>O Claude Code vem integrado ao Claude Desktop. Baixe o app, abra a aba "Code" e use direto na interface gráfica com terminal embutido.</p>
+
+  <h3>Método 3: Extensão de editor</h3>
+  <p>Instale a extensão do Claude Code no VS Code ou JetBrains. A extensão adiciona um painel lateral onde você interage com o agente sem sair do editor.</p>
+
+  <h3>Primeiro uso</h3>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Navegue até a pasta do projeto</h4>
+      <p><code>cd meu-projeto</code></p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Inicie o Claude Code</h4>
+      <p><code>claude</code> — abre uma sessão interativa no diretório atual.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h4>Inicialize o projeto</h4>
+      <p><code>/init</code> — o Claude analisa a estrutura do repositório e gera um arquivo CLAUDE.md com o contexto do projeto.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CAP 4 -->
+<section class="section" id="cc4">
+  <div class="section-label">Capítulo 04</div>
+  <h2>Onde rodar: Terminal, VS Code, JetBrains, Desktop</h2>
+
+  <div class="grid-2">
+    <div class="card accent">
+      <div class="card-title">Terminal (CLI)</div>
+      <p>A experiência original. Você roda <code>claude</code> no terminal e interage por texto. Funciona em qualquer sistema com Node.js. Ideal para quem já vive no terminal e quer velocidade máxima.</p>
+    </div>
+    <div class="card orange">
+      <div class="card-title">VS Code</div>
+      <p>A extensão adiciona um painel lateral com o agente Claude integrado ao editor. Você pode selecionar código, pedir refatoração, e ver as edições aplicadas em tempo real no editor. O fluxo fica fluido porque você não precisa alternar entre terminal e editor.</p>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card green">
+      <div class="card-title">JetBrains</div>
+      <p>IntelliJ, PyCharm, WebStorm — a extensão Claude Code funciona em todo o ecossistema JetBrains. Mesmo conceito do VS Code: painel lateral com o agente integrado ao fluxo do editor.</p>
+    </div>
+    <div class="card blue">
+      <div class="card-title">Claude Desktop (aba Code)</div>
+      <p>A aba Code dentro do Claude Desktop oferece um terminal embutido com interface visual. É a opção mais acessível para quem quer usar Claude Code sem configurar nada no terminal. A experiência é idêntica, mas com uma interface gráfica ao redor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CAP 5 -->
+<section class="section" id="cc5">
+  <div class="section-label">Capítulo 05</div>
+  <h2>Comandos essenciais (slash commands)</h2>
+
+  <p>O Claude Code usa slash commands para ações específicas. Digite <code>/</code> na sessão para ver a lista completa com autocomplete. Aqui estão os mais usados no dia a dia:</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Comando</th>
+          <th>O que faz</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>/init</code></td><td>Analisa o repositório e gera o arquivo CLAUDE.md com contexto do projeto</td></tr>
+        <tr><td><code>/help</code></td><td>Lista todos os comandos disponíveis com descrições</td></tr>
+        <tr><td><code>/context</code></td><td>Gerencia o contexto da sessão — adiciona ou remove arquivos e pastas</td></tr>
+        <tr><td><code>/review</code></td><td>Faz code review das mudanças pendentes (staged ou unstaged)</td></tr>
+        <tr><td><code>/security-review</code></td><td>Analisa o código buscando vulnerabilidades de segurança</td></tr>
+        <tr><td><code>/compact</code></td><td>Compacta o contexto da sessão quando está ficando longo demais</td></tr>
+        <tr><td><code>/mcp</code></td><td>Gerencia servidores MCP conectados</td></tr>
+        <tr><td><code>/agents</code></td><td>Gerencia subagents — agentes menores que executam subtarefas</td></tr>
+        <tr><td><code>/effort</code></td><td>Controla o nível de esforço do modelo (low, medium, high, xhigh)</td></tr>
+        <tr><td><code>/model</code></td><td>Alterna entre modelos (Opus, Sonnet) durante a sessão</td></tr>
+        <tr><td><code>/clear</code></td><td>Limpa o histórico da conversa atual</td></tr>
+        <tr><td><code>/config</code></td><td>Acessa e modifica configurações do Claude Code</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">/effort explicado</div>
+    <p>O nível de esforço controla quanto o modelo "pensa" antes de agir. O padrão é <code>high</code>. Para tarefas que exigem raciocínio profundo (refatorações complexas, análise de arquitetura), use <code>/effort xhigh</code>. Para tarefas simples e repetitivas, <code>/effort low</code> economiza tokens e responde mais rápido.</p>
+  </div>
+</section>
+
+<!-- CAP 6 -->
+<section class="section" id="cc6">
+  <div class="section-label">Capítulo 06</div>
+  <h2>Modos de permissão</h2>
+
+  <p>O Claude Code tem um sistema de permissões que controla o que o agente pode fazer sem pedir aprovação. Isso é fundamental para segurança — você decide o nível de autonomia que quer dar.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Modo</th>
+          <th>Comportamento</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Ask</strong></td>
+          <td>Pede aprovação para toda ação (ler arquivo, editar, rodar comando). Mais seguro, mas mais lento.</td>
+        </tr>
+        <tr>
+          <td><strong>Auto (com allowlist)</strong></td>
+          <td>Executa automaticamente ações dentro de uma lista autorizada. Pede aprovação para o resto. Equilíbrio entre velocidade e segurança.</td>
+        </tr>
+        <tr>
+          <td><strong>YOLO / Trust</strong></td>
+          <td>Executa tudo sem pedir. Rápido, mas arriscado. Use apenas em ambientes de teste ou repositórios descartáveis.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>O modo recomendado para produção é Auto com allowlist configurada. Permita leitura e edição de arquivos do projeto, execução de testes e commits. Bloqueie deploy, deletar arquivos e comandos destrutivos até que você valide manualmente.</p>
+
+  <h3>Sandboxing</h3>
+  <p>O Claude Code oferece sandbox que impõe isolamento de filesystem e rede no nível do sistema operacional. Comandos rodam dentro dos limites que você define, sem acesso a áreas fora do escopo autorizado. Configure o sandbox para ambientes onde múltiplas pessoas compartilham o mesmo servidor de desenvolvimento.</p>
+</section>
+
+<!-- CAP 7 -->
+<section class="section" id="cc7">
+  <div class="section-label">Capítulo 07</div>
+  <h2>CLAUDE.md: a memória do projeto</h2>
+
+  <p>O arquivo <code>CLAUDE.md</code> é a memória persistente do Claude Code para um projeto específico. Ele fica na raiz do repositório e contém informações que o agente precisa para trabalhar de forma alinhada com o projeto: arquitetura, convenções, ferramentas usadas, padrões de código, decisões técnicas e restrições.</p>
+
+  <h3>O que colocar no CLAUDE.md</h3>
+
+  <pre><code># CLAUDE.md
+
+## Sobre o projeto
+App web de gestão financeira para pequenas empresas.
+Stack: Next.js 15, TypeScript, Prisma, PostgreSQL, Tailwind CSS.
+
+## Convenções
+- Componentes em PascalCase, hooks em camelCase com prefixo "use"
+- Testes com Vitest, co-localizados no mesmo diretório do componente
+- Mensagens de commit seguem Conventional Commits (feat:, fix:, chore:)
+- CSS via Tailwind utility classes, sem CSS modules
+
+## Arquitetura
+- /src/app — rotas (App Router)
+- /src/components — componentes reutilizáveis
+- /src/lib — utilitários, services, tipos
+- /src/hooks — hooks customizados
+- /prisma — schema e migrations
+
+## Regras
+- Sempre rodar "npm run test" antes de commit
+- Não usar any no TypeScript
+- Queries Prisma devem usar select para evitar over-fetching
+- Variáveis de ambiente em .env.local, nunca commitar
+
+## Testes
+- Comando: npm run test
+- Framework: Vitest + Testing Library
+- Cobertura mínima: 80%</code></pre>
+
+  <p>Quando o Claude Code inicia uma sessão, ele lê o CLAUDE.md e ajusta todo o seu comportamento para respeitar as convenções do projeto. Código gerado segue o padrão definido, commits respeitam o formato, e testes são rodados conforme especificado.</p>
+
+  <div class="card green">
+    <div class="card-title">Dica: /init gera o CLAUDE.md automático</div>
+    <p>Rode <code>/init</code> na raiz do projeto e o Claude Code vai analisar a estrutura, identificar as tecnologias, ler o package.json, os arquivos de configuração, e gerar um CLAUDE.md inicial. Revise e ajuste com as convenções da sua equipe que ele não conseguiu detectar automaticamente.</p>
+  </div>
+
+  <h3>Níveis de CLAUDE.md</h3>
+  <p>O Claude Code busca arquivos CLAUDE.md em múltiplos níveis: na raiz do projeto, em subpastas (para instruções específicas daquela parte do código), e em um CLAUDE.md global do usuário (para preferências que valem em todos os projetos). As instruções mais específicas sobrescrevem as mais gerais quando há conflito.</p>
+</section>
+
+<!-- CAP 8 -->
+<section class="section" id="cc8">
+  <div class="section-label">Capítulo 08</div>
+  <h2>Skills: expertise reutilizável</h2>
+
+  <p>Skills são pacotes de instruções especializadas que ensinam o Claude Code a fazer algo específico de forma consistente. Uma skill pode conter regras de formatação para um framework, padrões de criação de documentos, fluxos de deploy, ou qualquer outro conhecimento reutilizável.</p>
+
+  <p>Skills são organizadas em pastas com um arquivo <code>SKILL.md</code> que descreve quando a skill deve ser ativada, quais regras seguir, e como produzir o output. O Claude Code detecta skills relevantes automaticamente baseado no contexto da tarefa.</p>
+
+  <h3>Exemplos de skills úteis</h3>
+
+  <div class="card accent">
+    <div class="card-title">Skill de criação de componentes React</div>
+    <p>Define o padrão do componente: TypeScript, functional component com hooks, props tipadas, teste co-localizado, Storybook story. Toda vez que você pede "crie um componente de...", o Claude Code segue esse padrão exato.</p>
+  </div>
+
+  <div class="card orange">
+    <div class="card-title">Skill de API endpoint</div>
+    <p>Define: handler com validação de input (Zod), tratamento de erros padronizado, logging, teste de integração. Garante que todo endpoint novo segue a mesma estrutura.</p>
+  </div>
+
+  <div class="card green">
+    <div class="card-title">Skill de documentação</div>
+    <p>Define formato de README, changelog, documentação de API. Quando você pede "documente essa função", o output segue o padrão da skill.</p>
+  </div>
+
+  <h3>Skills da comunidade</h3>
+  <p>O GitHub tem um ecossistema crescente de Agent Skills compartilhados. Você pode buscar skills para frameworks, linguagens e padrões específicos, e adicioná-los ao seu projeto. A lista de skills populares está no GitHub sob o tópico "agent-skills".</p>
+</section>
+
+<!-- CAP 9 -->
+<section class="section" id="cc9">
+  <div class="section-label">Capítulo 09</div>
+  <h2>MCP Servers no Claude Code</h2>
+
+  <p>MCP (Model Context Protocol) no Claude Code funciona da mesma forma que no Chat e no Cowork, mas com foco em ferramentas de desenvolvimento. Servidores MCP conectam o Claude Code a bases de dados, APIs, serviços de deploy, ferramentas de monitoramento e qualquer outra infraestrutura do projeto.</p>
+
+  <h3>Servidores MCP populares para desenvolvimento</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Servidor</th>
+          <th>Função</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>GitHub MCP</strong></td><td>Lê issues, cria branches, abre PRs, faz reviews, gerencia releases</td></tr>
+        <tr><td><strong>PostgreSQL MCP</strong></td><td>Consulta o banco de dados, analisa schemas, sugere otimizações</td></tr>
+        <tr><td><strong>Redis MCP</strong></td><td>Inspeciona cache, monitora performance, debugar problemas de sessão</td></tr>
+        <tr><td><strong>Sentry MCP</strong></td><td>Puxa erros em produção, analisa stack traces, sugere correções</td></tr>
+        <tr><td><strong>Vercel MCP</strong></td><td>Deploy, logs de runtime, analytics do projeto</td></tr>
+        <tr><td><strong>Supabase MCP</strong></td><td>Gerencia banco, migrations, Edge Functions, tipos TypeScript</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Configurando um MCP Server</h3>
+  <p>Use <code>/mcp</code> dentro da sessão para adicionar, listar e gerenciar servidores. A maioria dos servidores populares tem setup de uma linha. A configuração persiste no arquivo de settings do Claude Code e fica disponível em todas as sessões do projeto.</p>
+</section>
+
+<!-- CAP 10 -->
+<section class="section" id="cc10">
+  <div class="section-label">Capítulo 10</div>
+  <h2>Subagents: delegando tarefas</h2>
+
+  <p>Subagents são agentes menores que o Claude Code principal pode criar e coordenar para executar subtarefas em paralelo ou sequencialmente. É como dividir uma tarefa grande em pedaços e delegar cada pedaço para um agente especializado.</p>
+
+  <h3>Padrões comuns de subagents</h3>
+
+  <div class="card accent">
+    <div class="card-title">Classify and Act</div>
+    <p>O agente principal classifica a tarefa (é um bug? uma feature? uma refatoração?) e despacha para um subagent especializado naquele tipo de trabalho. Cada subagent tem instruções otimizadas para o tipo de tarefa.</p>
+  </div>
+
+  <div class="card orange">
+    <div class="card-title">Fan Out and Synthesize</div>
+    <p>Para tarefas que precisam analisar múltiplos arquivos ou componentes, o agente principal distribui a análise entre subagents (cada um analisa uma parte) e depois sintetiza os resultados. Útil para code reviews em repositórios grandes.</p>
+  </div>
+
+  <p>Gerencie subagents com <code>/agents</code>. O Claude Code cuida da coordenação automaticamente — você descreve a tarefa de alto nível e ele decide como dividir e delegar.</p>
+</section>
+
+<!-- CAP 11 -->
+<section class="section" id="cc11">
+  <div class="section-label">Capítulo 11</div>
+  <h2>Hooks: automações por evento</h2>
+
+  <p>Hooks são ações automáticas disparadas por eventos durante a sessão do Claude Code. Quando um evento específico acontece, o hook executa um script ou comando pré-configurado.</p>
+
+  <h3>Eventos disponíveis (25+)</h3>
+  <p>Os hooks cobrem todo o ciclo de vida da sessão: antes/depois de editar um arquivo, antes/depois de rodar um comando, antes/depois de commit, quando uma sessão inicia ou encerra, quando ocorre um erro, entre outros.</p>
+
+  <h3>Exemplos práticos</h3>
+
+  <div class="card green">
+    <div class="card-title">Hook: lint automático após edição</div>
+    <p>Toda vez que o Claude Code edita um arquivo, roda automaticamente o ESLint/Prettier naquele arquivo. Garante que código gerado pela IA sempre sai formatado conforme o padrão do projeto.</p>
+  </div>
+
+  <div class="card blue">
+    <div class="card-title">Hook: testes após commit</div>
+    <p>Após cada commit feito pelo Claude Code, roda automaticamente a suite de testes. Se algum teste quebrar, o Claude é notificado e tenta corrigir antes de seguir.</p>
+  </div>
+
+  <div class="card orange">
+    <div class="card-title">Hook: notificação quando terminar</div>
+    <p>Quando uma tarefa longa termina, dispara uma notificação push no celular. Você delegou a tarefa e pode estar fazendo outra coisa — o hook avisa quando está pronto.</p>
+  </div>
+</section>
+
+<!-- CAP 12 -->
+<section class="section" id="cc12">
+  <div class="section-label">Capítulo 12</div>
+  <h2>Auto Mode e Plan Mode</h2>
+
+  <h3>Plan Mode</h3>
+  <p>No Plan Mode, o Claude Code analisa a tarefa, descreve o plano de ação (quais arquivos vai alterar, qual a sequência de passos, quais testes vai rodar), e espera sua aprovação antes de executar qualquer coisa. Ideal para tarefas críticas onde você quer entender e validar a abordagem antes da execução.</p>
+
+  <h3>Auto Mode</h3>
+  <p>No Auto Mode, o Claude Code executa ciclos completos de forma autônoma: planeja, edita, testa, corrige, testa de novo. Ele roda um classificador de segurança (Sonnet 4.6) em paralelo que avalia cada ação antes de permitir a execução. Se o classificador detectar uma ação de risco, pede aprovação humana.</p>
+
+  <div class="card accent">
+    <div class="card-title">Quando usar cada modo</div>
+    <p><strong>Plan Mode:</strong> refatorações grandes, mudanças de arquitetura, código que toca em áreas sensíveis (autenticação, pagamentos, dados de usuário). Você quer ver o plano antes de executar.</p>
+    <p style="margin-top:0.75rem"><strong>Auto Mode:</strong> implementação de features bem definidas, criação de componentes padrão, testes, documentação, tarefas repetitivas onde o risco é baixo e a velocidade importa.</p>
+  </div>
+
+  <h3>O loop /loop</h3>
+  <p>O comando <code>/loop</code> coloca o Claude Code num ciclo automatizado: ele executa a tarefa, roda os testes, e se algo falhar, refatora e tenta de novo até que todos os testes passem. É o modo mais autônomo disponível, perfeito para migrações grandes ou refatorações em massa onde o critério de sucesso é "todos os testes verdes".</p>
+</section>
+
+<!-- CAP 13 -->
+<section class="section" id="cc13">
+  <div class="section-label">Capítulo 13</div>
+  <h2>Computer Use no Claude Code</h2>
+
+  <p>Lançado em março de 2026, o Computer Use no Claude Code permite que o agente interaja com o desktop: tirar screenshots, clicar, digitar, scrollar, arrastar elementos. São 27 ferramentas incluindo <code>screenshot</code>, <code>left_click</code>, <code>type</code>, <code>key</code>, <code>scroll</code>, <code>zoom</code> e <code>computer_batch</code> (executa uma sequência de ações em uma única chamada).</p>
+
+  <p>Na prática, isso permite que o Claude Code interaja com aplicações gráficas: abra o Xcode para testar um build iOS, configure uma interface visual de banco de dados, ou interaja com um simulador de dispositivo.</p>
+
+  <div class="card accent">
+    <div class="card-title">Segurança</div>
+    <p>O Computer Use exige autorização explícita via <code>request_access</code> antes de funcionar. O sistema de filtragem garante que apenas aplicações autorizadas são visíveis nos screenshots — outras janelas são filtradas pelo compositor. Isso protege contra captura acidental de informações sensíveis.</p>
+  </div>
+</section>
+
+<!-- CAP 14 -->
+<section class="section" id="cc14">
+  <div class="section-label">Capítulo 14</div>
+  <h2>Git: commits, PRs e reviews</h2>
+
+  <p>O Claude Code tem integração profunda com o Git. Ele pode investigar o histórico de mudanças com <code>git log</code> e <code>git blame</code>, criar branches, fazer commits com mensagens que seguem o padrão do projeto, abrir pull requests no GitHub/GitLab, e fazer code review de PRs existentes.</p>
+
+  <h3>Code Review com /review</h3>
+  <p>O comando <code>/review</code> analisa as mudanças pendentes (staged ou unstaged) e fornece uma revisão completa: identifica bugs potenciais, sugere melhorias, verifica conformidade com os padrões do CLAUDE.md, e aponta problemas de segurança. É como ter um reviewer experiente disponível 24 horas.</p>
+
+  <h3>Security Review com /security-review</h3>
+  <p>O <code>/security-review</code> foca exclusivamente em vulnerabilidades: injection, XSS, exposição de credenciais, permissões inadequadas, dependências com CVEs conhecidas. Rode antes de mergear qualquer PR que toque em autenticação, autorização ou manipulação de dados.</p>
+
+  <h3>Workflow de PR automatizado</h3>
+  <pre><code># Claude Code cria uma branch, implementa a feature, e abre o PR
+"Crie uma branch feat/user-profile, implemente o endpoint GET /api/users/:id
+com os campos nome, email e avatar, adicione testes, commite seguindo
+Conventional Commits, e abra um PR no GitHub com descrição detalhada
+das mudanças."</code></pre>
+</section>
+
+<!-- CAP 15 -->
+<section class="section" id="cc15">
+  <div class="section-label">Capítulo 15</div>
+  <h2>Testes e debugging</h2>
+
+  <p>O Claude Code entende frameworks de teste e pode tanto escrever testes quanto debugar falhas. Quando um teste quebra, ele lê a mensagem de erro, identifica a causa raiz no código, e propõe a correção.</p>
+
+  <h3>Fluxo de testes</h3>
+  <p>Você pode pedir: "Escreva testes unitários para todos os handlers da pasta /api". O Claude Code vai ler cada arquivo, entender a lógica de negócio, e gerar testes com cobertura de casos normais, edge cases e cenários de erro. Se o CLAUDE.md especifica o framework de testes e o nível de cobertura mínimo, ele segue essas regras.</p>
+
+  <h3>Debugging</h3>
+  <p>Cole o stack trace de um erro e peça: "Investigue este erro e corrija". O Claude Code vai rastrear o erro até o arquivo e linha de origem, analisar o contexto, propor a correção, aplicá-la, e rodar os testes para confirmar que o fix resolveu sem quebrar outra coisa.</p>
+</section>
+
+<!-- CAP 16 -->
+<section class="section" id="cc16">
+  <div class="section-label">Capítulo 16</div>
+  <h2>Headless Mode e SDK</h2>
+
+  <h3>Headless Mode</h3>
+  <p>O Headless Mode permite rodar o Claude Code sem interface interativa, direto da linha de comando. Use <code>claude -p "sua instrução"</code> para executar uma tarefa única e receber o resultado no stdout. Ideal para scripts, pipelines de CI/CD e automações.</p>
+
+  <pre><code># Exemplo: rodar code review no CI
+claude -p "Revise as mudanças neste PR focando em segurança e performance.
+Retorne em formato JSON com campos: issues, severity, suggestions."</code></pre>
+
+  <h3>SDK (Agent SDK)</h3>
+  <p>O Agent SDK permite integrar o Claude Code programaticamente em ferramentas, dashboards e sistemas internos. Você pode criar workflows customizados onde o Claude Code é chamado como um serviço: recebe uma tarefa, executa, e retorna o resultado estruturado.</p>
+
+  <div class="card blue">
+    <div class="card-title">Créditos dedicados</div>
+    <p>Desde junho de 2026, o uso não-interativo (GitHub Actions, headless, SDK, agentes de terceiros) consome uma cota mensal de créditos separada, que não é compartilhada com o uso interativo no terminal ou no chat. A cota é dimensionada por plano e não acumula entre meses.</p>
+  </div>
+</section>
+
+<!-- CAP 17 -->
+<section class="section" id="cc17">
+  <div class="section-label">Capítulo 17</div>
+  <h2>Remote Sessions</h2>
+
+  <p>O Claude Code suporta sessões remotas: você pode controlar uma sessão do terminal a partir do celular, tablet ou outro computador. Isso permite delegar tarefas pesadas e acompanhar o progresso de qualquer lugar.</p>
+
+  <p>O Remote Control envia notificações push quando uma tarefa termina. Junto com o Away Summary (que resume o que aconteceu durante sua ausência quando você volta a uma sessão pausada), o fluxo permite verdadeira delegação: inicie a tarefa, saia, volte quando receber a notificação, revise o summary e aprove ou peça ajustes.</p>
+
+  <h3>Cross-session messaging</h3>
+  <p>Desde a versão 2.1.225, o Claude Code suporta mensagens entre sessões remotas. Se você tem sessões rodando em máquinas diferentes, pode enviar instruções de uma sessão para outra por nome, sem precisar esperar que a outra sessão envie primeiro.</p>
+</section>
+
+<!-- CAP 18 -->
+<section class="section" id="cc18">
+  <div class="section-label">Capítulo 18</div>
+  <h2>Workflows reais</h2>
+
+  <h3>Workflow: feature completa do zero</h3>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Descreva a feature em linguagem natural</h4>
+      <p>"Implemente um sistema de comentários nos posts do blog. Cada post pode ter múltiplos comentários. Comentários são públicos, anônimos por padrão, com opção de nome. Inclua: model Prisma, API endpoint POST e GET, componente React com formulário e lista, testes unitários e de integração."</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Revise o plano (Plan Mode)</h4>
+      <p>O Claude Code apresenta: quais arquivos vai criar, quais vai modificar, qual a sequência. Aprove ou ajuste.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h4>Execute e itere</h4>
+      <p>O Claude Code implementa, roda os testes, corrige o que falhar. Quando tudo está verde, faz o commit e abre o PR.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>Workflow: refatoração em massa</h3>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Defina o objetivo</h4>
+      <p>"Migre todos os componentes de classe para functional components com hooks. Mantenha a mesma lógica e os mesmos testes passando."</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Use /loop</h4>
+      <p>O Claude Code identifica todos os componentes de classe, migra um por um, roda os testes após cada migração, e corrige falhas antes de seguir para o próximo.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>Workflow: debugging de produção</h3>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Conecte o Sentry via MCP</h4>
+      <p>O Claude Code puxa os erros recentes de produção direto do Sentry.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Peça a investigação</h4>
+      <p>"Analise os 5 erros mais frequentes no Sentry desta semana. Para cada um, identifique a causa raiz no código, proponha a correção, e crie uma branch com o fix."</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h4>Revise e merge</h4>
+      <p>Cada fix vem em um PR separado com descrição, causa raiz e testes de regressão.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>Workflow: CI/CD com Headless Mode</h3>
+  <pre><code># No GitHub Actions:
+- name: Claude Code Review
+  run: |
+    claude -p "Revise as mudanças deste PR. Foque em: bugs, segurança,
+    performance, conformidade com CLAUDE.md. Output: JSON com issues
+    e severidade." > review.json
+
+- name: Claude Security Scan
+  run: |
+    claude -p "Analise as dependências atualizadas neste PR contra
+    CVEs conhecidos. Output: lista de vulnerabilidades encontradas
+    com link e severidade." > security.json</code></pre>
+</section>
+
+<!-- CAP 19 -->
+<section class="section" id="cc19">
+  <div class="section-label">Capítulo 19</div>
+  <h2>Erros comuns</h2>
+
+  <div class="card accent">
+    <div class="card-title">Não ter CLAUDE.md</div>
+    <p>Sem o CLAUDE.md, o Claude Code não conhece as convenções do projeto. Ele vai gerar código que funciona mas pode estar fora do padrão: nomenclatura diferente, estrutura de pastas errada, framework de teste errado. Solução: <code>/init</code> no primeiro uso e manter o CLAUDE.md atualizado.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Context pollution em sessões longas</div>
+    <p>Sessões muito longas acumulam contexto que pode degradar a qualidade das respostas. O Claude Code perde foco quando a janela de contexto está saturada com informação irrelevante de tarefas anteriores. Solução: use <code>/compact</code> regularmente e inicie sessões novas para tarefas diferentes.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Dar YOLO mode em repositório de produção</div>
+    <p>O modo Trust/YOLO executa qualquer comando sem aprovação. Se o Claude Code interpretar mal uma instrução e rodar um comando destrutivo, a recuperação pode ser difícil. Solução: use Auto com allowlist para produção. Reserve YOLO para ambientes de teste e prototipagem.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Não revisar o código gerado</div>
+    <p>O Claude Code é competente, mas código gerado por IA deve ser revisado antes de ir para produção. Edge cases não testados, lógica sutilmente errada, ou padrões que não escalam podem passar despercebidos. Solução: use <code>/review</code> no próprio código gerado antes de commitar, e rode a suite de testes completa.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Ignorar skills e hooks</div>
+    <p>Muitos desenvolvedores usam o Claude Code só no modo básico (chat + comandos) e perdem o potencial das skills (padrões reutilizáveis) e hooks (automações por evento). Solução: invista tempo configurando skills para os padrões repetitivos do projeto e hooks para automações como lint e testes pós-edição.</p>
+  </div>
+</section>
+
+<!-- CAP 20 -->
+<section class="section" id="cc20">
+  <div class="section-label">Capítulo 20</div>
+  <h2>Referência rápida de comandos</h2>
+
+  <h3>Comandos de sessão</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Comando</th><th>Ação</th></tr></thead>
+      <tbody>
+        <tr><td><code>/init</code></td><td>Gera CLAUDE.md a partir da análise do repositório</td></tr>
+        <tr><td><code>/help</code></td><td>Lista todos os comandos</td></tr>
+        <tr><td><code>/clear</code></td><td>Limpa histórico da conversa</td></tr>
+        <tr><td><code>/compact</code></td><td>Compacta contexto para liberar espaço</td></tr>
+        <tr><td><code>/model</code></td><td>Alterna entre Opus e Sonnet</td></tr>
+        <tr><td><code>/effort [level]</code></td><td>Define esforço: low, medium, high, xhigh</td></tr>
+        <tr><td><code>/config</code></td><td>Edita configurações</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Comandos de código</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Comando</th><th>Ação</th></tr></thead>
+      <tbody>
+        <tr><td><code>/review</code></td><td>Code review das mudanças pendentes</td></tr>
+        <tr><td><code>/security-review</code></td><td>Análise de segurança do código</td></tr>
+        <tr><td><code>/context</code></td><td>Gerencia arquivos e pastas no contexto</td></tr>
+        <tr><td><code>/loop</code></td><td>Ciclo automático: execute → teste → corrija → repita</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Comandos de integração</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Comando</th><th>Ação</th></tr></thead>
+      <tbody>
+        <tr><td><code>/mcp</code></td><td>Gerencia servidores MCP conectados</td></tr>
+        <tr><td><code>/agents</code></td><td>Gerencia subagents</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>CLI Flags principais</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Flag</th><th>Uso</th></tr></thead>
+      <tbody>
+        <tr><td><code>claude -p "instrução"</code></td><td>Headless mode: executa e sai</td></tr>
+        <tr><td><code>claude --model opus</code></td><td>Inicia sessão com modelo específico</td></tr>
+        <tr><td><code>claude --effort xhigh</code></td><td>Inicia com esforço máximo</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CAP 21 -->
+<section class="section" id="cc21">
+  <div class="section-label">Capítulo 21</div>
+  <h2>Próximos passos</h2>
+
+  <p>Instale o Claude Code e rode <code>/init</code> no repositório que você mais trabalha. O CLAUDE.md gerado já vai mostrar como a ferramenta entende seu projeto. Ajuste as convenções, adicione regras específicas da equipe, e comece com uma tarefa simples: "escreva testes para o módulo X" ou "refatore a função Y para usar async/await".</p>
+
+  <p>Quando se sentir confortável com o básico, configure skills para os padrões repetitivos do projeto e hooks para automações (lint automático, testes pós-edição). Conecte os servidores MCP relevantes (GitHub, banco de dados, Sentry). E experimente o Auto Mode com uma feature bem definida para ver o Claude Code trabalhando de forma autônoma.</p>
+
+  <div class="card green">
+    <div class="card-title">Para aprofundar</div>
+    <p>A documentação oficial está em docs.claude.com. Para uso avançado, o Claude Code Cheat Sheet (pesquise "claude code cheatsheet 2026") tem referência visual de todos os 110+ comandos, flags e configurações. </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>Guia completo · Agosto 2026</p>
+  <p style="margin-top:0.5rem">Material de estudo e referência</p>
+</footer>
+
+</body>
+</html>

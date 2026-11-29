@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Um time de marketing dentro do Claude · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">53 skills grátis · GitHub</div>
+  <h1>Um time de marketing <span>dentro do Claude</span></h1>
+  <p class="sub">O pacote gratuito do Corey Haines: redator, especialista em conversão, estrategista de preço, auditor de SEO e um conselho com 12 nomes do marketing. Aqui está como instalar e por onde começar.</p>
+  <div class="meta"><span>Funciona no <strong>Claude Code</strong></span><span>Licença <strong>MIT</strong></span><span><strong>53</strong> skills</span></div>
+  <a class="btn" href="https://github.com/coreyhaines31/marketingskills" target="_blank" rel="noopener noreferrer">Abrir o repositório ↗</a>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">O que é</div>
+    <h2>Skills de marketing prontas pro teu agente</h2>
+    <p>Skill é uma pasta de instruções que o Claude lê quando a tarefa pede. O repositório <a href="https://github.com/coreyhaines31/marketingskills" target="_blank" rel="noopener noreferrer">coreyhaines31/marketingskills</a> reúne 53 delas, todas de marketing, criadas pelo Corey Haines. O pacote é gratuito, tem licença MIT e passava de 60 mil estrelas no GitHub em novembro de 2026.</p>
+    <p>Você não precisa decorar o nome de cada skill. Descreva o problema ("minha página não converte", "quanto eu cobro por esse serviço") e o Claude escolhe as que servem.</p>
+    <div class="tip"><strong>Onde funciona:</strong> Claude Code, Codex, Cursor, Windsurf e qualquer agente que siga o padrão Agent Skills. As instruções das skills estão em inglês; peça a resposta em português no teu pedido.</div>
+  </section>
+  <section class="section">
+    <div class="label">Por onde começar</div>
+    <h2>As 6 skills que mais valem a instalação</h2>
+    <div class="grid">
+<div class="card"><h4>product-marketing</h4><p>A base de tudo. Cria um documento com teu produto, público e posicionamento. As outras skills leem esse arquivo antes de trabalhar. <a href="https://github.com/coreyhaines31/marketingskills/tree/main/skills/product-marketing" target="_blank" rel="noopener noreferrer">Abrir no GitHub ↗</a></p></div>
+<div class="card"><h4>copywriting</h4><p>Escreve ou reescreve o texto de página inicial, página de vendas, página de preço e de recurso. <a href="https://github.com/coreyhaines31/marketingskills/tree/main/skills/copywriting" target="_blank" rel="noopener noreferrer">Abrir no GitHub ↗</a></p></div>
+<div class="card"><h4>cro</h4><p>Especialista em conversão. Diz por que a página ou o formulário não converte e o que mudar primeiro. <a href="https://github.com/coreyhaines31/marketingskills/tree/main/skills/cro" target="_blank" rel="noopener noreferrer">Abrir no GitHub ↗</a></p></div>
+<div class="card"><h4>pricing</h4><p>Estrategista de preço. Ajuda a definir quanto cobrar, como montar os pacotes e se vale subir o preço. <a href="https://github.com/coreyhaines31/marketingskills/tree/main/skills/pricing" target="_blank" rel="noopener noreferrer">Abrir no GitHub ↗</a></p></div>
+<div class="card"><h4>seo-audit</h4><p>Auditor de SEO. Investiga queda de tráfego e página que não aparece no Google. <a href="https://github.com/coreyhaines31/marketingskills/tree/main/skills/seo-audit" target="_blank" rel="noopener noreferrer">Abrir no GitHub ↗</a></p></div>
+<div class="card"><h4>marketing-council</h4><p>O Conselho de Marketing. Simula uma mesa com 12 nomes do marketing analisando a tua decisão. <a href="https://github.com/coreyhaines31/marketingskills/tree/main/skills/marketing-council" target="_blank" rel="noopener noreferrer">Abrir no GitHub ↗</a></p></div>
+    </div>
+    <p style="margin-top:1.2rem">A lista completa, com as 53, está na <a href="https://github.com/coreyhaines31/marketingskills#available-skills" target="_blank" rel="noopener noreferrer">tabela do repositório</a>: anúncios, e-mails, lançamento, oferta, indicação, redes sociais, vídeo e outras.</p>
+  </section>
+  <section class="section">
+    <div class="label">Passo a passo</div>
+    <h2>Como instalar</h2>
+    <ol class="steps"><li><strong>Tenha o Claude Code e o Node.js instalados</strong><br>O instalador roda pelo comando npx, que vem com o Node.js.</li><li><strong>Abra o terminal na pasta do teu projeto e instale tudo</strong><br>O instalador pergunta em qual agente colocar. Escolha o Claude Code.</li></ol>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>npx skills add coreyhaines31/marketingskills</pre></div>
+    <ol class="steps" start="3"><li><strong>Quer só algumas?</strong><br>Passe os nomes depois de --skill:</li></ol>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>npx skills add coreyhaines31/marketingskills --skill product-marketing copywriting cro pricing seo-audit marketing-council</pre></div>
+    <ol class="steps" start="4"><li><strong>Pediu pro próprio Claude Code instalar?</strong><br>Dentro de uma sessão o instalador roda sem perguntas e pode salvar numa pasta que o Claude Code não lê. O repositório manda indicar o agente:</li></ol>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>npx skills add coreyhaines31/marketingskills -a claude-code</pre></div>
+    <ol class="steps" start="5"><li><strong>Outra forma: instalar como plugin</strong><br>Dentro do Claude Code, no terminal, rode um comando de cada vez:</li></ol>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>/plugin marketplace add coreyhaines31/marketingskills</pre></div>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>/plugin install marketing-skills</pre></div>
+    <div class="tip"><strong>Confira:</strong> depois de instalar pelo npx, as skills ficam em <strong>.claude/skills/</strong> dentro do projeto. Se a pasta estiver vazia, repita o passo 4.</div>
+  </section>
+  <section class="section">
+    <div class="label">Primeiro uso</div>
+    <h2>Conte quem você é antes de pedir qualquer coisa</h2>
+    <p>Todas as skills consultam primeiro o arquivo <strong>.agents/product-marketing.md</strong>. Sem ele, o Claude responde de forma genérica. Comece por aqui:</p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Use a skill product-marketing e monte o documento de contexto do meu negócio. Me faça as perguntas que faltarem, uma de cada vez, e escreva tudo em português.</pre></div>
+    <p>Depois é só descrever o problema:</p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Minha página de vendas recebe visita e quase ninguém compra. Analise o texto abaixo, diga o que mudar primeiro e reescreva a primeira dobra. Responda em português.
+
+[cole o texto da página]</pre></div>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Vendo um serviço de [o que você faz] para [teu público] por R$ [valor]. Avalie o preço e os pacotes e me diga se vale subir. Responda em português.</pre></div>
+  </section>
+  <section class="section">
+    <div class="label">Conselho de Marketing</div>
+    <h2>12 nomes do marketing discutindo o teu negócio</h2>
+    <p>A skill <a href="https://github.com/coreyhaines31/marketingskills/tree/main/skills/marketing-council" target="_blank" rel="noopener noreferrer">marketing-council</a> simula uma mesa de conselheiros. O valor está na discordância: eles enxergam o mesmo problema por lentes que se chocam, e você vê as trocas antes de decidir.</p>
+    <table><tr><th>Conselheiro</th><th>Lente</th></tr>
+    <tr><td>Seth Godin</td><td>Ser notável, menor público viável</td></tr>
+    <tr><td>David Ogilvy</td><td>Propaganda de marca baseada em pesquisa</td></tr>
+    <tr><td>Eugene Schwartz</td><td>Níveis de consciência do mercado</td></tr>
+    <tr><td>Claude Hopkins</td><td>Propaganda científica, testar tudo</td></tr>
+    <tr><td>Gary Halbert</td><td>Mercado e lista antes de produto e texto</td></tr>
+    <tr><td>Russell Brunson</td><td>Funis e escada de valor</td></tr>
+    <tr><td>Alex Hormozi</td><td>Construção de oferta e equação de valor</td></tr>
+    <tr><td>April Dunford</td><td>Posicionamento contra as alternativas reais</td></tr>
+    <tr><td>Rory Sutherland</td><td>Ciência comportamental</td></tr>
+    <tr><td>Byron Sharp</td><td>Ciência de marca baseada em evidência</td></tr>
+    <tr><td>Ann Handley</td><td>Conteúdo e escrita</td></tr>
+    <tr><td>Gary Vaynerchuk</td><td>Atenção em canais subvalorizados</td></tr></table>
+    <p>São três modos: um conselheiro só, uma sessão com 3 a 5 (o padrão) ou a mesa inteira com os 12, que gera uma resposta longa.</p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Convoque o Conselho de Marketing, mesa completa com os 12. Decisão: [descreva a decisão, por exemplo, lançar um plano anual]. O que já tentei: [conte]. Quero ver onde eles discordam e uma recomendação final. Responda em português.</pre></div>
+    <div class="warn"><strong>Atenção:</strong> é uma simulação. A própria skill avisa que são personas baseadas no que cada autor publicou, e que as pessoas reais não participam. Nunca publique as falas como citação deles.</div>
+  </section>
+  <section class="section">
+    <div class="label">Cuidados</div>
+    <h2>Antes de usar com dados do teu negócio</h2>
+    <ul>
+      <li><strong>Leia o que vai instalar.</strong> Skill é texto que o Claude segue. Abra a pasta da skill no GitHub antes de rodar o comando, principalmente em cópias que não sejam o repositório original.</li>
+      <li><strong>Dados de clientes ficam de fora.</strong> Evite colar lista de contatos, CPF, telefone ou conversa de cliente no pedido. Para análise, use números agregados ou dados sem identificação (LGPD).</li>
+      <li><strong>Parceiros são opcionais.</strong> O repositório lista ferramentas de parceiros pagos que financiam o projeto. As skills funcionam sem contratar nenhuma.</li>
+      <li><strong>Conectar contas de anúncio ou analytics:</strong> siga o <a href="https://github.com/coreyhaines31/marketingskills/blob/main/tools/SETUP.md" target="_blank" rel="noopener noreferrer">guia de conexão do repositório</a> e crie credenciais só de leitura.</li>
+      <li><strong>Revise antes de publicar.</strong> O Claude sugere; preço, promessa e texto final são decisão tua.</li>
+    </ul>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

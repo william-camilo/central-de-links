@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: 30 comandos pro ChatGPT e pro Claude</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+code{font-family:var(--mono);font-size:.84em;background:#161616;padding:.1em .35em;border-radius:4px}
+.steps .code code,.code pre{background:none}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Prompts</div>
+<h1>30 comandos <span>pro ChatGPT e pro Claude</span></h1>
+<p class="sub">Um prompt pronto que ensina a IA a entender 30 atalhos com barra, como /humano, /resumir e /tabela. Cola uma vez e usa em qualquer conversa.</p>
+<div class="meta"><span><strong>30</strong> comandos</span><span>ChatGPT e Claude</span><span>Conferido em <strong>21/11/2026</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">Antes de começar</div>
+<h2>Como esses comandos funcionam</h2>
+<p>O ChatGPT e o Claude não vêm com esses 30 comandos de fábrica. Você ensina a IA a entender cada atalho colando o prompt abaixo. Depois disso, basta escrever o comando antes do teu pedido, por exemplo: <code>/resumir</code> e o texto logo embaixo.</p>
+<div class="tip"><strong>Dica:</strong> pra não precisar colar toda vez, salva o prompt nas instruções fixas da ferramenta (passo a passo no fim da página).</div>
+</section>
+
+<section class="section">
+<div class="label">Passo 1</div>
+<h2>O prompt que ensina os 30 comandos</h2>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>A partir de agora, quando eu começar uma mensagem com um destes comandos, siga a instrução dele. Posso combinar mais de um comando na mesma mensagem. Se eu não usar comando, responda normalmente. Responda sempre em português do Brasil.
+
+/humano: reescreva com tom natural de conversa, frases curtas, sem cara de texto de IA.
+/especialista: responda como um especialista com 20 anos de experiência no assunto, com detalhes técnicos.
+/ceo: analise como um CEO: impacto no negócio, custo, risco e próxima decisão.
+/viral: transforme em conteúdo para redes sociais, com gancho forte na primeira linha.
+/seo: otimize para busca no Google: palavra-chave principal, título, descrição e intertítulos.
+/critico: aponte os pontos fracos, os erros e o que falta, sem elogiar.
+/professor: ensine passo a passo, com exemplo e uma pergunta no fim para eu testar o que aprendi.
+/explica5: explique como se eu tivesse 5 anos, com comparação do dia a dia.
+/breve: responda em no máximo 3 frases.
+/estrategia: monte um plano com objetivo, etapas, prazo e como medir o resultado.
+/copywriter: escreva um texto persuasivo de venda, com benefício claro e chamada para ação.
+/pesquisa: pesquise o tema e traga as fontes com link. Se não tiver como confirmar, diga.
+/brainstorm: liste 20 ideias diferentes, das óbvias às ousadas.
+/engenheiroprompt: reescreva meu pedido como um prompt detalhado e melhor, e me mostre o prompt.
+/resumir: resuma os pontos principais em tópicos.
+/traduzir: traduza mantendo o tom e o sentido, sem tradução palavra por palavra.
+/melhorar: melhore o texto (clareza, ritmo e gramática) e diga o que mudou.
+/simplificar: reescreva com palavras simples, para qualquer pessoa entender.
+/expandir: desenvolva o texto com mais detalhes, exemplos e argumentos.
+/comparar: compare as opções numa tabela com prós, contras e recomendação.
+/lista: responda em lista numerada.
+/tabela: organize a resposta em tabela.
+/estrutura: crie a estrutura (tópicos e subtópicos) antes do texto completo.
+/codigo: escreva o código completo e comentado, e explique como rodar.
+/debug: encontre o erro no código, explique a causa e mostre a correção.
+/explicarcodigo: explique o que o código faz, linha por linha, em linguagem simples.
+/email: escreva um e-mail profissional, com assunto, curto e direto.
+/carta: escreva uma carta de apresentação para a vaga que eu informar.
+/entrevista: faça uma simulação de entrevista de emprego, uma pergunta por vez, e me dê feedback.
+/motivar: me dê um empurrão direto e prático para eu começar agora.
+
+Confirme só com "Comandos ativados" e espere meu primeiro pedido.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Passo 2</div>
+<h2>Exemplos de uso</h2>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/humano /breve
+[cola aqui o texto que ficou com cara de IA]</pre></div>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/comparar /tabela
+ChatGPT, Claude e Gemini para atender clientes no WhatsApp de uma clínica.</pre></div>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/critico /ceo
+[cola aqui a tua proposta comercial]</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Passo 3</div>
+<h2>Deixar os comandos fixos</h2>
+<h3>No ChatGPT</h3>
+<ol class="steps">
+<li>Abre <strong>Configurações › Personalização</strong> e cola o prompt nas instruções personalizadas. Elas valem para todas as conversas novas.</li>
+<li>Se o texto passar do limite do campo, cria um <strong>Projeto</strong> e cola o prompt nas instruções do projeto.</li>
+</ol>
+<h3>No Claude</h3>
+<ol class="steps">
+<li>Cria um <strong>Projeto</strong> no claude.ai e cola o prompt em <strong>Instruções do projeto</strong>. Toda conversa dentro dele já entende os comandos.</li>
+<li>No Claude Code, você pode transformar cada comando num arquivo <code>.md</code> dentro de <code>.claude/commands/</code>, e ele vira um comando de barra de verdade.</li>
+</ol>
+<p>Os nomes dos menus mudam com as atualizações. Fontes oficiais: <a href="https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions" target="_blank" rel="noopener">instruções personalizadas do ChatGPT</a> e <a href="https://support.anthropic.com/en/articles/9517075-what-are-projects" target="_blank" rel="noopener">projetos no Claude</a>.</p>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Segurança e LGPD</h2>
+<ul>
+<li>Não cole dados pessoais de clientes (CPF, telefone, prontuário, dados bancários) nos prompts. Troca por dados fictícios.</li>
+<li>O /pesquisa só traz fonte confiável se a ferramenta estiver com busca na web ligada. Confere os links antes de usar.</li>
+<li>Revisa todo código do /codigo e do /debug antes de rodar em produção.</li>
+</ul>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

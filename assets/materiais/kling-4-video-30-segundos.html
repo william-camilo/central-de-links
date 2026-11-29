@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teu primeiro vídeo de 30 segundos com o Kling 4.0 · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Kling</div>
+<h1>Teu primeiro <span>vídeo de 30 segundos</span> com o Kling 4.0</h1>
+<p class="sub">O passo a passo pra criar um vídeo inteiro de uma vez, com prompts prontos de cena, de câmera e de personagem, e os cuidados antes de postar.</p>
+<div class="meta"><span><strong>6</strong> etapas</span><span><strong>6</strong> prompts prontos</span><span>Até <strong>30 segundos</strong> por geração</span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>Vídeo mais longo numa geração só</h2>
+<p>No dia 16 de outubro de 2026 a Kling AI lançou o <strong>Kling 4.0</strong>, o novo modelo de vídeo dela, já disponível no site <strong>klingai.com</strong>.</p>
+<p>A principal novidade: ele gera até <strong>30 segundos de vídeo numa geração só</strong>. Antes, pra ter uma cena longa, você precisava juntar vários clipes curtos e torcer pra tudo combinar.</p>
+<p>Também chegaram movimentos de câmera mais estáveis (aproximar, afastar, girar em volta, acompanhar), o <strong>Omni Reference</strong>, que aceita até 15 referências entre imagem, vídeo e áudio pra manter o mesmo personagem, e até 10 quadros-chave pra planejar a cena. Dá ainda pra estender um vídeo que você subir até 2 minutos.</p>
+<div class="tip"><strong>O que ainda vem:</strong> saída em 4K com HDR, formato ultrawide 21:9, acesso por API e integração com o Adobe Firefly aparecem como "em breve" no anúncio oficial. O uso gasta créditos da tua conta, então confere no site quanto custa cada geração antes de começar.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Do roteiro ao vídeo pronto</h2>
+<ol class="steps">
+<li><strong>Entra no klingai.com e faz login.</strong> Na tela inicial já aparece a caixa de criação com o seletor de modo.</li>
+<li><strong>Escolhe Video Generation e o modelo Kling 4.0.</strong> Os dois seletores ficam logo abaixo da caixa de texto. Ajusta também a resolução, a duração e o formato (16:9 pro YouTube, 9:16 pro Reels).</li>
+<li><strong>Escreve o roteiro antes do prompt.</strong> Usa o Prompt 1 numa IA de chat (ChatGPT, Claude ou Gemini) pra transformar tua ideia num roteiro dividido em cenas de poucos segundos cada.</li>
+<li><strong>Monta o prompt de vídeo.</strong> Com o roteiro em mãos, usa o Prompt 2. Descreve cena, câmera, luz e ritmo. O 4.0 aceita textos bem longos, então detalhe ajuda.</li>
+<li><strong>Sobe as referências.</strong> Pelo botão de mais (+) você adiciona imagem do produto, do cenário ou do personagem. No Omni Reference, essas imagens seguram a aparência do começo ao fim.</li>
+<li><strong>Gera, assiste e ajusta uma coisa por vez.</strong> Se a câmera ficou errada, muda só a câmera (Prompt 4). Trocar tudo de uma vez gasta crédito e você perde o que já tinha ficado bom.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>Copia, troca os colchetes e usa</h2>
+<p>O Prompt 1 roda numa IA de chat. Os outros vão direto no Kling. Se preferir, escreve o prompt de vídeo em inglês, que costuma dar resultado mais estável.</p>
+<h3>Prompt 1 · Roteiro em cenas (IA de chat)</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Quero um vídeo de 30 segundos para [Reels / YouTube / anúncio] sobre [produto ou ideia]. Público: [quem vai assistir]. Divide em 4 a 6 cenas com a duração de cada uma. Pra cada cena, descreve o que aparece, o movimento de câmera, a luz e o clima. No fim, junta tudo num único prompt de vídeo em inglês, com até 1.500 caracteres.</pre></div>
+<h3>Prompt 2 · Vídeo de produto</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>30-second cinematic product video of [produto] on [cenário]. Scene 1 (0-6s): slow push-in on the product, soft morning light. Scene 2 (6-14s): orbit shot around the product showing [detalhe]. Scene 3 (14-22s): close-up of hands using the product in [situação]. Scene 4 (22-30s): pull-out to reveal [ambiente], warm light, calm pace. Realistic textures, stable camera, no text on screen.</pre></div>
+<h3>Prompt 3 · Personagem consistente</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Use the reference image as the main character. Keep the same face, hair and clothes in every shot. The character [ação] in [lugar], then [segunda ação]. Tracking shot following the character, natural light, 30 seconds, smooth transitions between shots.</pre></div>
+<h3>Prompt 4 · Ajuste só da câmera</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Keep everything the same: scene, character, light and pace. Change only the camera: [slow push-in / pull-out / orbit / pan left / tracking shot] in scene [número].</pre></div>
+<h3>Prompt 5 · Bastidor do negócio</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>30-second behind-the-scenes video of a small [tipo de negócio] in Brazil. Morning opening routine: lights turning on, [preparo do produto], first customer arriving. Handheld camera feel, warm colors, realistic people with natural expressions, no logos.</pre></div>
+<h3>Prompt 6 · Gancho dos 3 primeiros segundos</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Open with a fast, surprising first shot in the first 3 seconds: [momento de impacto]. Then slow down and show [o resto da história]. Vertical 9:16, high contrast, dynamic camera, 30 seconds total.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Dicas</div>
+<h2>Pra gastar menos crédito</h2>
+<ul>
+<li><strong>Testa curto primeiro:</strong> gera uma versão menor pra validar estilo e câmera. Quando gostar, faz a versão de 30 segundos.</li>
+<li><strong>Uma cena por frase:</strong> prompt organizado por cena e por segundo dá vídeo mais coerente.</li>
+<li><strong>Referência boa:</strong> foto com luz clara e fundo limpo segura melhor o personagem e o produto.</li>
+<li><strong>Edição final:</strong> legenda, música e logo ficam melhores no CapCut ou no editor que você já usa.</li>
+</ul>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de postar</h2>
+<ul>
+<li><strong>Rosto e voz de gente real:</strong> só usa foto ou voz de alguém com autorização da pessoa. Imitar famoso ou cliente sem permissão pode dar problema sério.</li>
+<li><strong>Marca e personagem de terceiros:</strong> evita logo, personagem e música que não são teus.</li>
+<li><strong>Avisa que é IA:</strong> em anúncio e post, deixa claro quando a cena foi gerada por IA. O Instagram tem o selo de conteúdo com IA.</li>
+<li><strong>Recurso novo muda:</strong> nome de botão, limite e preço podem mudar. O fluxo de roteiro, prompt e ajuste continua valendo.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> foto de cliente ou de funcionário é dado pessoal. Pra subir como referência, pede autorização por escrito.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://www.globenewswire.com/news-release/2026/10/16/3382484/0/en/kling-ai-launches-kling-4-0-globally-with-professional-grade-output-stable-motion-and-multimodal-control.html" target="_blank" rel="noopener noreferrer">Kling AI, anúncio oficial do Kling 4.0 (16/10/2026)</a> e <a href="https://www.digitaltoday.co.kr/en/view/115781/kling-ai-launches-kling-4-0-video-ai-model-generates-30-second-video-in-one-go" target="_blank" rel="noopener noreferrer">Digital Today, 16/10/2026</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

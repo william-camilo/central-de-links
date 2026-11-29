@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: Replica Skill, 11 skills pra clonar app no Claude</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+code{font-family:var(--mono);font-size:.84em;background:#161616;padding:.1em .35em;border-radius:4px}
+.steps .code code,.code pre{background:none}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · GitHub</div>
+<h1>Replica Skill: <span>11 skills pra clonar app no Claude</span></h1>
+<p class="sub">Como instalar, o que cada skill faz, a ordem de uso e os cuidados com marca, direito autoral e termos de uso se você pretende vender.</p>
+<a class="btn" href="https://github.com/Jakeschincariol/replica-skill" target="_blank" rel="noopener">Abrir o repositório</a>
+<div class="meta"><span><strong>11</strong> skills</span><span>Licença <strong>MIT</strong></span><span>Conferido em <strong>05/11/2026</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que é</div>
+<h2>Copia o funcionamento, com produto teu</h2>
+<p>Pacote gratuito de Jake Schincariol que estuda um app, reconstrói as funções e os fluxos, testa, lê as reclamações dos usuários e ajuda a lançar com nome e marca próprios. Segundo o README, não pede cadastro nem chave de API.</p>
+<p>A regra do projeto: reconstruir o que o app faz, deixando de fora o que pertence ao dono. Código, logo, textos e conteúdo do original ficam fora.</p>
+</section>
+
+<section class="section">
+<div class="label">Instalação</div>
+<h2>Três jeitos de instalar</h2>
+<h3>Jeito 1 · Colando no Claude</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>https://github.com/Jakeschincariol/replica-skill
+
+install skill</pre></div>
+<h3>Jeito 2 · Como plugin, no Claude Code</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/plugin marketplace add Jakeschincariol/replica-skill
+/plugin install replica-skill@replica-skill</pre></div>
+<p>Nesse caso, os comandos ganham prefixo: <code>/replica-skill:replica-recon</code>, e assim por diante.</p>
+<h3>Jeito 3 · Copiando as pastas</h3>
+<p>Pra usar o nome curto, como <code>/replica-recon</code>. No Git Bash, Mac ou Linux:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>git clone https://github.com/Jakeschincariol/replica-skill.git
+cp -r replica-skill/replica-* ~/.claude/skills/</pre></div>
+<div class="tip"><strong>Requisito:</strong> as ferramentas pedem Python 3.8 ou mais novo, sem nada pra instalar por pip. Pra usar em um projeto só, copia as pastas pra <code>.claude/skills/</code> dentro dele.</div>
+</section>
+
+<section class="section">
+<div class="label">As 11 skills</div>
+<h2>O que cada uma faz</h2>
+<table>
+<tr><th>Comando</th><th>O que faz</th></tr>
+<tr><td><code>/replica-recon</code></td><td>Mapeia telas, fluxos, componentes e dados, a partir de páginas públicas, capturas, loja e tua própria conta</td></tr>
+<tr><td><code>/replica-architect</code></td><td>Planeja tecnologia, banco de dados e API</td></tr>
+<tr><td><code>/replica-design</code></td><td>Recria o sistema visual em tokens, com recursos teus</td></tr>
+<tr><td><code>/replica-build</code></td><td>Constrói o app tela por tela, a partir do mapa</td></tr>
+<tr><td><code>/replica-backend</code></td><td>Cuida de login, banco, pagamento e integrações</td></tr>
+<tr><td><code>/replica-test</code></td><td>Percorre os fluxos e procura bugs</td></tr>
+<tr><td><code>/replica-diff</code></td><td>Compara com o original, dá nota de paridade e lista o que falta</td></tr>
+<tr><td><code>/replica-entrepreneur</code></td><td>Lê avaliações reais e transforma as reclamações em melhorias e posicionamento</td></tr>
+<tr><td><code>/replica-brand</code></td><td>Cria nome e marca próprios e varre o código atrás de restos do original</td></tr>
+<tr><td><code>/replica-launch</code></td><td>Escreve página de venda, preço e texto de loja</td></tr>
+<tr><td><code>/replica-deploy</code></td><td>Coloca no ar no teu domínio</td></tr>
+</table>
+</section>
+
+<section class="section">
+<div class="label">Fluxo</div>
+<h2>Roda na ordem</h2>
+<p>Cada skill lê o que a anterior salvou na pasta <code>replica/</code> do teu projeto.</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>recon &gt; architect &gt; design &gt; build &gt; backend &gt; test &gt; diff &gt; entrepreneur &gt; brand &gt; launch &gt; deploy</pre></div>
+<ol class="steps">
+<li><strong>Valida antes de construir.</strong> O autor sugere rodar o <code>/replica-entrepreneur</code> sozinho, pra descobrir se vale clonar aquele app.</li>
+<li><strong>Mapeia.</strong> Roda o <code>/replica-recon</code> com o endereço do app. Ele estima o tamanho do trabalho e gera <code>replica/recon.md</code> e <code>features.csv</code>.</li>
+<li><strong>Constrói.</strong> Segue com architect, design, build e backend, um de cada vez, revisando cada entrega.</li>
+<li><strong>Testa e mede.</strong> O test procura bugs, e o diff mostra a nota e as funções essenciais que faltam.</li>
+<li><strong>Faz virar teu.</strong> Aplica as melhorias, cria a marca e roda a varredura.</li>
+<li><strong>Lança.</strong> O <code>/replica-deploy</code> faz a checagem final, te dá os registros de DNS e só publica quando você mandar.</li>
+</ol>
+<h3>Prompt pra começar</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/replica-entrepreneur Quero avaliar um app de [categoria], como [nome do app]. Lê avaliações públicas, me mostra as principais reclamações com link da fonte e o tamanho da amostra, e diz se vale construir uma versão melhor pra [meu público]. Não invente número nem citação.</pre></div>
+<h3>Ferramentas pra rodar no terminal</h3>
+<p>São seis ao todo, em Python, e o projeto diz que nenhuma acessa a rede. As duas mais importantes antes de vender:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>python3 replica-diff/parity.py replica/features.csv
+python3 replica-brand/sweep.py . --avoid "Nome do App Original"</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Antes de vender</div>
+<h2>Marca, direito autoral e termos de uso</h2>
+<div class="warn"><strong>O que a skill faz tem limite.</strong> O README promete bloquear o deploy até a varredura ficar limpa, mas a varredura procura nome, domínio e cores que você indicou. Ela não avalia risco jurídico. O próprio autor manda checar as marcas, ler os termos e falar com advogado se houver dinheiro em jogo.</div>
+<h3>Marca</h3>
+<ul>
+<li>Pesquisa o nome novo na <a href="https://www.gov.br/inpi/pt-br" target="_blank" rel="noopener">base do INPI</a> e nas lojas de apps antes de comprar domínio.</li>
+<li>Não use nome, logo ou visual que confunda o cliente, nem o nome do original em anúncio ou na descrição da loja. A <a href="https://www.planalto.gov.br/ccivil_03/leis/l9279.htm" target="_blank" rel="noopener">Lei 9.279/1996</a> trata de marca e de concorrência desleal.</li>
+<li>Se comparar com o original na página de venda, leva a comparação pro advogado revisar.</li>
+</ul>
+<h3>Direito autoral</h3>
+<ul>
+<li>Não copie código, textos, imagens, ícones, fontes pagas, vídeos ou catálogo do original. Programa de computador e obras têm proteção própria (<a href="https://www.planalto.gov.br/ccivil_03/leis/l9609.htm" target="_blank" rel="noopener">Lei 9.609/1998</a> e <a href="https://www.planalto.gov.br/ccivil_03/leis/l9610.htm" target="_blank" rel="noopener">Lei 9.610/1998</a>).</li>
+<li>Captura de tela do original serve pra estudo. Ela não entra no teu produto nem no teu material de divulgação.</li>
+<li>A licença MIT cobre as skills. Ela não dá direito nenhum sobre o app que você estudou. Confere também a licença das bibliotecas que o agente instalar.</li>
+</ul>
+<h3>Termos de uso</h3>
+<ul>
+<li>Lê os termos do app original antes do recon. Alguns proíbem usar a conta pra criar concorrente. Nesse caso, o README manda ficar só nas fontes públicas.</li>
+<li>Não entre em conta de outra pessoa, não contorne paywall, e não colete dados atrás de login.</li>
+<li>Confere as regras de lojas como App Store e Google Play sobre apps imitadores, antes de enviar o teu.</li>
+</ul>
+<h3>Segurança e LGPD</h3>
+<ul>
+<li><strong>Dados de clientes:</strong> teu app novo vai guardar cadastro e talvez pagamento. Antes de vender, revisa controle de acesso, política de privacidade e canal de atendimento ao titular (<a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener">LGPD</a>).</li>
+<li><strong>Avaliações:</strong> ao montar a base de reclamações, guarda o texto necessário e o link, sem acumular nome de quem escreveu.</li>
+<li><strong>Chaves:</strong> Stripe, banco e e-mail ficam em variáveis de ambiente, nunca no repositório. Testa pagamentos em modo de teste antes de ligar o real.</li>
+<li><strong>Depoimento e número:</strong> não publique avaliação do concorrente como se fosse tua, nem prometa resultado que você não tem.</li>
+</ul>
+<p>O README também avisa: não existe garantia de clone perfeito. Um app de agendamento leva semanas, e um motor de planilhas é outra escala de projeto.</p>
+<p style="font-size:.85rem;color:var(--muted)">Fonte: <a href="https://github.com/Jakeschincariol/replica-skill" target="_blank" rel="noopener">README oficial do Replica Skill</a>, lido em 05/11/2026. Este guia é informativo e não substitui orientação jurídica.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

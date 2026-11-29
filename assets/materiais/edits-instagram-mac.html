@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: Edits no Mac</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Edits</div>
+<h1>Edita teus vídeos <span>no Mac com o Edits</span></h1>
+<p class="sub">O editor de vídeo gratuito do Instagram chegou ao computador. Do download ao vídeo em 4K, com legenda automática e o caminho pra ligar um agente de IA no editor.</p>
+<div class="meta"><span><strong>6</strong> passos</span><span><strong>3</strong> prompts prontos</span><span>Exporta em <strong>4K sem marca d'água</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>O Edits saiu do celular</h2>
+<p>No dia 5 de novembro de 2026 o Instagram liberou a primeira versão do <strong>Edits pra Mac</strong>. É o mesmo editor do celular, agora com tela grande, mouse e teclado, pensado pra projeto maior.</p>
+<p>O app tem linha do tempo com várias camadas, keyframes pra transição, forma de onda do áudio pra cortar na batida, ajuste de cor com rodas e curvas, legenda automática sem limite e a biblioteca de músicas liberadas do Instagram.</p>
+<div class="tip"><strong>Antes de baixar:</strong> o Edits pra computador só roda em <strong>Mac com chip da Apple (M1 ou mais novo)</strong>. Não tem versão pra Windows. O download é gratuito e o login é com a tua conta do Instagram.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Do download ao vídeo pronto</h2>
+<ol class="steps">
+<li><strong>Baixa o app.</strong> Entra em edits.instagram.com/desktop, clica em "Get Edits for Mac" e instala como qualquer app do Mac.</li>
+<li><strong>Entra com o Instagram.</strong> O login guarda teus projetos e deixa publicar sem sair do app. Os estilos de texto e áudio que você salvou no celular aparecem no computador.</li>
+<li><strong>Importa os vídeos e monta a linha do tempo.</strong> Arrasta os clipes, corta, divide e organiza em camadas. Usa a forma de onda do áudio pra cortar no ritmo da música.</li>
+<li><strong>Gera a legenda automática.</strong> A legenda é sem limite e em vários idiomas. Revisa nome de pessoa, marca e número antes de exportar.</li>
+<li><strong>Ajusta cor e formato.</strong> Rodas e curvas pra cor, LUT própria se tua marca já tem uma, e o formato certo pra cada rede (vertical ou horizontal).</li>
+<li><strong>Publica ou exporta.</strong> Dá pra postar direto no Instagram, com marcação, local e trial reels, ou exportar em 4K sem marca d'água pra usar em qualquer lugar.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">IA no editor</div>
+<h2>Ligando um agente de IA pelo MCP</h2>
+<p>O Edits pra Mac aceita conexão por <strong>MCP</strong>, um padrão aberto que deixa um agente de IA usar as ferramentas de um app. Segundo a Meta, quem usa agente pode conectar ele ao editor pra ajudar nos projetos. A reportagem do The Verge mostrou o agente da própria Meta montando um primeiro corte a partir de um vídeo da pasta Downloads, que depois abre no Edits pra ajuste manual.</p>
+<p>Se o teu agente já estiver conectado ao Edits, esses pedidos ajudam a começar:</p>
+<h3>Prompt 1 · Primeiro corte</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Abre um projeto novo no Edits com o vídeo [nome do arquivo] da pasta [pasta]. Monta um primeiro corte vertical de [duração] segundos com as partes em que eu falo de [tema], tira os silêncios e as repetições e deixa o projeto aberto pra eu revisar.</pre></div>
+<h3>Prompt 2 · Legenda e ritmo</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>No projeto aberto no Edits, gera a legenda automática em português, deixa no máximo [número] palavras por linha e corta os clipes acompanhando a batida da música [nome da faixa].</pre></div>
+<h3>Prompt 3 · Versões pra outras redes</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Duplica esse projeto no Edits e cria uma versão horizontal pro YouTube e uma quadrada pro feed, mantendo a legenda legível. Me avisa o que precisou mudar em cada uma.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Limites da primeira versão</div>
+<h2>O que ainda não tem</h2>
+<ul>
+<li><strong>Celular e computador separados:</strong> ainda não dá pra abrir no Mac um projeto começado no celular. A Meta diz que isso tá em desenvolvimento.</li>
+<li><strong>Só Mac:</strong> sem versão pra Windows ou Linux por enquanto.</li>
+<li><strong>Atualização toda semana:</strong> a Meta prometeu atualizar o app de computador toda semana, então botão e menu podem mudar de lugar.</li>
+</ul>
+<div class="warn"><strong>Cuidado com agente:</strong> um agente conectado age dentro do teu app. Começa com projeto de teste, confere cada corte antes de publicar e não deixa o agente postar sozinho na tua conta.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://edits.instagram.com/blog/edits-desktop-video-editor/" target="_blank" rel="noopener noreferrer">Edits, "Edits on desktop is here" (05/11/2026)</a>, <a href="https://edits.instagram.com/desktop/" target="_blank" rel="noopener noreferrer">Edits for Desktop, perguntas frequentes</a> e <a href="https://www.macrumors.com/2026/11/05/instagram-edits-mac/" target="_blank" rel="noopener noreferrer">MacRumors, 05/11/2026</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

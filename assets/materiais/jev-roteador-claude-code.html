@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jev: cada tarefa do Claude Code no modelo certo · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Jev da TypeSafe · Claude Code</div>
+  <h1>Cada tarefa do Claude Code <span>no modelo certo</span></h1>
+  <p class="sub">O Jev olha o teu pedido e decide se ele cabe no Haiku, no Sonnet ou precisa do Opus. Tarefa simples vai pro modelo leve, tarefa difícil vai pro forte. Aqui está como instalar o roteador aberto que faz isso dentro do Claude Code.</p>
+  <div class="meta"><span>Roteador <strong>jev-router</strong></span><span>Licença <strong>MIT</strong></span><span>Jev <strong>pago por uso</strong></span></div>
+  <a class="btn" href="https://github.com/gargpratyush/jev-router" target="_blank" rel="noopener noreferrer">Abrir o repositório ↗</a>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">O que é</div>
+    <h2>Um modelo que decide em vez de escrever</h2>
+    <p>O <strong>Jev</strong> é o modelo principal da <a href="https://docs.typesafe.ai/introduction" target="_blank" rel="noopener noreferrer">TypeSafe</a>. Ele não gera texto e não conversa. Você manda uma situação e perguntas fechadas (escolha uma opção, dê uma nota) e ele devolve a resposta junto com uma <a href="https://docs.typesafe.ai/confidence" target="_blank" rel="noopener noreferrer">nota de confiança de 0 a 1</a>. Perto de 1, ele tem certeza. Perto de 0, ele está em dúvida.</p>
+    <p>O <a href="https://github.com/gargpratyush/jev-router" target="_blank" rel="noopener noreferrer">jev-router</a> usa essa decisão dentro do Claude Code. A cada pedido novo teu, ele pergunta ao Jev qual nível de modelo dá conta e manda o pedido pra lá. Quem escreve o código continua sendo o Claude.</p>
+    <div class="grid">
+<div class="card"><h4>Rápido: Haiku</h4><p>Perguntas curtas, ajustes pequenos, coisas que qualquer modelo resolve.</p></div>
+<div class="card"><h4>Equilibrado: Sonnet</h4><p>O meio do caminho. Também é o teto quando o Jev está em dúvida.</p></div>
+<div class="card"><h4>Forte: Opus</h4><p>Tarefas que pedem raciocínio pesado, várias ferramentas ou muito contexto.</p></div>
+<div class="card"><h4>Longo: Fable</h4><p>Vem desligado. Só entra se você ativar a variável JEV_ALLOW_FABLE=1, porque cobra créditos extras de uso.</p></div>
+    </div>
+    <div class="tip"><strong>Projeto da comunidade:</strong> o jev-router foi criado por um desenvolvedor independente, com licença MIT. A própria documentação da TypeSafe avisa que o Jev <a href="https://docs.typesafe.ai/introduction/coding-agents" target="_blank" rel="noopener noreferrer">não substitui o modelo do agente de código</a>. No roteador ele faz só a escolha do modelo, e é esse o papel que combina com ele.</div>
+  </section>
+  <section class="section">
+    <div class="label">Como ele decide</div>
+    <h2>As regras de segurança do roteador</h2>
+    <p>Está tudo no <a href="https://github.com/gargpratyush/jev-router#routing-policy" target="_blank" rel="noopener noreferrer">README do projeto</a>:</p>
+    <ul>
+      <li><strong>Teu pedido manda.</strong> Se você escrever "use opus" na mensagem, ele usa o Opus.</li>
+      <li><strong>Dúvida nunca rebaixa.</strong> Com confiança baixa, ele não desce de modelo e só sobe até o Sonnet.</li>
+      <li><strong>Erro não trava nada.</strong> Se o Jev falhar ou demorar, a conversa segue no modelo atual.</li>
+      <li><strong>Conversa longa fica onde está.</strong> Ele recusa trocar pra um modelo mais fraco quando a troca gastaria mais refazendo o cache do que economizaria.</li>
+      <li><strong>Uma decisão por pedido.</strong> Enquanto o Claude roda ferramentas na mesma tarefa, o modelo escolhido no começo continua.</li>
+    </ul>
+    <p>Na barra de status aparece o modelo usado e a confiança, algo como <strong>⚡ haiku p=0.98</strong>. Pra ver por que ele escolheu, digite <strong>/jev-explain</strong> dentro da sessão.</p>
+  </section>
+  <section class="section">
+    <div class="label">Passo a passo</div>
+    <h2>Como instalar</h2>
+    <ol class="steps"><li><strong>Tenha o Claude Code logado e o Node.js 20.12 ou mais novo</strong><br>Confira a versão do Node:</li></ol>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>node --version</pre></div>
+    <ol class="steps" start="2"><li><strong>Crie tua chave da TypeSafe</strong><br>Entre no <a href="https://console.typesafe.ai/keys" target="_blank" rel="noopener noreferrer">console da TypeSafe</a> e gere uma chave de API. Guarde num gerenciador de senhas. O uso do Jev é cobrado, veja a seção Cuidados.</li><li><strong>Instale o roteador</strong></li></ol>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>npm install -g jev-router</pre></div>
+    <ol class="steps" start="4"><li><strong>Guarde a chave num arquivo na tua pasta de usuário</strong><br>O roteador lê o arquivo <strong>.jev-router.env</strong> na tua pasta pessoal. No Windows (PowerShell), abra o arquivo no Bloco de Notas:</li></ol>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>notepad "$HOME\.jev-router.env"</pre></div>
+    <p>No Mac ou Linux:</p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>nano ~/.jev-router.env</pre></div>
+    <p>Dentro do arquivo, escreva uma linha só, trocando os três pontos pela tua chave, e salve:</p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>JEV_API_KEY=...</pre></div>
+    <ol class="steps" start="5"><li><strong>Abra o Claude Code pelo roteador</strong><br>Na pasta do teu projeto, use este comando no lugar de <strong>claude</strong>:</li></ol>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>jev-claude</pre></div>
+    <div class="tip"><strong>Usa o teu login atual:</strong> o jev-claude abre o Claude Code de verdade, com o login que você já tem. Quem usa assinatura não precisa de chave da Anthropic. Todo argumento passa direto, então <strong>jev-claude --resume</strong> funciona igual.</div>
+  </section>
+  <section class="section">
+    <div class="label">No dia a dia</div>
+    <h2>Ligar, pausar e conferir</h2>
+    <ul>
+      <li>No <strong>/model</strong> aparece a opção <strong>Jev Router</strong>. Escolher outro modelo pausa o roteamento; voltar pro Jev Router liga de novo.</li>
+      <li>Quer forçar o modelo forte numa tarefa? Escreva "use opus" no pedido.</li>
+      <li>Saiu do jev-claude, o <strong>claude</strong> normal volta com o modelo padrão que você tinha.</li>
+      <li>Não gostou da barra de status do Jev? Defina <strong>JEV_NO_STATUSLINE=1</strong>.</li>
+    </ul>
+  </section>
+  <section class="section">
+    <div class="label">Prompt pronto</div>
+    <h2>Peça pro Claude Code instalar pra você</h2>
+    <p>Cole no Claude Code. O prompt não leva a tua chave: você mesmo coloca no arquivo no final.</p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Quero instalar e configurar o jev-router (https://github.com/gargpratyush/jev-router), que usa o Jev da TypeSafe para escolher o modelo de cada pedido no Claude Code. Faça nesta ordem e me mostre cada passo:
+
+1. Leia o README do repositório e me resuma em português o que ele faz, que dados envia para a TypeSafe e quais variáveis de ambiente usa.
+2. Confira se o meu Node.js é 20.12 ou mais novo. Se não for, pare e me diga como atualizar.
+3. Antes de instalar, rode "npm view jev-router repository.url license version" e confirme que o pacote aponta para github.com/gargpratyush/jev-router. Abra os arquivos src/config.mjs e src/policy.mjs do repositório e me diga se viu algo estranho.
+4. Instale com "npm install -g jev-router".
+5. Crie o arquivo .jev-router.env na minha pasta de usuário com a linha "JEV_API_KEY=" vazia, sem nenhuma chave. Não me peça a chave no chat e não leia esse arquivo depois que eu preencher.
+6. Me diga como abrir o arquivo para eu colar a chave, como iniciar com "jev-claude" e como usar o /jev-explain.
+
+Responda em português.</pre></div>
+  </section>
+  <section class="section">
+    <div class="label">Cuidados</div>
+    <h2>Antes de ligar o roteador</h2>
+    <ul>
+      <li><strong>A chave é senha.</strong> Deixe só no arquivo .jev-router.env da tua pasta pessoal ou numa variável de ambiente. Nunca cole a chave no chat, em print, em vídeo ou em repositório. Se aparecer em algum lugar público, apague no <a href="https://console.typesafe.ai/keys" target="_blank" rel="noopener noreferrer">console</a> e gere outra.</li>
+      <li><strong>Cuidado com o .env do projeto.</strong> O roteador também lê um arquivo .env na pasta onde você abre o jev-claude. Se usar esse caminho, confira que o .env está no .gitignore.</li>
+      <li><strong>O Jev é pago por uso.</strong> Pela <a href="https://docs.typesafe.ai/models" target="_blank" rel="noopener noreferrer">página de modelos da TypeSafe</a>, o preço é US$ 0,042 por milhão de tokens de entrada, e a saída não é cobrada. Confira o valor atualizado lá antes de usar.</li>
+      <li><strong>Teu pedido vai para a TypeSafe.</strong> O README avisa que o texto do teu pedido é enviado pra TypeSafe decidir o modelo. Evite colar dados de clientes, senhas ou contratos no pedido (LGPD).</li>
+      <li><strong>Revise o código antes de instalar.</strong> O jev-router é um projeto da comunidade e fica no meio do caminho entre o Claude Code e a Anthropic. Leia o repositório e instale só pelo pacote oficial do npm ligado a ele.</li>
+      <li><strong>Fable é opcional.</strong> Deixe desligado se você não quer gastar créditos extras de uso.</li>
+    </ul>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

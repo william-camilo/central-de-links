@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: mods do Claude Code: 3 formas de usar</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Claude Code</div>
+<h1>Mods do Claude Code: <span>3 formas de usar</span></h1>
+<p class="sub">O que é um mod, como ele fica organizado, como pedir pro próprio Claude criar um e os 3 pedidos prontos do vídeo.</p>
+<div class="meta"><span><strong>3</strong> usos</span><span><strong>4</strong> prompts prontos</span><span>Estrutura <strong>real</strong> de um mod</span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que é</div>
+<h2>Uma extensão que muda o comportamento e a tela do Claude Code</h2>
+<p>Um mod é uma extensão do Claude Code feita de ganchos (hooks). Com ele você pode reagir a eventos, como uma chamada de ferramenta ou o envio de um prompt, mudar o que o Claude vê, mostrar um painel ao lado do chat, colocar texto na barra de status e registrar comandos novos.</p>
+<div class="tip"><strong>Recurso novo:</strong> mods apareceram no registro de versões do Claude Code de outubro de 2026 e o formato ainda muda. Se algo daqui não bater com a tua versão, o fluxo continua o mesmo: pedir pro Claude criar o mod e rodar a validação.</div>
+</section>
+<section class="section">
+<div class="label">Estrutura</div>
+<h2>Como um mod fica por dentro</h2>
+<p>Cada mod é uma pasta com 3 arquivos:</p>
+<table><thead><tr><th>Arquivo</th><th>Pra que serve</th></tr></thead><tbody>
+<tr><td><code>.claude-plugin/plugin.json</code></td><td>Nome, versão e descrição do mod</td></tr>
+<tr><td><code>hooks/hooks.json</code></td><td>Aponta o módulo de ganchos, por exemplo <code>{ "modules": ["./register.tsx"] }</code></td></tr>
+<tr><td><code>hooks/register.tsx</code></td><td>O código: onde você escolhe os eventos e o que fazer com eles</td></tr>
+</tbody></table>
+<p>Pra validar um mod antes de usar:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>claude plugin validate caminho/do/mod</pre></div>
+<p>E pra testar, num arquivo de teste do mod:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>claude plugin test caminho/do/mod</pre></div>
+<p>Pra carregar um mod só numa sessão, sem instalar, abre o Claude Code com a pasta dele:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>claude --plugin-dir caminho/do/mod</pre></div>
+</section>
+<section class="section">
+<div class="label">Como criar</div>
+<h2>Peça pro Claude fazer o mod por você</h2>
+<ol class="steps">
+<li><strong>Descreve o que você quer</strong> numa frase, do jeito que você falaria. Quanto mais específico o resultado na tela, melhor.</li>
+<li><strong>O Claude escreve a pasta do mod,</strong> valida e te avisa. Em alguns casos o Claude Code pergunta se você quer ligar os mods criados nesta sessão. Só você responde essa pergunta.</li>
+<li><strong>Confere o resultado,</strong> pede ajuste em conversa normal e repete.</li>
+</ol>
+<div class="warn"><strong>Mod roda código na tua máquina.</strong> Mod que você mesmo pediu e leu é uma coisa. Mod baixado de terceiros pode ler teus prompts e chamar ferramentas. Lê o código antes de instalar e não coloca chaves de API dentro dele.</div>
+</section>
+<section class="section">
+<div class="label">Os 3 usos do vídeo</div>
+<h2>Prompts prontos pra pedir</h2>
+<h3>1 · Sessões que conversam entre si</h3>
+<p>A ideia do vídeo: uma sessão faz a prospecção, outra faz o contato frio e uma terceira atua como gerente.</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Crie um mod que me ajude a coordenar várias sessões do Claude Code: uma sessão de prospecção, uma de contato frio e uma gerente que recebe o resumo das outras duas. Antes de escrever, me diga o que a API de mods permite fazer entre sessões e o que não permite, e proponha a versão mais simples que funciona. Valide o mod no final.</pre></div>
+<h3>2 · Usar sempre o modelo mais econômico</h3>
+<p>A ideia: não gastar crédito de modelo caro em tarefa simples.</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Crie um mod que olhe cada prompt que eu enviar e, quando a tarefa for simples (ler arquivo, renomear, formatar, responder dúvida curta), sugira usar um modelo mais barato e me pergunte antes de trocar. Mostre na barra de status qual modelo está em uso. Valide o mod no final.</pre></div>
+<h3>3 · Painel com tarefas e mensagens</h3>
+<p>A ideia: uma tela embutida com a tua lista de tarefas e as mensagens que você precisa responder.</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Crie um mod com um painel ao lado do chat que mostre a minha lista de tarefas do dia e uma lista de mensagens pra responder. Eu adiciono e marco como feito pelo próprio painel. Guarde os dados de forma que continuem na próxima sessão. Valide o mod no final.</pre></div>
+<h3>Revisar um mod antes de ligar</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Leia o mod em [caminho] e me explique em português simples: quais eventos ele observa, que ferramentas ele chama, se ele acessa arquivos, rede ou comandos, e se envia algum dado pra fora da minha máquina.</pre></div>
+</section>
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de colocar um mod no dia a dia</h2>
+<ul>
+<li><strong>Começa pequeno.</strong> Um mod por vez, testado numa sessão com <code>--plugin-dir</code>.</li>
+<li><strong>Prospecção e contato frio:</strong> o mod organiza o trabalho, mas a mensagem que sai pra um cliente deve passar pela tua revisão. Respeita as regras de cada plataforma e a LGPD.</li>
+<li><strong>Dados sensíveis:</strong> tarefas e mensagens ficam guardadas. Não coloca senha nem dado de cliente em painel de teste.</li>
+</ul>
+</section>
+
+<section class="section"><p style="font-size:.85rem;color:var(--muted)">Fontes: documentação de criação de mods do próprio Claude Code (estrutura de pasta, validação e testes) e o <a href="https://code.claude.com/docs/en/plugins" target="_blank" rel="noopener noreferrer">guia de plugins do Claude Code</a>. O formato de mods é novo e pode mudar entre versões; os prompts do vídeo são ideias de uso, e o que cada um consegue fazer depende da API da tua versão.</p></section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

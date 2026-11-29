@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: Claude no Google Docs, Sheets e Slides</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Claude</div>
+<h1>O Claude agora mora <span>dentro do Google Docs, Sheets e Slides</span></h1>
+<p class="sub">Como instalar a extensão oficial, os prompts prontos pra documento, planilha e apresentação, e os cuidados antes de deixar a IA editar teus arquivos.</p>
+<div class="meta"><span><strong>5</strong> etapas de instalação</span><span><strong>9</strong> prompts prontos</span><span>Beta nos planos <strong>Pro, Max, Team e Enterprise</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>Uma barra lateral do Claude no teu arquivo</h2>
+<p>Em 6 de outubro de 2026 a Anthropic lançou em beta o <strong>Claude para Google Workspace</strong>, uma extensão oficial que abre o Claude numa barra lateral do Google Docs, do Google Sheets e do Google Slides.</p>
+<p>Ele lê o arquivo que você tem aberto (e o trecho que você selecionou) e edita direto ali. Cada alteração fica registrada no histórico de versões do Google, então dá pra voltar atrás quando quiser.</p>
+<ul>
+<li><strong>Docs:</strong> reescreve, resume, transforma anotação em tabela e arruma numeração e títulos.</li>
+<li><strong>Sheets:</strong> explica e corrige fórmulas (aquele erro N/A do PROCV), monta modelo numa aba nova, padroniza datas e cria gráfico.</li>
+<li><strong>Slides:</strong> cria apresentação a partir das notas, divide slide lotado de texto e padroniza títulos no tema que o arquivo já usa.</li>
+</ul>
+<div class="tip"><strong>Quem tem acesso:</strong> segundo a central de ajuda da Anthropic, o recurso tá em beta nos planos pagos Pro, Max, Team e Enterprise. Você também precisa de uma conta Google com permissão pra instalar apps do Google Workspace Marketplace. Conta gratuita do Claude fica de fora por enquanto.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Instalando em uns dois minutos</h2>
+<ol class="steps">
+<li><strong>Abre a página do Claude no Google Workspace Marketplace</strong> (o link tá na central de ajuda da Anthropic, nas fontes no fim deste guia) e clica em <strong>Instalar</strong>.</li>
+<li><strong>Escolhe a conta Google</strong> e clica em <strong>Continuar</strong>. Revisa as permissões e clica em <strong>Permitir</strong>. Uma instalação só vale pro Docs, Sheets e Slides.</li>
+<li><strong>Recarrega o arquivo</strong> que você quer usar e vai em <strong>Extensões &gt; Claude &gt; Abrir Claude</strong>. Atalho pra achar rápido: Alt+/ (Option+/ no Mac) e digita "Claude".</li>
+<li><strong>Faz login com a tua conta do Claude</strong> na barra lateral. Chave de API não funciona aqui.</li>
+<li><strong>Testa com uma pergunta simples:</strong> "Resume este documento em cinco pontos". Se respondeu, tá pronto.</li>
+</ol>
+<div class="tip"><strong>Conta da empresa:</strong> se aparecer "Este aplicativo não é permitido pelo seu administrador", quem resolve é o administrador do Google Workspace. Ele pode instalar pra empresa inteira ou só pra alguns grupos.</div>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>Copia, troca os colchetes e usa</h2>
+<p>Seleciona o trecho, as células ou os slides antes de mandar. O Claude trabalha em cima do que tá selecionado.</p>
+<h3>Prompt 1 · Docs · Ata de reunião</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Transforma essas anotações numa ata de reunião com: decisões tomadas, tarefas com responsável e prazo numa tabela, e pontos que ficaram em aberto. Mantém os nomes como estão e não inventa prazo que não esteja no texto.</pre></div>
+<h3>Prompt 2 · Docs · Proposta mais clara</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Reescreve o trecho selecionado pra [público: cliente / sócio / time] entender em uma leitura. Frases curtas, sem jargão, mantendo todos os valores e prazos exatamente como estão.</pre></div>
+<h3>Prompt 3 · Docs · Revisão final</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Revisa o documento inteiro e me mostra como sugestão: erros de português, termos definidos e nunca usados, numeração de seção quebrada e títulos fora do padrão. Não altera nada antes de eu aprovar.</pre></div>
+<h3>Prompt 4 · Sheets · Fórmula com erro</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>A coluna [letra] tá dando [erro N/A / erro REF / valor errado]. Explica em linguagem simples por que isso acontece e corrige a fórmula. Antes de mudar, me mostra a fórmula nova.</pre></div>
+<h3>Prompt 5 · Sheets · Resumo de vendas</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Cria uma aba nova chamada "Resumo" com o total de [vendas / despesas] por [mês / vendedor / produto] a partir da aba [nome], um gráfico de colunas e uma linha destacando o maior e o menor resultado.</pre></div>
+<h3>Prompt 6 · Sheets · Limpeza de base</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Padroniza a coluna de datas no formato DD/MM/AAAA, tira espaços sobrando dos nomes e marca em amarelo as linhas duplicadas. Me mostra quantas linhas você mudou antes de aplicar.</pre></div>
+<h3>Prompt 7 · Slides · Apresentação a partir das notas</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Usa as notas do apresentador pra montar [número] slides sobre [tema] pra [público]. Um recado por slide, título que diz a conclusão e no máximo [número] linhas de texto. Usa o tema e os layouts que já estão nesta apresentação.</pre></div>
+<h3>Prompt 8 · Slides · Slide lotado</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>O slide selecionado tem texto demais. Divide em quantos slides precisar, mantém a ordem das ideias e coloca o detalhe nas notas do apresentador.</pre></div>
+<h3>Prompt 9 · Qualquer arquivo · Só pergunta</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Sem alterar nada: [em quais slides aparece preço / quais cláusulas falam de multa / quais linhas têm valor zerado]? Me responde citando onde está cada item.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Controle</div>
+<h2>Quem aprova as edições é você</h2>
+<p>No rodapé da barra lateral tem um seletor com dois modos. No padrão, o Claude descreve o que vai fazer e espera você clicar pra autorizar. No outro, ele aplica as edições comuns direto. Pra começar, fica no padrão.</p>
+<p>Algumas ações sempre pedem tua aprovação, como inserir link ou imagem da internet e remover acesso de alguém. E tem coisa que ele nunca faz: compartilhar o arquivo, mudar o dono ou criar automação agendada.</p>
+<div class="tip"><strong>Errou?</strong> Usa o Desfazer ou volta uma versão em Arquivo &gt; Histórico de versões.</div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de abrir num arquivo importante</h2>
+<ul>
+<li><strong>Beta:</strong> o recurso pode mudar de nome, lugar ou limite. Ele funciona no Chrome, no Edge e no Safari, e a barra lateral precisa ficar aberta enquanto a tarefa roda. Tarefa grande, pede em partes.</li>
+<li><strong>Só o arquivo aberto:</strong> ele não enxerga o resto do teu Drive, o Gmail ou a agenda, a não ser que você ligue conectores.</li>
+<li><strong>Histórico local:</strong> a conversa da barra lateral fica salva no navegador. Em outro computador ela não aparece.</li>
+<li><strong>Revisão humana:</strong> número, nome, valor e prazo passam pelo teu olho antes de mandar pro cliente.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> o conteúdo do arquivo vai pro Claude pra gerar a resposta. Planilha com CPF, telefone ou dado de saúde de cliente precisa seguir a política da tua empresa. A Anthropic avisa que a extensão não cobre dados de saúde protegidos. Na dúvida, anonimiza antes.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://support.claude.com/pt/articles/16951679-use-claude-no-google-docs-sheets-e-slides" target="_blank" rel="noopener noreferrer">Central de ajuda da Anthropic, "Use Claude no Google Docs, Sheets e Slides"</a>, <a href="https://claude.com/claude-for-google-workspace" target="_blank" rel="noopener noreferrer">página oficial do Claude for Google Workspace</a> e <a href="https://venturebeat.com/technology/you-can-now-open-claude-directly-in-google-docs-sheets-and-slides-and-vice-versa-open-and-edit-the-files-in-claude" target="_blank" rel="noopener noreferrer">VentureBeat, 06/10/2026</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

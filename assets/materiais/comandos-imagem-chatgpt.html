@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 comandos de edição de imagem no ChatGPT</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+
+.cat{margin-top:2.5rem}
+.cmd{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.1rem;margin-bottom:.8rem}
+.cmd-top{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:.35rem}
+.cmd-name{font-family:var(--mono);font-weight:600;color:var(--orange);font-size:1rem}
+.cmd-num{font-family:var(--mono);color:var(--muted);font-size:.75rem}
+.cmd-desc{font-weight:600;font-size:.95rem}
+.cmd .code{margin:.5rem 0 0}
+.cmd .code pre{font-family:var(--font);font-size:.88rem;color:#D8D8D8}
+.search{width:100%;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;color:var(--text);padding:.9rem 1rem;font-size:1rem;font-family:var(--font);margin:.4rem 0 .6rem}
+.search:focus{outline:none;border-color:var(--accent)}
+.toc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.toc a{background:var(--card);border:1px solid var(--border);border-radius:100px;padding:.35rem .85rem;font-size:.8rem;color:var(--text);text-decoration:none}
+.toc a:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Material gratuito · ChatGPT</div>
+  <h1>100 comandos de <span>edição de imagem</span> no ChatGPT</h1>
+  <p class="sub">Atalhos prontos no formato /comando para transformar qualquer foto: pele, cinema, anime, produto, fundo, restauração e muito mais.</p>
+  <div class="meta"><span><strong>100</strong> comandos</span><span><strong>10</strong> categorias</span><span>Botão de <strong>copiar</strong> em todos</span></div>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">Antes de começar</div>
+    <h2>Como esses comandos funcionam</h2>
+    <p>Os /comandos são atalhos criados pela comunidade. O ChatGPT não tem uma lista oficial de comandos de imagem, então quando você digita só <strong>/cinematic</strong>, ele adivinha o que você quer e o resultado varia.</p>
+    <p>Pra funcionar sempre igual, este material te dá duas formas de usar:</p>
+    <ol class="steps">
+      <li><strong>Forma rápida (recomendada):</strong> cole o <strong>prompt de ativação</strong> abaixo uma vez no começo da conversa. A partir daí, é só mandar a foto e digitar o comando, tipo <strong>/skinpro</strong> ou <strong>/anime</strong>. Dá pra combinar: <strong>/skinpro /goldenhour</strong>.</li>
+      <li><strong>Forma avulsa:</strong> copie o card do comando, que já vem com o prompt completo, e cole junto com a foto em qualquer conversa.</li>
+    </ol>
+    <div class="tip"><strong>Dica:</strong> faça uma edição por vez. Se o resultado sair quase bom, responda com o ajuste ("mantenha o rosto igual, só deixe a luz mais quente") em vez de repetir tudo.</div>
+  </section>
+
+  <section class="section">
+    <div class="label">Passo 1</div>
+    <h2>Prompt de ativação</h2>
+    <p>Cole no ChatGPT uma única vez por conversa. Ele aprende os 100 comandos.</p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre id="ativ"></pre></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Passo 2</div>
+    <h2>Os 100 comandos</h2>
+    <input id="q" class="search" placeholder="Busque: anime, pele, fundo, produto..." />
+    <div class="toc"><a href="#c0">Retrato e pele</a><a href="#c1">Cinema e fotografia</a><a href="#c2">Estilos artísticos</a><a href="#c3">3D e tendências</a><a href="#c4">Fundo e cenário</a><a href="#c5">Luz e cor</a><a href="#c6">Restauração e qualidade</a><a href="#c7">Produto e e-commerce</a><a href="#c8">Redes sociais e conteúdo</a><a href="#c9">Criativo e transformação</a></div>
+    <div id="lista"></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Cuidados</div>
+    <h2>Use com bom senso</h2>
+    <ul>
+      <li>Use fotos suas ou de quem autorizou. Editar a imagem de outra pessoa sem permissão pode dar problema.</li>
+      <li>Estilos inspirados em estúdios e artistas famosos podem ser recusados pelo ChatGPT. Nesse caso, descreva o visual (cores, traço, luz) em vez do nome.</li>
+      <li>Fotos de documento geradas por IA não servem para documento oficial.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+(function(){
+var D=[["Retrato e pele", [["/skinpro", "Pele tratada com textura real", "Faça um retoque profissional de pele: uniformize o tom, suavize manchas e olheiras leves, mantenha poros e textura naturais. Nada de efeito plástico ou filtro de beleza exagerado."], ["/headshot", "Foto de perfil profissional", "Transforme em headshot profissional: enquadramento do peito para cima, fundo neutro desfocado, luz suave de estúdio, roupa alinhada e expressão confiante."], ["/linkedin", "Foto pronta para o LinkedIn", "Crie uma foto de perfil para LinkedIn: fundo cinza ou azul corporativo levemente desfocado, luz frontal suave, visual profissional e acessível, enquadramento de ombros."], ["/studio", "Retrato de estúdio", "Recrie como retrato de estúdio com fundo liso, iluminação de três pontos (principal, preenchimento e contraluz) e nitidez alta no rosto."], ["/glow", "Pele com brilho saudável", "Dê um brilho saudável na pele com luz quente e suave nas maçãs do rosto, sem mudar traços nem maquiagem."], ["/eyes", "Olhar mais vivo", "Realce os olhos: um pouco mais de nitidez e brilho natural na íris, sem mudar cor nem formato."], ["/hairfix", "Cabelo alinhado", "Remova fios soltos e frizz, deixe o cabelo alinhado e natural, mantendo o corte e a cor."], ["/smoothbg", "Fundo limpo no retrato", "Mantenha a pessoa igual e substitua o fundo por uma parede lisa em tom neutro com leve vinheta."], ["/beauty", "Editorial de beleza", "Transforme em foto de editorial de beleza: close no rosto, luz tipo beauty dish, pele luminosa com textura, fundo liso."], ["/passport", "Foto 3x4 / documento", "Crie foto estilo documento: fundo branco uniforme, rosto de frente, olhar para a câmera, ombros visíveis, luz sem sombras fortes."]]], ["Cinema e fotografia", [["/cinematic", "Cena de filme", "Transforme em frame de filme: proporção 2.39:1, color grading cinematográfico em teal e laranja, profundidade de campo rasa, luz dramática e leve granulação."], ["/noir", "Filme noir", "Recrie em estilo film noir: preto e branco com alto contraste, sombras duras de persiana, fumaça leve e clima de mistério dos anos 40."], ["/film35", "Filme 35mm", "Aplique a estética de filme 35mm: granulação real, cores levemente desbotadas, pretos lavados e pequenas imperfeições de revelação."], ["/polaroid", "Polaroid", "Transforme em foto Polaroid: moldura branca, cores quentes e desbotadas, leve vinheta e aparência de revelação instantânea."], ["/goldenhour", "Luz de fim de tarde", "Refaça a iluminação como hora dourada: sol baixo e quente vindo de lado, contraluz no cabelo, sombras longas e suaves."], ["/bluehour", "Hora azul", "Mude para a hora azul logo após o pôr do sol: céu azul profundo, luzes da cidade acesas, clima calmo."], ["/neon", "Luz neon", "Ilumine a cena com neon rosa e azul, reflexos coloridos na pele e no ambiente, clima noturno urbano."], ["/moody", "Clima sombrio", "Deixe a foto com clima moody: tons escuros e dessaturados, sombras profundas, pouca luz e contraste suave."], ["/bw", "Preto e branco artístico", "Converta para preto e branco artístico com contraste rico, pretos profundos e detalhes preservados nas altas luzes."], ["/epic", "Cena épica", "Transforme em cena épica: céu dramático, raios de luz, escala grandiosa e composição heroica, mantendo o assunto principal."]]], ["Estilos artísticos", [["/anime", "Anime", "Redesenhe no estilo anime japonês moderno: traço limpo, olhos expressivos, cores vibrantes e sombreamento em cel shading, mantendo pose e roupa."], ["/anime90", "Anime aquarelado anos 90", "Redesenhe no estilo de animação japonesa aquarelada dos anos 90: cores suaves, cenário pintado à mão, clima acolhedor e nostálgico."], ["/toon3d", "Animação 3D", "Transforme em personagem de animação 3D estilo longa infantil: proporções levemente estilizadas, pele macia, olhos grandes e iluminação de estúdio de animação."], ["/cartoon", "Cartoon", "Redesenhe como cartoon: contornos grossos, cores chapadas e expressões exageradas de forma divertida."], ["/comic", "História em quadrinhos", "Transforme em página de HQ americana: traço de nanquim, retícula, cores fortes e balão de fala vazio."], ["/manga", "Mangá", "Redesenhe como página de mangá em preto e branco: retícula, linhas de velocidade e traço detalhado."], ["/watercolor", "Aquarela", "Recrie como pintura em aquarela: manchas de tinta translúcidas, bordas que escorrem e textura de papel."], ["/oilpaint", "Pintura a óleo", "Transforme em pintura a óleo clássica com pinceladas visíveis, luz de ateliê e paleta rica."], ["/sketch", "Desenho a lápis", "Converta em desenho a lápis grafite com hachuras, sombras suaves e textura de papel."], ["/blocks", "Bonecos de blocos", "Recrie a cena como se fosse feita de bloquinhos de montar plásticos, com personagens em miniatura."]]], ["3D e tendências", [["/clay", "Massinha", "Transforme em cena de massinha de modelar estilo stop motion: textura de argila, marcas de dedo e cores alegres."], ["/figure", "Action figure na caixa", "Transforme a pessoa em action figure dentro de uma embalagem blister, com acessórios temáticos ao lado e nome na caixa."], ["/vinyl", "Boneco colecionável", "Recrie como boneco colecionável de vinil com cabeça grande, olhos pretos redondos e corpo pequeno, em cima de uma mesa."], ["/chibi", "Chibi", "Redesenhe em estilo chibi: cabeça grande, corpo pequeno, expressão fofa e cores suaves."], ["/miniature", "Miniatura tilt-shift", "Aplique efeito tilt-shift para a cena parecer uma maquete em miniatura, com desfoque em cima e embaixo."], ["/isometric", "Ilustração isométrica", "Recrie a cena como ilustração 3D isométrica, com cores limpas e aparência de sala em miniatura."], ["/lowpoly", "Low poly", "Transforme em arte 3D low poly com facetas geométricas visíveis e cores chapadas."], ["/plush", "Pelúcia", "Transforme o personagem ou pessoa em bichinho de pelúcia com costuras aparentes e tecido macio."], ["/sticker", "Figurinha", "Transforme em figurinha com borda branca grossa, fundo transparente e estilo ilustrado."], ["/avatar3d", "Avatar 3D", "Crie um avatar 3D estilizado da pessoa, com fundo em degradê e iluminação de estúdio."]]], ["Fundo e cenário", [["/removebg", "Remover fundo", "Remova o fundo por completo e deixe apenas o assunto principal com recorte limpo em fundo transparente (PNG)."], ["/whitebg", "Fundo branco", "Substitua o fundo por branco puro, com sombra suave de contato embaixo do assunto."], ["/blurbg", "Desfocar fundo", "Desfoque o fundo como uma lente f/1.8, mantendo o assunto totalmente nítido."], ["/officebg", "Escritório", "Coloque a pessoa num escritório moderno e iluminado, com fundo levemente desfocado."], ["/beachbg", "Praia", "Troque o cenário por uma praia ao entardecer, ajustando luz e sombras para combinar com a pessoa."], ["/citybg", "Cidade", "Troque o fundo por uma rua de cidade grande à noite com luzes desfocadas em bokeh."], ["/naturebg", "Natureza", "Troque o fundo por floresta verde com luz filtrada entre as árvores."], ["/gradientbg", "Degradê", "Substitua o fundo por um degradê suave em duas cores que combinem com a roupa."], ["/luxurybg", "Ambiente de luxo", "Coloque o assunto num ambiente de luxo: mármore, dourado discreto e luz quente."], ["/extend", "Expandir imagem", "Expanda a imagem para os lados completando o cenário de forma coerente, sem distorcer o assunto."]]], ["Luz e cor", [["/hdr", "HDR equilibrado", "Recupere detalhes nas sombras e altas luzes com aparência HDR natural, sem halos."], ["/bright", "Clarear", "Clareie a foto de forma natural, corrigindo exposição sem estourar o céu ou a pele."], ["/softlight", "Luz suave", "Refaça a iluminação com luz difusa e suave, como janela grande em dia nublado."], ["/dramatic", "Luz dramática", "Aplique luz lateral dura com sombras fortes, estilo Rembrandt."], ["/rimlight", "Contraluz de recorte", "Adicione contraluz que desenha o contorno do assunto e separa do fundo."], ["/warm", "Tons quentes", "Aqueça as cores com tons dourados e alaranjados, mantendo a pele natural."], ["/cool", "Tons frios", "Esfrie as cores com tons azulados e clima limpo e moderno."], ["/pastel", "Tons pastel", "Deixe a paleta em tons pastel suaves e claros, com contraste baixo."], ["/vibrant", "Cores vivas", "Aumente saturação e vibração de forma equilibrada, sem estourar os tons de pele."], ["/colorgrade", "Tratamento de cor", "Faça um color grading profissional com paleta harmônica e contraste de filme."]]], ["Restauração e qualidade", [["/enhance", "Melhorar qualidade", "Melhore a qualidade geral: nitidez, redução de ruído, cores corretas e mais detalhe, sem mudar o conteúdo."], ["/4k", "Alta resolução", "Refaça a imagem em alta resolução com detalhes finos e bordas limpas, mantendo tudo igual."], ["/restore", "Restaurar foto antiga", "Restaure a foto antiga: remova arranhões, manchas e rasgos, recupere nitidez e mantenha a aparência da época."], ["/colorize", "Colorir foto antiga", "Colorize a foto preto e branco com cores realistas e coerentes com a época."], ["/denoise", "Remover ruído", "Remova o ruído e a granulação digital preservando os detalhes."], ["/sharpen", "Mais nitidez", "Aumente a nitidez de forma natural, focando olhos e bordas principais."], ["/unblur", "Tirar desfoque", "Reduza o desfoque de movimento e de foco, recuperando o máximo de detalhe possível."], ["/cleanup", "Remover objetos", "Remova pessoas, lixo e objetos que distraem do fundo, completando o cenário de forma natural."], ["/straighten", "Endireitar", "Endireite o horizonte e corrija a perspectiva, cortando as bordas se precisar."], ["/declutter", "Organizar o ambiente", "Deixe o ambiente arrumado: remova bagunça e objetos soltos, mantendo móveis e estrutura."]]], ["Produto e e-commerce", [["/product", "Foto de produto", "Transforme em foto profissional de produto: fundo limpo, luz de estúdio, reflexos controlados e nitidez máxima."], ["/packshot", "Packshot fundo branco", "Crie packshot em fundo branco puro, produto centralizado e sombra suave, pronto para marketplace."], ["/lifestyle", "Produto em uso", "Coloque o produto num cenário de uso real e bonito, com luz natural e composição de anúncio."], ["/flatlay", "Flat lay", "Recrie como flat lay visto de cima, com objetos que combinam organizados ao redor."], ["/hero", "Destaque do produto", "Crie imagem hero do produto com fundo dramático, luz de recorte e respingos ou elementos que reforcem o tema."], ["/mockup", "Mockup", "Aplique a arte num mockup realista (camiseta, caneca ou embalagem), respeitando dobras e iluminação."], ["/ad", "Anúncio", "Transforme em imagem de anúncio com espaço livre para texto, visual chamativo e produto em destaque."], ["/food", "Foto de comida", "Transforme em foto gastronômica profissional: luz lateral suave, vapor leve, cores apetitosas e fundo de mesa."], ["/realestate", "Imóvel", "Melhore a foto de imóvel: ambiente mais claro, cores corretas, janelas equilibradas e linhas retas."], ["/catalog", "Catálogo", "Padronize como foto de catálogo: mesmo ângulo frontal, fundo neutro e luz uniforme."]]], ["Redes sociais e conteúdo", [["/thumbnail", "Thumbnail de YouTube", "Crie thumbnail 16:9 chamativa: rosto expressivo em destaque, fundo contrastante e espaço para título grande."], ["/story", "Formato Stories", "Adapte para 9:16 vertical, estendendo o cenário e deixando espaço em cima e embaixo para texto."], ["/feed", "Formato feed", "Adapte para 4:5 vertical de feed, com o assunto bem enquadrado."], ["/carousel", "Capa de carrossel", "Crie capa de carrossel 4:5 com área livre para título e visual que prenda no scroll."], ["/aesthetic", "Estética de Instagram", "Deixe a foto com estética de Instagram: tons suaves e coesos, luz natural e composição limpa."], ["/viral", "Visual de alto impacto", "Deixe a imagem com impacto máximo no feed: contraste alto, cor forte e assunto muito claro."], ["/meme", "Meme", "Transforme em formato de meme com espaço branco em cima para o texto e a imagem embaixo."], ["/beforeafter", "Antes e depois", "Monte uma imagem lado a lado com o original à esquerda e a versão melhorada à direita, com as palavras ANTES e DEPOIS."], ["/podcast", "Capa de podcast", "Crie capa quadrada de podcast com a pessoa em destaque, fundo marcante e espaço para o nome."], ["/banner", "Banner", "Crie banner horizontal com o assunto à direita e espaço livre à esquerda para texto."]]], ["Criativo e transformação", [["/cyberpunk", "Cyberpunk", "Transforme em cena cyberpunk: cidade futurista chuvosa, neon, hologramas e roupa tecnológica."], ["/fantasy", "Fantasia", "Leve a cena para um mundo de fantasia medieval com castelos, magia e luz mágica."], ["/scifi", "Ficção científica", "Transforme em cena de ficção científica com nave, traje espacial e planeta ao fundo."], ["/vintage", "Anos 70", "Deixe com cara de foto dos anos 70: cores quentes desbotadas, roupa e cenário da época."], ["/retro80", "Anos 80", "Transforme em estética anos 80: synthwave, neon, grade no chão e sol em degradê."], ["/renaissance", "Pintura renascentista", "Recrie como retrato renascentista com roupa de época, fundo escuro e luz de pintura clássica."], ["/superhero", "Super-herói", "Transforme a pessoa em super-herói original com traje único, capa e pose heroica numa cidade."], ["/magazine", "Capa de revista", "Transforme em capa de revista de moda com a pessoa em destaque e espaço para título e chamadas."], ["/poster", "Pôster de filme", "Crie um pôster de filme com a pessoa como protagonista, título em destaque e clima do gênero escolhido."], ["/aged", "Envelhecer ou rejuvenescer", "Mostre a mesma pessoa com 20 anos a mais, mantendo traços e identidade reconhecíveis."]]]];var INTRO="A partir de agora, nesta conversa, você vai funcionar como meu editor de imagens. Quando eu enviar uma imagem junto com um ou mais comandos da lista abaixo, aplique a edição correspondente e gere a nova imagem. Regras: preserve rosto, identidade, proporções e expressão das pessoas, a não ser que o comando peça transformação de estilo; mantenha tudo que o comando não mandar mudar; se eu combinar comandos, aplique todos juntos; se eu escrever algo depois do comando, trate como ajuste extra.";
+function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+var out='',n=0,lines=[];
+D.forEach(function(cat,i){out+='<div class="cat" id="c'+i+'"><h3>'+esc(cat[0])+'</h3>';
+ cat[1].forEach(function(x){n++;lines.push(x[0]+' = '+x[2]);
+  out+='<div class="cmd"><div class="cmd-top"><span class="cmd-num">'+String(n).padStart(3,'0')+'</span><span class="cmd-name">'+esc(x[0])+'</span><span class="cmd-desc">'+esc(x[1])+'</span></div><div class="code"><button class="copy" type="button">Copiar</button><pre>'+esc(x[0]+' '+x[2])+'</pre></div></div>'});
+ out+='</div>'});
+document.getElementById('lista').innerHTML=out;
+document.getElementById('ativ').textContent=INTRO+'\n\n'+lines.join('\n')+'\n\nResponda apenas "Pronto, pode mandar a imagem e o comando."';
+})();
+</script>
+
+<script>
+(function(){var s=document.getElementById('q');if(!s)return;s.addEventListener('input',function(){var q=s.value.trim().toLowerCase();
+document.querySelectorAll('.cmd').forEach(function(c){c.style.display=!q||c.innerText.toLowerCase().indexOf(q)>-1?'':'none'});
+document.querySelectorAll('.cat').forEach(function(c){var any=[].some.call(c.querySelectorAll('.cmd'),function(x){return x.style.display!=='none'});c.style.display=any?'':'none'})})})();
+</script>
+
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

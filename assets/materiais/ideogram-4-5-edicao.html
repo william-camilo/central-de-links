@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ideogram 4.5: edição sem estragar a imagem · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Ideogram</div>
+<h1>Edita a mesma imagem <span>várias vezes sem estragar</span> com o Ideogram 4.5</h1>
+<p class="sub">O passo a passo pra usar o novo modelo de edição do Ideogram em foto de produto, banner e foto antiga, com prompts prontos pra copiar.</p>
+<div class="meta"><span><strong>6</strong> etapas</span><span><strong>6</strong> prompts prontos</span><span>Lançado em <strong>30/09/2026</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>Edição que preserva o resto da imagem</h2>
+<p>Quando você pede pra uma IA mudar um detalhe da imagem, ela costuma mexer em outras coisas junto: a cor muda um pouco, a textura fica estranha, o texto entorta. Depois de algumas rodadas a imagem fica inutilizável.</p>
+<p>No dia 30 de setembro de 2026 a Ideogram lançou o <strong>Ideogram 4.5</strong>, um modelo focado em <strong>edição em várias rodadas</strong>. Segundo a empresa, ele reduz essas mudanças indesejadas e preserva os detalhes de uma edição pra outra. Ele também edita imagem em alta resolução sem precisar diminuir o arquivo.</p>
+<div class="tip"><strong>Onde usar:</strong> no app do Ideogram (ideogram.ai), na API e em parceiros de lançamento como Picsart, Krea, Runway, Pika, Gamma, Luma, fal e ComfyUI. O plano gratuito dá créditos semanais, e a página de preços do Ideogram informa que a edição com IA usa créditos prioritários, que vêm nos planos pagos.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Da foto original à versão final</h2>
+<ol class="steps">
+<li><strong>Entra no ideogram.ai e faz login.</strong> Dá pra entrar com conta Google, Apple ou Microsoft.</li>
+<li><strong>Sobe a imagem que você quer editar.</strong> Usa o arquivo na maior resolução que tiver. Se preferir, gera uma imagem nova e edita a partir dela.</li>
+<li><strong>Escolhe o Ideogram 4.5.</strong> Se o seletor de modelo aparecer, marca o 4.5. Os nomes dos botões podem mudar com as atualizações do app.</li>
+<li><strong>Pede uma mudança por vez.</strong> Fundo primeiro, depois luz, depois texto. Pedido com cinco mudanças juntas dá mais erro e fica difícil saber o que deu errado.</li>
+<li><strong>Confere antes da próxima rodada.</strong> Olha o produto, o texto e as bordas. Se algo saiu do lugar, volta uma versão e reescreve o pedido com mais detalhe.</li>
+<li><strong>Baixa a versão final.</strong> Guarda também a original. Se precisar de outra variação depois, você parte dela.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>Copia, troca os colchetes e usa</h2>
+<p>Cada prompt pede uma mudança só e deixa claro o que não pode mudar. Se o resultado sair melhor em inglês, traduz o prompt com qualquer IA de chat.</p>
+<h3>Prompt 1 · Fundo de produto</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Troca só o fundo desta foto por [fundo: parede bege lisa / mármore branco / mesa de madeira clara]. Mantém o produto exatamente igual: formato, cor, rótulo, reflexos e sombra no chão. Não muda o enquadramento.</pre></div>
+<h3>Prompt 2 · Variação de cor</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Muda só a cor do [produto] para [cor]. Mantém a textura do material, o logotipo, a luz e todo o resto da imagem iguais à versão anterior.</pre></div>
+<h3>Prompt 3 · Luz e clima</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Ajusta a iluminação para [luz de fim de tarde vindo da esquerda / luz de estúdio suave e branca]. Não muda objetos, cores dos produtos nem posição de nada na cena.</pre></div>
+<h3>Prompt 4 · Texto de banner ou placa</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Troca o texto "[texto atual]" por "[texto novo]". Mantém a mesma fonte, cor, tamanho, alinhamento e efeitos do texto original. Não mexe no resto da arte.</pre></div>
+<h3>Prompt 5 · Foto antiga</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Restaura esta foto antiga: remove riscos, manchas e poeira e melhora a nitidez. Mantém os rostos, as roupas e o cenário fiéis ao original, sem inventar detalhes que não estão na foto.</pre></div>
+<h3>Prompt 6 · Ambiente</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Neste ambiente, troca só o [móvel: sofá / mesa / luminária] por [descrição do novo móvel]. Mantém paredes, piso, janelas, luz e perspectiva exatamente como estão.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Ideias pro teu negócio</div>
+<h2>Onde isso economiza tempo</h2>
+<ul>
+<li><strong>Catálogo:</strong> uma foto boa do produto vira as variações de cor e de fundo pro site e pro marketplace.</li>
+<li><strong>Campanha:</strong> a mesma arte ganha versões com texto diferente pra cada promoção ou idioma.</li>
+<li><strong>Imóveis e decoração:</strong> mostra o mesmo ambiente com móveis diferentes, avisando que é simulação.</li>
+<li><strong>Acervo:</strong> foto antiga da empresa ou da família ganha uma versão restaurada pra post de história da marca.</li>
+</ul>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de publicar</h2>
+<ul>
+<li><strong>Produto real:</strong> a imagem de venda tem que mostrar o produto como ele é. Cor ou acabamento que o produto não tem pode virar propaganda enganosa pelo Código de Defesa do Consumidor.</li>
+<li><strong>Foto de outra pessoa:</strong> só edita com autorização de quem aparece. Rosto e imagem de pessoa são dado pessoal e entram na LGPD.</li>
+<li><strong>Comparativos:</strong> as comparações com outros modelos na página do Ideogram 4.5 são da própria empresa. Testa no teu caso antes de trocar de ferramenta.</li>
+<li><strong>Revisão humana:</strong> confere texto, logotipo e detalhes antes de usar a imagem em anúncio.</li>
+</ul>
+<div class="warn"><strong>Simulação:</strong> em ambiente, decoração e imóvel, deixa claro pro cliente quando a imagem é uma simulação feita com IA.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://ideogram.ai/models/4.5/" target="_blank" rel="noopener noreferrer">Ideogram, página oficial do Ideogram 4.5</a>, <a href="https://ideogram.ai/pricing" target="_blank" rel="noopener noreferrer">Ideogram, página de preços</a> e <a href="https://runtimewire.com/article/ideogram-45-multi-turn-image-editing" target="_blank" rel="noopener noreferrer">Runtime Wire, 30/09/2026</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

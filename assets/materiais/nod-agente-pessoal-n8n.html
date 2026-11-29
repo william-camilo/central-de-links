@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: Nod, o agente pessoal do n8n</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="badge">Guia gratuito · Nod (n8n)</div>
+  <h1>Instale o <span>Nod</span>, o agente pessoal open source do n8n</h1>
+  <p class="sub">Um agente de IA que roda no teu computador, trabalha em sites e apps de verdade e pede a tua aprovação antes de enviar, pagar ou apagar qualquer coisa.</p>
+  <div class="meta"><span><strong>5</strong> etapas</span><span>Mac, <strong>Windows</strong> e Linux</span><span>Código <strong>aberto</strong></span></div>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">O que é</div>
+    <h2>Um agente com computador próprio</h2>
+    <p>O Nod foi lançado pela n8n Labs, o time de pesquisa do n8n, em 10 de novembro de 2026, como prévia de pesquisa (research preview). Ele é um app separado do n8n e funciona sem conta no n8n.</p>
+    <p>Ele tem um navegador e uma área de trabalho isolados dentro do teu computador. Conecta no Gmail, Agenda, Drive, Slack e Notion e também trabalha em sites que nem têm integração. Você faz os pedidos pelo app, pelo Telegram ou pelo WhatsApp.</p>
+    <p>O código é aberto, com licença Apache 2.0, e fica no GitHub em <a href="https://github.com/n8n-io/nod" target="_blank" rel="noopener">github.com/n8n-io/nod</a>.</p>
+  </section>
+
+  <section class="section">
+    <div class="label">Na prática</div>
+    <h2>O que dá pra pedir pra ele</h2>
+    <div class="grid">
+      <div class="card"><h4>Resumo antes da reunião</h4><p>Lê teus e-mails, a agenda e as notícias do cliente e monta um resumo de uma página pra cada call.</p></div>
+      <div class="card"><h4>Pergunta esquecida</h4><p>Acha a pergunta de cliente que ficou sem resposta e rascunha a resposta com a tua tabela de preços.</p></div>
+      <div class="card"><h4>Faturas e notas</h4><p>Baixa as notas mensais de fornecedor e organiza numa pasta. Também cobra fatura em aberto.</p></div>
+      <div class="card"><h4>Assinaturas e preços</h4><p>Cancela teste grátis, pede reembolso e acompanha o preço de um produto, avisando só quando muda.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="label">Etapa 1</div>
+    <h2>O que você precisa</h2>
+    <ul>
+      <li><strong>Computador:</strong> macOS 14 ou mais novo (Apple silicon ou Intel). Windows 11 e Linux x64 estão em prévia.</li>
+      <li><strong>Um modelo de IA:</strong> login com o ChatGPT Plus ou Pro, ou uma chave de API (OpenAI, Anthropic, Gemini, OpenRouter e outros).</li>
+      <li><strong>Tempo:</strong> o próprio repositório fala em uns dez minutos de configuração.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="label">Etapa 2</div>
+    <h2>Instalar pelo instalador</h2>
+    <ol class="steps">
+      <li>Abra <a href="https://nod.n8n.io" target="_blank" rel="noopener">nod.n8n.io</a> ou a página de releases do GitHub.</li>
+      <li>Baixe o arquivo do teu sistema: <strong>nod-arm64.dmg</strong> (Mac Apple silicon), <strong>nod-x64.dmg</strong> (Mac Intel) ou <strong>nod-Setup-x64.exe</strong> (Windows).</li>
+      <li>Instale, abra o app e escolha o modelo de IA.</li>
+      <li>Conecte só as contas que você quer que ele use.</li>
+    </ol>
+    <p>Quem prefere rodar pelo código-fonte (macOS ou Linux) usa estes comandos:</p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>git clone https://github.com/n8n-io/nod.git
+cd nod
+corepack enable
+pnpm start</pre></div>
+    <div class="tip"><strong>Dica:</strong> pelo código-fonte você precisa de Node.js 24.21 ou mais novo, pnpm e Docker. Pra maioria das pessoas o instalador resolve.</div>
+  </section>
+
+  <section class="section">
+    <div class="label">Etapa 3</div>
+    <h2>Primeiros pedidos prontos</h2>
+    <p>Copie, troque o que está entre colchetes e mande no app ou no Telegram.</p>
+    <h3>Resumo das reuniões da semana</h3>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Toda segunda às 8h, leia meus e-mails e minha agenda da semana e me mande um resumo de uma página de cada reunião com cliente: quem é, o que já conversamos e o que está pendente.</pre></div>
+    <h3>Notas de fornecedor</h3>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Procure no meu Gmail as notas fiscais e faturas de fornecedor do mês passado, baixe os PDFs e salve na pasta [Financeiro/mês] do meu Drive. Me mande a lista do que salvou.</pre></div>
+    <h3>Monitor de preço</h3>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Uma vez por dia, confira o preço deste produto: [link]. Só me avise se ficar abaixo de [valor].</pre></div>
+    <h3>Perguntas sem resposta</h3>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Encontre perguntas de clientes no Slack que ficaram sem resposta nesta semana e rascunhe as respostas usando a minha tabela de preços do Notion. Nada sai sem a minha aprovação.</pre></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Etapa 4</div>
+    <h2>Como funciona a aprovação</h2>
+    <ul>
+      <li>Cada ação em app e cada passo em site que muda alguma coisa é conferido contra o teu pedido e as tuas regras.</li>
+      <li>O que o pedido e as regras não cobrem fica parado esperando o teu sim.</li>
+      <li>Envio, pagamento, post e exclusão passam por uma checagem extra.</li>
+      <li>Senhas, códigos e cartões ficam num cofre local e são preenchidos sem passar pelo modelo.</li>
+      <li>Tudo o que ele faz fica registrado na tela de uso.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="label">Etapa 5</div>
+    <h2>Custo e controle</h2>
+    <p>O Nod é gratuito. O que você paga é o uso do modelo de IA, no teu plano do ChatGPT ou na tua chave de API. Dá pra definir um limite mensal de gasto, e ele pede confirmação quando uma tarefa passa de 5 dólares (valor ajustável).</p>
+    <div class="warn"><strong>Cuidados antes de usar:</strong> é uma prévia de pesquisa. A checagem de segurança também é feita por um modelo e pode errar, segundo o próprio repositório. Ele para quando o notebook dorme, cada instalação tem um dono só e ele não faz ligação. O envio de dados de uso vem ligado e pode ser desligado em Settings, Privacy and data. Se for mexer em dados de clientes, pense na LGPD e mantenha a aprovação humana ligada.</div>
+  </section>
+
+  <section class="section">
+    <div class="label">Fontes</div>
+    <h2>Onde conferir</h2>
+    <ul>
+      <li><a href="https://blog.n8n.io/meet-nod/" target="_blank" rel="noopener">Blog do n8n: Meet Nod (10/11/2026)</a></li>
+      <li><a href="https://github.com/n8n-io/nod" target="_blank" rel="noopener">Repositório oficial no GitHub</a></li>
+      <li><a href="https://nod.n8n.io" target="_blank" rel="noopener">Site oficial do Nod</a></li>
+      <li><a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-thursday-november-12-2026/" target="_blank" rel="noopener">The Neuron, resumo de 12/11/2026</a></li>
+    </ul>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

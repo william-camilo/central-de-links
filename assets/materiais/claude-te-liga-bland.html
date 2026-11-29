@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Claude te liga no celular</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Claude Code</div>
+<h1>O Claude <span>te liga no celular</span></h1>
+<p class="sub">Conecta o servidor oficial da Bland no Claude Code e ele passa a te ligar antes de fazer algo sério, tipo apagar um arquivo. Tu atende, responde sim ou não, e ele lê a tua resposta.</p>
+<div class="meta"><span><strong>4</strong> passos pra conectar</span><span><strong>1</strong> texto de regras pronto</span><span>Servidor <strong>MCP oficial</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que é</div>
+<h2>Uma voz de IA que liga pra ti quando o Claude precisa</h2>
+<p>A Bland é uma plataforma de ligações telefônicas feitas por voz de IA. Ela tem um servidor MCP oficial, que é uma tomada pra conectar ferramentas no Claude. Com ele conectado, o Claude Code ganha ferramentas pra fazer ligação, esperar a ligação terminar e ler a transcrição do que foi falado.</p>
+<p>Na prática: tu deixa o Claude Code trabalhando, sai de perto do computador e, quando ele chega numa decisão importante, teu celular toca. A voz explica o que ele ia fazer e pergunta se pode. Tu responde, e o Claude lê a transcrição pra saber se segue ou para.</p>
+<div class="warn"><strong>Confere antes de depender disso:</strong> não encontrei na documentação da Bland a confirmação de que ela liga pra número do Brasil (+55). Faz uma ligação de teste pro teu número antes de usar isso em algo importante.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Conectando a Bland no Claude Code</h2>
+<ol class="steps">
+<li><strong>Cria tua conta na Bland.</strong> Entra em <a href="https://www.bland.ai" target="_blank" rel="noopener noreferrer">bland.ai</a> e faz o cadastro.</li>
+<li><strong>Pega a chave de API.</strong> No painel, vai em Settings (<a href="https://app.bland.ai/dashboard/settings" target="_blank" rel="noopener noreferrer">app.bland.ai/dashboard/settings</a>). A chave começa com <strong>org_</strong>. Trata ela como senha: não manda pra ninguém e não cola em print.</li>
+<li><strong>Salva a chave no terminal e adiciona o servidor.</strong> Roda os comandos abaixo no terminal onde tu usa o Claude Code, trocando org_... pela tua chave.</li>
+<li><strong>Confere se conectou.</strong> Roda <strong>claude mcp list</strong> no terminal. Dentro do Claude Code, digita <strong>/mcp</strong> pra ver as ferramentas da Bland.</li>
+</ol>
+<h3>No Mac, Linux ou Git Bash</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>export BLAND_API_KEY="org_..."
+claude mcp add --transport http bland https://api.bland.ai/v1/mcp --header "Authorization: Bearer $BLAND_API_KEY"</pre></div>
+<h3>No PowerShell do Windows</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>$env:BLAND_API_KEY="org_..."
+claude mcp add --transport http bland https://api.bland.ai/v1/mcp --header "Authorization: Bearer $env:BLAND_API_KEY"</pre></div>
+<p>Do jeito acima, a Bland fica disponível só no projeto atual. Pra ter em todos os projetos, coloca <strong>--scope user</strong> no fim do comando.</p>
+<div class="tip"><strong>Sem chave de API:</strong> a Bland também aceita login pelo navegador. Adiciona o servidor sem o trecho do header e depois roda <strong>claude mcp login bland</strong>. O Claude Code abre a Bland no navegador, tu escolhe a organização e aprova o acesso.</div>
+</section>
+
+<section class="section">
+<div class="label">As ferramentas</div>
+<h2>O que o Claude passa a conseguir fazer</h2>
+<div class="grid">
+<div class="card"><h4>create_call</h4><p>Faz uma ligação pra um número, com uma tarefa pra voz seguir. É marcada como ação que pede confirmação.</p></div>
+<div class="card"><h4>wait_for_call</h4><p>Espera a ligação terminar (até 45 segundos por vez) e devolve o registro dela.</p></div>
+<div class="card"><h4>get_call_log</h4><p>Traz a transcrição, a gravação e o resumo de uma ligação.</p></div>
+<div class="card"><h4>stop_call</h4><p>Encerra uma ligação em andamento.</p></div>
+<div class="card"><h4>list_voices</h4><p>Lista as vozes disponíveis. Sem escolher, a Bland usa a voz padrão dela.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="label">Texto pronto</div>
+<h2>As regras de quando o Claude te liga</h2>
+<p>Cola esse texto no arquivo CLAUDE.md do projeto (assim vale pra toda sessão) ou no começo da conversa. Troca o que está entre colchetes.</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Tu tem acesso ao servidor MCP da Bland, que faz ligações telefônicas.
+Meu número é +55[DDD][NÚMERO], no formato internacional.
+
+Quando me ligar:
+1. ANTES de apagar qualquer arquivo ou pasta.
+2. ANTES de sobrescrever um arquivo que tu não criou nesta sessão.
+3. ANTES de rodar comando que não dá pra desfazer, publicar, enviar algo pra fora ou gastar dinheiro.
+4. Quando terminar uma tarefa longa que eu pedi.
+5. Quando errar o mesmo passo [3] vezes seguidas e precisar de mim.
+
+Como ligar:
+- A voz fala em português, em até 3 frases: o que tu ia fazer, por que, e uma pergunta de sim ou não.
+- Depois usa wait_for_call e lê a transcrição da ligação.
+- Só segue se eu disser sim de forma clara. Se eu não atender, não responder ou a resposta ficar confusa, não faz nada e me deixa o resumo aqui no chat.
+
+Limites:
+- No máximo [3] ligações por hora.
+- Nunca liga pra outro número além do meu.
+- Nunca fala senha, chave de API ou dado pessoal na ligação.</pre></div>
+<p>Antes de usar de verdade, faz um teste:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Faz uma ligação de teste pro meu número usando a Bland. A voz fala em português: "Oi, aqui é o teu Claude. Isso é um teste. Tu tá me ouvindo bem?" Espera a ligação terminar e me mostra a transcrição.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Custo</div>
+<h2>Quanto custa cada minuto</h2>
+<p>Pela página de preços da Bland (conferida em 13/10/2026), o plano Start cobra <strong>US$ 0,14 por minuto</strong> de ligação, sem taxa de plataforma. O valor por minuto já inclui a voz, a transcrição e o modelo de IA. O custo da operadora de telefone é cobrado à parte.</p>
+<p>Cada aviso é cobrado por minuto, e vários avisos por dia somam. Por isso o texto de regras tem limite de ligações por hora. Confere a <a href="https://www.bland.ai/pricing" target="_blank" rel="noopener noreferrer">página de preços</a> antes de começar, porque os valores mudam.</p>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de ligar o modo "me liga"</h2>
+<ul>
+<li><strong>Número do Brasil:</strong> a documentação não confirma ligações pra +55. Testa primeiro e, se não funcionar, fala com o suporte da Bland.</li>
+<li><strong>Português:</strong> confere no teste se a voz fala português bem. Se não ficar bom, pede pro Claude listar as vozes (list_voices) e testa outra.</li>
+<li><strong>Confirmação:</strong> fazer ligação é uma ação marcada como sensível no servidor da Bland, e o Claude Code pede tua permissão pra usar ferramenta nova. Aprova só o que tu entende.</li>
+<li><strong>Chave guardada:</strong> se a chave vazar, gera outra no painel da Bland e apaga a antiga.</li>
+<li><strong>Aviso a mais:</strong> o Claude Code continua pedindo permissão na tela pros comandos perigosos. A ligação soma com essa revisão, que segue valendo.</li>
+</ul>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://docs.bland.ai/integrations/mcp/clients/claude-code" target="_blank" rel="noopener noreferrer">Bland Docs, "Claude Code"</a>, <a href="https://docs.bland.ai/integrations/mcp/overview" target="_blank" rel="noopener noreferrer">Bland Docs, visão geral do MCP</a>, <a href="https://docs.bland.ai/integrations/mcp/tools" target="_blank" rel="noopener noreferrer">Bland Docs, ferramentas do MCP</a> e <a href="https://www.bland.ai/pricing" target="_blank" rel="noopener noreferrer">página de preços da Bland</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

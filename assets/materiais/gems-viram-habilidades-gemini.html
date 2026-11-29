@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: Teus Gems viram habilidades no Gemini</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Gemini</div>
+<h1>Teus Gems viram <span>habilidades no Gemini</span></h1>
+<p class="sub">O Google começa em 17 de novembro a transformar os Gems em habilidades (skills). Aqui tá o passo a passo pra migrar sem perder nada, 8 habilidades prontas pra copiar e o que não passa pra versão nova.</p>
+<div class="meta"><span><strong>4</strong> etapas</span><span><strong>8</strong> habilidades prontas</span><span>Prazo final: <strong>17/12/2026</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que muda</div>
+<h2>As datas que importam</h2>
+<p>Segundo a Central de Ajuda do Google, nas contas pessoais de maiores de 18 anos:</p>
+<ul>
+<li><strong>17 de novembro de 2026:</strong> os Gems viram habilidades e ficam somente leitura. Dá pra ver os Gems, só que fica sem usar, editar ou criar novos.</li>
+<li><strong>17 de dezembro de 2026:</strong> os Gems saem dos apps do Gemini e você perde o acesso a eles.</li>
+<li><strong>Contas de trabalho e escola:</strong> Workspace Business, Enterprise e organizações sem fins lucrativos em março de 2027. Workspace for Education em junho de 2027.</li>
+</ul>
+<div class="tip"><strong>Boa notícia:</strong> o Google diz que os Gems são recriados automaticamente como habilidades, e as permissões de compartilhamento vão junto. Mesmo assim, vale fazer a cópia manual antes, pra ter o controle do que vai e do que fica.</div>
+</section>
+
+<section class="section">
+<div class="label">Entenda</div>
+<h2>O que é uma habilidade</h2>
+<p>Habilidade (skill) é uma instrução personalizada que fica salva no Gemini. A diferença pro Gem é como você usa:</p>
+<ul>
+<li><strong>Em qualquer conversa:</strong> digita <strong>/</strong> e o nome da habilidade (o Google diz que em breve vai ser <strong>@</strong>).</li>
+<li><strong>Automática:</strong> o Gemini percebe quando uma habilidade serve pro teu pedido e aplica sozinho.</li>
+<li><strong>Combinável:</strong> dá pra usar várias habilidades no mesmo pedido, tipo teu jeito de escrever junto com as regras da tua marca.</li>
+<li><strong>Limite:</strong> você cria quantas quiser, e até 100 ficam ativas ao mesmo tempo.</li>
+</ul>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Migra teus Gems em 4 etapas</h2>
+<ol class="steps">
+<li><strong>Abre o Gem e salva tudo.</strong> No gemini.google.com, abre a barra lateral, vai em Gems, clica em Editar no Gem e copia nome, descrição e instruções pra um documento. Se tiver arquivos na Base de Conhecimento, baixa cada um.</li>
+<li><strong>Cria a habilidade.</strong> Numa aba nova do Gemini, vai em Personalizar, Habilidades, Criar, Criar manualmente. Cola nome, descrição e instruções do Gem e clica em Criar.</li>
+<li><strong>Coloca os arquivos (se tiver).</strong> Baixa a habilidade como .zip, pega o arquivo SKILL.md, coloca numa pasta com o nome da habilidade em minúsculas e com hífen (ex.: meu-jeito-de-escrever) junto com os arquivos e usa a opção de substituir a habilidade enviando a pasta. Esse envio funciona no app de Mac e na web.</li>
+<li><strong>Testa.</strong> Abre uma conversa nova, digita / e o nome da habilidade e faz um pedido de teste. Ajusta as instruções até ficar do teu jeito.</li>
+</ol>
+<div class="tip"><strong>Atalho:</strong> dá pra pedir pro próprio Gemini criar a habilidade conversando. Usa o Pedido 1 lá embaixo.</div>
+</section>
+
+<section class="section">
+<div class="label">Habilidades prontas</div>
+<h2>Copia, ajusta os colchetes e salva</h2>
+<p>Cada bloco vira uma habilidade. Cola nas instruções ou usa o Pedido 1 pra o Gemini montar.</p>
+<h3>Pedido 1 · Criar uma habilidade conversando</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Cria uma habilidade chamada [nome-com-hifen] que faça o seguinte: [o que ela deve fazer]. Ela deve ser usada quando eu [situação]. Sempre entregue o resultado neste formato: [formato]. Antes de criar, me mostra o nome, a descrição e as instruções pra eu aprovar.</pre></div>
+<h3>Habilidade 1 · /meu-jeito-de-escrever</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Escreva sempre do meu jeito: frases curtas, tom [direto e leve], tratamento [você/tu], sem jargão e sem exagero. Use estes 3 textos meus como referência de estilo: [cole 3 textos]. Se eu pedir um texto sem dizer o tom, use este.</pre></div>
+<h3>Habilidade 2 · /resumo-de-reuniao</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Quando eu colar anotações ou transcrição de uma reunião, devolva: resumo em até 5 linhas, decisões tomadas, próximos passos com responsável e data, e pontos em aberto. Use só o que está no texto e marque com [conferir] qualquer data ou número.</pre></div>
+<h3>Habilidade 3 · /responder-cliente</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Quando eu colar a mensagem de um cliente, escreva uma resposta educada, curta e resolutiva, no tom da minha empresa ([descreva o tom]). Se faltar informação pra responder, liste o que eu preciso confirmar antes de enviar.</pre></div>
+<h3>Habilidade 4 · /post-de-instagram</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Transforme o assunto que eu mandar em: 3 opções de gancho de até 12 palavras, uma legenda de até 120 palavras com uma pergunta no fim e 3 ideias de imagem. Público: [quem me segue]. Sem hashtag.</pre></div>
+<h3>Habilidade 5 · /planejar-semana</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Quando eu listar minhas tarefas, organize por prioridade (urgente e importante primeiro), estime o tempo de cada uma e distribua de segunda a sexta, com no máximo [6] horas de trabalho focado por dia.</pre></div>
+<h3>Habilidade 6 · /explicar-simples</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Explique o que eu mandar como se eu nunca tivesse ouvido falar do assunto: uma frase de resumo, um exemplo do dia a dia e os 3 termos mais importantes com significado curto.</pre></div>
+<h3>Habilidade 7 · /revisar-texto</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Revise o texto que eu colar: corrija gramática e ortografia, corte repetição e frase longa, mantenha meu tom e me mostre a versão final seguida de uma lista curta do que mudou.</pre></div>
+<h3>Habilidade 8 · /varias-opinioes</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Quando eu trouxer uma decisão, mostre de 3 a 5 pontos de vista diferentes sobre ela (cliente, financeiro, equipe, concorrente, longo prazo), com o principal risco de cada um e a pergunta que eu deveria responder antes de decidir.</pre></div>
+<h3>Combinando</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/post-de-instagram /meu-jeito-de-escrever Assunto: [tema do post]</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>O que não passa pra habilidade</h2>
+<ul>
+<li><strong>Arquivos não suportados:</strong> arquivos do GitHub, áudio, vídeo, formatos antigos (.doc, .xls, .ppt) e compactados (.zip, .rar e parecidos) não migram. Habilidade tem limite de 100 MB de arquivos; se passar disso, os maiores ficam de fora.</li>
+<li><strong>Ferramentas padrão do Gem:</strong> criar vídeo, criar música, Canvas, Deep Research e aprendizado guiado não funcionam dentro de habilidade. Apps conectados, como os do Workspace, funcionam.</li>
+<li><strong>Conversas:</strong> a lista de conversas de cada Gem não vai junto. As conversas com habilidade aparecem no painel lateral.</li>
+<li><strong>Gems compartilhados com você:</strong> aparecem como inativos na página de Habilidades, em "Todos". Você precisa aceitar pra usar.</li>
+<li><strong>Opal e Gems do Google Labs:</strong> também são desativados em novembro e não migram.</li>
+</ul>
+<div class="warn"><strong>Dado pessoal:</strong> não coloque senha, documento ou dado sensível de cliente nas instruções de uma habilidade. Se a habilidade for compartilhada, quem recebe vê as instruções.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://support.google.com/gemini/answer/18560919?hl=pt-BR" target="_blank" rel="noopener noreferrer">Central de Ajuda do Gemini, "Sobre a transição dos Gems para habilidades"</a> e <a href="https://blog.google/products-and-platforms/products/gemini/automate-tasks-with-skills/" target="_blank" rel="noopener noreferrer">Google, "Let skills in Gemini tackle your most repetitive tasks" (30/09/2026)</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

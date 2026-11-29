@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Completo: Claude + Claude Cowork</title>
+<style>
+  :root {
+    --bg: #0A0A0A;
+    --bg-card: #111111;
+    --bg-card-hover: #161616;
+    --border: #1E1E1E;
+    --text: #E8E8E8;
+    --text-muted: #888888;
+    --accent: #E5342B;
+    --accent-orange: #FF8A3D;
+    --accent-green: #34D399;
+    --accent-blue: #60A5FA;
+    --accent-purple: #A78BFA;
+    --font: 'Inter', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.75; font-size: 17px; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--accent); color: white; }
+
+  .nav { position: fixed; top: 0; left: 0; right: 0; background: rgba(10,10,10,0.92); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); z-index: 100; padding: 0 2rem; }
+  .nav-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .nav-brand { font-weight: 800; font-size: 0.85rem; letter-spacing: 0.05em; color: var(--accent); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.82rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6rem 2rem 4rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -40%; left: 50%; transform: translateX(-50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(229,52,43,0.08) 0%, transparent 70%); pointer-events: none; }
+  .hero-badge { display: inline-block; padding: 0.35rem 1rem; border: 1px solid var(--accent); border-radius: 100px; font-size: 0.75rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2rem; }
+  .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -0.03em; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { font-size: 1.15rem; color: var(--text-muted); max-width: 600px; line-height: 1.7; }
+  .hero-meta { margin-top: 3rem; display: flex; gap: 2rem; font-size: 0.8rem; color: var(--text-muted); }
+  .hero-meta strong { color: var(--text); }
+
+  .toc { max-width: 900px; margin: 0 auto; padding: 4rem 2rem; }
+  .toc h2 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 2rem; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.75rem; }
+  .toc-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--text); font-size: 0.9rem; font-weight: 500; transition: all 0.2s; }
+  .toc-item:hover { background: var(--bg-card-hover); border-color: var(--accent); }
+  .toc-num { color: var(--accent); font-weight: 800; font-size: 0.8rem; font-family: var(--mono); min-width: 2rem; }
+
+  .section { max-width: 900px; margin: 0 auto; padding: 5rem 2rem; border-top: 1px solid var(--border); }
+  .section-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 0.75rem; }
+  .section h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 800; line-height: 1.2; margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+  .section h3 { font-size: 1.25rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1rem; color: var(--text); }
+  .section h4 { font-size: 1.05rem; font-weight: 600; margin-top: 2rem; margin-bottom: 0.75rem; color: var(--accent-orange); }
+  .section p { margin-bottom: 1.25rem; color: var(--text); }
+
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 1.75rem; margin: 1.5rem 0; }
+  .card.accent { border-left: 3px solid var(--accent); }
+  .card.orange { border-left: 3px solid var(--accent-orange); }
+  .card.green { border-left: 3px solid var(--accent-green); }
+  .card.blue { border-left: 3px solid var(--accent-blue); }
+  .card.purple { border-left: 3px solid var(--accent-purple); }
+  .card-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; }
+  .card.accent .card-title { color: var(--accent); }
+  .card.orange .card-title { color: var(--accent-orange); }
+  .card.green .card-title { color: var(--accent-green); }
+  .card.blue .card-title { color: var(--accent-blue); }
+  .card.purple .card-title { color: var(--accent-purple); }
+
+  pre { background: #0D0D0D; border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; overflow-x: auto; font-family: var(--mono); font-size: 0.85rem; line-height: 1.6; margin: 1.25rem 0; color: #C9D1D9; }
+  code { font-family: var(--mono); font-size: 0.88em; background: rgba(229,52,43,0.1); padding: 0.15em 0.4em; border-radius: 4px; color: var(--accent); }
+  pre code { background: none; padding: 0; color: inherit; }
+
+  .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th { text-align: left; padding: 0.75rem 1rem; background: var(--bg-card); border-bottom: 2px solid var(--accent); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:hover td { background: var(--bg-card); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0; }
+
+  .prompt-box { border: 2px dashed var(--accent); border-radius: 10px; padding: 1.5rem; margin: 1.5rem 0; background: rgba(229,52,43,0.03); }
+  .prompt-box .label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 0.75rem; }
+  .prompt-box p { margin-bottom: 0.5rem; font-size: 0.95rem; }
+
+  .step { display: flex; gap: 1.25rem; margin: 1.75rem 0; align-items: flex-start; }
+  .step-num { min-width: 36px; height: 36px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0; margin-top: 0.15rem; }
+  .step-content h4 { margin-top: 0; color: var(--text); font-size: 1rem; }
+  .step-content p { color: var(--text-muted); font-size: 0.95rem; }
+
+  .footer { border-top: 1px solid var(--border); padding: 3rem 2rem; text-align: center; color: var(--text-muted); font-size: 0.82rem; }
+  .divider { height: 1px; background: var(--border); margin: 3rem 0; }
+  .tag { display: inline-block; padding: 0.2rem 0.6rem; background: rgba(229,52,43,0.12); color: var(--accent); border-radius: 4px; font-size: 0.78rem; font-weight: 600; margin-right: 0.4rem; }
+  .tag.orange { background: rgba(255,138,61,0.12); color: var(--accent-orange); }
+  .tag.green { background: rgba(52,211,153,0.12); color: var(--accent-green); }
+  .tag.blue { background: rgba(96,165,250,0.12); color: var(--accent-blue); }
+
+  @media (max-width: 768px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-meta { flex-direction: column; gap: 0.5rem; }
+    .toc-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">Claude + Cowork — Guia Definitivo</div>
+    <div class="nav-links">
+      <a href="#fundamentos">Claude</a>
+      <a href="#prompts">Prompts</a>
+      <a href="#artifacts">Artifacts</a>
+      <a href="#projects">Projects</a>
+      <a href="#cowork">Cowork</a>
+      <a href="#mcp">MCP</a>
+      <a href="#planos">Planos</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">Guia Completo · Edição 2026</div>
+  <h1>Domine o <span>Claude</span> e o <span>Cowork</span></h1>
+  <p>Do chat inteligente ao agente autônomo que trabalha enquanto você faz outra coisa. Tudo que você precisa saber para extrair o máximo da IA mais avançada da Anthropic.</p>
+  <div class="hero-meta">
+    <span>Atualizado <strong>Outubro 2026</strong></span>
+
+  </div>
+</header>
+
+<!-- TOC -->
+<section class="toc">
+  <h2>Índice de capítulos</h2>
+  <div class="toc-grid">
+    <a href="#c1" class="toc-item"><span class="toc-num">01</span> O que é o Claude</a>
+    <a href="#c2" class="toc-item"><span class="toc-num">02</span> Modelos: Opus, Sonnet e Haiku</a>
+    <a href="#c3" class="toc-item"><span class="toc-num">03</span> A arte de escrever prompts</a>
+    <a href="#c4" class="toc-item"><span class="toc-num">04</span> Framework de 5 camadas</a>
+    <a href="#c5" class="toc-item"><span class="toc-num">05</span> Artifacts: o workspace vivo</a>
+    <a href="#c6" class="toc-item"><span class="toc-num">06</span> Projects: sua base de conhecimento</a>
+    <a href="#c7" class="toc-item"><span class="toc-num">07</span> Memory: contexto que persiste</a>
+    <a href="#c8" class="toc-item"><span class="toc-num">08</span> Web Search e Deep Research</a>
+    <a href="#c9" class="toc-item"><span class="toc-num">09</span> Análise de arquivos e imagens</a>
+    <a href="#c10" class="toc-item"><span class="toc-num">10</span> MCP: conectando Claude ao mundo</a>
+    <a href="#c11" class="toc-item"><span class="toc-num">11</span> O que é o Claude Cowork</a>
+    <a href="#c12" class="toc-item"><span class="toc-num">12</span> Configurando o Cowork</a>
+    <a href="#c13" class="toc-item"><span class="toc-num">13</span> Tarefas agendadas no Cowork</a>
+    <a href="#c14" class="toc-item"><span class="toc-num">14</span> Live Artifacts</a>
+    <a href="#c15" class="toc-item"><span class="toc-num">15</span> Plugins e conectores</a>
+    <a href="#c16" class="toc-item"><span class="toc-num">16</span> Dispatch (Computer Use)</a>
+    <a href="#c17" class="toc-item"><span class="toc-num">17</span> Skills: ensine uma tarefa uma vez</a>
+    <a href="#c18" class="toc-item"><span class="toc-num">18</span> Claude no Chrome</a>
+    <a href="#c19" class="toc-item"><span class="toc-num">19</span> Prompts prontos para Cowork</a>
+    <a href="#c20" class="toc-item"><span class="toc-num">20</span> Planos e preços</a>
+    <a href="#c21" class="toc-item"><span class="toc-num">21</span> Claude vs ChatGPT vs Gemini</a>
+    <a href="#c22" class="toc-item"><span class="toc-num">22</span> Workflows avançados</a>
+    <a href="#c23" class="toc-item"><span class="toc-num">23</span> Erros comuns</a>
+    <a href="#c24" class="toc-item"><span class="toc-num">24</span> Próximos passos</a>
+  </div>
+</section>
+
+<!-- PARTE 1: CLAUDE -->
+
+<!-- CAP 1 -->
+<section class="section" id="c1">
+  <div class="section-label">Capítulo 01</div>
+  <h2>O que é o Claude</h2>
+
+  <p>Claude é uma família de modelos de IA criada pela Anthropic, uma empresa fundada por ex-pesquisadores da OpenAI com foco em segurança de inteligência artificial. O Claude funciona como um assistente de texto, código, análise e criação de conteúdo, acessível via chat na web (claude.ai), aplicativo desktop, aplicativo mobile e API para desenvolvedores.</p>
+
+  <p>O que diferencia o Claude de outros modelos de linguagem é o investimento pesado em raciocínio estendido (Extended Thinking), onde o modelo reserva um espaço de processamento extra para pensar antes de responder. Isso resulta em respostas mais ponderadas, com menos erros lógicos e maior capacidade de lidar com problemas complexos.</p>
+
+  <p>O ecossistema Claude em 2026 se organiza em três superfícies de uso:</p>
+
+  <div class="grid-3">
+    <div class="card accent">
+      <div class="card-title">Chat (claude.ai)</div>
+      <p>A interface de conversa, onde a maioria das pessoas começa. Chat com texto, análise de documentos, geração de código, busca na web, artifacts interativos.</p>
+    </div>
+    <div class="card orange">
+      <div class="card-title">Cowork</div>
+      <p>O agente autônomo para quem não é desenvolvedor. Trabalha com seus arquivos, agenda tarefas, conecta ferramentas externas e entrega resultados enquanto você faz outra coisa.</p>
+    </div>
+    <div class="card green">
+      <div class="card-title">Code</div>
+      <p>A ferramenta de código no terminal para desenvolvedores. Lê repositórios inteiros, edita arquivos, roda testes, cria PRs. É a aba "Code" dentro do Claude Desktop.</p>
+    </div>
+  </div>
+
+  <p>As três superfícies vivem dentro do mesmo aplicativo de desktop (Claude Desktop), organizado em três abas: Chat, Cowork e Code. Cada uma usa os mesmos modelos de IA por trás, mas com postura e permissões diferentes.</p>
+</section>
+
+<!-- CAP 2 -->
+<section class="section" id="c2">
+  <div class="section-label">Capítulo 02</div>
+  <h2>Modelos: Opus, Sonnet e Haiku</h2>
+
+  <p>A Anthropic oferece três famílias de modelos Claude, cada uma otimizada para um equilíbrio diferente entre capacidade e velocidade:</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Modelo</th>
+          <th>Versão atual</th>
+          <th>Perfil</th>
+          <th>Melhor para</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Opus</strong></td>
+          <td>4.8</td>
+          <td>Máxima capacidade de raciocínio. Mais lento e mais caro. O modelo mais inteligente disponível.</td>
+          <td>Análises complexas, tarefas que exigem raciocínio em múltiplas etapas, código avançado, decisões estratégicas</td>
+        </tr>
+        <tr>
+          <td><strong>Sonnet</strong></td>
+          <td>4.6</td>
+          <td>Equilíbrio entre capacidade e velocidade. Rápido o suficiente para conversas fluidas, inteligente o suficiente para a maioria das tarefas.</td>
+          <td>Uso diário, redação, análise de documentos, geração de código, resumos</td>
+        </tr>
+        <tr>
+          <td><strong>Haiku</strong></td>
+          <td>4.5</td>
+          <td>Mais rápido e barato. Ideal para volume alto com tarefas mais simples.</td>
+          <td>Classificação, extração de dados, respostas rápidas, processamento em lote</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>No plano gratuito, você tem acesso ao Sonnet 4.6. Nos planos pagos, pode alternar entre os modelos durante a conversa. O Opus é a escolha quando a qualidade da resposta importa mais do que a velocidade — análises longas, documentos técnicos, decisões de negócio que dependem de nuances.</p>
+
+  <div class="card blue">
+    <div class="card-title">Extended Thinking</div>
+    <p>Disponível nos planos Pro e acima, o Extended Thinking permite que o Claude pense durante mais tempo antes de responder. Quando ativado, o modelo faz raciocínio visível em etapas, o que resulta em respostas mais profundas e com menos erros. É especialmente útil em problemas de lógica, análise de dados e tarefas que exigem considerar múltiplos cenários antes de chegar a uma conclusão.</p>
+  </div>
+</section>
+
+<!-- CAP 3 -->
+<section class="section" id="c3">
+  <div class="section-label">Capítulo 03</div>
+  <h2>A arte de escrever prompts</h2>
+
+  <p>A qualidade da resposta do Claude é diretamente proporcional à qualidade da instrução que você dá. Um prompt vago gera uma resposta genérica. Um prompt bem estruturado gera uma resposta que parece ter sido feita sob medida para o seu problema.</p>
+
+  <p>Escrever um bom prompt é dar contexto suficiente para que a IA entenda exatamente o que você precisa, como precisa e o que deve evitar. Pense como se estivesse passando um briefing para um profissional muito competente que nunca trabalhou com você antes. Quanto mais claro o briefing, melhor a entrega.</p>
+
+  <h3>Princípios fundamentais</h3>
+
+  <div class="card accent">
+    <div class="card-title">Seja específico</div>
+    <p>"Escreva um email" é vago. "Escreva um email de follow-up para um cliente que pediu orçamento de implementação de chatbot há uma semana e não respondeu, tom profissional mas acolhedor, máximo 150 palavras" é específico. A segunda versão vai gerar algo utilizável de primeira.</p>
+  </div>
+
+  <div class="card orange">
+    <div class="card-title">Dê contexto</div>
+    <p>Diga quem você é, para quem está falando, qual o objetivo e qual o cenário. "Sou consultor de IA, estou preparando uma proposta para uma clínica odontológica que quer automatizar o agendamento" dá ao Claude toda a moldura para responder com precisão.</p>
+  </div>
+
+  <div class="card green">
+    <div class="card-title">Defina o formato</div>
+    <p>Se quer uma tabela, peça uma tabela. Se quer parágrafos curtos, diga. Se quer um script de vídeo com marcação de tempo, especifique. O Claude é excelente em se adaptar ao formato que você precisa, mas ele precisa saber qual é esse formato.</p>
+  </div>
+
+  <div class="card blue">
+    <div class="card-title">Indique restrições</div>
+    <p>O que o Claude deve evitar é tão importante quanto o que deve fazer. "Sem jargões técnicos", "máximo 200 palavras", "sem emojis", "não mencione concorrentes" — tudo isso delimita o resultado e elimina retrabalho.</p>
+  </div>
+</section>
+
+<!-- CAP 4 -->
+<section class="section" id="c4">
+  <div class="section-label">Capítulo 04</div>
+  <h2>Framework de 5 camadas para prompts</h2>
+
+  <p>Uma forma estruturada de montar qualquer prompt é usar cinco camadas, sempre nessa ordem. Cada camada adiciona uma dimensão que refina o resultado.</p>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Papel</h4>
+      <p>Quem a IA deve ser. "Você é um estrategista de marketing digital com 10 anos de experiência em e-commerce." Definir o papel muda o vocabulário, o nível de profundidade e o ângulo de análise de toda a resposta.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Contexto</h4>
+      <p>A situação completa. "Meu cliente é uma loja de roupas femininas em São Paulo com faturamento de R$ 80k/mês, 3 funcionários, presença forte no Instagram mas e-commerce fraco." Quanto mais contexto real, mais personalizada e útil a resposta.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h4>Tarefa</h4>
+      <p>O que exatamente deve ser feito. "Crie um plano de 30 dias para aumentar as vendas do e-commerce em 40%, priorizando ações de baixo custo." A tarefa precisa ser clara e mensurável quando possível.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      <h4>Formato</h4>
+      <p>Como a resposta deve ser entregue. "Organize em semanas, com ações diárias, responsável e métrica de acompanhamento para cada ação. Use tabela." O formato garante que o resultado sai pronto para uso sem retrabalho.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">5</div>
+    <div class="step-content">
+      <h4>Restrição</h4>
+      <p>O que não pode aparecer. "Sem sugerir tráfego pago. Sem mencionar TikTok (o cliente não está lá). Sem ações que exijam contratação de equipe." As restrições evitam que o Claude proponha coisas impraticáveis para a realidade do caso.</p>
+    </div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Exemplo completo com as 5 camadas</div>
+    <p><strong>Papel:</strong> Você é um nutricionista esportivo especializado em atletas amadores.</p>
+    <p><strong>Contexto:</strong> Meu cliente tem 35 anos, corre meia maratona todo mês, pesa 78kg, mede 1,75m, tem intolerância à lactose e trabalha em escritório das 8h às 18h.</p>
+    <p><strong>Tarefa:</strong> Monte um cardápio semanal de segunda a sexta com café da manhã, almoço, lanche da tarde e jantar, focado em performance na corrida e recuperação muscular.</p>
+    <p><strong>Formato:</strong> Tabela organizada por dia da semana e refeição, com indicação de macronutrientes por refeição.</p>
+    <p><strong>Restrição:</strong> Sem laticínios (intolerância), sem suplementos industrializados, todas as refeições devem ser preparáveis em menos de 30 minutos.</p>
+  </div>
+</section>
+
+<!-- CAP 5 -->
+<section class="section" id="c5">
+  <div class="section-label">Capítulo 05</div>
+  <h2>Artifacts: o workspace vivo</h2>
+
+  <p>Artifacts são conteúdos gerados pelo Claude que aparecem em um painel separado ao lado da conversa. Em vez de receber apenas texto como resposta, você recebe um objeto interativo que pode ser um documento, uma visualização de dados, um componente de código, um app web funcional, ou até um jogo.</p>
+
+  <h3>O que mudou em 2026</h3>
+  <p>Os Artifacts evoluíram de visualizações simples para mini-aplicações completas. As capacidades atuais incluem:</p>
+
+  <div class="card accent">
+    <div class="card-title">Armazenamento persistente</div>
+    <p>Artifacts podem salvar e recuperar dados entre sessões. Isso significa que um tracker de hábitos, um diário ou um painel de acompanhamento mantém os dados mesmo quando você fecha o chat e volta dias depois. Cada artifact pode armazenar até 20MB.</p>
+  </div>
+
+  <div class="card orange">
+    <div class="card-title">Chamadas diretas à API do Claude</div>
+    <p>Artifacts podem fazer chamadas internas ao próprio Claude. Isso transforma um artifact estático em um micro-app inteligente. Exemplo: um formulário de análise de contrato onde você cola o texto, o artifact envia para o Claude analisar cláusulas de risco, e mostra o resultado formatado na mesma tela.</p>
+  </div>
+
+  <div class="card green">
+    <div class="card-title">Integração MCP</div>
+    <p>Artifacts podem se conectar a serviços externos via MCP (Model Context Protocol). Conecte com Google Calendar, Gmail, Slack, Notion e outros. Um artifact pode mostrar os compromissos do dia puxando direto da sua agenda, ou listar emails não respondidos do Gmail.</p>
+  </div>
+
+  <div class="card blue">
+    <div class="card-title">Publicação e compartilhamento</div>
+    <p>Qualquer artifact pode ser publicado e compartilhado via link. A pessoa que recebe o link acessa o artifact mesmo sem ter conta no Claude. Isso é útil para entregar dashboards interativos, calculadoras personalizadas ou documentos formatados para clientes.</p>
+  </div>
+
+  <h3>Tipos de artifacts</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th>Extensão</th>
+          <th>Exemplo de uso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Markdown</strong></td>
+          <td>.md</td>
+          <td>Relatórios, guias, artigos, documentação</td>
+        </tr>
+        <tr>
+          <td><strong>HTML</strong></td>
+          <td>.html</td>
+          <td>Landing pages, calculadoras, ferramentas visuais</td>
+        </tr>
+        <tr>
+          <td><strong>React</strong></td>
+          <td>.jsx</td>
+          <td>Apps interativos, dashboards, componentes de UI</td>
+        </tr>
+        <tr>
+          <td><strong>SVG</strong></td>
+          <td>.svg</td>
+          <td>Ícones, diagramas, ilustrações vetoriais</td>
+        </tr>
+        <tr>
+          <td><strong>Mermaid</strong></td>
+          <td>.mermaid</td>
+          <td>Fluxogramas, diagramas de processo, organogramas</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CAP 6 -->
+<section class="section" id="c6">
+  <div class="section-label">Capítulo 06</div>
+  <h2>Projects: sua base de conhecimento</h2>
+
+  <p>Projects são containers que agrupam arquivos de referência, instruções do projeto e todas as conversas relacionadas. Quando você cria um Project, tudo que é carregado ali serve como contexto permanente para todas as conversas dentro do projeto.</p>
+
+  <h3>Componentes de um Project</h3>
+
+  <p><strong>Knowledge Base:</strong> carregue PDFs, documentos, planilhas, código e qualquer outro arquivo de referência. O Claude consulta esses documentos toda vez que você faz uma pergunta dentro do projeto. Os formatos aceitos incluem PDF, DOCX, CSV, TXT, HTML, ODT, RTF e EPUB.</p>
+
+  <p><strong>Project Instructions:</strong> as instruções definem como o Claude deve se comportar dentro do projeto. É como um briefing permanente. "Neste projeto, responda sempre em português formal. Cite dados com fonte. Quando eu pedir análise, use o framework SWOT."</p>
+
+  <p><strong>Conversations:</strong> cada conversa dentro do projeto herda automaticamente o contexto da Knowledge Base e das instruções. Você pode ter dezenas de conversas paralelas, todas com acesso ao mesmo banco de conhecimento.</p>
+
+  <div class="card accent">
+    <div class="card-title">Limites por plano</div>
+    <p>Plano Free: até 5 Projects. Planos pagos: Projects ilimitados com RAG (busca semântica) na Knowledge Base, o que mantém a performance mesmo com coleções grandes de documentos.</p>
+  </div>
+
+  <h3>Estratégia de organização</h3>
+  <p>Crie um Project por cliente, por produto ou por área de trabalho. O Project de um cliente pode conter os contratos, propostas enviadas, atas de reunião e briefings. Toda conversa dentro desse Project já sabe quem é o cliente, qual o escopo do trabalho e o histórico completo da relação.</p>
+</section>
+
+<!-- CAP 7 -->
+<section class="section" id="c7">
+  <div class="section-label">Capítulo 07</div>
+  <h2>Memory: contexto que persiste</h2>
+
+  <p>O Memory é o sistema que permite ao Claude lembrar informações sobre você entre conversas. Preferências de formato, detalhes do seu negócio, nome, papel profissional, estilo de comunicação — tudo que você compartilha pode ser memorizado e aplicado automaticamente em interações futuras.</p>
+
+  <p>O Memory funciona de forma passiva (o Claude identifica informações relevantes e sugere memorizá-las) e ativa (você pode pedir explicitamente que ele lembre algo). As memórias são gerenciáveis: você pode ver o que foi memorizado, editar e deletar a qualquer momento nas configurações.</p>
+
+  <h3>O que vale a pena memorizar</h3>
+  <p>Nome e como quer ser chamado. Seu negócio e o que faz. Preferências de formato (tabela vs texto corrido, tom formal vs informal). Ferramentas que usa no dia a dia. Contexto profissional recorrente que seria tedioso repetir a cada conversa.</p>
+
+  <h3>O que não guardar no Memory</h3>
+  <p>Dados sensíveis como senhas, números de cartão ou documentos pessoais. Informações que mudam com frequência e precisariam de atualização constante. Contexto de projeto específico (isso vai no Project, não no Memory).</p>
+
+  <div class="card green">
+    <div class="card-title">Monthly Recap</div>
+    <p>Lançado em beta em julho de 2026, o Monthly Recap (em Configurações → Reflect) mostra um panorama dos temas que você mais trabalhou no mês, como usa o Claude e padrões de interação. Requer que o Memory esteja ativado.</p>
+  </div>
+</section>
+
+<!-- CAP 8 -->
+<section class="section" id="c8">
+  <div class="section-label">Capítulo 08</div>
+  <h2>Web Search e Deep Research</h2>
+
+  <p>O Claude tem busca na web integrada. Quando ativada, ele pode pesquisar informações atuais antes de responder. O toggle fica disponível no chat e pode ser habilitado por pergunta ou deixado sempre ligado.</p>
+
+  <p>O Deep Research vai além: faz uma investigação autônoma e aprofundada sobre um tema, pesquisando múltiplas fontes, cruzando dados e compilando um relatório detalhado com citações. Leva de 5 a 10 minutos e consome parte da sua cota de pesquisa. O resultado é um documento robusto, com cobertura ampla e fontes verificáveis.</p>
+
+  <h3>Quando usar cada um</h3>
+  <p>Web Search é para perguntas diretas que precisam de informação atual: preço de um produto, notícia recente, dados atualizados de uma empresa. Deep Research é para quando você precisa de uma análise abrangente: comparação de mercado entre fornecedores, revisão de tendências de um setor, síntese de regulamentações de diferentes jurisdições.</p>
+</section>
+
+<!-- CAP 9 -->
+<section class="section" id="c9">
+  <div class="section-label">Capítulo 09</div>
+  <h2>Análise de arquivos e imagens</h2>
+
+  <p>O Claude aceita upload de arquivos diretamente no chat. Você pode arrastar PDFs, imagens, planilhas, documentos de texto e código. A IA analisa o conteúdo e responde perguntas sobre ele.</p>
+
+  <h3>Análise de imagens</h3>
+  <p>O Claude possui visão de alta resolução (até 2.576 pixels no Opus 4.7+). Isso significa que ele pode analisar screenshots de dashboards, fotos de documentos, capturas de interfaces, gráficos e diagramas com precisão. Você pode pedir para ele descrever o que vê, extrair dados de um gráfico, identificar problemas em uma interface ou transcrever texto de uma imagem.</p>
+
+  <h3>Criação de arquivos</h3>
+  <p>Além de analisar, o Claude também cria arquivos. Pode gerar documentos Word (.docx), apresentações PowerPoint (.pptx), planilhas Excel (.xlsx), PDFs e arquivos de código em qualquer linguagem. Os arquivos ficam disponíveis para download direto no chat.</p>
+</section>
+
+<!-- CAP 10 -->
+<section class="section" id="c10">
+  <div class="section-label">Capítulo 10</div>
+  <h2>MCP: conectando Claude ao mundo</h2>
+
+  <p>MCP (Model Context Protocol) é um protocolo aberto criado pela Anthropic que permite ao Claude se conectar com ferramentas e serviços externos. Pense no MCP como um conector universal: uma interface padronizada que liga o Claude ao Gmail, Google Drive, Slack, GitHub, Notion, bancos de dados e centenas de outros serviços.</p>
+
+  <p>Existem mais de 200 servidores MCP oficiais e da comunidade em 2026. A instalação no Claude Desktop é feita com um clique para os conectores mais populares. Para conectores remotos (baseados em nuvem), basta autorizar a conexão.</p>
+
+  <h3>Conectores mais usados</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Serviço</th>
+          <th>O que faz</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Google Drive</strong></td>
+          <td>Busca, lê, cria e organiza arquivos no Drive direto pelo chat</td>
+        </tr>
+        <tr>
+          <td><strong>Gmail</strong></td>
+          <td>Lê emails, cria rascunhos, responde, busca por assunto ou remetente</td>
+        </tr>
+        <tr>
+          <td><strong>Google Calendar</strong></td>
+          <td>Consulta agenda, cria eventos, sugere horários livres</td>
+        </tr>
+        <tr>
+          <td><strong>Notion</strong></td>
+          <td>Lê e edita páginas, consulta databases, cria conteúdo</td>
+        </tr>
+        <tr>
+          <td><strong>Slack</strong></td>
+          <td>Envia mensagens, busca conversas, resume canais</td>
+        </tr>
+        <tr>
+          <td><strong>GitHub</strong></td>
+          <td>Lê issues, cria PRs, analisa repositórios</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>O MCP é o que transforma o Claude de um chatbot inteligente em uma camada de orquestração que conecta todas as suas ferramentas de trabalho. Em vez de alternar entre abas e apps, você pede ao Claude para fazer a ação e ele executa direto no serviço conectado.</p>
+</section>
+
+<!-- PARTE 2: COWORK -->
+
+<section class="section" id="c11" style="border-top: 3px solid var(--accent);">
+  <div class="section-label">Parte 2 — Capítulo 11</div>
+  <h2>O que é o Claude Cowork</h2>
+
+  <p>Claude Cowork é um agente autônomo que roda no seu computador (ou remotamente nos servidores da Anthropic) com acesso direto aos seus arquivos e ferramentas conectadas. Enquanto o Chat do Claude é uma conversa onde você pergunta e ele responde, o Cowork é uma delegação: você descreve o que precisa, o Claude faz um plano, você aprova, e ele executa — por minutos ou horas — enquanto você faz outra coisa.</p>
+
+  <p>O Cowork foi lançado em janeiro de 2026 como preview no macOS. Em fevereiro chegou ao Windows. Em abril atingiu disponibilidade geral (GA) em ambos os sistemas. Em julho, o beta de web e mobile trouxe a possibilidade de executar tarefas remotamente nos servidores da Anthropic, sem precisar do computador ligado.</p>
+
+  <h3>Chat vs Cowork: a diferença fundamental</h3>
+
+  <div class="grid-2">
+    <div class="card accent">
+      <div class="card-title">Chat</div>
+      <p>Conversa síncrona. Você pergunta, Claude responde. Ideal para questões pontuais, análise rápida, redação, código. Exige sua presença na conversa.</p>
+    </div>
+    <div class="card orange">
+      <div class="card-title">Cowork</div>
+      <p>Trabalho assíncrono. Você descreve a tarefa, Claude executa de forma autônoma. Ideal para tarefas que levam tempo: organizar arquivos, analisar dezenas de documentos, gerar relatórios longos, processar dados. Você pode sair e voltar depois.</p>
+    </div>
+  </div>
+
+  <h3>Para quem é o Cowork</h3>
+  <p>O Cowork foi desenhado para pessoas que nunca vão abrir um terminal. Profissionais de negócios, pesquisadores, escritores, gerentes de projeto. As tarefas que o Cowork resolve são as que enchem o dia de trabalho: organizar pastas, analisar documentos, compilar informações de fontes diferentes, gerar entregas formatadas como relatórios, planilhas e apresentações.</p>
+</section>
+
+<!-- CAP 12 -->
+<section class="section" id="c12">
+  <div class="section-label">Capítulo 12</div>
+  <h2>Configurando o Cowork</h2>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Instale o Claude Desktop</h4>
+      <p>Baixe em claude.ai/download. Disponível para macOS e Windows. A instalação é direta, sem configurações técnicas.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Acesse a aba Cowork</h4>
+      <p>No topo do Claude Desktop, você verá três abas: Chat, Cowork e Code. Clique em Cowork.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h4>Conecte pastas locais</h4>
+      <p>O Cowork precisa de acesso às pastas onde estão seus arquivos. Você escolhe exatamente quais pastas autorizar. É uma boa prática começar com uma pasta específica para teste antes de dar acesso a áreas sensíveis.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      <h4>Conecte ferramentas externas via MCP</h4>
+      <p>Google Drive, Gmail, Calendar, Notion — conecte os serviços que fazem parte do seu fluxo de trabalho. Cada conector é adicionado em Configurações → Conectores.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">5</div>
+    <div class="step-content">
+      <h4>Configure instruções globais</h4>
+      <p>As instruções globais definem como o Cowork deve se comportar em todas as tarefas. Exemplos: "Sempre salve resultados na pasta /Entregas", "Use português formal", "Gere um log de cada ação realizada".</p>
+    </div>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Backup antes de dar acesso</div>
+    <p>Existem relatos de o Claude modificar arquivos sem revisão prévia. Antes de dar acesso a qualquer pasta com documentos importantes, faça backup. Comece dando acesso a uma pasta de teste para entender como o Cowork interage com seus arquivos antes de escalar.</p>
+  </div>
+</section>
+
+<!-- CAP 13 -->
+<section class="section" id="c13">
+  <div class="section-label">Capítulo 13</div>
+  <h2>Tarefas agendadas no Cowork</h2>
+
+  <p>O Cowork suporta tarefas recorrentes. Você define o que deve ser feito, com qual frequência, e o Claude executa no horário agendado. Desde agosto de 2026, as tarefas agendadas rodam server-side, sem precisar que o computador esteja ligado.</p>
+
+  <h3>Exemplos de tarefas agendadas</h3>
+
+  <div class="card green">
+    <div class="card-title">Relatório semanal</div>
+    <p>"Toda segunda-feira às 8h, acesse meu Google Drive, leia os documentos adicionados na pasta /Projetos na última semana, gere um resumo executivo de cada documento novo e salve na pasta /Relatórios Semanais com o formato relatorio-YYYY-MM-DD.docx."</p>
+  </div>
+
+  <div class="card blue">
+    <div class="card-title">Triagem de emails</div>
+    <p>"Todo dia às 7h, leia os emails recebidos no Gmail nas últimas 24 horas, categorize por urgência (alta, média, baixa), e gere um briefing com as ações necessárias para cada email urgente. Salve na pasta /Briefings Diários."</p>
+  </div>
+
+  <div class="card orange">
+    <div class="card-title">Monitoramento de concorrentes</div>
+    <p>"Toda quarta-feira, pesquise menções dos meus concorrentes (listar nomes) na web, compile as novidades relevantes e gere um relatório comparativo de 1 página salvo na pasta /Inteligência Competitiva."</p>
+  </div>
+</section>
+
+<!-- CAP 14 -->
+<section class="section" id="c14">
+  <div class="section-label">Capítulo 14</div>
+  <h2>Live Artifacts</h2>
+
+  <p>Live Artifacts são artifacts que se atualizam automaticamente com dados atuais toda vez que você os abre. Eles se conectam às suas ferramentas via MCP e puxam dados em tempo real.</p>
+
+  <p>Para criar um Live Artifact, abra o Cowork, vá em Live Artifacts → New Artifact → Chat com Claude. O Claude vai perguntar quais conectores você tem disponíveis e sugerir o tipo de Live Artifact mais útil para o seu caso.</p>
+
+  <h3>Exemplos práticos</h3>
+  <p>Um dashboard de performance de campanhas que puxa dados do Google Analytics toda vez que é aberto. Um painel de status de projetos que consulta o Notion. Um tracker de emails pendentes que busca no Gmail. O Live Artifact vive na aba "Live Artifacts" e pode ser reaberto a qualquer momento com dados frescos.</p>
+
+  <div class="card accent">
+    <div class="card-title">Quando usar Live Artifacts</div>
+    <p>Use quando precisa de informação que muda frequentemente: status de projetos, métricas de campanha, pipeline de vendas, lista de tarefas pendentes. Se os dados vivem dentro de um conector MCP, o Live Artifact consegue buscar e exibir.</p>
+  </div>
+</section>
+
+<!-- CAP 15 -->
+<section class="section" id="c15">
+  <div class="section-label">Capítulo 15</div>
+  <h2>Plugins e conectores</h2>
+
+  <p>O Cowork tem um marketplace de plugins lançado em fevereiro de 2026. Plugins são extensões que adicionam capacidades específicas ao Cowork, desde templates de workflow até integrações com ferramentas de nicho.</p>
+
+  <p>Os conectores são as integrações com serviços externos (Google, Microsoft, Notion, Slack etc.). A diferença conceitual: conectores dão acesso a dados, plugins dão superpoderes de processamento. Um conector lê seus emails; um plugin cria automações que triagiam, respondem e organizam esses emails de forma inteligente.</p>
+
+  <h3>Bundles verticais</h3>
+  <p>A Anthropic lançou pacotes temáticos de plugins:</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Bundle</th>
+          <th>Lançamento</th>
+          <th>Foco</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Legal</strong></td>
+          <td>Maio 2026</td>
+          <td>Análise de contratos, revisão de cláusulas, comparação de termos</td>
+        </tr>
+        <tr>
+          <td><strong>Small Business</strong></td>
+          <td>Maio 2026</td>
+          <td>Fluxo financeiro, gestão de clientes, organização de documentos</td>
+        </tr>
+        <tr>
+          <td><strong>Marketing Ops</strong></td>
+          <td>Maio 2026</td>
+          <td>Automação de conteúdo, análise de campanha, relatórios</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Em maio de 2026, os add-ins para Microsoft 365 também chegaram ao GA (Excel, PowerPoint e Word), permitindo usar o Claude diretamente dentro dos aplicativos do Office.</p>
+</section>
+
+<!-- CAP 16 -->
+<section class="section" id="c16">
+  <div class="section-label">Capítulo 16</div>
+  <h2>Dispatch (Computer Use)</h2>
+
+  <p>O Dispatch é a capacidade do Claude de interagir diretamente com a interface do seu computador: abrir programas, clicar em botões, preencher formulários, navegar em sites. É Computer Use aplicado dentro do Cowork.</p>
+
+  <p>Em preview de pesquisa desde 2026, o Dispatch permite que o Claude execute tarefas que envolvem interfaces gráficas. Exemplo: preencher uma planilha no Google Sheets abrindo o navegador, ou configurar um filtro no CRM clicando nos menus.</p>
+
+  <div class="card accent">
+    <div class="card-title">Cuidado</div>
+    <p>O Dispatch está em preview e funcionalidade limitada. Use com supervisão, especialmente em tarefas que envolvam dados sensíveis ou ações irreversíveis. Sempre comece com tarefas de baixo risco para entender como o Claude interage com sua interface.</p>
+  </div>
+</section>
+
+<!-- CAP 17 -->
+<section class="section" id="c17">
+  <div class="section-label">Capítulo 17</div>
+  <h2>Skills: ensine uma tarefa uma vez</h2>
+
+  <p>Skill é um pacote de instruções que ensina o Claude a fazer uma tarefa do seu jeito. Na prática, é uma pasta com um arquivo principal (SKILL.md) que tem um nome, uma descrição curta e o passo a passo da tarefa, com exemplos e, se precisar, modelos e arquivos de apoio. Você ensina uma vez e nunca mais precisa repetir o briefing.</p>
+
+  <p>O Claude lê a descrição de cada skill ativa e usa a skill sozinho quando o seu pedido combina com ela. Pediu uma apresentação? Ele carrega a skill de apresentação. Pediu um relatório no padrão da empresa? Carrega a skill de relatório. Você não precisa chamar pelo nome.</p>
+
+  <div class="card blue">
+    <div class="card-title">Quem tem acesso</div>
+    <p>Skills estão disponíveis nos planos Free, Pro, Max, Team e Enterprise, e exigem que a execução de código esteja ligada. Também funcionam no Claude Code e nos complementos do Claude para Excel, PowerPoint, Word e Outlook.</p>
+  </div>
+
+  <h3>Como ativar</h3>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Ligue a execução de código</h4>
+      <p>Nos planos Free, Pro e Max: Configurações → Capacidades → ative "Execução de código e criação de arquivos". No Team e no Enterprise, quem controla isso é o proprietário da organização, em Configurações da organização → Plugins e skills.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Abra a biblioteca de skills</h4>
+      <p>Vá em Personalizar → Skills. Ali ficam todas as suas skills, cada uma com um botão de ligar e desligar.</p>
+    </div>
+  </div>
+
+  <h3>A biblioteca de skills</h3>
+
+  <div class="grid-3">
+    <div class="card accent">
+      <div class="card-title">Skills da Anthropic</div>
+      <p>Já vêm prontas: planilhas Excel, documentos Word, apresentações PowerPoint e PDF. Com a execução de código ligada, o Claude usa sozinho quando faz sentido.</p>
+    </div>
+    <div class="card orange">
+      <div class="card-title">Suas skills</div>
+      <p>As que você cria ou envia. Ficam visíveis só para você até que você decida compartilhar.</p>
+    </div>
+    <div class="card green">
+      <div class="card-title">Da organização</div>
+      <p>No Team e no Enterprise, dá para compartilhar uma skill com colegas ou publicar na biblioteca da organização para todo mundo instalar.</p>
+    </div>
+  </div>
+
+  <h3>Crie a sua a partir de um trabalho aprovado</h3>
+
+  <p>A melhor skill nasce de um trabalho que já ficou bom. Em vez de escrever instruções do zero, você faz a tarefa uma vez com o Claude, ajusta até aprovar e transforma aquele resultado em regra. Exemplo: uma apresentação no seu estilo, com suas cores, sua estrutura de slides e seu tom.</p>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Faça o trabalho até aprovar</h4>
+      <p>Peça a apresentação, corrija o que não gostou (cores, tamanho do título, quantidade de texto por slide, ordem das seções) e só pare quando o resultado for exatamente o que você entregaria.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Peça para o Claude virar skill</h4>
+      <p>Na mesma conversa, use o prompt abaixo. O Claude escreve o SKILL.md com as regras que vocês acertaram e junta os arquivos de apoio (como um modelo de slide) numa pasta.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h4>Envie para a sua biblioteca</h4>
+      <p>Baixe a pasta compactada em ZIP. Em Personalizar → Skills, clique em "+", depois em "+ Criar skill" e escolha "Carregar um skill". A skill aparece na lista, já pronta para ligar.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      <h4>Teste numa conversa nova</h4>
+      <p>Abra outro chat e peça só "faz uma apresentação sobre [tema]". Se o resultado sair no seu estilo sem você explicar nada, a skill funcionou. Se faltar algo, ajuste a skill e teste de novo.</p>
+    </div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Prompt: transformar o trabalho aprovado em skill</div>
+    <p><strong>CONTEXTO:</strong> A apresentação que fizemos nesta conversa está aprovada. Ela tem o estilo que eu quero usar sempre.</p>
+    <p><strong>TAREFA:</strong> Transforme tudo que acertamos aqui numa skill chamada "apresentacao-no-meu-estilo": estrutura dos slides, cores, fontes, quantidade máxima de texto por slide, tom e o que eu pedi para evitar.</p>
+    <p><strong>OUTPUT:</strong> Uma pasta com o SKILL.md (nome, descrição de quando usar e passo a passo) e os arquivos de apoio que fizerem sentido, compactada em ZIP para eu enviar em Personalizar → Skills.</p>
+    <p><strong>RESTRIÇÕES:</strong> A descrição precisa ser específica, para você saber quando usar a skill. Inclua um exemplo de pedido e de resultado esperado.</p>
+  </div>
+
+  <div class="card purple">
+    <div class="card-title">Boas práticas</div>
+    <p>Uma skill por tarefa: várias skills pequenas funcionam melhor que uma gigante. Escreva a descrição pensando em quando ela deve ser usada. Coloque exemplos de entrada e saída. E teste depois de cada mudança. No Cowork para Mac (planos Pro, Max e Team), também dá para gravar você mesmo fazendo a tarefa e deixar o Claude montar a skill a partir do que viu.</p>
+  </div>
+
+  <p style="font-size:0.85rem;color:var(--text-muted)">Fontes: <a href="https://support.claude.com/pt/articles/12512180-usar-skills-no-claude" style="color:var(--accent-orange)" target="_blank" rel="noopener noreferrer">Central de Ajuda da Anthropic, "Usar skills no Claude"</a> e <a href="https://support.claude.com/en/articles/12512198-creating-custom-skills" style="color:var(--accent-orange)" target="_blank" rel="noopener noreferrer">"Creating custom skills"</a>.</p>
+</section>
+
+<!-- CAP 18 -->
+<section class="section" id="c18">
+  <div class="section-label">Capítulo 18</div>
+  <h2>Claude no Chrome</h2>
+
+  <p>Claude no Chrome é uma extensão do navegador que deixa o Claude ler, clicar, digitar e navegar em sites ao seu lado. Ele abre num painel lateral que fica visível enquanto você navega, enxerga a página em que você está e pode agir nela: preencher um formulário, fazer um cadastro, montar uma reserva, comparar o que está aberto nas suas abas.</p>
+
+  <div class="card blue">
+    <div class="card-title">Disponibilidade</div>
+    <p>Todos os planos pagos (Pro, Max, Team e Enterprise). Funciona só no Google Chrome: outros navegadores baseados em Chromium e o celular não são suportados. O painel lateral está em beta. Nos planos Max e Team, ele funciona como uma sessão do Cowork (salva no histórico e retomável na web, no Desktop e no celular), e isso está chegando aos poucos no Pro. No Enterprise, depende do administrador.</p>
+  </div>
+
+  <h3>Como instalar</h3>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Abra a Chrome Web Store</h4>
+      <p>No Google Chrome, procure "Claude" na Chrome Web Store e clique em "Adicionar ao Chrome".</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Entre com sua conta Claude</h4>
+      <p>Faça login com a mesma conta do claude.ai e conceda as permissões que a extensão pede para conseguir interagir com o navegador.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h4>Fixe a extensão</h4>
+      <p>Clique no ícone de quebra-cabeça do Chrome e no alfinete ao lado de "Claude". Agora é só clicar no ícone do Claude para abrir o painel lateral.</p>
+    </div>
+  </div>
+
+  <div class="card orange">
+    <div class="card-title">Também pelo Claude Desktop</div>
+    <p>No app de computador, vá em Configurações → Conectores, encontre Claude no Chrome e clique em "Configurar". Depois disso, um chat ou uma tarefa do Cowork que envolva um site pode abrir o Chrome e fazer o trabalho lá. O conector vem desligado em cada conversa: ative no menu "Conectores" quando precisar.</p>
+  </div>
+
+  <h3>O que dá para fazer</h3>
+
+  <div class="grid-2">
+    <div class="card accent">
+      <div class="card-title">Preencher formulário</div>
+      <p>Pegar dados de um documento, e-mail ou planilha e preencher um formulário longo campo por campo, enquanto você acompanha.</p>
+    </div>
+    <div class="card accent">
+      <div class="card-title">Cadastrar</div>
+      <p>Cadastrar uma lista de produtos, contatos ou inscrições num sistema que não tem importação, um item de cada vez.</p>
+    </div>
+    <div class="card accent">
+      <div class="card-title">Reservar</div>
+      <p>Pesquisar horários de restaurante, hotel ou consulta, comparar opções e deixar a reserva pronta na tela de confirmação para você revisar.</p>
+    </div>
+    <div class="card accent">
+      <div class="card-title">Resumir e comparar abas</div>
+      <p>Ler o que está aberto em várias abas e montar uma comparação ou levar os detalhes para uma nota, documento ou formulário.</p>
+    </div>
+  </div>
+
+  <p>O painel começa no modo "Aprovar automaticamente": o Claude trabalha sem parar, revisa cada ação quanto à segurança e pausa para pedir sua aprovação quando algo precisa dela. Se você trocar de modo, ele lembra a escolha nas próximas sessões. Dá também para salvar prompts como atalhos (digitando "/" no painel) e agendar tarefas recorrentes.</p>
+
+  <div class="prompt-box">
+    <div class="label">Prompts prontos para o painel lateral</div>
+    <p><strong>Formulário:</strong> "Preencha este formulário com os dados do arquivo [nome do documento]. Não clique em Enviar: pare antes e me mostre um resumo do que foi preenchido."</p>
+    <p><strong>Cadastro:</strong> "Cadastre os 10 produtos desta lista [cole a lista] nesta página de cadastro, um por vez. Se algum campo obrigatório estiver faltando, pule o item e me avise no final."</p>
+    <p><strong>Reserva:</strong> "Procure mesa para [número] pessoas em [restaurante ou região] no dia [data], entre [horário] e [horário]. Compare as opções e pare na tela de confirmação para eu decidir."</p>
+    <p><strong>Abas:</strong> "Compare os produtos das abas abertas numa tabela com preço, frete, prazo e avaliação, e diga qual vale mais a pena para [uso]."</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Cuidado</div>
+    <p>A própria Anthropic avisa: o Claude no Chrome age em sites em seu nome e, mesmo com classificadores de segurança, ainda é arriscado. Comece por tarefas de baixo risco, peça para ele parar antes de enviar, pagar ou confirmar qualquer coisa, e digite você mesmo senhas e dados de cartão. Sites podem conter textos escritos para enganar a IA, então desconfie se ele propuser algo que você não pediu. Leia o artigo "Use Claude no Chrome com segurança" antes de usar.</p>
+  </div>
+
+  <p style="font-size:0.85rem;color:var(--text-muted)">Fonte: <a href="https://support.claude.com/pt/articles/12012173-comece-com-claude-no-chrome" style="color:var(--accent-orange)" target="_blank" rel="noopener noreferrer">Central de Ajuda da Anthropic, "Comece com Claude no Chrome"</a>.</p>
+</section>
+
+<!-- CAP 19 -->
+<section class="section" id="c19">
+  <div class="section-label">Capítulo 19</div>
+  <h2>Prompts prontos para Cowork</h2>
+
+  <p>Os prompts para o Cowork seguem uma estrutura diferente do chat. Como o Cowork executa tarefas autônomas, a clareza do prompt determina se o resultado vai ser exatamente o que você precisa ou algo vago que exige refazer.</p>
+
+  <div class="prompt-box">
+    <div class="label">Organização de arquivos</div>
+    <p><strong>CONTEXTO:</strong> Esta pasta tem 80+ arquivos de um projeto de pesquisa — PDFs, anotações, screenshots, rascunhos.</p>
+    <p><strong>TAREFA:</strong> Organize em subpastas: /fontes-originais (PDFs e pesquisa), /anotacoes (meus markdowns), /rascunhos (trabalhos em andamento), /final (documentos concluídos), /midia (imagens e screenshots).</p>
+    <p><strong>OUTPUT:</strong> Estrutura de pastas organizada + arquivo organizacao-log.md explicando o que foi movido e para onde.</p>
+    <p><strong>RESTRIÇÕES:</strong> Não deletar nada. Se um arquivo pode ir em mais de uma pasta, priorizar /rascunhos. Manter todos os nomes de arquivo originais.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Análise de transcrições de entrevistas</div>
+    <p><strong>CONTEXTO:</strong> Tenho 15 transcrições de entrevistas com clientes sobre satisfação com nosso produto.</p>
+    <p><strong>TAREFA:</strong> Leia todas as transcrições, identifique os temas recorrentes de reclamação, os elogios mais frequentes e as sugestões de melhoria. Agrupe por categoria.</p>
+    <p><strong>OUTPUT:</strong> Relatório de 2 páginas no formato .docx com as categorias, frequência de menção e citações representativas de cada tema. Inclua uma tabela de resumo no início.</p>
+    <p><strong>RESTRIÇÕES:</strong> Citações devem ser literais (entre aspas com referência à entrevista de origem). Não interpretar sentimentos subjetivamente — basear na linguagem explícita usada pelos entrevistados.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Compilação de recibos para contabilidade</div>
+    <p><strong>CONTEXTO:</strong> Esta pasta tem screenshots de recibos e notas fiscais do mês de julho.</p>
+    <p><strong>TAREFA:</strong> Analise cada imagem, extraia: data, fornecedor, valor, categoria de despesa (alimentação, transporte, software, materiais).</p>
+    <p><strong>OUTPUT:</strong> Planilha .xlsx com as colunas: Data, Fornecedor, Valor, Categoria, Nome do Arquivo Original. Ordene por data.</p>
+    <p><strong>RESTRIÇÕES:</strong> Se um recibo está ilegível, marcar a linha como "VERIFICAR" em vez de chutar o valor.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Geração de apresentação a partir de relatório</div>
+    <p><strong>CONTEXTO:</strong> O arquivo relatorio-Q2.pdf contém a análise trimestral de vendas.</p>
+    <p><strong>TAREFA:</strong> Crie uma apresentação em PPTX com 10 slides resumindo os dados-chave, tendências e recomendações do relatório.</p>
+    <p><strong>OUTPUT:</strong> Arquivo apresentacao-Q2.pptx na pasta /entregas. Design profissional, com gráficos quando aplicável.</p>
+    <p><strong>RESTRIÇÕES:</strong> Cada slide deve ter no máximo 6 linhas de texto. Incluir os números exatos do relatório, sem arredondar. Público-alvo: diretoria executiva.</p>
+  </div>
+</section>
+
+<!-- CAP 20 -->
+<section class="section" id="c20">
+  <div class="section-label">Capítulo 20</div>
+  <h2>Planos e preços</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Plano</th>
+          <th>Preço</th>
+          <th>Modelos</th>
+          <th>Cowork</th>
+          <th>Destaques</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Free</strong></td>
+          <td>$0</td>
+          <td>Sonnet 4.6</td>
+          <td>Não</td>
+          <td>Memory, Web Search, Artifacts, até 5 Projects</td>
+        </tr>
+        <tr>
+          <td><strong>Pro</strong></td>
+          <td>$20/mês</td>
+          <td>Opus + Sonnet + Haiku</td>
+          <td>Sim</td>
+          <td>Extended Thinking, Projects ilimitados, Cowork completo</td>
+        </tr>
+        <tr>
+          <td><strong>Max</strong></td>
+          <td>$100-200/mês</td>
+          <td>Todos</td>
+          <td>Sim</td>
+          <td>Limites expandidos, uso intenso de Opus, Claude Code completo</td>
+        </tr>
+        <tr>
+          <td><strong>Team</strong></td>
+          <td>$30/seat/mês</td>
+          <td>Todos</td>
+          <td>Sim</td>
+          <td>Administração de equipe, controle de acesso, plugins gerenciáveis</td>
+        </tr>
+        <tr>
+          <td><strong>Enterprise</strong></td>
+          <td>Sob consulta</td>
+          <td>Todos</td>
+          <td>Sim</td>
+          <td>SSO, compliance, SLA, gestão centralizada, Managed Agents</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>O plano Free é competitivo: Memory, Web Search, Artifacts e Sonnet 4.6 sem custo é uma oferta forte. O salto para o Pro ($20/mês) desbloqueia Extended Thinking, todos os modelos e o Cowork, que é onde a produtividade real aparece. O Max faz sentido para profissionais que usam o Claude como ferramenta primária de trabalho e precisam de Opus sem limitações de cota.</p>
+</section>
+
+<!-- CAP 21 -->
+<section class="section" id="c21">
+  <div class="section-label">Capítulo 21</div>
+  <h2>Claude vs ChatGPT vs Gemini</h2>
+
+  <p>Cada plataforma tem forças diferentes. A escolha depende do que você prioriza.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Critério</th>
+          <th>Claude</th>
+          <th>ChatGPT</th>
+          <th>Gemini</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Raciocínio complexo</strong></td>
+          <td>Forte (Extended Thinking + Opus)</td>
+          <td>Forte (o1/o3)</td>
+          <td>Forte (Gemini 3.5 Pro)</td>
+        </tr>
+        <tr>
+          <td><strong>Redação e nuance</strong></td>
+          <td>Destaque. Tom natural, menos "robotizado"</td>
+          <td>Bom mas tende a padrões repetitivos</td>
+          <td>Bom em conteúdo técnico</td>
+        </tr>
+        <tr>
+          <td><strong>Código</strong></td>
+          <td>Claude Code é referência em agentes de código</td>
+          <td>Forte com Code Interpreter</td>
+          <td>Bom com integração ao colab</td>
+        </tr>
+        <tr>
+          <td><strong>Agente autônomo</strong></td>
+          <td>Cowork (best-in-class para não-devs)</td>
+          <td>Custom GPTs + Actions</td>
+          <td>Integração nativa com Google Workspace</td>
+        </tr>
+        <tr>
+          <td><strong>Integrações</strong></td>
+          <td>MCP (200+ conectores)</td>
+          <td>Plugins + GPT Store</td>
+          <td>Ecossistema Google nativo</td>
+        </tr>
+        <tr>
+          <td><strong>Plano gratuito</strong></td>
+          <td>Sonnet 4.6 + Memory + Artifacts</td>
+          <td>GPT-4o mini + limite baixo</td>
+          <td>Gemini 3.5 Flash + integração Google</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>O Claude se destaca em qualidade de escrita, raciocínio estendido e no ecossistema de agente autônomo (Cowork). O ChatGPT tem a maior base de usuários e o ecossistema de plugins mais maduro. O Gemini brilha na integração nativa com Google Workspace. A resposta certa depende do seu fluxo de trabalho: se você vive no ecossistema Google, o Gemini tem vantagem de integração. Se prioriza qualidade de raciocínio e redação, o Claude é consistentemente superior. Se precisa de volume e variedade de plugins, o ChatGPT oferece mais opções.</p>
+</section>
+
+<!-- CAP 22 -->
+<section class="section" id="c22">
+  <div class="section-label">Capítulo 22</div>
+  <h2>Workflows avançados</h2>
+
+  <h3>Workflow: análise de contratos</h3>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Crie um Project chamado "Contratos [Cliente]"</h4>
+      <p>Carregue na Knowledge Base: modelo de contrato padrão, contratos anteriores, políticas internas de compliance.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Suba o novo contrato no chat</h4>
+      <p>Peça: "Analise este contrato comparando com nosso modelo padrão. Identifique cláusulas que divergem, termos de risco e pontos que precisam de negociação."</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h4>Use o Cowork para gerar o relatório formal</h4>
+      <p>"Com base na análise do chat, gere um documento .docx com formato de parecer jurídico: resumo executivo, análise cláusula a cláusula, recomendações e nível de risco."</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>Workflow: produção de conteúdo mensal</h3>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Project com brand guide e exemplos de posts aprovados</h4>
+      <p>A Knowledge Base contém o guia de marca, tom de voz, exemplos de posts que performaram bem, e temas proibidos.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Use Deep Research para mapear tendências do mês</h4>
+      <p>Peça uma análise do que está sendo discutido no seu setor neste momento.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h4>Gere o calendário editorial no Cowork</h4>
+      <p>"Cruze as tendências com nosso brand guide e gere um calendário de 20 posts para o próximo mês. Para cada post: tema, formato (carrossel, reel, story), headline, ângulo e CTA. Salve como planilha .xlsx."</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>Workflow: onboarding de cliente</h3>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Tarefa agendada no Cowork: "Quando um novo documento for adicionado à pasta /Novos Clientes"</h4>
+      <p>O Cowork detecta o novo arquivo, lê o briefing do cliente, gera o checklist de onboarding, cria a pasta do cliente no Drive com a estrutura padrão e envia um email de boas-vindas com o cronograma.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CAP 23 -->
+<section class="section" id="c23">
+  <div class="section-label">Capítulo 23</div>
+  <h2>Erros comuns</h2>
+
+  <div class="card accent">
+    <div class="card-title">Prompt vago no Cowork</div>
+    <p>"Organiza meus arquivos" sem contexto, sem especificação de estrutura, sem restrições. O Cowork vai tentar, mas o resultado provavelmente não vai ser o que você quer. Solução: use a estrutura CONTEXTO → TAREFA → OUTPUT → RESTRIÇÕES para toda tarefa delegada.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Dar acesso a pastas sensíveis sem backup</div>
+    <p>O Cowork pode modificar arquivos. Se ele interpretar mal uma instrução e alterar ou mover documentos importantes, recuperar pode ser complicado. Solução: backup antes de dar acesso. Comece com pastas de teste.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Usar chat quando deveria usar Project</div>
+    <p>Se você repete o mesmo contexto toda conversa ("sou consultor de IA, meu cliente é tal, o escopo é tal"), está desperdiçando tokens e tempo. Solução: crie um Project, carregue o contexto uma vez, e toda conversa dentro daquele Project já sabe tudo.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Ignorar o Memory</div>
+    <p>Cada vez que você precisa dizer ao Claude "responda em português", "use tom profissional", "meu nome é X", você poderia ter configurado isso uma vez no Memory e nunca mais precisar repetir. Solução: invista 10 minutos configurando suas preferências no Memory.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Esperar resultado perfeito sem iteração</div>
+    <p>A primeira resposta do Claude é um ponto de partida, raramente o resultado final. Os melhores resultados vêm de iteração: "ajuste o tom", "aprofunde o ponto 2", "reorganize a estrutura". Solução: trate o Claude como um colaborador que recebe feedback, não como uma máquina de resposta única.</p>
+  </div>
+</section>
+
+<!-- CAP 24 -->
+<section class="section" id="c24">
+  <div class="section-label">Capítulo 24</div>
+  <h2>Próximos passos</h2>
+
+  <p>Comece pelo que vai gerar resultado imediato: escolha uma tarefa real que você faz toda semana e delegue para o Claude. Pode ser redigir emails de follow-up, analisar um relatório, organizar anotações de reunião ou gerar uma apresentação.</p>
+
+  <p>Se estiver no plano gratuito, o Chat + Artifacts + Memory já resolve muita coisa. Se o valor ficar claro, o Pro a $20/mês desbloqueia Cowork e Extended Thinking, que é onde o salto de produtividade acontece.</p>
+
+  <p>Monte um Project para o seu trabalho principal. Carregue os documentos de referência. Configure as instruções. Cada conversa dentro desse Project vai entregar resultados cada vez mais precisos porque o contexto acumula.</p>
+
+  <div class="card green">
+    <div class="card-title">Para aprofundar</div>
+    <p>Acesse claude.ai e comece agora. Use os prompts deste guia como ponto de partida. </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>Guia completo · Outubro 2026</p>
+  <p style="margin-top:0.5rem">Material de estudo e referência</p>
+</footer>
+
+</body>
+</html>

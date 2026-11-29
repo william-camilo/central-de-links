@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: Canva Craft, a IA de imagem do Canva</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Canva</div>
+<h1>Canva Craft: a IA de imagem que <span>escreve texto legível na arte</span></h1>
+<p class="sub">Onde fica, como pedir e o que dá pra fazer com o primeiro modelo de imagem criado pelo próprio Canva, com prompts prontos pra post, cardápio, panfleto e stories.</p>
+<div class="meta"><span><strong>5</strong> capítulos</span><span><strong>6</strong> prompts prontos</span><span>Disponível <strong>pra todos os usuários</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>O Canva agora tem a própria IA de imagem</h2>
+<p>Em 22 de outubro de 2026 o Canva lançou o <strong>Craft</strong>, o primeiro modelo de geração de imagem feito do zero pela Canva Research, o laboratório de IA da empresa. Até agora o Canva usava modelos de outras empresas pra gerar imagem.</p>
+<p>O jeito de trabalhar é diferente: primeiro o Craft planeja a composição (onde vai cada elemento, o tamanho de cada coisa e o texto da arte) e só depois desenha. Segundo o Canva, ele foi treinado com templates de design feitos por pessoas, como posts, cartazes, cardápios e apresentações. Por isso ele se dá bem com arte que tem texto.</p>
+<div class="tip"><strong>Quem tem acesso:</strong> o Canva diz que o Craft já está disponível pra todos os usuários, no mundo todo, pelo <strong>Dream Lab</strong>. O plano grátis tem um limite mensal de usos de IA. Você pode escrever o pedido em português.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Tua primeira arte com o Craft</h2>
+<ol class="steps">
+<li><strong>Abre o Dream Lab.</strong> Dentro do editor do Canva ele fica no painel do canto inferior esquerdo. Também dá pra entrar direto em canva.com/dream-lab.</li>
+<li><strong>Escolhe o formato antes de pedir.</strong> O Craft gera em mais de 30 proporções, incluindo quadrado pro feed, vertical pros stories e horizontal pra banner. Escolher antes evita arte cortada depois.</li>
+<li><strong>Escreve o pedido completo.</strong> Usa um dos prompts abaixo. Coloca entre aspas o texto exato que precisa aparecer na arte.</li>
+<li><strong>Escolhe a melhor versão e pede ajuste pontual.</strong> O Craft permite mudar um pedaço da imagem sem refazer o resto.</li>
+<li><strong>Transforma em camadas.</strong> Com o Magic Layers a imagem vira um design com elementos separados, e você troca texto, cor ou posição como em qualquer template.</li>
+<li><strong>Confere letra por letra.</strong> Preço, data, telefone e endereço sempre passam pelo teu olho antes de postar.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>Copia, troca os colchetes e usa</h2>
+<p>Texto que precisa sair na arte vai sempre entre aspas.</p>
+<h3>Prompt 1 · Post de promoção</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Post quadrado para Instagram de [tipo de negócio]. Destaque principal: "[nome da oferta]". Texto menor embaixo: "[condição da oferta]". Foto de [produto] em primeiro plano, fundo [cor da marca], estilo limpo e moderno, letras grandes e fáceis de ler no celular.</pre></div>
+<h3>Prompt 2 · Cardápio</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Cardápio vertical em formato A4 para [nome do restaurante], estilo [rústico / moderno / minimalista]. Título: "[nome do cardápio]". Seções: "[seção 1]", "[seção 2]", "[seção 3]". Deixa espaço em branco ao lado de cada item para eu escrever os preços depois.</pre></div>
+<h3>Prompt 3 · Stories de evento</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Arte vertical para stories anunciando "[nome do evento]" no dia "[data]" às "[horário]". Local: "[endereço]". Clima [descontraído / sofisticado], cores [cores], com espaço livre no topo para o sticker de link.</pre></div>
+<h3>Prompt 4 · Panfleto</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Panfleto A5 para [tipo de negócio] em [bairro / cidade]. Título: "[frase principal]". Três benefícios curtos em ícones: "[benefício 1]", "[benefício 2]", "[benefício 3]". Rodapé com "[telefone ou @ do Instagram]". Visual profissional, fundo claro.</pre></div>
+<h3>Prompt 5 · Capa de destaque e banner</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Banner horizontal para o topo do site de [nome da empresa], que vende [produto ou serviço]. Frase: "[frase]". Imagem de [cena ligada ao negócio] à direita e a frase à esquerda, com bastante respiro.</pre></div>
+<h3>Prompt 6 · Ajuste fino</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Mantém a arte igual e muda só [o elemento]: [o que você quer diferente]. O texto "[texto]" precisa continuar exatamente assim.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Ideias de uso</div>
+<h2>Onde isso economiza tempo no negócio</h2>
+<ul>
+<li><strong>Restaurante e padaria:</strong> cardápio do dia, combo da semana, aviso de horário especial.</li>
+<li><strong>Loja:</strong> post de lançamento, liquidação, arte pra vitrine e etiqueta de prateleira.</li>
+<li><strong>Serviço:</strong> panfleto, convite de workshop, capa de apresentação pro cliente.</li>
+<li><strong>Eventos:</strong> convite, crachá, banner de palco e stories de contagem regressiva.</li>
+</ul>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de postar</h2>
+<ul>
+<li><strong>Texto ainda pode sair errado:</strong> o Canva promete texto legível e diz que ainda vai melhorar letras miúdas e desenho técnico. Confere tudo.</li>
+<li><strong>Marca dos outros fica de fora:</strong> nada de pedir logo, personagem ou embalagem de outra empresa.</li>
+<li><strong>Foto de produto real:</strong> se a arte mostra o teu produto, o cliente espera receber aquilo. Usa a foto real quando o produto aparece em destaque.</li>
+<li><strong>Limite de uso:</strong> no plano grátis os usos de IA acabam no mês. Planeja as artes mais importantes primeiro.</li>
+</ul>
+<div class="warn"><strong>Dados de cliente:</strong> não coloca nome, telefone ou foto de cliente no pedido sem autorização. A LGPD vale pra arte também.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://www.canva.com/newsroom/news/canva-craft/" target="_blank" rel="noopener noreferrer">Canva, "Introducing Canva Craft"</a>, <a href="https://techcrunch.com/2026/10/22/canva-releases-its-first-image-generation-model/" target="_blank" rel="noopener noreferrer">TechCrunch, 22/10/2026</a> e <a href="https://www.techtimes.com/articles/329403/20261023/canva-craft-ranks-above-google-microsoft-meta-day-one-api-still-preview.htm" target="_blank" rel="noopener noreferrer">Tech Times, 23/10/2026</a>.</p>
+</section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

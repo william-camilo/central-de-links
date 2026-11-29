@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9 ferramentas de IA grátis do Google · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">9 ferramentas · Google · Plano gratuito</div>
+  <h1>9 ferramentas de IA <span>grátis do Google</span></h1>
+  <p class="sub">Design de app, campanha de rede social, música, vídeo, mini apps e estudo. O Google liberou um estúdio criativo inteiro e quase ninguém está usando.</p>
+  <div class="meta"><span>Preço <strong>plano gratuito</strong></span><span>Feito pelo <strong>Google</strong></span><span>Funciona no <strong>navegador</strong></span></div>
+  <a class="btn" href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer">Começar pelo Google AI Studio ↗</a>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">O que é</div>
+    <h2>Um estúdio criativo inteiro, sem cartão de crédito</h2>
+    <p>O Google espalhou dezenas de experimentos de IA entre o Google Labs, o AI Studio e o Gemini. Separei os <strong>9 que mais economizam tempo</strong> de quem cria conteúdo, vende pela internet ou quer tirar uma ideia do papel. Todos têm plano gratuito e rodam direto no navegador, com a sua conta Google.</p>
+  </section>
+  <section class="section">
+    <div class="label">As 9 ferramentas</div>
+    <h2>O que cada uma faz e o link direto</h2>
+    <div class="grid">
+      <div class="card"><h4>1. Google Stitch</h4><p>Agente de design que cria interfaces de sites, dashboards e apps, vira protótipo e exporta o código. <a href="https://stitch.withgoogle.com" target="_blank" rel="noopener noreferrer">stitch.withgoogle.com ↗</a></p></div>
+      <div class="card"><h4>2. Pomelli</h4><p>Lê o site da sua marca, monta o "DNA do negócio" e sugere campanhas de rede social com a sua identidade visual. <a href="https://labs.google.com/pomelli" target="_blank" rel="noopener noreferrer">labs.google.com/pomelli ↗</a></p></div>
+      <div class="card"><h4>3. Flow Music</h4><p>Você descreve a música e ela nasce na hora. Dá pra editar a faixa e separar voz e instrumentos. <a href="https://www.flowmusic.app" target="_blank" rel="noopener noreferrer">flowmusic.app ↗</a></p></div>
+      <div class="card"><h4>4. Google AI Studio</h4><p>O hub de IA do Google: gera imagem, áudio, vídeo e texto e monta aplicações completas, com as novidades dos modelos primeiro. <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer">aistudio.google.com ↗</a></p></div>
+      <div class="card"><h4>5. Antigravity</h4><p>O agente de programação do Google. Monta apps com banco de dados, login, APIs e Firebase. Concorre com o Claude Code. <a href="https://antigravity.google" target="_blank" rel="noopener noreferrer">antigravity.google ↗</a></p></div>
+      <div class="card"><h4>6. Opal</h4><p>Cria mini apps de IA em segundos, ligando texto, imagem, vídeo e mapas num fluxo visual. <a href="https://opal.google" target="_blank" rel="noopener noreferrer">opal.google ↗</a></p></div>
+      <div class="card"><h4>7. Google Flow</h4><p>Estúdio de vídeo e imagem com IA. Vem com créditos pra gerar vídeo, e as imagens com o Nano Banana, por enquanto, não gastam crédito. <a href="https://flow.google.com" target="_blank" rel="noopener noreferrer">flow.google.com ↗</a></p></div>
+      <div class="card"><h4>8. Gemini Notebook</h4><p>O antigo NotebookLM. Sobe documentos, links e artigos e ele vira especialista no assunto, com podcast, flashcards e resumo em vídeo. <a href="https://notebook.google.com" target="_blank" rel="noopener noreferrer">notebook.google.com ↗</a></p></div>
+      <div class="card"><h4>9. Mixboard</h4><p>Quadro de inspiração com IA pra explorar, expandir e refinar ideias com imagens e texto. <a href="https://labs.google.com/mixboard" target="_blank" rel="noopener noreferrer">labs.google.com/mixboard ↗</a></p></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="label">Por onde começar</div>
+    <h2>3 testes de 5 minutos</h2>
+    <ol class="steps">
+      <li><strong>Gemini Notebook:</strong> sobe um PDF do seu trabalho ou de uma aula e pede o resumo em áudio. Escuta no caminho de casa.</li>
+      <li><strong>Pomelli:</strong> cola o site do seu negócio (ou de um cliente) e veja as campanhas que ele sugere com a sua marca.</li>
+      <li><strong>Stitch:</strong> descreve a tela de um app ou página de vendas e exporta o código pra continuar no AI Studio ou no Antigravity.</li>
+    </ol>
+  </section>
+  <section class="section">
+    <div class="label">Prompt pronto</div>
+    <h2>Pra usar no Gemini Notebook</h2>
+    <p>Depois de subir seus documentos, cola este prompt no chat do notebook:</p>
+    <div class="code"><button class="copy">Copiar</button><pre>Você é meu professor particular. Com base só nas fontes deste notebook, faça:
+1. Um resumo em 10 tópicos com o que é mais importante.
+2. Os 5 conceitos que eu preciso dominar, explicados com exemplos do dia a dia.
+3. 10 perguntas de revisão com as respostas no final.
+4. O que as fontes não respondem e eu deveria pesquisar em outro lugar.
+Se alguma informação não estiver nas fontes, diga que não está.</pre></div>
+  </section>
+  <section class="section">
+    <div class="label">Cuidados</div>
+    <h2>Antes de usar</h2>
+    <p>Algumas ferramentas do Google Labs são experimentos e a liberação varia por país e por conta. Se uma não abrir, tenta de novo logado na sua conta Google. Os limites do plano gratuito mudam com frequência, então confere na própria ferramenta antes de contar com um volume grande. E evita subir documento com dado sensível de cliente.</p>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do app no Gemini ao site no ar · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="badge">Guia gratuito · Gemini</div>
+<h1>Do app no Gemini <span>ao site no ar</span> em minutos</h1>
+<p class="sub">Você descreve o app pro Gemini, ele monta no Canvas e agora exporta direto pro Google Sites, ainda funcionando. Passo a passo, prompts prontos e os cuidados antes de publicar.</p>
+<div class="meta"><span><strong>6</strong> etapas</span><span><strong>5</strong> prompts prontos</span><span>Conta Google <strong>pessoal</strong> já tem acesso</span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>O app sai do chat e vira página</h2>
+<p>No dia 19 de outubro de 2026 o Google liberou o <strong>Exportar &gt; Google Sites</strong> nos apps interativos criados no Gemini. Calculadora, quiz, painel, cardápio: o que você montou no Canvas vira um rascunho de site com um clique, e o app continua interativo lá dentro.</p>
+<p>Antes, pra colocar um app desses no ar, você precisava copiar o código e hospedar em algum lugar. Agora o caminho fica todo dentro do Google: Gemini pra criar, Sites pra publicar e compartilhar.</p>
+<div class="tip"><strong>Quem tem acesso:</strong> segundo o Google, contas pessoais com acesso ao app do Gemini, clientes do Google Workspace e assinantes do Workspace Individual, na web, no Android e no iOS. Em conta de empresa ou escola, o administrador precisa deixar o Google Sites liberado pra você.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Do pedido ao link publicado</h2>
+<ol class="steps">
+<li><strong>Abre o Gemini e ativa o Canvas.</strong> Na caixa de mensagem, escolhe o Canvas nas ferramentas. Se não achar, pede direto: "cria um app interativo no Canvas que...".</li>
+<li><strong>Descreve o app com o Prompt 1.</strong> Diz pra quem é, o que a pessoa faz na tela e o que ela recebe no fim. Quanto mais claro o objetivo, menos ajuste depois.</li>
+<li><strong>Testa na aba de prévia.</strong> Clica em tudo, preenche os campos, tenta quebrar. O que estiver estranho você corrige com o Prompt 2, sem refazer o app.</li>
+<li><strong>Clica em Exportar e escolhe Google Sites.</strong> O Google cria um rascunho novo e privado no Sites, com o app já dentro da página.</li>
+<li><strong>Monta a página em volta do app.</strong> Título, uma frase explicando o que o app faz, teu contato e o logo da empresa. Confere como fica no celular.</li>
+<li><strong>Publica e compartilha.</strong> Clica em Publicar, escolhe o endereço e quem pode ver. Daí é só mandar o link no WhatsApp, na bio ou no e-mail.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>Copia, troca os colchetes e usa</h2>
+<p>Funcionam no Canvas do Gemini. Cola um por vez e testa antes de exportar.</p>
+<h3>Prompt 1 · O app do zero</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Cria no Canvas um app interativo de uma página para [tipo de negócio]. Quem vai usar: [cliente, aluno, equipe]. Na tela, a pessoa [o que ela faz: responde perguntas, escolhe opções, preenche números]. No fim, ela recebe [resultado: recomendação, estimativa, checklist]. Visual limpo, cores [cores da marca], botões grandes, funcionando bem no celular. Textos em português do Brasil.</pre></div>
+<h3>Prompt 2 · Ajuste sem refazer</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Mantém o app como está e muda só isso: [o que mudar]. Depois me diz em uma lista curta o que foi alterado.</pre></div>
+<h3>Prompt 3 · Quiz que indica o produto certo</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Cria no Canvas um quiz de [número] perguntas de múltipla escolha que indica qual destes [produtos ou serviços] combina mais com a pessoa: [lista]. Mostra o resultado com uma explicação curta e um botão "Falar no WhatsApp" que abre o link [teu link do WhatsApp].</pre></div>
+<h3>Prompt 4 · Cardápio ou catálogo com filtro</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Cria no Canvas um catálogo interativo com estes itens: [cola a lista com nome, descrição e categoria]. Quero filtro por categoria, campo de busca e um destaque para os itens [quais]. Sem preços.</pre></div>
+<h3>Prompt 5 · Checklist pro cliente novo</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Cria no Canvas um checklist interativo para o cliente que acabou de fechar com [tipo de negócio]. Cada etapa tem um texto curto explicando o que fazer e uma caixinha pra marcar. Mostra uma barra de progresso no topo e uma mensagem de parabéns quando tudo estiver marcado.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Ideias</div>
+<h2>O que dá pra publicar essa semana</h2>
+<div class="grid">
+<div class="card"><h4>Quiz de recomendação</h4><p>Ajuda o cliente a escolher o produto ou serviço e leva pro teu WhatsApp.</p></div>
+<div class="card"><h4>Catálogo com busca</h4><p>Cardápio, portfólio ou lista de serviços que a pessoa filtra no celular.</p></div>
+<div class="card"><h4>Checklist de onboarding</h4><p>O passo a passo que tua equipe repete pra todo cliente novo, numa página só.</p></div>
+<div class="card"><h4>Painel da equipe</h4><p>Metas da semana e tarefas num link que todo mundo abre.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de clicar em Publicar</h2>
+<ul>
+<li><strong>O rascunho começa privado:</strong> nada vai pro ar até você publicar e escolher quem pode ver. Revisa o texto e testa o app no celular antes.</li>
+<li><strong>Confere cada informação:</strong> IA erra dado. Horário, endereço, condição comercial e nome de produto passam pelo teu olho.</li>
+<li><strong>Conta da empresa:</strong> se a opção de exportar não aparecer, o Google Sites pode estar bloqueado pelo administrador do Workspace.</li>
+<li><strong>Recurso novo muda:</strong> o botão pode mudar de lugar ou de nome. Se a tua tela estiver diferente, procura a opção de exportar no topo do Canvas.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> evita montar app que peça CPF, dados de saúde ou informação sensível do cliente. Se precisar coletar contato, deixa claro pra que serve e usa um formulário com política de privacidade.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://workspaceupdates.googleblog.com/2026/10/publish-interactive-apps-from-gemini-app-to-Google-Sites.html" target="_blank" rel="noopener noreferrer">Google Workspace Updates, 19/10/2026</a> e <a href="https://canaltech.com.br/inteligencia-artificial/gemini-agora-permite-publicar-miniaplicativos-direto-no-google-sites/" target="_blank" rel="noopener noreferrer">Canaltech, 23/10/2026</a>.</p>
+</section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

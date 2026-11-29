@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editar vídeo com o Claude · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Guia · Edição de vídeo com IA</div>
+  <h1>Edite vídeos com o <span>Claude Opus 5.5</span></h1>
+  <p class="sub">O caminho do iniciante em 8 passos: do app instalado até o reels renderizado, só digitando o que você quer.</p>
+  <div class="meta"><span><strong>8</strong> passos</span><span>Claude Code + <strong>Remotion</strong></span><span>Nível <strong>iniciante</strong></span></div>
+  <a class="btn" href="https://claude.com/download" target="_blank" rel="noopener noreferrer">Baixar o Claude Desktop ↗</a>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">O que é</div>
+    <h2>O Claude monta o vídeo com código e você só conversa</h2>
+    <p>Com o Claude Code e as skills do <strong>Remotion</strong> (uma biblioteca que cria vídeo com código), o Claude lê as suas gravações, monta os cortes, coloca texto animado e legenda, e renderiza o MP4 no seu computador. Você pede as mudanças em português, do mesmo jeito que pediria pra um editor.</p>
+    <div class="grid"><div class="card"><h4>Você precisa de</h4><p>Claude Desktop com plano pago (Pro ou superior), Node.js e uma pasta com as suas gravações.</p></div><div class="card"><h4>Você não precisa de</h4><p>Saber programar nem usar linha do tempo de editor de vídeo.</p></div></div>
+  </section>
+  <section class="section">
+    <div class="label">Passo a passo</div>
+    <h2>Os 8 passos</h2>
+    <ol class="steps">
+    <li><strong>Instale o Claude Desktop</strong><br>Baixe em <a href="https://claude.com/download" target="_blank" rel="noopener noreferrer">claude.com/download ↗</a> (Mac, Windows e Linux em beta) e entre na sua conta. No Windows, instale o <a href="https://git-scm.com/downloads" target="_blank" rel="noopener noreferrer">Git ↗</a> antes e reinicie o app.</li>
+    <li><strong>Vá pra aba Code</strong><br>O app tem as abas Chat, Cowork e Code. Abra a <strong>Code</strong> e escolha a pasta do projeto. É ali que o Claude cria arquivos, roda ferramentas e renderiza. A aba Code precisa de plano pago (Pro, Max, Team ou Enterprise).</li>
+    <li><strong>Instale as skills do Remotion</strong><br>Peça pro Claude rodar, ou rode no terminal (precisa do <a href="https://nodejs.org" target="_blank" rel="noopener noreferrer">Node.js ↗</a>):<div class="code"><button class="copy" type="button">Copiar</button><pre>npx skills add remotion-dev/skills</pre></div>O pacote (<a href="https://github.com/remotion-dev/skills" target="_blank" rel="noopener noreferrer">github.com/remotion-dev/skills ↗</a>) traz, entre outras, <strong>remotion-best-practices</strong> (regras base de vídeo com código), <strong>remotion-studio</strong> e <strong>remotion-render</strong> (pré-visualizar e exportar) e <strong>remotion-captions</strong> (legendas).<br>Opcional: a skill <strong>watch-video</strong> (<a href="https://github.com/khou/watch-video" target="_blank" rel="noopener noreferrer">github.com/khou/watch-video ↗</a>) deixa o Claude assistir aos vídeos de referência. Ela é instalada à parte e funciona no Claude Code.</li>
+    <li><strong>Monte a pasta do projeto</strong><br>Crie uma pasta e anexe ela no Claude:<div class="code"><button class="copy" type="button">Copiar</button><pre>Edicao com IA/
+  Assets/       logos, música, fontes
+  Brutos/       suas gravações
+  Referencia/   vídeos pra copiar o estilo</pre></div></li>
+    <li><strong>Escreva o prompt e peça o storyboard primeiro</strong><br>O Claude já tem a pasta, então sabe exatamente o que usar:<div class="code"><button class="copy" type="button">Copiar</button><pre>Faça um reels de 30 segundos com as minhas gravações da pasta Brutos.
+Siga o estilo do vídeo da pasta Referencia.
+Use os arquivos da pasta Assets na identidade visual.
+Antes de renderizar, me mostre um storyboard com as cenas e os tempos.</pre></div></li>
+    <li><strong>Revise o storyboard antes de renderizar</strong><br>Gostou? Peça pra renderizar. Não gostou? Mude o storyboard antes, porque renderizar leva mais tempo que ajustar o plano.</li>
+    <li><strong>Quer mudar? É só pedir</strong><br>Exemplos: "aumenta o texto", "coloca um zoom no 3º clipe", "troca a música". O Claude atualiza o vídeo sozinho.</li>
+    <li><strong>Continue refinando</strong><br>Prompt, prévia, feedback, e repete até ficar certo. Quanto mais feedback você der, melhor o resultado.</li>
+    </ol>
+  </section>
+  <section class="section">
+    <div class="label">Pra ir além</div>
+    <h2>Ferramentas que conversam com esse fluxo</h2>
+    <div class="grid"><div class="card"><h4><a href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer">ElevenLabs ↗</a></h4><p>Narração com voz de IA pro seu vídeo.</p></div><div class="card"><h4><a href="https://github.com/openai/whisper" target="_blank" rel="noopener noreferrer">Whisper ↗</a></h4><p>Modelo open source da OpenAI que transcreve fala, bom pra legenda automática.</p></div><div class="card"><h4><a href="https://www.remotion.dev" target="_blank" rel="noopener noreferrer">Remotion ↗</a></h4><p>A biblioteca por trás das skills. A documentação ajuda quando você quiser entender o que o Claude fez.</p></div></div>
+    <div class="warn"><strong>Papo reto:</strong> a IA erra. Não espere um corte perfeito de primeira. Esse guia te dá a direção, e o resultado vem da prática.</div>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

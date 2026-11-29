@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: Agent Reach, internet pro teu agente de IA</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+code{font-family:var(--mono);font-size:.84em;background:#161616;padding:.1em .35em;border-radius:4px}
+.steps .code code,.code pre{background:none}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · GitHub</div>
+<h1>Agent Reach: <span>internet pro teu agente de IA</span></h1>
+<p class="sub">Como instalar, como usar pelo Claude Code, quais plataformas funcionam, o que pede login e como cuidar das tuas contas.</p>
+<a class="btn" href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener">Abrir o repositório</a>
+<div class="meta"><span><strong>14</strong> canais</span><span>Licença <strong>MIT</strong></span><span>Conferido em <strong>05/11/2026</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que é</div>
+<h2>Uma linha de comando pro agente ler a internet</h2>
+<p>Agentes como Claude Code e Codex já buscam na web, mas alcançam pouco do que exige login, do que está dentro de vídeo e de plataformas chinesas. O Agent Reach instala e testa as ferramentas por trás de cada plataforma, e o agente passa a usar tudo por um comando só.</p>
+<p>O projeto declara funcionar <strong>só em leitura</strong>: busca e lê, sem postar, comentar, curtir ou mandar mensagem.</p>
+</section>
+
+<section class="section">
+<div class="label">Instalação</div>
+<h2>Do zero ao primeiro teste</h2>
+<ol class="steps">
+<li><strong>Manda essa frase pro agente.</strong> O mesmo pedido serve pra instalar e atualizar. Se ele disser que não pode rodar comandos, libera a execução nas configurações dele.<div class="code"><button class="copy" type="button">Copiar</button><pre>Instala o Agent Reach seguindo este guia: https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md</pre></div></li>
+<li><strong>Autoriza o uv, se ele pedir.</strong> O uv é o instalador usado pelo projeto e não precisa de senha de administrador.</li>
+<li><strong>Lê o relatório da instalação.</strong> O agente mostra o que já funciona (Bilibili, V2EX, GitHub, YouTube e web) e o que pode ser adicionado.</li>
+<li><strong>Faz o primeiro teste, sem login.</strong><div class="code"><button class="copy" type="button">Copiar</button><pre>Usa o Agent Reach pra ler o README de https://github.com/Panniantong/Agent-Reach e me resume em 5 pontos.</pre></div></li>
+</ol>
+<h3>Prefere instalar à mão?</h3>
+<p>São os comandos do guia oficial, depois de instalar o <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv</a>:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip
+agent-reach setup</pre></div>
+<div class="warn"><strong>Pacote falso:</strong> o autor avisa que o pacote <code>agent-reach</code> do PyPI não é deste projeto. Instala só pelo endereço do GitHub acima. Ele também avisa que o projeto não tem token, moeda, nem conexão de carteira: qualquer oferta assim usando o nome é alheia ao repositório.</div>
+</section>
+
+<section class="section">
+<div class="label">Uso com agente</div>
+<h2>Fala normal, ou comando direto</h2>
+<table>
+<tr><th>Você diz ao agente</th><th>O que acontece</th></tr>
+<tr><td>"Vê o status do Agent Reach"</td><td>Mostra o que funciona e o que quebrou</td></tr>
+<tr><td>"Adiciona o Reddit" ou "tira o Reddit"</td><td>Ativa e instala o necessário, ou desativa e limpa o login e as ferramentas do canal</td></tr>
+<tr><td>"O login expirou" ou "troca de conta"</td><td>Abre a janela pra você mesmo entrar</td></tr>
+<tr><td>"Atualiza o Agent Reach"</td><td>Atualiza o programa e as ferramentas</td></tr>
+<tr><td>"Desinstala o Agent Reach"</td><td>Lista o que vai apagar e espera tua confirmação</td></tr>
+</table>
+<p>Os mesmos recursos existem no terminal:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>agent-reach channels
+agent-reach read https://www.v2ex.com/t/123
+agent-reach add reddit
+agent-reach login reddit
+agent-reach browser status</pre></div>
+<h3>Prompt pra pesquisa de conteúdo</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Usa o Agent Reach pra pesquisar no YouTube e no GitHub sobre [tema]. Me entrega 10 fontes com link e, de cada uma, a ideia principal em uma frase. Não invente nada que não esteja na fonte, e não guarde nome nem dado pessoal de quem comentou.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Plataformas</div>
+<h2>O que funciona e o que pede login</h2>
+<table>
+<tr><th>Canal</th><th>Nível</th><th>O que faz</th><th>O que pede</th></tr>
+<tr><td>Bilibili</td><td>Padrão</td><td>Busca, dados do vídeo, em alta, legendas</td><td>Nada. Legenda pede login por QR code</td></tr>
+<tr><td>V2EX</td><td>Padrão</td><td>Em alta, seções, posts, respostas, usuários</td><td>Nada</td></tr>
+<tr><td>GitHub</td><td>Padrão</td><td>Busca e leitura de repositórios, issues e PRs</td><td>Nada</td></tr>
+<tr><td>YouTube</td><td>Padrão</td><td>Dados, busca, legendas, transcrição de voz</td><td>Nada. Transcrição pede chave Groq ou OpenAI</td></tr>
+<tr><td>Web</td><td>Padrão</td><td>Busca e leitura de páginas</td><td>Nada</td></tr>
+<tr><td>Xiaohongshu</td><td>Opcional</td><td>Busca notas, lê texto e comentários</td><td>Login</td></tr>
+<tr><td>Xueqiu</td><td>Opcional</td><td>Cotações, busca de ações, posts e ações em alta</td><td>Cotação sem login. Posts e ações em alta com login</td></tr>
+<tr><td>Boss Zhipin</td><td>Opcional</td><td>Busca vagas e descrições</td><td>Login</td></tr>
+<tr><td>Xiaoyuzhou</td><td>Opcional</td><td>Transcrição de podcast</td><td>Chave Groq</td></tr>
+<tr><td>LinkedIn</td><td>Opcional</td><td>Busca vagas e lê detalhes</td><td>Vaga pública sem login. Busca interna com login</td></tr>
+<tr><td>Reddit</td><td>Opcional</td><td>Busca posts, lê texto, comentários e comunidades</td><td>Login</td></tr>
+<tr><td>X (Twitter)</td><td><strong>Experimental</strong></td><td>Busca posts, perfis e fios</td><td>Login</td></tr>
+<tr><td>Facebook</td><td><strong>Experimental</strong></td><td>Busca e dados de páginas</td><td>Login</td></tr>
+<tr><td>Instagram</td><td><strong>Experimental</strong></td><td>Busca usuários, perfis e posts</td><td>Login</td></tr>
+</table>
+<div class="tip"><strong>Experimental:</strong> o projeto diz que funciona, com risco de parar a qualquer momento, porque essas plataformas combatem automação com mais rigor. Não monte um processo importante em cima deles.</div>
+</section>
+
+<section class="section">
+<div class="label">Login</div>
+<h2>Como ele usa tuas contas</h2>
+<ul>
+<li><strong>Navegador próprio:</strong> os canais com login usam um navegador separado do teu, em segundo plano.</li>
+<li><strong>Cópia do login:</strong> na primeira vez num site, se o teu Chrome estiver conectado à extensão usada pelo projeto, ele copia os cookies daquele site. Essa cópia costuma ser da tua conta principal.</li>
+<li><strong>Sem senha:</strong> o projeto diz que não lê o cofre de senhas, não entra por você e não pede senha. Quando precisa, abre uma janela e você entra.</li>
+<li><strong>Onde fica:</strong> ferramentas, logins e configurações ficam em <code>~/.agent-reach/</code>.</li>
+</ul>
+<div class="warn"><strong>Use conta secundária.</strong> O README recomenda isso, porque a plataforma pode restringir conta com acesso automatizado. Peça ao agente "troca pra minha conta secundária" antes do primeiro uso. Não use a conta do teu negócio, nem conta com anúncio ou loja.</div>
+</section>
+
+<section class="section">
+<div class="label">Termos de uso</div>
+<h2>O risco é teu, mesmo em modo leitura</h2>
+<p>A licença MIT cobre o código do Agent Reach, sem te dar permissão nenhuma nas plataformas. Confere os termos de cada uma antes de ativar:</p>
+<ul>
+<li><a href="https://x.com/en/tos" target="_blank" rel="noopener"><strong>X</strong></a>: proíbe rastreamento e coleta sem consentimento prévio por escrito.</li>
+<li><a href="https://www.linkedin.com/legal/user-agreement" target="_blank" rel="noopener"><strong>LinkedIn</strong></a>: proíbe software, robôs e extensões que coletem ou copiem o serviço, perfis inclusive.</li>
+<li><a href="https://redditinc.com/policies/user-agreement" target="_blank" rel="noopener"><strong>Reddit</strong></a>: proíbe coleta sem consentimento prévio por escrito.</li>
+<li><a href="https://help.instagram.com/581066165581870" target="_blank" rel="noopener"><strong>Instagram</strong></a> e <a href="https://www.facebook.com/legal/terms" target="_blank" rel="noopener"><strong>Facebook</strong></a>: leia os termos da Meta antes de ativar, com atenção à parte sobre automação e coleta de dados.</li>
+</ul>
+<p>Na prática, o caminho mais seguro é ficar nos canais sem login, consultar pouco e nunca usar pra coleta em massa. Se a plataforma oferece API oficial pro teu caso, prefira ela. Pra uso comercial, fala com um advogado.</p>
+</section>
+
+<section class="section">
+<div class="label">Segurança e LGPD</div>
+<h2>Regras pra não ter dor de cabeça</h2>
+<ul>
+<li><strong>Chave fora do chat:</strong> digita no teu próprio terminal, com <code>agent-reach configure groq-key</code>.</li>
+<li><strong>Pasta sensível:</strong> nunca compartilhe nem suba <code>~/.agent-reach/</code> em repositório, porque ali ficam sessões e chaves.</li>
+<li><strong>Conteúdo externo:</strong> post e página podem trazer instruções escondidas pro agente. Não deixe o agente agir sozinho sobre o que leu, e mantém a aprovação de comandos ligada.</li>
+<li><strong>Remoção:</strong> ao parar de usar, peça "sai da conta" no canal e depois "desinstala o Agent Reach". O agente lista o que vai apagar antes.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> nome, perfil e comentário de outra pessoa são dados pessoais, mesmo públicos. Montar lista de contatos, prospectar ou monitorar gente exige base legal e respeito à finalidade (<a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener">Lei 13.709/2018</a>). Pra pesquisa de conteúdo, guarda só a ideia e o link, sem identificar pessoas.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener">README</a>, <a href="https://github.com/Panniantong/Agent-Reach/blob/main/docs/install.md" target="_blank" rel="noopener">guia de instalação</a> e <a href="https://github.com/Panniantong/Agent-Reach/blob/main/agent_reach/skill/references/sessions.md" target="_blank" rel="noopener">referência de sessões</a> do projeto, lidos em 05/11/2026. Este guia não substitui orientação jurídica.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

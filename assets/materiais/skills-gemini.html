@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teus prompts repetidos viram skills no Gemini · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Gemini</div>
+<h1>Teus prompts repetidos viram <span>skills no Gemini</span></h1>
+<p class="sub">Salva uma instrução uma vez e chama com uma barra no chat. Passo a passo pra criar a primeira skill e 6 modelos prontos pra copiar.</p>
+<div class="meta"><span><strong>6</strong> etapas</span><span><strong>6</strong> prompts prontos</span><span>Chama com <strong>/</strong> no chat</span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>Instrução salva que roda com uma barra</h2>
+<p>No dia 30 de setembro de 2026 o Google lançou as <strong>skills</strong> no Gemini. Skill é uma instrução que você salva uma vez e reaproveita sempre que precisar, sem colar o mesmo prompt toda vez.</p>
+<p>Pra usar, você digita <strong>/</strong> na caixa de mensagem e escolhe a skill pelo nome. Dá pra juntar duas ou mais skills no mesmo pedido e anexar arquivo de referência, como PDF, texto ou imagem.</p>
+<p>As skills vão substituir os Gems. Em contas pessoais os Gems saem em novembro de 2026 e o Google diz que migra tudo pra skills automaticamente.</p>
+<div class="tip"><strong>Quem tem acesso:</strong> a liberação começou no mundo todo e chega aos poucos. Segundo a central de ajuda do Google, precisa de conta Google pessoal, ter 18 anos ou mais e a Atividade do Gemini ligada. Funciona no site gemini.google.com, no app de celular e no app de Mac. Contas de empresa e escola recebem nas próximas semanas.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Tua primeira skill em 6 etapas</h2>
+<ol class="steps">
+<li><strong>Abre as configurações.</strong> Entra em gemini.google.com, clica em Configurações e depois em Skills.</li>
+<li><strong>Escolhe como criar.</strong> Tem três caminhos: Criar com o Gemini (ele te entrevista), Criar manualmente (você preenche nome, descrição e instruções) ou fazer upload de um arquivo SKILL.md.</li>
+<li><strong>Dá um nome curto com verbo.</strong> Letra minúscula e hífen, tipo responder-cliente ou resumir-reuniao. Nome vago como "ajudante" atrapalha na hora de achar.</li>
+<li><strong>Escreve quando usar.</strong> Na descrição, termina com "Use quando..." e a situação. O Gemini usa essa frase pra saber a hora de puxar a skill sozinho.</li>
+<li><strong>Escreve as instruções em passos.</strong> Diz o formato da resposta, o tom e o que fazer quando faltar informação. Uma lista de erros comuns no fim ajuda muito.</li>
+<li><strong>Testa no chat.</strong> Digita / e o nome da skill, manda um caso real e ajusta. Pra corrigir, volta em Configurações, Skills, abre a skill e usa Editar com o Gemini.</li>
+</ol>
+<div class="tip"><strong>Atalho:</strong> no próprio chat você pode escrever "Cria uma skill com base nessas instruções:" e colar o que quer. O Gemini cria e salva pra você.</div>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>Copia, troca os colchetes e salva</h2>
+<p>O Prompt 1 cria qualquer skill pelo chat. Os outros já são instruções prontas pra colar em Criar manualmente.</p>
+<h3>Prompt 1 · Cria a skill pelo chat</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Cria uma skill com base nessas instruções. Nome: [nome-com-hifen]. Descrição: [o que ela faz]. Use quando [situação em que eu vou precisar dela]. Passos: 1) [primeiro passo] 2) [segundo passo] 3) [terceiro passo]. Formato da resposta: [tópicos / tabela / texto corrido de até X linhas]. Se faltar alguma informação, me pergunta antes de responder.</pre></div>
+<h3>Prompt 2 · Skill escrever-no-meu-tom</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Nome: escrever-no-meu-tom
+Descrição: Reescreve textos no meu jeito de falar. Use quando eu pedir post, e-mail ou mensagem.
+Instruções: Escreve em português do Brasil, frases curtas e linguagem de conversa. Usa "você". Evita palavras difíceis e termos em inglês quando existir palavra em português. Meu público é [quem lê]. Exemplos do meu tom: [cola 2 textos teus]. Erros comuns pra evitar: texto longo demais, excesso de adjetivo e promessa que eu não posso cumprir.</pre></div>
+<h3>Prompt 3 · Skill responder-cliente</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Nome: responder-cliente
+Descrição: Escreve resposta pra mensagem de cliente. Use quando eu colar uma dúvida ou reclamação de cliente.
+Instruções: 1) Identifica o que o cliente quer de verdade. 2) Responde em até 5 linhas, com educação e sem jargão. 3) Se for reclamação, reconhece o problema e diz o próximo passo com prazo. 4) Usa só as informações que eu passar sobre preço, prazo e política. Se faltar alguma, me pergunta. Termina com uma pergunta que ajude a resolver.</pre></div>
+<h3>Prompt 4 · Skill resumir-reuniao</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Nome: resumir-reuniao
+Descrição: Transforma anotação ou transcrição de reunião em ata. Use quando eu colar notas de reunião.
+Instruções: Monta a resposta com quatro blocos: Decisões, Tarefas (com responsável e prazo), Pendências e Próxima reunião. Se uma tarefa estiver sem responsável ou sem prazo, marca como [definir]. Não inventa nada que não esteja nas notas.</pre></div>
+<h3>Prompt 5 · Skill legenda-instagram</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Nome: legenda-instagram
+Descrição: Escreve legenda de post. Use quando eu mandar o tema ou a imagem de um post.
+Instruções: Primeira linha com gancho curto que gere curiosidade. Depois 2 ou 3 frases explicando a ideia principal. Fecha com uma chamada pra ação: [comentar / salvar / chamar no direct]. Sem hashtag e sem emoji. Me entrega 2 versões com ganchos diferentes.</pre></div>
+<h3>Prompt 6 · Skill revisar-texto</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Nome: revisar-texto
+Descrição: Revisa português e clareza. Use quando eu pedir revisão de qualquer texto.
+Instruções: 1) Corrige ortografia, concordância e pontuação. 2) Aponta frase confusa e sugere uma versão mais clara. 3) Mantém meu tom e o tamanho do texto. 4) No fim, lista o que você mudou em tópicos curtos pra eu aprovar.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Dica de quem usa</div>
+<h2>Junta skills e anexa arquivo</h2>
+<p>A parte mais forte é combinar. Exemplo: digita /escrever-no-meu-tom e depois /legenda-instagram, anexa o PDF do teu catálogo e pede a legenda do produto novo. Uma skill cuida do tom e a outra do formato.</p>
+<p>Também dá pra deixar um arquivo fixo dentro da skill, como a tabela de preços ou o manual da marca. A central de ajuda do Google aceita arquivos de até 100 MB em formatos como PDF, TXT, CSV, JPG e PNG.</p>
+<div class="tip"><strong>Teste rápido:</strong> depois de criar, pede pro Gemini "Usa a skill [nome] nesse caso e me diz qual passo das instruções ficou confuso". Ele mesmo te ajuda a melhorar a skill.</div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de sair criando</h2>
+<ul>
+<li><strong>Dado de cliente:</strong> evita colocar CPF, telefone, endereço ou dado de saúde dentro de skill ou de arquivo anexado. Se precisar de exemplo, usa nome fictício.</li>
+<li><strong>Liberação gradual:</strong> se ainda não aparecer Skills nas tuas configurações, guarda os prompts deste guia e usa como prompt normal até chegar.</li>
+<li><strong>Revisão é tua:</strong> a skill acelera o trabalho. Preço, prazo e informação que vai pro cliente passam pelo teu olho antes de enviar.</li>
+<li><strong>Gems antigos:</strong> o Google diz que migra automaticamente. Mesmo assim, copia as instruções dos teus Gems mais usados pra um documento antes de novembro.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> informação pessoal de cliente só entra em ferramenta de IA se a política da tua empresa permitir. Na dúvida, anonimiza antes.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://blog.google/products-and-platforms/products/gemini/automate-tasks-with-skills/" target="_blank" rel="noopener noreferrer">Google, "Let skills in Gemini tackle your most repetitive tasks", 30/09/2026</a>, <a href="https://support.google.com/gemini/answer/17094296" target="_blank" rel="noopener noreferrer">Central de Ajuda do Gemini, "Create and manage skills"</a> e <a href="https://9to5google.com/2026/09/30/gemini-skills-free/" target="_blank" rel="noopener noreferrer">9to5Google, 30/09/2026</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

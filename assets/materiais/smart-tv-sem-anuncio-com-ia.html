@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: Smart TV sem anúncio com IA</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · GitHub</div>
+<h1>Tua smart TV <span>sem anúncio e sem rastreio</span> com ajuda da IA</h1>
+<p class="sub">Dois projetos abertos no GitHub usam um assistente de IA pra desligar propaganda, apps que vieram de fábrica e coleta de dados da TV, com caminho de volta se algo der errado.</p>
+<div class="meta"><span><strong>2</strong> repositórios</span><span><strong>5</strong> prompts prontos</span><span>Leva uns <strong>15 minutos</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que apareceu</div>
+<h2>A TV de volta pra quem pagou por ela</h2>
+<p>No dia 19 de outubro de 2026 o TechCrunch mostrou um movimento curioso: gente usando o <strong>Claude Code</strong> e outros assistentes de IA pra limpar a própria smart TV. Sai a propaganda na tela inicial, saem os apps que vieram de fábrica e sai a coleta do que você assiste.</p>
+<p>Dois projetos gratuitos no GitHub organizam isso:</p>
+<ul>
+<li><strong>CleanYourTV</strong> (github.com/Gathin23/cleanyourtv): pra TVs com <strong>Android TV ou Google TV</strong>. Desativa os apps que você não usa e troca a tela inicial por uma bem limpa.</li>
+<li><strong>dumbtv</strong> (github.com/humblemuzzu/dumbtv): focado no <strong>Fire TV</strong> da Amazon. Desliga pacotes de anúncio e telemetria, bloqueia os endereços de rastreio e instala uma tela inicial simples.</li>
+</ul>
+<p>Nenhum dos dois faz root nem apaga o sistema. Os apps ficam desativados e cada projeto tem um script pra desfazer tudo.</p>
+<div class="tip"><strong>Confere antes:</strong> segundo o próprio CleanYourTV, TVs Samsung (Tizen) e LG (webOS) ficam de fora. Se a tua é uma dessas, pula direto pra seção "Tua TV é Samsung ou LG?".</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Android TV e Google TV com o CleanYourTV</h2>
+<ol class="steps">
+<li><strong>Descobre o sistema da tua TV.</strong> Em Configurações, procura "Sobre". Se aparecer Android TV ou Google TV, segue aqui. Marcas testadas pelo projeto: Xiaomi, TCL, Sony, Philips, Hisense, NVIDIA Shield, Chromecast com Google TV e outras.</li>
+<li><strong>Liga o modo desenvolvedor.</strong> Configurações, Preferências do dispositivo, Sobre. Aperta OK em "Build" sete vezes. Volta, abre Opções do desenvolvedor e liga a depuração USB (e a depuração por rede, se existir).</li>
+<li><strong>Deixa TV e computador no mesmo Wi-Fi.</strong> Anota o IP da TV, que aparece em Configurações de rede.</li>
+<li><strong>Abre o assistente no computador.</strong> O projeto usa um assistente com acesso ao terminal, como o Claude Code (plano pago). Cola o Prompt 1 com o modelo da tua TV.</li>
+<li><strong>Aceita o aviso na TV.</strong> Vai aparecer "Permitir depuração USB?". Confirma e responde o checklist: quais apps você usa, quais 4 ficam fixos na tela e se mantém assistente de voz, Chromecast e atualizações.</li>
+<li><strong>Desliga a depuração no fim.</strong> Com tudo funcionando, volta em Opções do desenvolvedor e desliga a depuração. A tela nova continua funcionando.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>Copia, troca os colchetes e usa</h2>
+<p>Os 4 primeiros são pra um assistente com acesso ao terminal, como o Claude Code. O último funciona em qualquer IA de chat.</p>
+<h3>Prompt 1 · Limpeza guiada (Android TV e Google TV)</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Clona o repositório https://github.com/Gathin23/cleanyourtv e segue o PROMPT.md dele. Minha TV é [marca e modelo] e o IP dela é [IP]. Antes de mudar qualquer coisa, me mostra a lista de apps que você pretende desativar e espera meu ok. Mantém estes apps: [Netflix, YouTube, Globoplay...]. Desativa em lotes pequenos e confere se a TV continua respondendo depois de cada lote.</pre></div>
+<h3>Prompt 2 · Só olhar, sem mexer</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Conecta na minha TV pelo ADB no IP [IP] e só lista os apps instalados, separando o que veio de fábrica, o que eu instalei e o que parece ser de anúncio ou coleta de dados. Não altera nada. No fim, me diz quais itens seriam arriscados de desativar.</pre></div>
+<h3>Prompt 3 · Fire TV com o dumbtv</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Clona o repositório https://github.com/humblemuzzu/dumbtv. Meu aparelho é um [modelo do Fire TV] no IP [IP]. Roda primeiro o scripts/preflight.sh e me explica o plano em português antes de aplicar qualquer mudança. Quero manter estes apps: [lista]. Só roda o scripts/all.sh depois do meu ok.</pre></div>
+<h3>Prompt 4 · Desfazer tudo</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Quero voltar a TV pro jeito que estava. Usa o script de restauração do projeto que a gente aplicou ([tools/restore.sh do CleanYourTV com o mesmo debloat.txt] ou [scripts/restore.sh do dumbtv]) e me confirma, app por app, o que foi reativado.</pre></div>
+<h3>Prompt 5 · Pelos menus da TV, sem código</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Minha TV é [marca e modelo, ano]. Me passa o caminho nos menus pra desligar anúncios personalizados, reconhecimento automático de conteúdo (ACR) e coleta de dados de visualização. Se você não tiver certeza do nome exato de algum menu, me fala que tem dúvida nesse ponto.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Fire TV</div>
+<h2>O caminho do dumbtv</h2>
+<ol class="steps">
+<li><strong>Liga o ADB no Fire TV.</strong> Em Configurações, Minha Fire TV, ativa as Opções do desenvolvedor e a depuração ADB.</li>
+<li><strong>Roda o preflight primeiro.</strong> Ele lê o aparelho, mostra o plano e tira uma foto das configurações atuais. É essa foto que permite desfazer depois.</li>
+<li><strong>Escolhe os apps que ficam.</strong> O configure.sh pergunta e grava tuas respostas.</li>
+<li><strong>Aplica e confere.</strong> O all.sh pede confirmação antes de mudar. O verify.sh mostra o que ficou bloqueado. A TV reinicia duas vezes no processo.</li>
+</ol>
+<div class="tip"><strong>Atenção:</strong> app de streaming que o dumbtv removeu precisa ser baixado de novo na loja. O script de restauração recupera configurações e pacotes desativados, e esses apps ficam de fora.</div>
+</section>
+
+<section class="section">
+<div class="label">Tua TV é Samsung ou LG?</div>
+<h2>Dá pra melhorar pelos próprios menus</h2>
+<p>Os dois projetos focam em Android TV, Google TV e Fire TV. Em Samsung (Tizen) e LG (webOS) a limpeza por script fica de fora, segundo o CleanYourTV.</p>
+<p>O que funciona em qualquer marca: entrar nas configurações de privacidade e desligar anúncios personalizados, o reconhecimento de conteúdo (ACR, que identifica o que passa na tela) e a coleta de dados de visualização. Usa o Prompt 5 pra a IA te guiar pelos menus do teu modelo e confere cada passo na tela.</p>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de mexer na TV</h2>
+<ul>
+<li><strong>Pode travar:</strong> o TechCrunch relata um caso de TV Android que parou de funcionar durante o processo e outro que travou no meio no Fire TV. Desativar um app que o sistema usa é o maior risco. Vai em lotes pequenos e com o script de restauração à mão.</li>
+<li><strong>Garantia:</strong> mexer nas opções de desenvolvedor pode pesar num atendimento de garantia. Se a TV é nova, confere a política do fabricante antes.</li>
+<li><strong>Segurança:</strong> a depuração aberta deixa a TV acessível pela rede. Desliga quando terminar.</li>
+<li><strong>Atualizações:</strong> a maioria das listas desliga o serviço de atualização. Correção de segurança do fabricante só chega se você reativar.</li>
+<li><strong>Projetos em teste:</strong> os dois são novos e mudam rápido. Lê o README do repositório antes de começar, porque ele manda mais que este guia.</li>
+<li><strong>Revisão é tua:</strong> a IA conduz, e cada mudança passa pelo teu ok.</li>
+</ul>
+<div class="warn"><strong>Uso pessoal:</strong> faz isso só na TV que é tua. Em TV de empresa, hotel ou aluguel, fala com o responsável antes.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://techcrunch.com/2026/10/19/people-are-using-ai-to-make-their-smart-tvs-dumb-again/" target="_blank" rel="noopener noreferrer">TechCrunch, 19/10/2026</a>, <a href="https://github.com/Gathin23/cleanyourtv" target="_blank" rel="noopener noreferrer">README do CleanYourTV</a> e <a href="https://github.com/humblemuzzu/dumbtv" target="_blank" rel="noopener noreferrer">README do dumbtv</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

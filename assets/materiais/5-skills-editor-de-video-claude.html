@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 skills que transformam o Claude no teu editor de vídeo · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+
+<header class="hero">
+  <div class="badge">Repositórios · Claude Code</div>
+  <h1>5 skills que transformam o Claude no teu <span>editor de vídeo</span></h1>
+  <p class="sub">Corte de pausa, legenda, motion, cortes de vídeo longo e clone de estrutura de reel. O link e a instalação de cada uma.</p>
+  <div class="meta"><span><strong>5</strong> skills</span><span><strong>4</strong> grátis e abertas</span><span>Funcionam no <strong>Claude Code</strong></span></div>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">Antes de começar</div>
+    <h2>O que você precisa</h2>
+    <ul>
+      <li><strong>Claude Code</strong> instalado no computador (as skills rodam nele).</li>
+      <li><strong>FFmpeg</strong> instalado. No Windows: <code>winget install ffmpeg</code>. No Mac: <code>brew install ffmpeg</code>.</li>
+      <li><strong>Node.js</strong> e <strong>Python</strong>, porque algumas skills usam os dois.</li>
+    </ul>
+    <div class="tip"><strong>Dica:</strong> comece pela FFmpeg Skill. Ela é a mais simples, roda tudo no teu computador e não pede chave de API.</div>
+  </section>
+  <section class="section">
+    <div class="label">As 5 skills</div>
+    <h2>Link e instalação de cada uma</h2>
+
+    <h3>1. Ghost Editor: edita vídeo de gente falando pra câmera</h3>
+    <p>Você sobe o bruto, ela escolhe as melhores tomadas, põe legenda fora do rosto e coloca gráficos e efeitos sonoros. Licença MIT. Roda em cima do HyperFrames e pede uma chave do Gemini na instalação.<br><a href="https://github.com/kurbaitaev/ghost-editor" target="_blank" rel="noopener noreferrer">github.com/kurbaitaev/ghost-editor ↗</a></p>
+    <p>Cola isso no Claude Code:</p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Instala a skill ghost-editor: clona https://github.com/kurbaitaev/ghost-editor dentro de ~/.claude/skills/ghost-editor e segue o docs/INSTALL.md.</pre></div>
+
+    <h3>2. FFmpeg Skill: 42 ferramentas de edição, local e grátis</h3>
+    <p>Corta pausas, põe legenda, deixa o vídeo na vertical e equaliza o áudio. Tudo no teu computador, sem nuvem e sem chave. Licença MIT.<br><a href="https://github.com/kajisho5/ffmpeg-skill" target="_blank" rel="noopener noreferrer">github.com/kajisho5/ffmpeg-skill ↗</a></p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>npx ffmpeg-skill</pre></div>
+    <p>Depois é só pedir no Claude Code, por exemplo:</p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Usa a ffmpeg-skill no video.mp4: corta as pausas, deixa em 9:16, põe legenda palavra por palavra e equaliza o áudio em -14 LUFS.</pre></div>
+
+    <h3>3. Higgsfield: motion graphics editorial</h3>
+    <p>Você conecta o Higgsfield no Claude como conector, fala o tema e ele monta um vídeo explicativo animado com cenas, narração e legenda. <strong>É pago por créditos</strong> dentro do Higgsfield.</p>
+    <ol class="steps"><li><strong>Abra o Claude</strong><br>Configurações, Conectores, Adicionar conector personalizado.</li><li><strong>Cole o endereço do conector</strong><div class="code"><button class="copy" type="button">Copiar</button><pre>https://mcp.higgsfield.ai/mcp</pre></div></li><li><strong>Entre com a tua conta do Higgsfield</strong> e peça: "faz um vídeo explicativo em motion graphics editorial sobre [tema], com narração e legenda".</li></ol>
+
+    <h3>4. Claude Shorts: vídeo longo vira cortes</h3>
+    <p>Você joga um vídeo longo, ele acha os melhores momentos e transforma em cortes curtos com legenda animada (feita no Remotion). Licença MIT.<br><a href="https://github.com/AgriciDaniel/claude-shorts" target="_blank" rel="noopener noreferrer">github.com/AgriciDaniel/claude-shorts ↗</a></p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>git clone https://github.com/AgriciDaniel/claude-shorts.git
+cd claude-shorts
+bash install.sh</pre></div>
+
+    <h3>5. OpenMontage: copia a estrutura de um reel</h3>
+    <p>Você dá um reel que gostou, ele quebra o gancho, o ritmo e a edição, e usa essa estrutura pra montar um vídeo sobre o teu tema. Licença AGPL-3.0.<br><a href="https://github.com/calesthio/OpenMontage" target="_blank" rel="noopener noreferrer">github.com/calesthio/OpenMontage ↗</a></p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Instala o OpenMontage: clona https://github.com/calesthio/OpenMontage e segue a seção "Install &amp; Run" do README.</pre></div>
+  </section>
+  <section class="section">
+    <div class="label">Cuidados</div>
+    <h2>Antes de sair editando</h2>
+    <div class="warn"><strong>Direito de imagem e de música:</strong> use referência pra copiar estrutura (gancho, ritmo, cortes), nunca o vídeo, a voz ou a música de outra pessoa. Música e meme só com direito de uso.</div>
+    <ul>
+      <li>Skill roda comando no teu computador. Leia o README antes de instalar e teste numa pasta separada.</li>
+      <li>Chave de API (Gemini, Higgsfield) fica só no teu computador. Nunca cole a chave num chat ou num arquivo que vai pro GitHub.</li>
+      <li>Vídeo com cliente ou com dado pessoal (LGPD): prefira as opções locais, como a FFmpeg Skill, que não sobem nada pra nuvem.</li>
+    </ul>
+  </section>
+</main>
+
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

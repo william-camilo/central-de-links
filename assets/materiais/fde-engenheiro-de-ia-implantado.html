@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Como virar FDE, o engenheiro de IA implantado · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Carreira em IA</div>
+<h1>Como virar FDE, <span>o engenheiro de IA implantado</span></h1>
+<p class="sub">O que faz um Forward Deployed Engineer, quanto as vagas oficiais pagam, o que elas pedem, onde achar e um plano de 30 dias com pedidos prontos pra treinar com o Claude ou o ChatGPT.</p>
+<div class="meta"><span><strong>5</strong> partes</span><span><strong>4</strong> pedidos prontos</span><span>Dados das vagas em <strong>24/11/2026</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que é</div>
+<h2>O engenheiro que entra na empresa do cliente</h2>
+<p>O FDE (Forward Deployed Engineer) é contratado por uma empresa de IA e vai trabalhar junto do cliente. Ele entende o problema do negócio, decide o que precisa ser construído e entrega o sistema funcionando, pronto pro cliente operar.</p>
+<p>Na vaga de <strong>Staff Forward Deployed Engineer</strong> da Anthropic, as tarefas descritas incluem:</p>
+<ul>
+<li>conduzir a descoberta com o cliente e definir a estratégia técnica antes de construir;</li>
+<li>decidir a arquitetura de vários projetos ao mesmo tempo;</li>
+<li>construir aplicações e agentes com o Claude dentro dos sistemas do cliente;</li>
+<li>conversar com diretoria (VPs e C-level) pra alinhar estratégia;</li>
+<li>viajar com frequência (25% do tempo) pra construir junto, no local.</li>
+</ul>
+<div class="tip"><strong>Ponto importante:</strong> a própria vaga diz que você não precisa já ter colocado agentes em produção, mas precisa de experiência profunda com sistemas em produção e prática com agentes. E diz que ex-fundadores técnicos também são incentivados a se candidatar ("Former technical founders are also encouraged to apply").</div>
+</section>
+
+<section class="section">
+<div class="label">Quanto paga</div>
+<h2>Salário base nas vagas oficiais da Anthropic</h2>
+<table>
+<tr><th>Vaga</th><th>Local</th><th>Salário anual base</th></tr>
+<tr><td>Staff Forward Deployed Engineer</td><td>Nova York, São Francisco, Seattle</td><td>US$ 280.000 a US$ 320.000</td></tr>
+<tr><td>Forward Deployed Engineer</td><td>Londres</td><td>£ 225.000 a £ 255.000</td></tr>
+</table>
+<p>Valores copiados das vagas abertas em 24/11/2026. As faixas mudam com o tempo e com o nível da vaga; confere sempre na página oficial antes de usar o número.</p>
+<p>A procura também cresceu rápido: segundo levantamento do Indeed citado pelo Financial Times, os anúncios de vaga de FDE subiram mais de 800% entre janeiro e setembro de 2025.</p>
+</section>
+
+<section class="section">
+<div class="label">Onde achar</div>
+<h2>As páginas oficiais de vagas</h2>
+<ul>
+<li><a href="https://job-boards.greenhouse.io/anthropic?keyword=forward+deployed" target="_blank" rel="noopener noreferrer">Anthropic: vagas de Forward Deployed</a> (na data deste guia: Nova York, São Francisco, Seattle, Londres, Paris e Munique)</li>
+<li><a href="https://openai.com/careers/search/?q=forward+deployed" target="_blank" rel="noopener noreferrer">OpenAI: busca por Forward Deployed</a></li>
+<li>No LinkedIn, busca por "Forward Deployed Engineer" e filtra por remoto ou pelo país que te interessa.</li>
+</ul>
+<div class="warn"><strong>Realidade pra quem tá no Brasil:</strong> as vagas das grandes empresas de IA são, em geral, presenciais ou híbridas nos EUA e na Europa, com inglês fluente e, muitas vezes, visto. O mesmo trabalho também existe aqui com outro nome: implantar IA dentro de empresas, como consultor ou em agência.</div>
+</section>
+
+<section class="section">
+<div class="label">Plano de 30 dias</div>
+<h2>Do zero a um portfólio de FDE</h2>
+<ol class="steps">
+<li><strong>Semana 1, a base:</strong> faz os cursos gratuitos da <a href="https://anthropic.skilljar.com/" target="_blank" rel="noopener noreferrer">Anthropic Academy</a> (API do Claude, MCP e Claude Code).</li>
+<li><strong>Semana 2, um agente de verdade:</strong> escolhe um processo chato de uma empresa real (atendimento, relatório, triagem de e-mail) e monta um agente que resolve isso com o Claude.</li>
+<li><strong>Semana 3, descoberta:</strong> treina a conversa com cliente usando o Pedido 2. É ela que mais pesa nessa vaga.</li>
+<li><strong>Semana 4, portfólio:</strong> escreve um estudo de caso de uma página por projeto (problema, solução, resultado medido) e ajusta o currículo com o Pedido 1.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Pedidos prontos</div>
+<h2>Copia, troca os colchetes e usa no Claude ou no ChatGPT</h2>
+<h3>Pedido 1 · Currículo com cara de FDE</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Vou colar abaixo a descrição de uma vaga de Forward Deployed Engineer e o meu currículo. Compara os dois e me mostra: 1) o que eu já tenho que combina com a vaga, 2) o que falta, 3) como reescrever cada experiência minha destacando cliente, problema de negócio e resultado. Não invente experiência que eu não tenho.
+
+VAGA: [cola a descrição]
+CURRÍCULO: [cola o teu currículo, sem CPF, endereço e telefone]</pre></div>
+<h3>Pedido 2 · Simulação de descoberta com cliente</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Você é o diretor de operações de uma empresa de [setor] com [problema, ex.: atendimento lento]. Eu sou o engenheiro de IA que veio te ajudar. Responde só ao que eu perguntar, como um cliente real, sem facilitar. Quando eu disser "fim", me dá uma nota de 0 a 10 pra minha descoberta e lista as perguntas que eu deveria ter feito.</pre></div>
+<h3>Pedido 3 · Entrevista técnica de treino</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Me entrevista para uma vaga de Forward Deployed Engineer. Faz uma pergunta por vez, misturando: desenho de sistema com agentes, segurança e privacidade de dados do cliente, e como eu explicaria uma decisão técnica para um diretor não técnico. Depois de cada resposta minha, me dá um retorno curto e a próxima pergunta.</pre></div>
+<h3>Pedido 4 · Ideia de projeto pro portfólio</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Eu trabalho com [tua área] e conheço bem [tipo de empresa]. Me sugere 5 projetos de agente de IA que resolvem um problema real desse tipo de empresa e que eu consiga montar em uma semana com o Claude. Pra cada um: o problema, o que o agente faz, como medir o resultado e o risco principal.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de se candidatar</h2>
+<ul>
+<li><strong>Vaga só na página oficial:</strong> tem golpe de "vaga em empresa de IA" pedindo pagamento ou dados. Empresa séria não cobra pra te contratar.</li>
+<li><strong>Dados de cliente:</strong> nos projetos de portfólio, usa dados fictícios ou anonimizados. Nunca cola dado pessoal de cliente numa IA sem autorização (LGPD).</li>
+<li><strong>Números mudam:</strong> salário e locais das vagas mudam toda semana. Confere a página antes de citar.</li>
+</ul>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://job-boards.greenhouse.io/anthropic/jobs/5449229008" target="_blank" rel="noopener noreferrer">Anthropic, Staff Forward Deployed Engineer</a>, <a href="https://job-boards.greenhouse.io/anthropic/jobs/5423029008" target="_blank" rel="noopener noreferrer">Anthropic, Forward Deployed Engineer (Londres)</a> e <a href="https://www.fastcompany.com/91435680/postings-for-this-ai-job-are-up-800" target="_blank" rel="noopener noreferrer">Fast Company, sobre o levantamento do Indeed e do Financial Times</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

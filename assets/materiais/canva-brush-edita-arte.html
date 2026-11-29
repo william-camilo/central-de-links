@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: Canva Brush, a IA que edita tua arte</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Canva</div>
+<h1>Edita tua arte inteira com o <span>Canva Brush</span></h1>
+<p class="sub">A nova IA da Canva enxerga o teu design e muda só o que você pedir. Passo a passo pra ativar, prompts prontos pra copiar e os cuidados antes de postar.</p>
+<div class="meta"><span><strong>5</strong> etapas</span><span><strong>6</strong> prompts prontos</span><span>Tudo <strong>continua editável</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>Uma IA que entende como a arte foi montada</h2>
+<p>No dia 29 de outubro de 2026 a Canva apresentou o <strong>Canva Brush</strong>, um modelo de IA criado pela Canva Research, o laboratório de IA da própria empresa. Ele olha o teu design, entende a estrutura dele e faz a mudança que você pediu, de uma linha de texto até todas as páginas de uma apresentação.</p>
+<p>O ponto forte é a edição. Quando você pede pra trocar um título, o Brush tenta manter o resto da arte do jeito que estava. E tudo que ele cria continua editável no editor: texto, imagem, cor e posição de cada elemento.</p>
+<p>Segundo a Canva, ele é até 69% mais rápido que o agente de design anterior nas tarefas de edição.</p>
+<div class="tip"><strong>Quem tem acesso:</strong> o Brush começou a funcionar no Canva AI pra quem tem <strong>Canva Pro</strong>. A Canva disse que vai ampliar a liberação em breve. Se você está no plano gratuito, a opção ainda não aparece.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Do design pronto à versão nova</h2>
+<ol class="steps">
+<li><strong>Abre uma arte tua no editor.</strong> Pode ser um post, um cardápio, uma apresentação ou um panfleto que você já usa. Também dá pra anexar ou colar o link do design direto no Canva AI.</li>
+<li><strong>Abre o Canva AI.</strong> Ele fica no menu lateral do editor, no primeiro ícone.</li>
+<li><strong>Escolhe o modelo Brush.</strong> Na caixa de mensagem tem um seletor de modelo. Clica nele e marca <strong>Brush</strong> (aparece com o selo Beta). Assim a edição inteira passa pelo Brush.</li>
+<li><strong>Pede uma mudança por vez.</strong> Usa um dos prompts abaixo e fala exatamente o que deve mudar e o que precisa ficar igual.</li>
+<li><strong>Confere e termina na mão.</strong> Olha texto, preço, data e logo. Se algo saiu do lugar, ajusta direto no editor ou pede a correção pontual.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>Copia, troca os colchetes e usa</h2>
+<p>Funcionam no Canva AI com o Brush selecionado.</p>
+<h3>Prompt 1 · Texto em todas as páginas</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Troca o título de todas as páginas pra [novo título] e mantém fonte, tamanho, cor e posição iguais em cada página.</pre></div>
+<h3>Prompt 2 · Cores da marca</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Muda a paleta dessa arte pras cores [cor principal, ex.: vermelho E30613] e [cor de apoio]. Mantém o logo, as fotos e o texto como estão.</pre></div>
+<h3>Prompt 3 · Outro formato</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Adapta esse slide pra um post de Instagram no formato retrato 4:5. Deixa o título legível no celular e mantém a mesma identidade visual.</pre></div>
+<h3>Prompt 4 · Clima da imagem</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Deixa a imagem de fundo com clima de [fim de tarde / Natal / inverno] e não mexe em nenhum texto da arte.</pre></div>
+<h3>Prompt 5 · Promoção mais clara</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Organiza essa arte de promoção pra que a oferta seja a primeira coisa que a pessoa lê. Aumenta o destaque de [oferta] e diminui o resto, sem mudar as cores.</pre></div>
+<h3>Prompt 6 · Carrossel padronizado</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Padroniza todas as páginas desse carrossel: mesma fonte nos títulos, mesmo tamanho de texto e mesma margem. Mostra o que você mudou em cada página.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Ideias de uso</div>
+<h2>Onde o Brush economiza tempo no negócio</h2>
+<ul>
+<li><strong>Restaurante e delivery:</strong> atualizar o cardápio da semana em todas as artes de uma vez.</li>
+<li><strong>Loja:</strong> transformar o post da promoção em stories e banner do site sem refazer do zero.</li>
+<li><strong>Prestador de serviço:</strong> trocar nome do cliente, data e cores de uma proposta que você já usa.</li>
+<li><strong>Quem posta todo dia:</strong> deixar o carrossel com o mesmo padrão em todas as páginas.</li>
+</ul>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de postar</h2>
+<ul>
+<li><strong>Beta muda:</strong> o Brush é a primeira versão. Nome, lugar no menu e limites podem mudar.</li>
+<li><strong>Kit de Marca:</strong> a Canva disse que o suporte ao Kit de Marca ainda está em desenvolvimento. Por enquanto, informa as cores e fontes da tua marca no próprio prompt.</li>
+<li><strong>Revisão é tua:</strong> confere preço, telefone, endereço e data antes de publicar. IA erra.</li>
+<li><strong>Imagem de terceiros:</strong> evita pedir arte com marca, personagem ou foto de outra empresa.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> não coloca dado pessoal de cliente (nome completo, telefone, CPF) em arte de teste. Usa dados fictícios e troca só na versão final.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://www.canva.com/newsroom/news/canva-brush/" target="_blank" rel="noopener noreferrer">Canva Newsroom, "Introducing Canva Brush", 29/10/2026</a> e <a href="https://www.fastcompany.com/91633207/could-canva-brush-new-ai-feature-end-graphic-design-slop" target="_blank" rel="noopener noreferrer">Fast Company, 30/10/2026</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: 5 ferramentas do GitHub pra usar no Claude Code</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+code{font-family:var(--mono);font-size:.84em;background:#161616;padding:.1em .35em;border-radius:4px}
+.steps .code code,.code pre{background:none}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Claude Code</div>
+<h1>5 ferramentas do GitHub <span>pra usar no Claude Code</span></h1>
+<p class="sub">FreeLLMAPI, Lemo Opuscar, Ponytail, Agent Reach e SkillSpector: o que cada uma faz, como instalar e os cuidados antes de rodar na tua máquina.</p>
+<div class="meta"><span><strong>5</strong> repositórios</span><span>Comandos <strong>copiáveis</strong></span><span>Conferido em <strong>05/11/2026</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">Comece aqui</div>
+<h2>Os 5 em uma tabela</h2>
+<table>
+<tr><th>Repositório</th><th>Pra que serve</th><th>Como entra no Claude Code</th><th>Licença</th></tr>
+<tr><td><a href="https://github.com/NVIDIA/SkillSpector" target="_blank" rel="noopener">SkillSpector</a></td><td>Analisa skills antes de você instalar</td><td>Programa de terminal, com opção de MCP</td><td>Apache 2.0</td></tr>
+<tr><td><a href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener">Ponytail</a></td><td>Faz o agente escrever só o código necessário</td><td>Plugin</td><td>MIT</td></tr>
+<tr><td><a href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener">Agent Reach</a></td><td>Dá ao agente leitura de redes e sites</td><td>Programa de terminal com skill</td><td>MIT</td></tr>
+<tr><td><a href="https://github.com/lemomo-ai/lemo-opuscar" target="_blank" rel="noopener">Lemo Opuscar</a></td><td>Gera filmes em 66 estilos, feitos em código</td><td>Plugin</td><td>MIT no código</td></tr>
+<tr><td><a href="https://github.com/tashfeenahmed/freellmapi" target="_blank" rel="noopener">FreeLLMAPI</a></td><td>Junta APIs gratuitas de modelos em um endereço só</td><td>Servidor local configurado no Claude Code</td><td>MIT</td></tr>
+</table>
+<div class="tip"><strong>Ordem sugerida:</strong> instala primeiro o SkillSpector e usa ele pra analisar os outros repositórios. Instala um por vez, assim você sabe o que mudou se algo der errado.</div>
+<div class="tip"><strong>Sobre a palavra plugin:</strong> só Ponytail e Lemo Opuscar instalam como plugin. Os outros três são programas que o Claude Code usa pelo terminal ou por configuração.</div>
+</section>
+
+<section class="section">
+<div class="label">1 · Segurança</div>
+<h2>SkillSpector, da NVIDIA</h2>
+<p>Scanner de segurança pra skills de agentes. Procura injeção de prompt, vazamento de dados, risco na cadeia de dependências e outros padrões, e devolve uma nota de risco de 0 a 100. Pede Python 3.12 ou mais novo e o <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv</a>.</p>
+<ol class="steps">
+<li><strong>Instala.</strong><div class="code"><button class="copy" type="button">Copiar</button><pre>uv tool install git+https://github.com/NVIDIA/skillspector.git</pre></div></li>
+<li><strong>Analisa um repositório antes de instalar.</strong> O modo <code>--no-llm</code> faz só a análise estática, sem enviar nada a um modelo.<div class="code"><button class="copy" type="button">Copiar</button><pre>skillspector scan https://github.com/DietrichGebert/ponytail --no-llm</pre></div></li>
+<li><strong>Opcional: análise completa com a tua sessão do Claude.</strong> Usa a sessão já logada do Claude Code, sem chave de API. No PowerShell:<div class="code"><button class="copy" type="button">Copiar</button><pre>$env:SKILLSPECTOR_PROVIDER="claude_cli"
+skillspector scan ./minha-skill/</pre></div></li>
+<li><strong>Opcional: usar de dentro do Claude Code.</strong> Instala com o extra de MCP e registra:<div class="code"><button class="copy" type="button">Copiar</button><pre>uv tool install 'skillspector[mcp] @ git+https://github.com/NVIDIA/skillspector.git'
+claude mcp add skillspector -- skillspector mcp</pre></div></li>
+</ol>
+<div class="warn"><strong>Cuidado:</strong> nota baixa em análise só estática não equivale a uma análise completa, e o próprio relatório informa qual modo rodou. No modo com modelo, o conteúdo da skill vai pro provedor escolhido. Trata o resultado como apoio à tua decisão e lê a skill mesmo assim.</div>
+</section>
+
+<section class="section">
+<div class="label">2 · Código</div>
+<h2>Ponytail</h2>
+<p>Um prompt que faz o agente checar antes de escrever: isso precisa existir, já tem no projeto, a biblioteca padrão resolve? O projeto diz manter validação, tratamento de erro, segurança e acessibilidade. Instala dentro do Claude Code, em dois comandos separados:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/plugin marketplace add DietrichGebert/ponytail</pre></div>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/plugin install ponytail@ponytail</pre></div>
+<table>
+<tr><th>Comando</th><th>O que faz</th></tr>
+<tr><td><code>/ponytail lite</code>, <code>full</code>, <code>ultra</code> ou <code>off</code></td><td>Muda a intensidade ou desliga</td></tr>
+<tr><td><code>/ponytail-review</code></td><td>Revisa a alteração atual: bugs, segurança, carga, testes e o que cortar</td></tr>
+<tr><td><code>/ponytail-audit</code></td><td>Faz a mesma checagem no repositório inteiro, por prioridade</td></tr>
+<tr><td><code>/ponytail-debt</code></td><td>Junta os atalhos deixados pra depois numa lista</td></tr>
+<tr><td><code>/ponytail band</code></td><td>Mostra ou esconde a faixa de custo e tokens (pede Claude Code 2.1.290 ou mais novo)</td></tr>
+</table>
+<div class="warn"><strong>Cuidado:</strong> o autor pede pra instalar só de <code>DietrichGebert/ponytail</code> no GitHub ou <code>@dietrichgebert/ponytail</code> no npm, e avisa que o projeto nunca distribui arquivo <code>.exe</code> ou <code>.dll</code>. Os números de economia do README são do benchmark do próprio projeto: mede no teu código antes de contar com eles.</div>
+</section>
+
+<section class="section">
+<div class="label">3 · Internet</div>
+<h2>Agent Reach</h2>
+<p>Dá ao agente leitura e busca em plataformas que ele não alcança sozinho, como YouTube, GitHub, Reddit e LinkedIn. Pra instalar, manda essa frase no Claude Code:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Instala o Agent Reach seguindo este guia: https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md</pre></div>
+<p>Depois peça em português mesmo: "lista os canais do Agent Reach" ou "adiciona o Reddit".</p>
+<div class="warn"><strong>Aviso:</strong> no README, Instagram, X (Twitter) e Facebook aparecem como <strong>experimentais</strong> e pedem login. O projeto diz que eles funcionam, mas podem parar a qualquer momento, porque as plataformas combatem automação com mais rigor. Use conta secundária. E nunca instale o pacote <code>agent-reach</code> do PyPI: o autor avisa que ele não é deste projeto.</div>
+<p>O passo a passo completo, com plataformas e cuidados, está no <a href="https://central-de-links-black.vercel.app/#/materiais/todos/agent-reach-guia" target="_blank" rel="noopener noreferrer">guia do Agent Reach</a>.</p>
+</section>
+
+<section class="section">
+<div class="label">4 · Vídeo</div>
+<h2>Lemo Opuscar</h2>
+<p>Caixa de estilos de filme feitos em código: 66 prontos, e você pode criar o teu. Precisa de Node 20 ou mais novo, ffmpeg 7 ou mais novo e Python 3.11 ou mais novo (ou uv). O agente instala o resto. Roda no terminal, fora do Claude Code:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>claude plugin marketplace add lemomo-ai/lemo-opuscar
+claude plugin install lemo-opuscar@lemolab</pre></div>
+<p>Abre o Claude Code na pasta onde quer o filme e descreve o que quer, citando um estilo da <a href="https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/README.md" target="_blank" rel="noopener">lista oficial</a>:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Faz um filme de 45 segundos no estilo watercolor sobre [teu assunto]. Narração feminina, tom acolhedor. Me mostra o storyboard antes de renderizar.</pre></div>
+<p>Se ainda não sabe o que quer, digite só <code>/lemo-opuscar:lemo-opuscar</code> e ele pergunta.</p>
+<div class="warn"><strong>Cuidado:</strong> o README estima de 30 a 60 minutos e bastante token por filme, então testa num projeto curto. Os filmes que você faz são teus, sem crédito obrigatório, e a responsabilidade pelo material usado também é tua. Se for reaproveitar os filmes de demonstração, eles pedem crédito (CC BY 4.0), e três faixas de voz ficam fora dessa licença.</div>
+</section>
+
+<section class="section">
+<div class="label">5 · Modelos gratuitos</div>
+<h2>FreeLLMAPI</h2>
+<div class="warn"><strong>Só pra uso pessoal e experimento.</strong> O próprio projeto diz que serve pra aprender e experimentar, e manda trocar por uma API paga antes de lançar algo real. Os termos de cada provedor continuam valendo quando o tráfego passa por aqui, e cumprir esses termos é responsabilidade tua.</div>
+<p>É um roteador local: você cadastra as tuas chaves gratuitas de vários provedores, define a ordem de preferência e aponta os programas pra um endereço único com uma chave unificada.</p>
+<ol class="steps">
+<li><strong>Instala.</strong> No Windows, o caminho indicado é o <a href="https://github.com/tashfeenahmed/freellmapi/releases/latest" target="_blank" rel="noopener">instalador .exe da página de releases</a>. Com Docker no Mac ou Linux, o projeto oferece <a href="https://freellmapi.co/install.sh" target="_blank" rel="noopener">este script</a>, que vale ler antes de rodar:<div class="code"><button class="copy" type="button">Copiar</button><pre>curl -fsSL https://freellmapi.co/install.sh | bash</pre></div></li>
+<li><strong>Cadastra as chaves.</strong> Na instalação com Docker, abre <code>http://localhost:3001</code>. No app de desktop, abre o painel pelo ícone na bandeja. Adiciona as chaves em <strong>Keys</strong>, ajusta a ordem em <strong>Fallback Chain</strong> e copia a chave unificada.</li>
+<li><strong>Testa sem alterar a configuração.</strong> O <code>launch</code> abre o Claude Code usando o roteador e mantém as credenciais fora dos arquivos de configuração. Precisa de Node 20.18 ou mais novo, e o roteador precisa estar rodando. Se ele pedir endereço ou chave, usa os dados do teu painel:<div class="code"><button class="copy" type="button">Copiar</button><pre>npx freellmapi launch</pre></div></li>
+<li><strong>Se quiser deixar configurado.</strong> A primeira linha só mostra o que mudaria. A segunda grava, depois de criar um backup da configuração atual. Confere o endereço do teu painel se ele usar outra porta:<div class="code"><button class="copy" type="button">Copiar</button><pre>npx freellmapi setup-claude --url http://localhost:3001 --dry-run
+npx freellmapi setup-claude --url http://localhost:3001 --api-key SUA_CHAVE_UNIFICADA</pre></div></li>
+</ol>
+<div class="warn"><strong>LGPD e segurança:</strong> teus pedidos passam por provedores terceiros e gratuitos. Não envie código de cliente, senha, nem dado pessoal por esse caminho. Na <a href="https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/architecture/00-high-level-index.md#terms-of-service-review" target="_blank" rel="noopener">revisão de termos do projeto</a>, feita em maio de 2026, a Cohere aparece como "evitar", e Gemini e NVIDIA como "cautela". Vale ler os termos atuais de cada provedor.</div>
+</section>
+
+<section class="section">
+<div class="label">Antes de instalar</div>
+<h2>Checklist rápido</h2>
+<ul>
+<li><strong>Confere o endereço:</strong> copia o link direto do repositório oficial, porque nome parecido pode ser golpe.</li>
+<li><strong>Lê o que roda:</strong> todo plugin e skill age com as permissões do teu agente.</li>
+<li><strong>Protege as chaves:</strong> nunca cole chave de API no chat nem suba em repositório.</li>
+<li><strong>Testa num projeto sem dado real:</strong> só depois leva pro teu trabalho.</li>
+</ul>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: READMEs e documentação oficiais de cada repositório, lidos em 05/11/2026. Comandos e recursos podem mudar: em caso de diferença, vale o repositório.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

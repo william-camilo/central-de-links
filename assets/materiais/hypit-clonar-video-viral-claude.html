@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hypit: recrie a estrutura de um vídeo viral pro teu produto · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Skill grátis · Claude Code</div>
+  <h1>Hypit: pega um vídeo viral e <span>recria a estrutura pro teu produto</span></h1>
+  <p class="sub">Você entrega um vídeo de referência e o Claude monta o fluxo inteiro: cortes, legenda palavra por palavra, B-roll e efeitos. Depois é só trocar o conteúdo pelo teu.</p>
+  <div class="meta"><span>Skill <strong>open source</strong></span><span>Funciona no <strong>Claude Code</strong> e no Codex</span><span>Hypit <strong>grátis</strong>, modelos cobram à parte</span></div>
+  <a class="btn" href="https://github.com/hypit-ai/hypit" target="_blank" rel="noopener noreferrer">Abrir o repositório ↗</a>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">O que é</div>
+    <h2>O que a Hypit faz</h2>
+    <p>A Hypit dá ao Claude Code (e a outros agentes, como o Codex) uma linguagem pra montar vídeo. Você solta um vídeo e o agente transforma ele num fluxo editável: filmagem, legenda, B-roll e efeitos, tudo amarrado nas palavras da fala, sem depender de minutagem.</p>
+    <div class="grid">
+      <div class="card"><h4>Clonar a estrutura</h4><p>Pega um Reel, TikTok ou Short que funcionou e vira modelo. Você troca o apresentador, o gancho, o produto, o idioma ou o formato.</p></div>
+      <div class="card"><h4>Várias versões de uma vez</h4><p>O mesmo fluxo gera variações: só as partes que mudam são geradas de novo.</p></div>
+      <div class="card"><h4>Sem vídeo de referência</h4><p>Dá pra partir de um modelo pronto ou só descrever o vídeo que você quer.</p></div>
+      <div class="card"><h4>Sem IA de vídeo, se quiser</h4><p>Legenda, motion e visual feito em código podem virar o vídeo final sem chamar modelo de geração pago.</p></div>
+    </div>
+    <p style="margin-top:1.2rem">Fonte: <a href="https://github.com/hypit-ai/hypit" target="_blank" rel="noopener noreferrer">README oficial do hypit-ai/hypit ↗</a></p>
+  </section>
+  <section class="section">
+    <div class="label">Passo a passo</div>
+    <h2>Como instalar</h2>
+    <ol class="steps">
+      <li><strong>O jeito mais fácil</strong><br>Abra o Claude Code, cole o link do repositório e peça: "instala essa skill pra mim".<div class="code"><button class="copy" type="button">Copiar</button><pre>Instala a skill deste repositório pra mim: https://github.com/hypit-ai/hypit</pre></div></li>
+      <li><strong>Ou pelo terminal</strong><br>É o comando que o README manda usar. Ele instala a skill uma vez só, pra todos os projetos:<div class="code"><button class="copy" type="button">Copiar</button><pre>npx skills add hypit-ai/hypit -g</pre></div></li>
+      <li><strong>Primeiro uso</strong><br>Na primeira vez, o próprio agente confere se o programa da Hypit está no computador e ajuda a preparar o que faltar. O projeto de vídeo pode ficar em qualquer pasta. O repositório lista Node.js 22.15 ou mais novo.</li>
+      <li><strong>Peça o vídeo</strong><br>Com um vídeo de referência:<div class="code"><button class="copy" type="button">Copiar</button><pre>/hypit Recria este vídeo: C:\caminho\referencia.mp4, mantendo a estrutura de cortes, animações e legenda, mas trocando o conteúdo pelo meu produto: [descreva o produto]</pre></div>Ou sem referência:<div class="code"><button class="copy" type="button">Copiar</button><pre>/hypit Faz um vídeo de ranking colocando o [meu produto] no topo.</pre></div></li>
+    </ol>
+  </section>
+  <section class="section">
+    <div class="label">O que pede</div>
+    <h2>Chaves e custos</h2>
+    <ul>
+      <li><strong>A Hypit é grátis:</strong> sem mensalidade, sem taxa por render e sem marca d'água, segundo o README.</li>
+      <li><strong>O agente e os modelos cobram à parte:</strong> o Claude Code e os serviços de IA de vídeo, imagem e voz que você usar têm conta e cobrança próprias.</li>
+      <li><strong>Chaves de API:</strong> o agente pede as credenciais que o vídeo precisar. A Hypit recomenda o serviço deles, o HypiHub, mas aceita a tua própria API ou modelo local.</li>
+      <li><strong>Pra baixar o custo:</strong> peça um vídeo só com legenda, motion e visual em código. Aí não tem chamada de modelo de geração.</li>
+    </ul>
+    <div class="tip"><strong>Licença:</strong> a Hypit usa uma versão modificada da Apache 2.0. Uso comercial pro teu negócio e pros teus clientes é liberado. Vender a Hypit ou oferecer ela como serviço pra terceiros precisa de licença comercial. Os vídeos que você cria são teus. <a href="https://github.com/hypit-ai/hypit/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Ler a licença ↗</a></div>
+  </section>
+  <section class="section">
+    <div class="label">Cuidado</div>
+    <h2>Use a referência pra modelar a estrutura</h2>
+    <div class="warn"><strong>Direito de imagem:</strong> copie a estrutura (ritmo dos cortes, tipo de animação, estilo da legenda). Nunca use o rosto, a voz ou a música de outra pessoa sem autorização por escrito. Isso fere direito de imagem e direito autoral, e pode derrubar o teu post ou a tua conta.</div>
+    <ul>
+      <li>Grave você mesmo ou use avatar e voz que você tem direito de usar.</li>
+      <li>Música: use biblioteca liberada pra uso comercial ou a biblioteca da própria rede.</li>
+      <li>Nunca cole chave de API dentro do projeto que vai pro GitHub.</li>
+    </ul>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

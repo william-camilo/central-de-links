@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monte teu próprio Jarvis em 5 passos num fim de semana</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.need{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:10px;padding:.9rem 1.1rem;margin:0 0 1.4rem;font-size:.93rem;color:#CFCFCF}
+.need strong{color:var(--green)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.9rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.toc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.toc a{background:var(--card);border:1px solid var(--border);border-radius:100px;padding:.35rem .85rem;font-size:.8rem;color:var(--text);text-decoration:none}
+.toc a:hover{border-color:var(--accent)}
+code{font-family:var(--mono);font-size:.85em;background:var(--card2);border:1px solid var(--border);border-radius:4px;padding:.05rem .3rem}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Material gratuito · Agentes de IA</div>
+<h1>Monte teu próprio <span>Jarvis</span> em 5 passos num fim de semana</h1>
+<p class="sub">Um assistente de IA que fica ligado, conversa contigo pelo celular, mexe na tua agenda, no teu e-mail e no teu CRM e executa os teus processos do jeito que você faz. Onde ele mora, qual cérebro usar, qual agente instalar, como ligar as ferramentas e como ensinar o teu jeito de trabalhar.</p>
+<div class="meta"><span><strong>5</strong> passos</span><span><strong>3</strong> agentes comparados</span><span><strong>8</strong> prompts prontos</span><span>Conferido nas <strong>docs oficiais</strong> em 16/10/2026</span></div>
+</header>
+<main class="wrap">
+
+<section class="section">
+<div class="label">Antes de começar</div>
+<h2>Do que um Jarvis é feito</h2>
+<p>Todo assistente desse tipo tem as mesmas 5 peças. Se você entende cada uma, consegue montar o teu e trocar qualquer parte depois.</p>
+<div class="tbl"><table>
+<tr><th>Passo</th><th>Peça</th><th>Pergunta que responde</th></tr>
+<tr><td><a href="#p1">1</a></td><td>Onde ele mora</td><td>Em que computador ele roda? Fica ligado 24 horas?</td></tr>
+<tr><td><a href="#p2">2</a></td><td>O cérebro</td><td>Qual modelo pensa por ele: Claude, GPT ou Gemini? Você paga por assinatura ou por uso?</td></tr>
+<tr><td><a href="#p3">3</a></td><td>O agente</td><td>Qual programa transforma o modelo num assistente que age: Claude Code, Hermes Agent ou OpenClaw?</td></tr>
+<tr><td><a href="#p4">4</a></td><td>As ferramentas</td><td>Onde ele pode mexer: agenda, e-mail, CRM, WhatsApp? (via MCP)</td></tr>
+<tr><td><a href="#p5">5</a></td><td>As skills</td><td>Como ele aprende o teu jeito de fazer as coisas?</td></tr>
+</table></div>
+<h3>3 combinações que funcionam</h3>
+<ul>
+<li><strong>A mais simples:</strong> Claude Code no teu computador com a assinatura Claude Pro. Instala em um comando, sem servidor. Ótimo pra começar.</li>
+<li><strong>Sempre ligado no celular:</strong> Hermes Agent ou OpenClaw numa VPS, conversando contigo pelo Telegram, com chave de API do modelo que você preferir.</li>
+<li><strong>Pra testar gastando quase nada:</strong> Hermes ou OpenClaw com a chave gratuita do Gemini. Serve pra aprender, mas a própria documentação do Hermes avisa que a cota grátis acaba rápido em sessões longas de agente.</li>
+</ul>
+<div class="toc"><a href="#p1">1. Onde mora</a><a href="#p2">2. Cérebro</a><a href="#p3">3. Agente</a><a href="#p4">4. Ferramentas</a><a href="#p5">5. Skills</a><a href="#roteiro">Roteiro do fim de semana</a><a href="#prompts">Prompts</a><a href="#seguranca">Segurança</a></div>
+</section>
+
+<section class="section" id="p1">
+<div class="label">Passo 1 · Sábado de manhã</div>
+<h2>Onde o teu Jarvis vai morar</h2>
+<p>O agente precisa de um computador ligado pra trabalhar. Se ele mora no teu notebook, ele dorme quando o notebook dorme. Pra ficar 24 horas respondendo no celular e rodando tarefas agendadas, ele precisa de uma máquina que nunca desliga.</p>
+<div class="tbl"><table>
+<tr><th>Onde</th><th>Prós</th><th>Contras</th></tr>
+<tr><td><strong>VPS na nuvem</strong></td><td>Ligada 24 horas, internet estável, você acessa de qualquer lugar, se der problema é só apagar e criar outra.</td><td>Mensalidade, precisa de um pouco de terminal (SSH), não vê os arquivos do teu computador.</td></tr>
+<tr><td><strong>Mini PC ou máquina em casa</strong></td><td>Paga uma vez só, teus arquivos ficam em casa, dá pra rodar modelo local se a máquina for forte.</td><td>Depende da tua energia e internet, você cuida da manutenção e da segurança da rede.</td></tr>
+<tr><td><strong>Teu notebook</strong></td><td>Zero custo extra, começa hoje, acesso direto aos teus arquivos.</td><td>Só trabalha com ele ligado e acordado. O agente roda na mesma máquina dos teus dados pessoais.</td></tr>
+</table></div>
+<h3>Quanto custa uma VPS de entrada (preço oficial em 16/10/2026)</h3>
+<ul>
+<li><strong>DigitalOcean:</strong> droplet básico de 1 GiB de RAM e 1 vCPU por <strong>US$ 6/mês</strong>. O de 2 GiB sai US$ 12/mês.</li>
+<li><strong>Hostinger:</strong> VPS KVM 1 (1 vCPU, 4 GB de RAM, 50 GB) por <strong>R$ 29,99/mês</strong> na oferta, pagando o período inteiro na contratação. A página informa renovação a R$ 59,99/mês.</li>
+</ul>
+<div class="need"><strong>Quanto de memória:</strong> o README do Hermes fala em rodar numa "VPS de US$ 5". O guia oficial do OpenClaw pra DigitalOcean usa o droplet de 1 GB com memória swap e sugere subir pra 2 GB se faltar. O Claude Code pede <strong>4 GB de RAM ou mais</strong>. Na dúvida, começa com 2 GB a 4 GB.</div>
+<div class="tip"><strong>Recomendação pra iniciante:</strong> faz o fim de semana inteiro no teu notebook. Quando o Jarvis estiver útil, você leva pra uma VPS. Os três agentes deste guia têm instalador oficial pra Linux, macOS e Windows.</div>
+</section>
+
+<section class="section" id="p2">
+<div class="label">Passo 2 · Sábado de manhã</div>
+<h2>O cérebro: qual modelo e como pagar</h2>
+<p>O agente é o corpo, o modelo é quem pensa. Os três agentes deste guia aceitam modelos de vários fornecedores, então dá pra trocar depois.</p>
+<div class="tbl"><table>
+<tr><th>Modelo</th><th>Onde cria a chave de API</th><th>Preço oficial</th></tr>
+<tr><td>Claude (Anthropic)</td><td><a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a></td><td><a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">tabela de preços</a></td></tr>
+<tr><td>GPT (OpenAI)</td><td><a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com/api-keys</a></td><td><a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">tabela de preços</a></td></tr>
+<tr><td>Gemini (Google)</td><td><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></td><td><a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">tabela de preços</a> (tem nível gratuito)</td></tr>
+</table></div>
+<h3>Assinatura ou chave de API?</h3>
+<ul>
+<li><strong>Assinatura</strong> (Claude Pro, ChatGPT Plus etc.): valor fixo por mês, com limite de uso. A ajuda da Anthropic deixa claro que a assinatura do Claude e a API são cobradas separadamente.</li>
+<li><strong>Chave de API:</strong> você paga por token usado. Funciona em qualquer agente, mas um agente ligado o dia todo pode gastar mais do que você imagina. Acompanha o consumo no painel do fornecedor.</li>
+</ul>
+<h3>O que cada agente aceita</h3>
+<ul>
+<li><strong>Claude Code:</strong> funciona com os planos pagos do Claude (Pro, Max, Team, Enterprise) ou com conta no Console usando chave de API. O plano gratuito do Claude não inclui Claude Code. Preço oficial: Pro a <strong>US$ 20/mês</strong> (ou US$ 17/mês no anual) e Max a partir de <strong>US$ 100/mês</strong>.</li>
+<li><strong>Hermes Agent:</strong> aceita chave da Anthropic, da OpenAI, do Gemini, OpenRouter, modelos locais pelo Ollama e outros. Login com a assinatura do ChatGPT funciona pelo Codex. Com a assinatura do Claude, a documentação diz que só funciona no plano Max com créditos extras comprados, e que quem tem Pro não consegue usar por esse caminho.</li>
+<li><strong>OpenClaw:</strong> aceita Anthropic, OpenAI (API e Codex), Gemini, OpenRouter, Ollama, Mistral, Groq, DeepSeek e outros.</li>
+</ul>
+<div class="warn"><strong>Gemini grátis tem pegadinha:</strong> no nível gratuito da API do Gemini, o Google informa que o conteúdo enviado pode ser usado pra melhorar os produtos dele. Não manda dado de cliente por ali. E a documentação do Hermes avisa que a cota grátis pode acabar em poucas rodadas de agente.</div>
+<div class="tip"><strong>Modelo local:</strong> dá pra rodar pelo Ollama sem pagar API, mas precisa de máquina forte. O Hermes exige pelo menos 64 mil tokens de contexto pra trabalhar com ferramentas, e o Ollama não usa o contexto todo por padrão.</div>
+</section>
+
+<section class="section" id="p3">
+<div class="label">Passo 3 · Sábado à tarde</div>
+<h2>O agente: Claude Code, Hermes Agent ou OpenClaw</h2>
+<p>O agente (também chamado de harness) é o programa que dá mãos ao modelo: lê e escreve arquivos, roda comandos, chama ferramentas, lembra das coisas e conversa contigo. Escolhe um só pra começar.</p>
+<div class="tbl"><table>
+<tr><th></th><th>Claude Code</th><th>Hermes Agent</th><th>OpenClaw</th></tr>
+<tr><td>Quem faz</td><td>Anthropic</td><td>Nous Research</td><td>OpenClaw Foundation</td></tr>
+<tr><td>Licença</td><td>Produto da Anthropic</td><td>Open source (MIT)</td><td>Open source (MIT)</td></tr>
+<tr><td>Custo do programa</td><td>Incluso nos planos pagos do Claude, ou paga a API</td><td>Grátis, paga só o modelo</td><td>Grátis, paga só o modelo</td></tr>
+<tr><td>Modelos</td><td>Claude</td><td>Vários</td><td>Vários</td></tr>
+<tr><td>Conversa pelo celular</td><td>Telegram, Discord e iMessage (channels, em prévia)</td><td>Telegram, Discord, Slack, WhatsApp, Signal, e-mail e outros</td><td>WhatsApp, Telegram, Discord, iMessage, Slack, Teams e outros</td></tr>
+<tr><td>MCP</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+<tr><td>Skills (SKILL.md)</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+<tr><td>Agenda tarefas</td><td>Routines na nuvem, tarefas no app desktop, GitHub Actions</td><td>Cron embutido no gateway</td><td>Automations (cron) dentro do gateway</td></tr>
+<tr><td>Melhor pra</td><td>Quem já usa Claude e quer o caminho mais simples</td><td>Quem quer trocar de modelo e falar por vários apps</td><td>Quem quer o Jarvis principalmente no WhatsApp</td></tr>
+</table></div>
+
+<h3>Opção A · Claude Code</h3>
+<p>Instala com o comando oficial e faz login com a tua conta do Claude.</p>
+<p>macOS, Linux ou WSL:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div>
+<p>Windows (PowerShell):</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>irm https://claude.ai/install.ps1 | iex</pre></div>
+<p>Depois, entra na pasta onde o Jarvis vai trabalhar e roda <code>claude</code>. Pra ele ficar mais com cara de assistente:</p>
+<ul>
+<li><strong>Falar pelo Telegram:</strong> os channels (em prévia de pesquisa) ligam o Telegram, o Discord ou o iMessage a uma sessão aberta. Precisa do Bun instalado e só recebe mensagem enquanto a sessão estiver rodando.</li>
+<li><strong>Trabalhar sozinho:</strong> as Routines rodam na nuvem da Anthropic mesmo com o notebook fechado, por horário, por chamada de API ou por evento do GitHub (planos Pro, Max, Team e Enterprise, intervalo mínimo de 1 hora). Cria em claude.ai/code/routines ou com <code>/schedule</code> no terminal.</li>
+<li><strong>Rodar um comando sem conversa:</strong> <code>claude -p "tua tarefa"</code> executa e devolve o resultado, bom pra colocar num agendador.</li>
+</ul>
+<p>Ligar o Telegram (dentro do Claude Code, depois de criar o bot no @BotFather):</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/plugin install telegram@claude-plugins-official
+/telegram:configure TOKEN_DO_BOTFATHER</pre></div>
+<p>Depois sai e abre de novo com o canal ligado:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>claude --channels plugin:telegram@claude-plugins-official</pre></div>
+<p>Manda uma mensagem pro bot, ele responde com um código, e no Claude Code você roda <code>/telegram:access pair CODIGO</code> e depois <code>/telegram:access policy allowlist</code> pra só você conseguir falar com ele.</p>
+
+<h3>Opção B · Hermes Agent (Nous Research)</h3>
+<p>Agente open source que aprende contigo: guarda memória, cria skills a partir do que faz, tem agendador próprio e um gateway que conversa por vários aplicativos ao mesmo tempo.</p>
+<p>Linux, macOS ou WSL2:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</pre></div>
+<p>Windows (PowerShell):</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>iex (irm https://hermes-agent.nousresearch.com/install.ps1)</pre></div>
+<p>Depois, recarrega o terminal (<code>source ~/.bashrc</code>) e configura:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>hermes setup
+hermes model
+hermes gateway setup
+hermes gateway</pre></div>
+<p><code>hermes setup</code> roda o assistente de configuração, <code>hermes model</code> escolhe o fornecedor e o modelo, e <code>hermes gateway setup</code> liga o Telegram, o WhatsApp ou outro app. Pra ficar ligado direto numa VPS, a documentação usa <code>hermes gateway install</code> e <code>hermes gateway start</code>, que instalam o gateway como serviço. Se der problema, <code>hermes doctor</code> faz o diagnóstico.</p>
+
+<h3>Opção C · OpenClaw</h3>
+<p>Assistente open source que roda no teu hardware e aparece nos apps de conversa que você já usa. O projeto diz que não tem plano pago nem serviço hospedado: você paga só o modelo.</p>
+<p>macOS, Linux ou WSL2:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>curl -fsSL https://openclaw.ai/install.sh | bash</pre></div>
+<p>Windows (PowerShell):</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>iwr -useb https://openclaw.ai/install.ps1 | iex</pre></div>
+<p>Se você já usa Node.js (versão 24.16 ou mais nova, ou 26.1 ou mais nova), dá pra instalar pelo npm:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>npm install -g openclaw@latest --allow-scripts=openclaw
+openclaw onboard --install-daemon</pre></div>
+<p>O <code>onboard</code> guia a configuração e instala o serviço que mantém o OpenClaw ligado. O painel abre com <code>openclaw dashboard</code>. Pra ligar o WhatsApp, é por QR code:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>openclaw channels login --channel whatsapp</pre></div>
+<div class="warn"><strong>WhatsApp no OpenClaw e no Hermes:</strong> os dois usam o WhatsApp Web por uma biblioteca não oficial (Baileys), igual quando você escaneia o QR no computador. A documentação do OpenClaw recomenda usar um número separado. Não liga no teu número principal.</div>
+</section>
+
+<section class="section" id="p4">
+<div class="label">Passo 4 · Domingo de manhã</div>
+<h2>Ferramentas: ligar agenda, e-mail, CRM e WhatsApp via MCP</h2>
+<p>MCP é um padrão aberto pra conectar aplicativos de IA a sistemas externos. Cada serviço publica um servidor MCP, você liga no teu agente e ele passa a poder ler e agir naquele sistema. Os três agentes deste guia aceitam MCP. Pra achar servidores, o diretório oficial é o <a href="https://registry.modelcontextprotocol.io" target="_blank" rel="noopener">MCP Registry</a>.</p>
+<div class="tbl"><table>
+<tr><th>O que ligar</th><th>Integração oficial</th><th>Observação</th></tr>
+<tr><td>Agenda e e-mail</td><td><a href="https://support.claude.com/en/articles/10166901-use-google-workspace-connectors" target="_blank" rel="noopener">Conectores do Google Workspace no Claude</a> (Gmail e Google Agenda)</td><td>Disponíveis pra todos os usuários do Claude, no app. O Gmail pede tua aprovação antes de enviar, por padrão.</td></tr>
+<tr><td>Agenda e e-mail (MCP direto)</td><td><a href="https://developers.google.com/workspace/guides/configure-mcp-servers" target="_blank" rel="noopener">Servidores MCP do Google Workspace</a></td><td>Em prévia pra desenvolvedores. Exige projeto no Google Cloud e cliente OAuth próprio. Nível avançado.</td></tr>
+<tr><td>CRM HubSpot</td><td><a href="https://developers.hubspot.com/mcp" target="_blank" rel="noopener">MCP oficial da HubSpot</a></td><td>Servidor remoto com login OAuth. Lê e escreve contatos e negócios.</td></tr>
+<tr><td>CRM Pipedrive</td><td><a href="https://www.pipedrive.com/en/features/mcp-server" target="_blank" rel="noopener">MCP oficial do Pipedrive</a></td><td>Pra todos os clientes, em todos os planos, com limite de tokens. Busca e cria negócios, contatos e leads.</td></tr>
+<tr><td>Notion</td><td><a href="https://developers.notion.com/guides/mcp/get-started-with-mcp" target="_blank" rel="noopener">MCP oficial do Notion</a></td><td>Endereço <code>https://mcp.notion.com/mcp</code>, login OAuth.</td></tr>
+<tr><td>Milhares de apps</td><td><a href="https://zapier.com/mcp" target="_blank" rel="noopener">Zapier MCP</a></td><td>Mais de 9 mil apps. Cada chamada de ferramenta gasta 2 tarefas da tua cota do Zapier.</td></tr>
+<tr><td>WhatsApp Business (configurar)</td><td><a href="https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp" target="_blank" rel="noopener">WhatsApp Business Tools MCP</a> (Meta)</td><td>Lançado em setembro de 2026 pra configurar números, templates e webhooks da plataforma de negócios. A Meta diz que é pra desenvolvimento e teste, sem envio em escala.</td></tr>
+<tr><td>WhatsApp (conversar com o Jarvis)</td><td>Gateway do OpenClaw ou do Hermes</td><td>Via WhatsApp Web, não oficial. Usa número separado. O Claude Code não tem canal de WhatsApp.</td></tr>
+</table></div>
+<h3>Como ligar em cada agente</h3>
+<p><strong>Claude Code</strong> (exemplo com o Notion e com a HubSpot, comandos da documentação oficial):</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>claude mcp add --transport http notion https://mcp.notion.com/mcp
+claude mcp add --transport http hubspot --scope user https://mcp.hubspot.com/anthropic</pre></div>
+<p>Depois, dentro do Claude Code, roda <code>/mcp</code> pra fazer o login de cada serviço.</p>
+<p><strong>OpenClaw</strong> (formato da documentação oficial, trocando o nome e o endereço):</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>openclaw mcp add notion --url https://mcp.notion.com/mcp --transport streamable-http</pre></div>
+<p><strong>Hermes Agent:</strong> usa o comando <code>hermes mcp add</code> ou a seção <code>mcp_servers</code> do arquivo <code>~/.hermes/config.yaml</code>. Aceita servidores locais e remotos (HTTP). O passo a passo está na <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp" target="_blank" rel="noopener">página de MCP do Hermes</a>.</p>
+<div class="tip"><strong>Começa com uma ferramenta só.</strong> Liga a agenda, testa por um dia, depois o e-mail, depois o CRM. Se ligar tudo de uma vez e algo der errado, você não sabe onde foi.</div>
+</section>
+
+<section class="section" id="p5">
+<div class="label">Passo 5 · Domingo à tarde</div>
+<h2>Skills: ensinar como você trabalha</h2>
+<p>Skill é uma pasta com um arquivo <strong>SKILL.md</strong>: um cabeçalho com nome e descrição e, embaixo, o passo a passo de um processo teu. O agente lê a descrição e, quando o pedido combina, segue o passo a passo. Os três agentes seguem o mesmo padrão aberto (<a href="https://agentskills.io/specification" target="_blank" rel="noopener">Agent Skills</a>), então uma skill escrita pra um funciona nos outros.</p>
+<ol class="steps">
+<li><strong>Escolhe um processo que você repete.</strong> Responder lead, montar proposta, fechar o relatório da semana, organizar a caixa de entrada.</li>
+<li><strong>Registra como você faz.</strong> Grava a tela fazendo o processo e falando em voz alta o porquê de cada passo. Depois usa a transcrição da gravação (ou escreve os passos com prints). O agente trabalha com o texto, então quanto mais detalhe, melhor.</li>
+<li><strong>Pede pro agente transformar em SKILL.md</strong> com o prompt 6 lá embaixo.</li>
+<li><strong>Coloca na pasta certa:</strong> Claude Code em <code>~/.claude/skills/nome-da-skill/SKILL.md</code>, Hermes em <code>~/.hermes/skills/</code>, OpenClaw em <code>~/.openclaw/skills</code> ou na pasta <code>skills</code> do teu workspace.</li>
+<li><strong>Testa sem citar a skill.</strong> Pede a tarefa do jeito normal ("responde esse lead"). Se ele seguir teu processo, deu certo. Se não, melhora a descrição.</li>
+</ol>
+<h3>Modelo de SKILL.md</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>---
+name: responder-lead
+description: Responde leads que chegam por e-mail ou WhatsApp no meu tom e registra no CRM. Use sempre que eu pedir pra responder, qualificar ou dar retorno a um lead.
+---
+
+# Responder lead
+
+## Passo a passo
+1. Lê a mensagem do lead e identifica: nome, empresa, o que pediu e urgência.
+2. Busca no CRM se o contato já existe. Se não existir, cria.
+3. Escreve a resposta seguindo as regras abaixo e me mostra antes de enviar.
+4. Registra no CRM: data, canal, resumo do pedido e próximo passo.
+
+## Regras de escrita
+- Frases curtas, tom próximo, sem jargão.
+- Sempre termina com uma pergunta que leve pra uma call.
+
+## Nunca
+- Nunca envia preço sem eu aprovar.
+- Nunca promete prazo.</pre></div>
+<div class="need"><strong>Regras do cabeçalho:</strong> o <code>name</code> tem até 64 caracteres, só letras minúsculas, números e hífen, igual ao nome da pasta. A <code>description</code> tem até 1024 caracteres e diz o que a skill faz e quando usar. É ela que faz o agente lembrar de usar a skill.</div>
+</section>
+
+<section class="section" id="roteiro">
+<div class="label">Roteiro</div>
+<h2>Sábado e domingo, hora a hora</h2>
+<div class="tbl"><table>
+<tr><th>Quando</th><th>O que fazer</th><th>Pronto quando</th></tr>
+<tr><td>Sábado, 9h</td><td>Passo 1 e 2: decide onde ele mora, cria a conta ou a chave do modelo e coloca um limite de gasto que você aceita perder.</td><td>Você tem login ou chave funcionando.</td></tr>
+<tr><td>Sábado, 14h</td><td>Passo 3: instala o agente, roda o prompt 1 e escreve as instruções do teu Jarvis com o prompt 2.</td><td>Ele responde no terminal sabendo quem você é.</td></tr>
+<tr><td>Sábado, 17h</td><td>Liga o Telegram (ou o WhatsApp com número separado) e restringe pra só você falar com ele.</td><td>Você manda "bom dia" do celular e ele responde.</td></tr>
+<tr><td>Domingo, 9h</td><td>Passo 4: liga a agenda, depois o e-mail. Testa com o prompt 3.</td><td>Ele lista teus compromissos de amanhã.</td></tr>
+<tr><td>Domingo, 11h</td><td>Liga o CRM ou o Notion e testa com o prompt 4.</td><td>Ele encontra um contato e cria uma anotação.</td></tr>
+<tr><td>Domingo, 14h</td><td>Passo 5: grava um processo teu e transforma em skill com o prompt 6.</td><td>Ele executa o processo sem você explicar de novo.</td></tr>
+<tr><td>Domingo, 17h</td><td>Agenda o resumo da manhã (prompt 5) e faz a revisão de segurança (prompt 8).</td><td>Segunda de manhã chega o primeiro resumo.</td></tr>
+</table></div>
+</section>
+
+<section class="section" id="prompts">
+<div class="label">Prompts prontos</div>
+<h2>8 prompts pra copiar</h2>
+<h3>Prompt 1 · Me ajuda a escolher</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Quero montar um assistente de IA pessoal que trabalhe por mim. Me faz no máximo 6 perguntas, uma por vez, sobre: o que eu quero que ele faça, por qual app quero falar com ele, quanto posso gastar por mês, se tenho um computador que fica ligado e o quanto eu sei de terminal. No fim, me recomenda: onde ele deve rodar, qual modelo usar (e se pago por assinatura ou por API), qual agente instalar entre Claude Code, Hermes Agent e OpenClaw, e as 3 primeiras ferramentas pra conectar. Justifica cada escolha em uma frase.</pre></div>
+<h3>Prompt 2 · Quem é o teu Jarvis</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Você vai ser meu assistente pessoal. Me entrevista com uma pergunta por vez (no máximo 8) sobre: meu trabalho, minha rotina, meus clientes, como gosto de receber informação, o que nunca deve fazer sem me perguntar e o tom de voz que devo usar com outras pessoas. Depois escreve o arquivo de instruções permanentes deste agente (no Claude Code, o CLAUDE.md desta pasta) com: quem eu sou, o que você faz por mim, regras de comunicação, o que precisa da minha aprovação (enviar mensagem, apagar, pagar, marcar reunião) e o que nunca fazer. Me mostra antes de salvar.</pre></div>
+<h3>Prompt 3 · Testar a agenda e o e-mail</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Usa as ferramentas de agenda e e-mail que estão conectadas e me mostra: meus compromissos de amanhã com horário e local, e os 5 e-mails das últimas 48 horas que parecem pedir resposta minha (ignora newsletter e notificação automática). Não envia, não apaga e não altera nada. Se alguma ferramenta não estiver funcionando, me diz qual e qual erro apareceu.</pre></div>
+<h3>Prompt 4 · Testar o CRM</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>No CRM conectado, busca o contato [nome] e me mostra os dados que existem e os negócios ligados a ele. Depois me propõe uma anotação com o resumo da nossa última conversa: [cola o resumo]. Só cria a anotação depois que eu responder "pode criar".</pre></div>
+<h3>Prompt 5 · Resumo da manhã (tarefa agendada)</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Todo dia útil às 7h, monta meu resumo da manhã e me manda pelo chat:
+- Compromissos de hoje, em ordem, avisando conflitos ou intervalos menores que 30 minutos.
+- E-mails das últimas 24 horas que precisam de resposta, no máximo 5, com uma sugestão de resposta de uma linha cada.
+- Negócios do CRM sem atualização há mais de 7 dias.
+- As 3 prioridades do dia em uma frase cada.
+Não envia nada pra ninguém além de mim.</pre></div>
+<h3>Prompt 6 · Transformar um processo em skill</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Abaixo está a transcrição de uma gravação em que eu faço o processo [nome do processo]. Transforma isso numa skill:
+1. Cria a pasta [nome-em-minusculas-com-hifen] com um arquivo SKILL.md.
+2. O SKILL.md começa com o cabeçalho YAML: name igual ao nome da pasta e uma description de até 300 caracteres dizendo o que a skill faz e em quais pedidos usar.
+3. Depois, escreve o passo a passo numerado, as regras que eu sigo, os erros que eu evito e o que precisa da minha aprovação.
+4. Se algum passo da transcrição estiver confuso, me pergunta antes de inventar.
+Me mostra o arquivo antes de salvar.
+
+[cola aqui a transcrição ou os passos]</pre></div>
+<h3>Prompt 7 · Triagem com aprovação</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Lê as mensagens novas de hoje e separa em: responder hoje, pode esperar, só leitura e lixo. Pra cada uma de "responder hoje", escreve um rascunho no meu tom. Não envia nada. Me mostra a lista e eu respondo com os números que você pode enviar.</pre></div>
+<h3>Prompt 8 · Revisão de segurança</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Faz uma revisão de segurança da tua própria configuração e me mostra numa tabela:
+1. Quais ferramentas e servidores MCP estão conectados e o que cada um pode ler e alterar.
+2. Quem pode mandar mensagem pra você em cada canal (tem lista de permitidos?).
+3. Onde estão guardadas as chaves de API e tokens (confirma que estão em arquivo de configuração ou variável de ambiente e não em nenhuma conversa ou arquivo do projeto).
+4. Quais ações você executa sem me pedir aprovação.
+5. Quais skills estão instaladas e de onde vieram.
+Fecha com as 3 mudanças que mais reduzem risco. Não altera nada sozinho.</pre></div>
+</section>
+
+<section class="section" id="seguranca">
+<div class="label">Cuidados</div>
+<h2>Segurança antes de deixar ele solto</h2>
+<ul>
+<li><strong>Chave fora do chat:</strong> nunca cola chave de API ou token numa conversa. Usa o comando de configuração do agente ou variável de ambiente. No Claude Code, o token do Telegram fica em <code>~/.claude/channels/telegram/.env</code>; no Hermes, as chaves ficam em <code>~/.hermes/.env</code>.</li>
+<li><strong>Só você fala com ele:</strong> no Claude Code, ativa a lista de permitidos do canal. O OpenClaw pede código de pareamento pra quem ele não conhece. No Hermes, a documentação proíbe usar <code>GATEWAY_ALLOW_ALL_USERS=true</code> em produção.</li>
+<li><strong>Mensagem que chega é suspeita:</strong> o próprio OpenClaw orienta tratar toda mensagem recebida como entrada não confiável. Um e-mail pode trazer instrução escondida pro teu agente. Por isso, enviar, apagar e pagar sempre com tua aprovação.</li>
+<li><strong>Porta fechada na VPS:</strong> o guia oficial do OpenClaw manda não abrir a porta 18789 pra internet e acessar o painel por túnel SSH. O gateway escuta só na própria máquina por padrão. Roda <code>openclaw security audit</code> depois de configurar.</li>
+<li><strong>Permissões:</strong> o modo que pula todas as confirmações do Claude Code (<code>--dangerously-skip-permissions</code>) só em ambiente que você confia. No Hermes, comandos perigosos pedem aprovação, e a documentação recomenda rodar em contêiner em produção.</li>
+<li><strong>Skill de terceiro é código:</strong> a documentação do OpenClaw pede pra tratar skill de terceiro como código não confiável e ler antes de ativar. A da Anthropic diz pra usar skills só de fontes confiáveis.</li>
+<li><strong>Custo de API:</strong> um agente ligado 24 horas pode fazer várias chamadas ao modelo por mensagem. Começa com poucas tarefas agendadas, acompanha o painel de uso do fornecedor nos primeiros dias e define um teto de gasto que você aceita.</li>
+<li><strong>WhatsApp:</strong> número separado, como recomenda a documentação do OpenClaw. A integração é pelo WhatsApp Web, sem ser a API oficial da Meta.</li>
+</ul>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">instalar o Claude Code</a>, <a href="https://code.claude.com/docs/en/channels" target="_blank" rel="noopener">channels</a>, <a href="https://code.claude.com/docs/en/routines" target="_blank" rel="noopener">routines</a>, <a href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener">modo headless</a>, <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">MCP no Claude Code</a>, <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">skills no Claude Code</a>, <a href="https://claude.com/pricing" target="_blank" rel="noopener">planos do Claude</a>, <a href="https://support.claude.com/en/articles/9876003" target="_blank" rel="noopener">assinatura e API cobradas à parte</a>, <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">Hermes Agent no GitHub</a>, <a href="https://hermes-agent.nousresearch.com/docs/getting-started/installation" target="_blank" rel="noopener">instalação do Hermes</a>, <a href="https://hermes-agent.nousresearch.com/docs/integrations/providers" target="_blank" rel="noopener">modelos no Hermes</a>, <a href="https://hermes-agent.nousresearch.com/docs/user-guide/messaging/" target="_blank" rel="noopener">gateway do Hermes</a>, <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/skills" target="_blank" rel="noopener">skills no Hermes</a>, <a href="https://hermes-agent.nousresearch.com/docs/user-guide/security" target="_blank" rel="noopener">segurança no Hermes</a>, <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener">OpenClaw no GitHub</a>, <a href="https://docs.openclaw.ai/install" target="_blank" rel="noopener">instalação do OpenClaw</a>, <a href="https://docs.openclaw.ai/channels/whatsapp" target="_blank" rel="noopener">WhatsApp no OpenClaw</a>, <a href="https://docs.openclaw.ai/tools/mcp" target="_blank" rel="noopener">MCP no OpenClaw</a>, <a href="https://docs.openclaw.ai/tools/skills" target="_blank" rel="noopener">skills no OpenClaw</a>, <a href="https://docs.openclaw.ai/gateway/security" target="_blank" rel="noopener">segurança do OpenClaw</a>, <a href="https://docs.openclaw.ai/install/digitalocean" target="_blank" rel="noopener">OpenClaw na DigitalOcean</a>, <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">preços da API do Gemini</a>, <a href="https://www.digitalocean.com/pricing/droplets" target="_blank" rel="noopener">preços da DigitalOcean</a>, <a href="https://www.hostinger.com/br/vps-hosting" target="_blank" rel="noopener">VPS da Hostinger</a>, <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a>, <a href="https://developers.facebook.com/blog/post/2026/09/15/whatsapp-business-messaging-mcp-ai-agent/" target="_blank" rel="noopener">WhatsApp Business Tools MCP (blog da Meta)</a>, <a href="https://agentskills.io/specification" target="_blank" rel="noopener">especificação Agent Skills</a> e <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">Agent Skills na documentação da Anthropic</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

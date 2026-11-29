@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prompt: imagem vira design editável no Canva</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Prompt gratuito · ChatGPT + Canva</div>
+  <h1>Qualquer imagem vira <span>design editável</span> no Canva</h1>
+  <p class="sub">O prompt que eu uso no ChatGPT para pegar uma arte pronta (print, post, anúncio) e reconstruir no Canva com texto, cores e elementos editáveis.</p>
+  <div class="meta"><span><strong>1</strong> prompt principal</span><span><strong>1</strong> prompt de ajuste</span><span>Funciona com o app do <strong>Canva</strong> no ChatGPT</span></div>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">Pra que serve</div>
+    <h2>Da imagem parada ao template</h2>
+    <p>Sabe aquela arte que você só tem em PNG ou print, e queria trocar o texto, a cor ou a foto? O ChatGPT, conectado ao Canva, lê a imagem e monta o design do zero dentro do Canva, com cada título, forma e foto como um elemento separado.</p>
+    <div class="grid">
+      <div class="card"><h4>Referências em template</h4><p>Transforme um post que você gostou num modelo seu para editar.</p></div>
+      <div class="card"><h4>Artes antigas</h4><p>Recupere criativos que você só tem em imagem.</p></div>
+      <div class="card"><h4>Trocar texto e cor</h4><p>Ajuste copy, paleta e fotos sem refazer o layout.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="label">Passo a passo</div>
+    <h2>Como usar</h2>
+    <ol class="steps">
+      <li><strong>Conecte o Canva no ChatGPT</strong><br>Nos aplicativos/conectores do ChatGPT, ative o Canva e faça login na sua conta do Canva.</li>
+      <li><strong>Anexe a imagem de referência</strong><br>Use a imagem na maior resolução que tiver. Quanto mais nítida, melhor ele lê textos e medidas.</li>
+      <li><strong>Cole o prompt abaixo e envie</strong><br>O prompt já começa com <strong>@Canva</strong>, que chama o app.</li>
+      <li><strong>Abra o link que o ChatGPT devolver</strong><br>Confira no Canva se os textos são caixas de texto e se os elementos estão separados.</li>
+      <li><strong>Peça ajustes, se precisar</strong><br>Use o prompt de ajuste no fim da página e descreva só o que ficou diferente.</li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <div class="label">O prompt</div>
+    <h2>Prompt principal</h2>
+    <p>Está em inglês de propósito: foi assim que eu usei e deu o melhor resultado. Pode colar do jeito que está.</p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>@Canva
+
+Recreate the attached reference image as a fully editable Canva design. The final result must match the original image as closely as possible, with pixel-level accuracy. Preserve 100% of the original composition, visual hierarchy, proportions, spacing, alignment, colors, typography, positioning, and overall appearance.
+
+This is a reconstruction task, not a redesign. Do not modernize, simplify, improve, reinterpret, or add new creative elements. Every visual decision must follow the reference image exactly.
+
+Mandatory requirements:
+
+- Reproduce the exact canvas size, dimensions, orientation, and aspect ratio of the reference.
+- Preserve the precise position, scale, rotation, alignment, spacing, and margins of every element.
+- Match all colors accurately, including backgrounds, text colors, gradients, borders, highlights, overlays, and shadows.
+- Recreate the typography as faithfully as possible, including font family, font weight, font size, line height, letter spacing, capitalization, paragraph alignment, and text effects.
+- Keep all written content exactly as shown in the original image. Do not translate, rewrite, correct, shorten, or replace any text unless explicitly instructed.
+- Reproduce all shapes, boxes, lines, frames, icons, logos, illustrations, decorative details, textures, and visual effects.
+- Preserve the original layer order and the way elements overlap.
+- Match all shadows, blurs, transparency levels, strokes, borders, rounded corners, masks, crops, and image treatments.
+- Do not flatten the finished design into a single image.
+
+The Canva file must be completely editable:
+
+- All text must remain as live, editable text boxes.
+- Every title, subtitle, paragraph, label, number, and call-to-action must be independently selectable and editable.
+- Colors must be editable individually.
+- Shapes, backgrounds, borders, icons, illustrations, and decorative elements must remain separate and selectable.
+- Photos and images must be placed inside editable Canva frames whenever applicable, so they can be replaced without changing the layout.
+- Logos and icons must be separate elements, not permanently merged into the background.
+- Groups may be used to organize related elements, but the user must be able to ungroup and edit every component.
+- Each section must remain movable, resizable, recolorable, replaceable, deletable, and duplicable using Canva&#x27;s standard editing tools.
+- Maintain a clear and organized layer structure.
+- Use native Canva elements, editable vectors, shapes, frames, and text boxes whenever possible.
+- If an exact font or graphic asset is unavailable, use the closest possible alternative while preserving the original visual appearance. Do not make unnecessary substitutions.
+- Do not convert the entire design into a screenshot, background image, or flattened composition.
+
+Quality-control instructions:
+
+Before delivering the design, compare it directly with the reference image and verify the following:
+
+1. The composition and dimensions are identical.
+2. All text is correct and positioned accurately.
+3. Font styles, sizes, weights, and spacing closely match the original.
+4. Colors and visual effects are faithful to the reference.
+5. No elements are missing, added, simplified, or repositioned.
+6. All components remain fully editable inside Canva.
+7. Replacing text, colors, photos, or graphic elements does not break the layout.
+8. The final design looks visually identical to the reference at first glance and under close comparison.
+
+The final deliverable must be an editable Canva template or design, not a PNG, JPEG, screenshot, or flattened file. I need to be able to open it in Canva and freely change the text, colors, photos, icons, selections, shapes, layers, and every other element supported by Canva while preserving the reconstructed layout.</pre></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Se algo ficar diferente</div>
+    <h2>Prompt de ajuste</h2>
+    <p>Troque o texto entre colchetes pelo que você quer corrigir.</p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Compare the Canva design with the reference image again. Fix these differences without changing anything else:
+- [descreva aqui o que ficou diferente, ex.: o título ficou como imagem, recrie como caixa de texto editável]
+Keep every element editable.</pre></div>
+    <div class="tip"><strong>Expectativa real:</strong> o resultado costuma ficar muito próximo, mas fontes raras são trocadas pela mais parecida do Canva e detalhes finos (texturas, ilustrações complexas) podem vir simplificados ou como imagem. Revise antes de publicar.</div>
+    <div class="warn"><strong>Direitos de uso:</strong> reconstruir uma arte de outra marca ou criador serve como estudo e referência. Para publicar, troque textos, logos e fotos pelos seus.</div>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

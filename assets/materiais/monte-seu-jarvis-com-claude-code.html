@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monte seu próprio JARVIS com o Claude Code · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero"><span class="badge">Guia gratuito</span><h1>Monte seu próprio JARVIS <span>com o Claude Code</span></h1><p class="sub">Você fala e ele trabalha: skills, memória no Obsidian, voz e painel, em 4 passos.</p><div class="meta"><span>Claude</span><span>7 capítulos</span><span>Passo a passo</span></div><a class="btn" href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Abrir a documentação do Claude Code</a></header><main class="wrap"><section class="section"><div class="label">Visão geral</div><h2>As 4 peças do seu JARVIS</h2><div class="grid"><div class="card"><h4>Claude Code</h4><p>O motor. Recebe o pedido e chama a skill certa.</p></div><div class="card"><h4>Obsidian</h4><p>A memória. Tudo em arquivos markdown com links.</p></div><div class="card"><h4>Voz</h4><p>Ouvido e boca: fala pra texto e texto pra fala.</p></div><div class="card"><h4>Painel (HUD)</h4><p>O rosto. Uma tela com métricas, agenda e comandos.</p></div></div><p>Cada peça é independente. Dá pra trocar uma sem mexer nas outras.</p></section><section class="section"><div class="label">Antes de começar</div><h2>O que instalar</h2><ol class="steps"><li>Claude Code (precisa de plano Pro ou superior): <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">documentação oficial</a>.</li><li>Obsidian, grátis: <a href="https://obsidian.md" target="_blank" rel="noopener">obsidian.md</a>.</li><li>Uma pasta jarvis/ no seu computador, que vai ser o vault do Obsidian e a pasta de trabalho do Claude Code.</li></ol></section><section class="section"><div class="label">Passo 1</div><h2>Ligue o cérebro com skills</h2><p>Cada skill é uma pasta com um arquivo SKILL.md em .claude/skills/. O Claude Code só carrega a skill quando o pedido combina com a descrição dela. Regra de ouro: uma skill, um propósito.</p><div class="grid"><div class="card"><h4>metricas</h4><p>Puxa seus números (seguidores, views, vendas) e salva no vault.</p></div><div class="card"><h4>inbox</h4><p>Monta o resumo da manhã.</p></div><div class="card"><h4>plan</h4><p>Escreve suas 3 prioridades do dia.</p></div><div class="card"><h4>vault</h4><p>Lê e escreve notas na memória.</p></div></div><p>Exemplo de skill pronta (salve em jarvis/.claude/skills/inbox/SKILL.md):</p><div class="code"><button class="copy">Copiar</button><pre>---
+name: inbox
+description: Resumo da manhã. Use quando eu disser &quot;resumo&quot;, &quot;bom dia&quot; ou &quot;inbox&quot;.
+---
+1. Leia a pasta vault/raw/ de hoje (emails exportados, agenda e notícias salvas).
+2. Monte um resumo em até 8 linhas: compromissos, 3 emails que pedem resposta e 3 notícias de IA.
+3. Salve em vault/outputs/AAAA-MM-DD-resumo.md.
+4. Responda em texto curto, pronto pra ser lido em voz alta.</pre></div><p>Peça pro próprio Claude Code criar as outras 3 seguindo esse modelo.</p></section><section class="section"><div class="label">Passo 2</div><h2>Monte a memória no Obsidian</h2><p>Abra a pasta jarvis/ como vault no Obsidian e crie esta estrutura:</p><div class="code"><button class="copy">Copiar</button><pre>vault/
+  raw/      # o que entra: exports, prints, anotações soltas
+  wiki/     # notas organizadas e ligadas entre si
+  outputs/  # resumos, planos e relatórios gerados</pre></div><p>Crie também o arquivo CLAUDE.md na raiz da pasta, que o Claude Code lê em toda sessão:</p><div class="code"><button class="copy">Copiar</button><pre># JARVIS
+Você é o JARVIS, meu sistema operacional pessoal.
+- Memória: a pasta vault/ (Obsidian). Se não está no vault, não aconteceu.
+- Toda resposta final vai em texto curto, fácil de ouvir em voz alta.
+- Para cada pedido, use a skill certa: metricas, inbox, plan, vault.
+- Registre decisões e resultados em vault/outputs/ com a data no nome.</pre></div></section><section class="section"><div class="label">Passo 3</div><h2>Adicione a voz</h2><ol class="steps"><li>Jeito rápido: dentro do Claude Code digite /voice, segure a barra de espaço e fale. Funciona nos planos Pro, Max, Team e Enterprise.</li><li>Jeito 100% local: use whisper.cpp pra transformar sua fala em texto e o Kokoro pra ler as respostas em voz alta.</li><li>Peça pro Claude Code montar um script que grava o áudio, transcreve, manda pro JARVIS e lê a resposta.</li></ol><div class="code"><button class="copy">Copiar</button><pre>Crie um script push_to_talk.py: enquanto eu seguro F8, grava o microfone; ao soltar, transcreve com whisper.cpp, envia o texto pro Claude Code em modo não interativo (claude -p) e lê a resposta com Kokoro TTS.</pre></div><p>Kokoro local: <a href="https://github.com/PierrunoYT/Kokoro-TTS-Local" target="_blank" rel="noopener">Kokoro-TTS-Local</a>. Opcional, modelo local no lugar do Claude: <a href="https://docs.ollama.com/api/anthropic-compatibility" target="_blank" rel="noopener">Ollama com Claude Code</a> (a qualidade cai em tarefas complexas).</p></section><section class="section"><div class="label">Passo 4</div><h2>Construa o painel</h2><p>No Claude Code, dentro da pasta jarvis/, use este prompt:</p><div class="code"><button class="copy">Copiar</button><pre>HUD escuro estilo terminal: sinais vitais, comandos, agenda, entrada e saída de áudio, dados do vault. Uma tela só. Sem abas. Gere um arquivo hud.html que leia vault/outputs/ e atualize a cada 30 segundos.</pre></div><ol class="steps"><li>Rode o prompt e abra o hud.html no navegador.</li><li>Ajuste por voz: "aumenta a agenda", "tira o gráfico de áudio".</li><li>Tempo estimado: uma noite.</li></ol></section><section class="section"><div class="label">Rotina</div><h2>Um dia com o JARVIS</h2><div class="grid"><div class="card"><h4>7h · "Resumo."</h4><p>Inbox, agenda e notícias de IA lidos em voz alta.</p></div><div class="card"><h4>9h · "Plano de hoje."</h4><p>Suas 3 prioridades ficam escritas no vault.</p></div><div class="card"><h4>14h · "Métricas."</h4><p>Inscritos, views e seguidores registrados.</p></div><div class="card"><h4>19h · "Fecha o dia."</h4><p>Reflexão salva e o amanhã já começa montado.</p></div></div></section></main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

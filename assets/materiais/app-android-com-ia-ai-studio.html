@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App de Android com IA no Google AI Studio · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Google</div>
+<h1>Cria teu próprio <span>app de Android com IA</span>, sem programar</h1>
+<p class="sub">Do pedido em português ao app rodando no celular, usando o Google AI Studio. Com prompts prontos, ideias de app e o que já vale (e o que ainda não vale) no Brasil.</p>
+<div class="meta"><span><strong>6</strong> etapas</span><span><strong>6</strong> prompts prontos</span><span>Só com a <strong>conta Google</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>O Play abriu espaço pro app que só tu usa</h2>
+<p>No dia 13 de outubro de 2026 o Google anunciou os <strong>apps pessoais</strong> no Google Play. Tu cria um app de Android no <strong>Google AI Studio</strong> só descrevendo o que quer, e o Play deixa esse app rodar no teu celular.</p>
+<p>O app fica privado: ele não aparece na loja, não vai pra busca e só quem criou consegue instalar. Pra isso basta a conta Google normal, sem conta de desenvolvedor.</p>
+<p>Nos próximos meses o Google promete liberar o compartilhamento com um grupo pequeno de amigos e família. Se o app fizer sucesso, dá pra virar desenvolvedor e publicar na loja, passando pela mesma revisão de qualquer app.</p>
+<div class="tip"><strong>Quem tem acesso:</strong> a instalação pelo Google Play começou em mercados selecionados, entre eles os Estados Unidos, pra maiores de 18 anos. O Google não confirmou o Brasil na primeira leva. A parte de criar e testar o app no AI Studio funciona pelo navegador.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Da ideia ao app no celular</h2>
+<ol class="steps">
+<li><strong>Abre o Google AI Studio.</strong> Entra em aistudio.google.com com tua conta Google e vai na área de criar apps (Build). O Google também divulgou o atalho ai.dev/apps pra criar apps de Android.</li>
+<li><strong>Planeja antes de construir.</strong> Usa o Prompt 1 e pede primeiro a lista de telas e funções. Mexer no plano leva um minuto. Mexer no app pronto leva bem mais.</li>
+<li><strong>Manda construir.</strong> Com o plano aprovado, usa o Prompt 2. O AI Studio monta o app e mostra ele rodando num emulador de Android dentro do próprio navegador.</li>
+<li><strong>Testa como usuário.</strong> Clica em tudo, preenche, fecha e abre de novo. Anota o que ficou estranho e corrige com o Prompt 3, uma mudança por vez.</li>
+<li><strong>Instala no celular.</strong> Onde o recurso já chegou, o AI Studio oferece instalar com o Google Play e o app aparece na tua biblioteca pessoal. Outro caminho que o Google descreve é instalar por cabo USB direto do AI Studio, com a depuração USB ligada no celular.</li>
+<li><strong>Usa e melhora.</strong> Volta no mesmo projeto sempre que quiser mudar algo. As mudanças feitas no AI Studio atualizam o app.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>Copia, troca os colchetes e usa</h2>
+<p>Os prompts 1 a 4 vão no AI Studio. O 5 e o 6 funcionam em qualquer IA de chat.</p>
+<h3>Prompt 1 · Plano do app</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Quero um app de Android simples pra [o que o app resolve]. Quem vai usar: [só eu / eu e minha família]. O app precisa [função 1], [função 2] e [função 3]. Antes de construir, me mostra só a lista de telas, o que tem em cada uma e quais dados o app guarda. Usa textos em português do Brasil.</pre></div>
+<h3>Prompt 2 · Construção</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Pode construir o app seguindo o plano aprovado. Visual limpo, botões grandes, cores [cores] e nome [nome do app]. Os dados ficam salvos no próprio celular. Quando terminar, me explica em 5 linhas como testar cada função.</pre></div>
+<h3>Prompt 3 · Ajuste pontual</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Na tela [nome da tela], [descreve o problema ou a mudança]. Mantém todo o resto do app igual e me diz exatamente o que você alterou.</pre></div>
+<h3>Prompt 4 · Revisão antes de instalar</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Revisa o app como se fosse um usuário que nunca viu ele. Aponta o que pode confundir, o que pode travar e qualquer dado sensível que o app esteja guardando sem precisar. Depois corrige os pontos que você encontrou.</pre></div>
+<h3>Prompt 5 · Ideias de app pra tua rotina</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Minha rotina é assim: [descreve teu dia, trabalho, família e hobbies]. Me sugere 6 apps simples de Android que eu poderia criar pra mim mesmo com IA, cada um com nome, o problema que resolve e as 3 funções principais.</pre></div>
+<h3>Prompt 6 · Nome e ícone</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Meu app serve pra [o que ele faz] e quem usa é [quem]. Me dá 10 opções de nome curto em português e descreve 3 ideias de ícone simples, com cor e símbolo, que funcionem bem pequenas na tela do celular.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Ideias</div>
+<h2>Apps que dá pra criar no primeiro dia</h2>
+<ul>
+<li><strong>Controle de hábitos:</strong> água, leitura, treino, com marcação diária e sequência de dias.</li>
+<li><strong>Quiz de estudo:</strong> tu cola o conteúdo da prova e o app vira um jogo de perguntas.</li>
+<li><strong>Roteiro de viagem:</strong> dias, horários, endereços e o que levar, tudo num lugar.</li>
+<li><strong>Lista da casa:</strong> compras, contas do mês e tarefas da família.</li>
+<li><strong>Cardápio da semana:</strong> o que cozinhar cada dia e a lista de mercado que sai disso.</li>
+<li><strong>App do time:</strong> quem confirmou no jogo do fim de semana, placar e rodízio do goleiro.</li>
+</ul>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de usar no dia a dia</h2>
+<ul>
+<li><strong>Dado sensível:</strong> não guarda senha, número de cartão ou documento dentro de um app que tu mesmo criou com IA.</li>
+<li><strong>Sem revisão do Google:</strong> o próprio Play avisa que app pessoal não passa pela revisão da loja. O teste é contigo.</li>
+<li><strong>Depuração USB:</strong> se usar o cabo, desliga a depuração USB do celular quando terminar.</li>
+<li><strong>Recurso novo muda:</strong> nome de botão, lugar do menu e regras de acesso podem mudar nas próximas semanas. O fluxo de planejar, construir, testar e ajustar continua valendo.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> se o app guardar dado de outra pessoa (cliente, aluno, paciente), aí já é tratamento de dado pessoal. Pra uso na empresa, conversa com quem cuida da LGPD antes.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://blog.google/products-and-platforms/platforms/google-play/google-play-updates-october-2026/" target="_blank" rel="noopener noreferrer">Google, "New on Google Play: More ways to create, discover, and play" (13/10/2026)</a>, <a href="https://techcrunch.com/2026/10/13/google-play-now-supports-private-vibe-coded-apps-built-just-for-you/" target="_blank" rel="noopener noreferrer">TechCrunch, 13/10/2026</a> e <a href="https://developer.android.com/blog/posts/build-native-android-apps-in-google-ai-studio" target="_blank" rel="noopener noreferrer">Android Developers, "Build native Android apps in Google AI Studio"</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>21st.dev: UI e UX com IA · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Guia gratuito · UI e UX com IA</div>
+  <h1>21st.dev: interfaces bonitas direto do seu <span>agente de IA</span></h1>
+  <p class="sub">Como conectar o 21st no Claude Code, Cursor ou VS Code e parar de gerar telas com cara de "feito por IA".</p>
+  <div class="meta"><span><strong>+12 mil</strong> componentes React</span><span>Busca <strong>grátis</strong></span><span>Claude Code, Cursor, VS Code e <strong>Codex</strong></span></div>
+  <a class="btn" href="https://21st.dev/mcp" target="_blank" rel="noopener noreferrer">Abrir o 21st MCP ↗</a>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">O que é</div>
+    <h2>Uma biblioteca de componentes que o agente consulta sozinho</h2>
+    <p>O 21st.dev é um catálogo com mais de 12 mil componentes de interface em React e Tailwind, feitos por designers e devs: botões, heros, tabelas de preço, cards, formulários, dashboards.</p>
+    <p>O conector (MCP) liga esse catálogo ao seu agente. Com ele, a IA busca componentes prontos e bem desenhados, instala no seu projeto e adapta ao seu conteúdo. O resultado fica muito mais profissional.</p>
+    <div class="grid">
+      <div class="card"><h4>Buscar componentes</h4><p>"Procura uma tabela de preços com 3 planos" e ele traz as opções do catálogo.</p></div>
+      <div class="card"><h4>Gerar interface</h4><p>Cria variações de um componente novo a partir de uma descrição.</p></div>
+      <div class="card"><h4>Inspiração</h4><p>Mostra referências de componentes parecidos antes de construir.</p></div>
+      <div class="card"><h4>Logos</h4><p>Busca logos de marcas em SVG pra usar em seções de clientes e integrações.</p></div>
+      <div class="card"><h4>Temas</h4><p>Aplica e publica temas de cores e tipografia.</p></div>
+      <div class="card"><h4>Seus componentes</h4><p>Publica e organiza componentes próprios e bibliotecas do time.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="label">Passo a passo</div>
+    <h2>Como instalar</h2>
+    <ol class="steps">
+      <li><strong>Crie sua conta e pegue a chave</strong><br>Entre em 21st.dev/mcp e gere sua chave de API. As chaves antigas do "Magic MCP" foram resetadas, então gere uma nova mesmo que já tenha usado antes.</li>
+      <li><strong>Instale com um comando</strong><br>Rode no terminal trocando o final pelo seu editor: <strong>claude</strong>, <strong>cursor</strong>, <strong>vscode</strong>, <strong>windsurf</strong> ou <strong>codex</strong>.<div class="code"><button class="copy" type="button">Copiar</button><pre>npx @21st-dev/cli@latest init --client claude</pre></div>O login abre no navegador e salva a chave no seu computador.</li>
+      <li><strong>Ou configure na mão</strong><br>Se preferir, adicione este bloco no arquivo de configuração de MCP do seu editor, trocando pela sua chave:<div class="code"><button class="copy" type="button">Copiar</button><pre>{
+  &quot;mcpServers&quot;: {
+    &quot;21st&quot;: {
+      &quot;url&quot;: &quot;https://21st.dev/api/mcp&quot;,
+      &quot;headers&quot;: { &quot;x-api-key&quot;: &quot;SUA_CHAVE_21ST&quot; }
+    }
+  }
+}</pre></div></li>
+      <li><strong>Reinicie o editor e teste</strong><br>Peça: "use o 21st pra buscar componentes de hero section para uma landing page de consultoria". Se ele listar opções do catálogo, está funcionando.</li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <div class="label">Prompts prontos</div>
+    <h2>Como pedir pra ter resultado bonito</h2>
+    <p>O segredo é pedir pra ele <strong>buscar primeiro</strong> e só gerar do zero quando não achar nada bom.</p>
+    <h3>Landing page completa</h3>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Use o 21st para montar a landing page do meu produto [descreva]. Para cada seção (hero, benefícios, prova social, preços, FAQ e CTA final), busque primeiro componentes prontos no catálogo, me mostre 2 opções de cada e só depois instale as escolhidas. Mantenha a mesma paleta e tipografia em todas as seções.</pre></div>
+    <h3>Melhorar uma tela que ficou feia</h3>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Essa tela está com cara de template genérico. Use o 21st para buscar componentes equivalentes com design mais refinado e substitua um por um, sem mudar a lógica nem os textos.</pre></div>
+    <h3>Seção de logos de clientes</h3>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Crie uma faixa de logos de ferramentas que eu uso: Notion, Slack, Google Drive e WhatsApp. Busque os logos em SVG pelo 21st e deixe todos em tom de cinza, com cor no hover.</pre></div>
+    <h3>Dashboard</h3>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Monte um dashboard administrativo com cards de métricas, gráfico de linha e tabela de últimos pedidos. Use componentes do 21st e deixe responsivo para celular.</pre></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Links úteis</div>
+    <h2>Tudo que você precisa</h2>
+    <ul>
+      <li><a href="https://21st.dev" target="_blank" rel="noopener noreferrer">21st.dev</a>: o catálogo de componentes pra navegar e se inspirar.</li>
+      <li><a href="https://21st.dev/mcp" target="_blank" rel="noopener noreferrer">21st.dev/mcp</a>: página oficial do conector e geração da chave.</li>
+      <li><a href="https://github.com/21st-dev/magic-mcp" target="_blank" rel="noopener noreferrer">github.com/21st-dev/magic-mcp</a>: repositório oficial com instruções de instalação.</li>
+    </ul>
+    <div class="tip"><strong>Limites do plano grátis:</strong> buscar no catálogo é grátis, instalar componentes tem limite diário (hoje são 2 por dia) e gerar componentes novos com IA consome créditos. Confira os valores atuais na página do MCP, porque isso muda.</div>
+    <div class="tip"><strong>Dica de ouro:</strong> escolha o estilo antes de construir. Navegue no 21st.dev, salve 3 ou 4 componentes que combinam entre si e peça pro agente usar esses como referência para o resto do projeto.</div>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

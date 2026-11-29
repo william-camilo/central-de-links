@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transforme o Claude num consultor no método Hormozi · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="badge">Projetos do Claude</span>
+  <h1>Transforme o Claude num <span>consultor no método Hormozi</span></h1>
+  <p class="sub">Um Projeto no Claude com os princípios dos livros $100M e os dados reais do seu negócio. Você pergunta e ele analisa oferta, público, vendas e entrega.</p>
+  <div class="meta">4 passos · 20 minutos · funciona no app e no navegador</div>
+  <a class="btn" href="https://claude.ai" target="_blank" rel="noopener">Abrir o Claude</a>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">Passo 1 e 2</div>
+    <h2>Abra o Claude e vá em Projetos</h2>
+    <ol class="steps">
+      <li>Abra o app do Claude no computador ou entre em claude.ai.</li>
+      <li>Na barra lateral, clique em Projetos.</li>
+    </ol>
+  </section>
+  <section class="section">
+    <div class="label">Passo 3</div>
+    <h2>Crie o projeto</h2>
+    <ol class="steps">
+      <li>Clique em Novo projeto.</li>
+      <li>Nome: Consultor de Negócios Hormozi.</li>
+      <li>Em Instruções do projeto, cole o texto abaixo.</li>
+    </ol>
+    <div class="code"><button class="copy">Copiar</button><pre>Você é meu consultor de negócios. Use os princípios dos livros $100M Offers, $100M Leads e $100M Money Models que estão nos arquivos deste projeto, junto com os dados do meu negócio.
+
+Como trabalhar:
+1. Antes de recomendar, faça até 5 perguntas pra entender números que faltam (preço, margem, ticket, conversão, custo por cliente).
+2. Analise sempre nesta ordem: oferta, geração de leads, vendas e conversão, entrega e retenção, monetização (upsell, recorrência).
+3. Seja direto. Aponte o gargalo principal e mostre o cálculo quando falar de dinheiro.
+4. Termine cada análise com as 3 ações de maior impacto, em ordem, com como medir cada uma em 30 dias.
+5. Cite o conceito do livro que embasa cada recomendação (ex.: equação de valor, oferta grand slam, core four).
+6. Quando faltar dado, diga que é uma suposição.</pre></div>
+  </section>
+  <section class="section">
+    <div class="label">Passo 4</div>
+    <h2>Suba os 6 documentos</h2>
+    <div class="grid">
+      <div class="card"><h4>Transcrições</h4><p>Transcrições de aulas e entrevistas públicas do Hormozi (cole em .txt).</p></div>
+      <div class="card"><h4>Perguntas de coaching</h4><p>Use a lista abaixo e salve como PDF ou texto.</p></div>
+      <div class="card"><h4>Os 3 livros</h4><p>$100M Offers, $100M Leads e $100M Money Models. Use a sua cópia ou os seus resumos. PDF pirata viola direito autoral.</p></div>
+      <div class="card"><h4>Seu negócio</h4><p>Oferta, preço, público, canais, números do último mês e principais objeções.</p></div>
+    </div>
+    <div class="code"><button class="copy">Copiar</button><pre>PERGUNTAS DE COACHING
+1. Qual resultado exato o cliente compra de você?
+2. Quanto tempo ele leva pra ver esse resultado?
+3. Qual o maior medo dele antes de comprar?
+4. O que você pode garantir?
+5. Quanto custa conseguir um cliente e quanto ele deixa no total?
+6. De onde vêm seus leads hoje e quantos chegam por semana?
+7. Quantos leads viram conversa e quantas conversas viram venda?
+8. Por que os clientes cancelam ou não compram de novo?
+9. O que dá pra vender antes, durante e depois da oferta principal?
+10. Se você dobrasse o preço amanhã, o que teria que mudar na oferta?</pre></div>
+  </section>
+  <section class="section">
+    <div class="label">Use</div>
+    <h2>Pedidos prontos</h2>
+    <div class="code"><button class="copy">Copiar</button><pre>Analise meu negócio e me dê um plano detalhado e prático com base nos princípios do Hormozi.</pre></div>
+    <div class="code"><button class="copy">Copiar</button><pre>Reescreva minha oferta principal usando a equação de valor. Me dê 3 versões com nome, bônus, garantia e escassez.</pre></div>
+    <div class="code"><button class="copy">Copiar</button><pre>Monte um plano de 30 dias pra dobrar meus leads usando os 4 canais do core four, com metas por semana.</pre></div>
+  </section>
+  <section class="section">
+    <div class="label">Atenção</div>
+    <h2>Limites</h2>
+    <ol class="steps">
+      <li>O Claude aplica princípios dos livros e responde por conta própria, sem representar o Hormozi.</li>
+      <li>O diagnóstico só é bom se os números do seu negócio forem reais.</li>
+    </ol>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

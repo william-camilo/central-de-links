@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: as skills do Matt Pocock e a /grill-me</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · GitHub</div>
+<h1>As skills do Matt Pocock e a <span>/grill-me</span> que interroga teu plano</h1>
+<p class="sub">O repositório aberto que passou de 300 mil estrelas no GitHub, explicado em português: o que tem dentro, como instalar no Claude Code, como usar em qualquer IA e prompts prontos pro teu negócio.</p>
+<div class="meta"><span><strong>5</strong> etapas</span><span><strong>5</strong> prompts prontos</span><span>Licença <strong>MIT</strong>, grátis</span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que é</div>
+<h2>Um pacote de skills aberto no GitHub</h2>
+<p>O <strong>Matt Pocock</strong>, professor de TypeScript bem conhecido entre programadores, publicou no GitHub as skills que ele usa no dia a dia com o Claude Code, o Codex e outros agentes. O repositório se chama <strong>mattpocock/skills</strong>, tem licença MIT e já passou de 300 mil estrelas.</p>
+<p>Skill é um arquivo de instruções que a IA segue quando tu chama pelo nome. Tu instala uma vez e usa em qualquer conversa, sem precisar explicar tudo de novo.</p>
+<p>A maioria das skills é pra programação. Só que tem um grupo chamado <strong>Productivity</strong> que serve pra qualquer pessoa, e é nele que esse guia foca.</p>
+<div class="tip"><strong>Link oficial:</strong> <a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">github.com/mattpocock/skills</a></div>
+</section>
+
+<section class="section">
+<div class="label">As que servem pra todo mundo</div>
+<h2>Cinco skills fora do código</h2>
+<ul>
+<li><strong>/grill-me:</strong> a IA te entrevista sobre um plano, em rodadas de perguntas numeradas, e sugere uma resposta pra cada uma. Para quando não sobra decisão em aberto. É a mais popular do repositório, segundo o próprio autor.</li>
+<li><strong>/handoff:</strong> resume a conversa num documento pra tu continuar o trabalho em outro chat ou com outro agente, sem perder o contexto.</li>
+<li><strong>/teach:</strong> te ensina um assunto novo em várias sessões, guardando o que tu já aprendeu.</li>
+<li><strong>/to-questionnaire:</strong> transforma uma decisão que depende de outra pessoa num questionário pra ela responder.</li>
+<li><strong>/wait-what:</strong> quando uma resposta da IA não ficou clara, ela explica de novo em linguagem simples.</li>
+</ul>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Instalar no Claude Code</h2>
+<ol class="steps">
+<li><strong>Abre o Claude Code</strong> no terminal ou no app que tu já usa.</li>
+<li><strong>Instala o pacote</strong> com o comando abaixo. Ele se atualiza sozinho depois.</li>
+<li><strong>Roda a configuração</strong> uma vez em cada projeto com <code>/setup-matt-pocock-skills</code>. Esse passo é pensado pras skills de programação; pras de produtividade dá pra pular se tu não usa repositório.</li>
+<li><strong>Chama a skill</strong> digitando <code>/grill-me</code> e conta o teu plano em poucas linhas.</li>
+<li><strong>Responde as rodadas</strong> de perguntas. Pode aceitar a resposta sugerida, trocar ou pedir explicação.</li>
+</ol>
+<h3>Comando de instalação</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>claude plugin install mattpocock-skills@claude-plugins-official</pre></div>
+<p>Usa Codex, Cursor, Copilot ou Gemini CLI? O README do repositório tem o comando certo pra cada um. Instala por um caminho só em cada agente, senão as skills aparecem duplicadas.</p>
+</section>
+
+<section class="section">
+<div class="label">Sem Claude Code</div>
+<h2>A mesma ideia em qualquer IA</h2>
+<p>Não usa terminal? Cola o prompt abaixo no Claude, no ChatGPT ou no Gemini. Ele reproduz o jeito de trabalhar da /grill-me em português.</p>
+<h3>Prompt 1 · Modo interrogatório</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Quero que você me entreviste sobre um plano até a gente não ter nenhuma decisão em aberto. Trabalhe em rodadas: em cada rodada, faça só as perguntas que dá pra responder agora, numeradas, e embaixo de cada uma escreva a resposta que você recomenda e por quê. Espere minhas respostas antes da próxima rodada. Quando não sobrar dúvida, me entregue um resumo com as decisões tomadas, os riscos e os próximos passos. O plano é: [descreva em poucas linhas]</pre></div>
+<h3>Prompt 2 · Lançamento de produto ou serviço</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Use o modo interrogatório pra testar o lançamento de [produto ou serviço]. Pergunte sobre público, oferta, canal de venda, prazo, equipe e o que fazer se vender abaixo do esperado.</pre></div>
+<h3>Prompt 3 · Contratação</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Use o modo interrogatório antes de eu contratar alguém pra [cargo]. Quero sair com o que essa pessoa vai entregar nos primeiros 90 dias, como eu vou medir e o que acontece se não der certo.</pre></div>
+<h3>Prompt 4 · Mudança na operação</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Use o modo interrogatório sobre essa mudança na minha empresa: [ex.: trocar de sistema, abrir horário estendido, terceirizar a entrega]. Foque em custo, impacto no cliente e no time.</pre></div>
+<h3>Prompt 5 · Passar o bastão (estilo /handoff)</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Resume essa conversa num documento curto pra eu colar em outro chat e continuar de onde parei: objetivo, decisões tomadas, o que ficou pendente e os arquivos ou dados que importam.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de usar</h2>
+<ul>
+<li><strong>Lê a skill antes de instalar:</strong> skill é instrução que a IA segue. Num repositório conhecido o risco é baixo, mas o hábito de abrir o arquivo e ler vale pra qualquer pacote.</li>
+<li><strong>Feito pra programador:</strong> a maior parte do pacote mexe com código, issues e testes. Se tu não programa, fica nas cinco de produtividade.</li>
+<li><strong>A decisão é tua:</strong> a resposta recomendada pela IA é um ponto de partida. Quem conhece o teu negócio é tu.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> não cola dado pessoal de cliente (CPF, telefone, contrato) no chat pra testar um plano. Usa números aproximados e nomes fictícios.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">GitHub, mattpocock/skills (README e skills/productivity)</a> e <a href="https://www.implicator.ai/matt-pocock-skills-repo-jumps-past-45k-stars-with-reusable-ai-instructions/" target="_blank" rel="noopener noreferrer">Implicator.ai</a>. Consultado em 09/11/2026.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

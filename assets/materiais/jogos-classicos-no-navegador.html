@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogos clássicos no navegador · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Lista de links · Jogos no navegador</div>
+  <h1>Jogos clássicos <span>no navegador</span></h1>
+  <p class="sub">Mais de 20 jogos antigos rodando direto numa aba do Chrome, sem instalar nada. Black Ops, Quake, Minecraft, Half-Life, Simpsons e muito mais.</p>
+  <div class="meta"><span>Total <strong>21 jogos</strong></span><span>Custo <strong>grátis</strong></span><span>Onde <strong>navegador</strong></span></div>
+  <a class="btn" href="https://q1.pieter.com" target="_blank" rel="noopener noreferrer">Começar pelo Quake ↗</a>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">Antes de abrir</div>
+    <h2>O que você precisa saber</h2>
+    <p>Esses jogos rodam graças ao WebAssembly e a ports feitos pela comunidade. Alguns foram portados com ajuda de IA. São projetos de fã, não oficiais, e podem sair do ar a qualquer momento.</p>
+    <div class="grid">
+      <div class="card"><h4>Use no computador</h4><p>A maioria foi pensada pra desktop com Chrome atualizado. Alguns funcionam no celular e com controle.</p></div>
+      <div class="card"><h4>Alguns pedem a sua cópia</h4><p>Halo, Halo CE Mobile, Skate 3 e GTA Vice City pedem os arquivos do jogo que você já tem.</p></div>
+      <div class="card"><h4>Primeiro carregamento</h4><p>Jogos maiores, como o Return to Castle Wolfenstein, baixam centenas de MB na primeira vez.</p></div>
+      <div class="card"><h4>Legalidade</h4><p>A disponibilidade e a legalidade mudam de jogo pra jogo e de país pra país. Use por sua conta.</p></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="label">Abre e joga</div>
+    <h2>Rodam na hora</h2>
+    <div class="grid">
+      <div class="card"><h4>Black Ops 2 (recriação de fã)</h4><p>Multiplayer com os amigos.<br><a href="https://vibeslops.luckeysystems.com" target="_blank" rel="noopener noreferrer">vibeslops.luckeysystems.com</a></p></div>
+      <div class="card"><h4>BO1 Zombies</h4><p>Modo zumbi do Black Ops.<br><a href="https://vel.gg/bolz" target="_blank" rel="noopener noreferrer">vel.gg/bolz</a></p></div>
+      <div class="card"><h4>Modern Warfare 2</h4><p>Versão rodando no navegador.<br><a href="https://ovz-game-production.up.railway.app" target="_blank" rel="noopener noreferrer">ovz-game-production.up.railway.app</a></p></div>
+      <div class="card"><h4>Quake</h4><p>Até 8 jogadores.<br><a href="https://q1.pieter.com" target="_blank" rel="noopener noreferrer">q1.pieter.com</a></p></div>
+      <div class="card"><h4>Quake II</h4><p>Até 8 jogadores.<br><a href="https://q2.pieter.com" target="_blank" rel="noopener noreferrer">q2.pieter.com</a></p></div>
+      <div class="card"><h4>Quake III Arena</h4><p>Funciona no celular e com controle.<br><a href="https://q3.pieter.com" target="_blank" rel="noopener noreferrer">q3.pieter.com</a></p></div>
+      <div class="card"><h4>Return to Castle Wolfenstein</h4><p>380 MB no primeiro carregamento, no computador.<br><a href="https://rtcw.pieter.com" target="_blank" rel="noopener noreferrer">rtcw.pieter.com</a></p></div>
+      <div class="card"><h4>Urban Terror</h4><p>Multiplayer, Chrome no computador.<br><a href="https://ut.pieter.com" target="_blank" rel="noopener noreferrer">ut.pieter.com</a></p></div>
+      <div class="card"><h4>The Simpsons: Hit &amp; Run</h4><p>Sete fases e suporte a controle.<br><a href="https://wasmarcade.com/simpsons" target="_blank" rel="noopener noreferrer">wasmarcade.com/simpsons</a></p></div>
+      <div class="card"><h4>Minecraft 1.8.8</h4><p>Sobrevivência e criativo, no computador.<br><a href="https://wasmarcade.com/minecraft" target="_blank" rel="noopener noreferrer">wasmarcade.com/minecraft</a></p></div>
+      <div class="card"><h4>PES 6</h4><p>Partidas online, site em espanhol.<br><a href="https://pes6.optijuegos.net" target="_blank" rel="noopener noreferrer">pes6.optijuegos.net</a></p></div>
+      <div class="card"><h4>CS Surf</h4><p>Mapas clássicos de surf e ranking.<br><a href="https://surfd.net" target="_blank" rel="noopener noreferrer">surfd.net</a></p></div>
+      <div class="card"><h4>Half-Life</h4><p>O clássico da Valve no navegador.<br><a href="https://pixelsuft.github.io/hl/" target="_blank" rel="noopener noreferrer">pixelsuft.github.io/hl</a></p></div>
+      <div class="card"><h4>Counter-Strike 1.6 / Half-Life</h4><p>Motor Xash rodando na web.<br><a href="https://x8bitrain.github.io/webXash/" target="_blank" rel="noopener noreferrer">x8bitrain.github.io/webXash</a></p></div>
+      <div class="card"><h4>Diablo</h4><p>O primeiro Diablo no navegador.<br><a href="https://johnimrl.github.io/diablo_web/" target="_blank" rel="noopener noreferrer">johnimrl.github.io/diablo_web</a></p></div>
+      <div class="card"><h4>Hedgewars</h4><p>Estratégia por turnos com ouriços.<br><a href="https://webwars.link" target="_blank" rel="noopener noreferrer">webwars.link</a></p></div>
+      <div class="card"><h4>Skate Rust</h4><p>Jogo de skate feito pela comunidade.<br><a href="https://global-terror.net" target="_blank" rel="noopener noreferrer">global-terror.net</a></p></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="label">Precisa da sua cópia</div>
+    <h2>Estes pedem os arquivos do jogo</h2>
+    <div class="grid">
+      <div class="card"><h4>Halo: Combat Evolved</h4><p>Até 128 jogadores, usa a imagem do seu disco.<br><a href="https://mitchellhynes.com/halo" target="_blank" rel="noopener noreferrer">mitchellhynes.com/halo</a></p></div>
+      <div class="card"><h4>Halo CE Mobile</h4><p>iPhone, iPad e Android.<br><a href="https://hcemobile.com" target="_blank" rel="noopener noreferrer">hcemobile.com</a></p></div>
+      <div class="card"><h4>Skate 3</h4><p>Motor feito por fã, usa a sua cópia convertida.<br><a href="https://skate.aaddpp.lol" target="_blank" rel="noopener noreferrer">skate.aaddpp.lol</a></p></div>
+      <div class="card"><h4>GTA: Vice City</h4><p>Importa uma vez e depois roda offline.<br><a href="https://joncodeofficial.github.io/gta-vice-city-wasm/" target="_blank" rel="noopener noreferrer">joncodeofficial.github.io/gta-vice-city-wasm</a></p></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="label">Como começar</div>
+    <h2>Passo a passo</h2>
+    <ol class="steps">
+      <li>Abra o Chrome atualizado no computador.</li>
+      <li>Comece por um jogo que roda na hora, como o Quake ou o Minecraft.</li>
+      <li>Espere o primeiro carregamento terminar. Nas próximas vezes abre mais rápido.</li>
+      <li>Pra jogar com amigos, mande o mesmo link e entrem na mesma sala.</li>
+      <li>Nos jogos que pedem cópia, siga as instruções do site pra importar os arquivos do seu jogo.</li>
+    </ol>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

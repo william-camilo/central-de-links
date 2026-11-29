@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 skills do Claude, da mais simples à mais poderosa · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+
+<header class="hero">
+  <div class="badge">Skills grátis · Claude Code</div>
+  <h1>10 skills do Claude, da <span>mais simples à mais poderosa</span></h1>
+  <p class="sub">Ícone, apresentação, app de iPhone, banco de dados, marketing, animação, vídeo e design. O link de cada uma e como instalar.</p>
+  <div class="meta"><span><strong>10</strong> skills</span><span>Todas <strong>grátis</strong> e abertas</span><span>Funcionam no <strong>Claude Code</strong></span></div>
+  <a class="btn" href="https://skills.sh" target="_blank" rel="noopener noreferrer">Ver o diretório skills.sh ↗</a>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">O que é</div>
+    <h2>Pra que serve uma skill</h2>
+    <p>Skill é um pacote de instruções que o Claude carrega quando a tarefa pede. Você instala uma vez e ele passa a fazer aquele tipo de trabalho do jeito certo, sem você explicar tudo de novo.</p>
+  </section>
+  <section class="section">
+    <div class="label">As 10 skills</div>
+    <h2>Na ordem do vídeo</h2>
+    <div class="grid"><div class="card"><h4>1. Web Asset Generator</h4><p>Cria favicon, ícone de app e imagem pra rede social a partir do teu logo ou de um texto.<br><a href="https://github.com/alonw0/web-asset-generator" target="_blank" rel="noopener noreferrer">github.com/alonw0/web-asset-generator ↗</a></p></div><div class="card"><h4>2. Frontend Slides</h4><p>Transforma qualquer ideia numa apresentação em HTML bonita.<br><a href="https://github.com/zarazhangrui/frontend-slides" target="_blank" rel="noopener noreferrer">github.com/zarazhangrui/frontend-slides ↗</a></p></div><div class="card"><h4>3. iOS Simulator Skill</h4><p>Deixa o Claude montar e testar o teu app de iPhone no simulador. Precisa de Mac com Xcode.<br><a href="https://github.com/conorluddy/ios-simulator-skill" target="_blank" rel="noopener noreferrer">github.com/conorluddy/ios-simulator-skill ↗</a></p></div><div class="card"><h4>4. Supabase Agent Skills</h4><p>Configura o teu banco de dados do jeito que o próprio Supabase recomenda.<br><a href="https://github.com/supabase/agent-skills" target="_blank" rel="noopener noreferrer">github.com/supabase/agent-skills ↗</a></p></div><div class="card"><h4>5. Marketing Skills</h4><p>Cuida de SEO, copy e conversão.<br><a href="https://github.com/coreyhaines31/marketingskills" target="_blank" rel="noopener noreferrer">github.com/coreyhaines31/marketingskills ↗</a></p></div><div class="card"><h4>6. Skills do Emil Kowalski</h4><p>Põe animações com aquela sensação de produto premium na tua interface.<br><a href="https://github.com/emilkowalski/skills" target="_blank" rel="noopener noreferrer">github.com/emilkowalski/skills ↗</a></p></div><div class="card"><h4>7. HyperFrames</h4><p>Transforma código em vídeo MP4 de verdade.<br><a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener noreferrer">github.com/heygen-com/hyperframes ↗</a></p></div><div class="card"><h4>8. Impeccable</h4><p>Acha e conserta o design com cara de IA.<br><a href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener noreferrer">github.com/pbakaus/impeccable ↗</a></p></div><div class="card"><h4>9. Taste Skill</h4><p>Para o Claude de criar interface genérica e sem graça.<br><a href="https://github.com/Leonxlnx/taste-skill" target="_blank" rel="noopener noreferrer">github.com/Leonxlnx/taste-skill ↗</a></p></div><div class="card"><h4>10. Find Skills (Vercel)</h4><p>Acha a skill certa pra qualquer tarefa, direto do terminal.<br><a href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener noreferrer">github.com/vercel-labs/skills ↗</a></p></div></div>
+  </section>
+  <section class="section">
+    <div class="label">Passo a passo</div>
+    <h2>Como instalar no Claude Code</h2>
+    <ol class="steps"><li><strong>Escolha 2 ou 3</strong><br>Pegue as que batem com o que você faz toda semana. Instalar tudo de uma vez deixa o Claude mais lento pra decidir qual usar.</li><li><strong>Instale pelo terminal</strong><br>Troque pelo dono e nome do repositório da skill:<div class="code"><button class="copy" type="button">Copiar</button><pre>npx skills add pbakaus/impeccable</pre></div></li><li><strong>Ou procure uma skill pelo tema</strong><div class="code"><button class="copy" type="button">Copiar</button><pre>npx skills find apresentação</pre></div></li><li><strong>Teste</strong><br>Abra o Claude Code e peça uma tarefa que combine com a skill, por exemplo: "cria o favicon e os ícones do app a partir do logo.png".</li></ol>
+  </section>
+  <section class="section">
+    <div class="label">Cuidados</div>
+    <h2>Antes de instalar</h2>
+    <ul>
+      <li>Skill pode rodar comando no teu computador. Abra o repositório e leia o README antes.</li>
+      <li>A do Supabase mexe no teu banco: teste primeiro num projeto de teste, nunca direto na produção com dado de cliente (LGPD).</li>
+      <li>Nunca cole chave de API ou senha dentro de uma skill ou de um arquivo que vai pro GitHub.</li>
+    </ul>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

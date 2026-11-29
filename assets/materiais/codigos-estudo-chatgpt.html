@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 códigos de estudo do ChatGPT (+22 extras)</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+
+.cat{margin-top:2.5rem}
+.cmd{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.1rem;margin-bottom:.8rem}
+.cmd-top{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:.35rem}
+.cmd-name{font-family:var(--mono);font-weight:600;color:var(--orange);font-size:1rem}
+.cmd-num{font-family:var(--mono);color:var(--muted);font-size:.75rem}
+.cmd-desc{font-weight:600;font-size:.95rem}
+.cmd-what{font-size:.92rem;color:var(--muted);margin:0 0 .2rem}
+.cmd .code{margin:.5rem 0 0}
+.cmd .code pre{font-family:var(--font);font-size:.88rem;color:#D8D8D8}
+.search{width:100%;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;color:var(--text);padding:.9rem 1rem;font-size:1rem;font-family:var(--font);margin:.4rem 0 .6rem}
+.search:focus{outline:none;border-color:var(--accent)}
+.toc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.toc a{background:var(--card);border:1px solid var(--border);border-radius:100px;padding:.35rem .85rem;font-size:.8rem;color:var(--text);text-decoration:none}
+.toc a:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Material gratuito · ChatGPT</div>
+  <h1>10 códigos de <span>estudo</span> do ChatGPT</h1>
+  <p class="sub">Digita o código, digita o tema e o ChatGPT vira professor, resumidor, mapa mental ou banca de prova. Os 10 do vídeo e mais 22 extras, todos com prompt pronto.</p>
+  <div class="meta"><span><strong>10</strong> códigos do vídeo</span><span><strong>+22</strong> extras</span><span>Botão de <strong>copiar</strong> em todos</span></div>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">Antes de começar</div>
+    <h2>O que esses códigos são (e o que não são)</h2>
+    <p>Esses códigos <strong>não são comandos secretos</strong> do ChatGPT. Não existe menu escondido nem função oculta. São palavras-chave e técnicas de estudo que o ChatGPT já conhece: ELI5 é uma expressão famosa da internet ("explain like I'm five"), Feynman é um método de estudo conhecido, 80/20 é o princípio de Pareto, Socrates é o método socrático.</p>
+    <p>Como ele conhece essas técnicas, só o código já dá uma direção. Mas o resultado varia de conversa pra conversa. Por isso cada código aqui vem com um <strong>prompt pronto</strong> que diz exatamente o que fazer, e sai igual toda vez.</p>
+    <ol class="steps">
+      <li><strong>Forma rápida:</strong> digita o código, dois pontos e o tema. Exemplo: <strong>FEYNMAN: fotossíntese</strong> ou <strong>QUIZ ME: Revolução Francesa</strong>.</li>
+      <li><strong>Forma garantida:</strong> copia o card do código, troca o <strong>[tema]</strong> pelo teu assunto e cola no ChatGPT.</li>
+      <li><strong>Forma turbo:</strong> cola o <strong>prompt de ativação</strong> abaixo uma vez no começo da conversa. Depois disso, é só digitar o código e o tema que ele segue a regra completa de todos os 32.</li>
+    </ol>
+    <div class="tip"><strong>Dica:</strong> anexa o teu material (PDF da aula, foto do caderno, slide do professor) junto com o código. Ele estuda em cima do teu conteúdo em vez de inventar um genérico.</div>
+  </section>
+
+  <section class="section">
+    <div class="label">Opcional</div>
+    <h2>Prompt de ativação dos 32 códigos</h2>
+    <p>Cola no ChatGPT uma vez por conversa. A partir daí, digita só o código e o tema.</p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre id="ativ"></pre></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Os códigos</div>
+    <h2>Os 10 do vídeo + 22 extras</h2>
+    <input id="q" class="search" placeholder="Busque: resumo, prova, mapa, revisão..." />
+    <div class="toc"><a href="#c0">Os 10 do vídeo</a><a href="#c1">Resumir e entender</a><a href="#c2">Testar e treinar</a><a href="#c3">Organizar e revisar</a></div>
+    <div id="lista"></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Combinações</div>
+    <h2>Uma sessão de estudo completa com 5 códigos</h2>
+    <p>Os códigos rendem mais em sequência, na mesma conversa. Um roteiro que funciona pra quase qualquer matéria:</p>
+    <ol class="steps">
+      <li><strong>PRÉ-REQUISITOS:</strong> descobre o que você precisa saber antes de começar.</li>
+      <li><strong>ELI5</strong> e depois <strong>FEYNMAN:</strong> entende o básico e aprofunda.</li>
+      <li><strong>MAKE MINDMAP:</strong> enxerga o tema inteiro de cima.</li>
+      <li><strong>QUIZ ME:</strong> testa o que ficou.</li>
+      <li><strong>REVISÃO ESPAÇADA:</strong> monta o calendário pra não esquecer.</li>
+    </ol>
+    <p>Pra prova, troca o passo 4 por <strong>SIMULADO</strong> e acrescenta <strong>ERROS COMUNS</strong> no fim.</p>
+  </section>
+
+  <section class="section">
+    <div class="label">Cuidados</div>
+    <h2>Use com cabeça</h2>
+    <ul>
+      <li><strong>O ChatGPT erra.</strong> Data, fórmula, lei e número você confere no teu material ou no livro. Peça pra ele avisar quando não tiver certeza.</li>
+      <li><strong>Mapa mental e esquema:</strong> o ChatGPT entrega a estrutura em texto e em código Mermaid. Pra ver como desenho, cola o código em <a href="https://mermaid.live" target="_blank" rel="noopener">mermaid.live</a>. Se pedir imagem, o texto dentro dela pode sair com erro de grafia. Isso vale também pro HANDWRITTEN NOTES e pro VISUALIZE LEARNING: confere a imagem com o teu material antes de estudar por ela.</li>
+      <li><strong>Prova de verdade:</strong> o ChatGPT não sabe o que o teu professor vai cobrar. Use o código PERGUNTAS DE PROVA com o teu material anexado pra chegar mais perto.</li>
+      <li><strong>Estudar não é copiar:</strong> os códigos que mais fixam conteúdo são os que fazem você responder (QUIZ ME, SOCRATES, ENSINE DE VOLTA). Resumo sozinho dá sensação de que aprendeu.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+(function(){
+var D=[["Os 10 do vídeo",[
+["ELI5","Explica como se eu tivesse 5 anos","Traduz qualquer assunto difícil pra linguagem de criança. Bom pra primeira vez que você vê o tema.","Me explica como se eu tivesse 5 anos: palavras simples, frases curtas, um exemplo do dia a dia e nenhum termo técnico sem tradução. No fim, uma frase que resume tudo."],
+["80/20","Os 20% que resolvem 80%","Aplica o princípio de Pareto: mostra a parte do conteúdo que mais pesa e o que pode ficar pra depois.","Me mostra os 20% desse conteúdo que resolvem 80% do que eu preciso saber pra [prova / trabalho / objetivo]. Lista em ordem de importância, com uma linha explicando por que cada item pesa tanto, e no fim diz o que eu posso deixar pra depois."],
+["MAKE STICKY NOTES","Resumo em post-its","Quebra o tema em notinhas curtas, do jeito que você colaria na parede ou no caderno.","Transforma em 10 a 15 post-its. Cada post-it tem um título de até 4 palavras e no máximo 2 linhas de explicação. Separa por cor sugerida: amarelo para conceito, verde para exemplo, rosa para ponto que cai em prova."],
+["FEYNMAN","Técnica Feynman","Explica simples, acha onde a explicação trava, preenche a lacuna e te faz explicar de volta.","Usa a técnica Feynman: 1) explica o conceito em linguagem simples, 2) aponta onde as pessoas costumam travar, 3) preenche essas lacunas com uma analogia, 4) me pede pra explicar de volta com as minhas palavras e corrige o que eu errar."],
+["MAKE MINDMAP","Mapa mental","Monta o tema em ramos, do centro pra fora. Sai em texto e em código pra virar desenho.","Monta um mapa mental com o tema no centro, de 4 a 6 ramos principais e até 4 sub-ramos em cada. Mostra primeiro em lista com recuo e depois em código Mermaid (mindmap) pra eu colar num visualizador."],
+["QUIZ ME","Me testa com perguntas","Vira teu professor de revisão: pergunta, espera, corrige e dá a nota.","Me faz 10 perguntas, uma por vez, misturando múltipla escolha e resposta aberta, do fácil pro difícil. Espera a minha resposta antes da próxima, corrige explicando o porquê e no fim me dá a nota e os pontos que eu preciso revisar."],
+["MAKE VISUAL STUDY GUIDE","Guia de estudo visual","Junta tudo numa página só: objetivos, tabela de conceitos, fluxo, erros comuns e perguntas.","Cria um guia de estudo de uma página: título, objetivos, conceitos-chave em tabela (conceito | o que é | exemplo), um fluxograma simples com setas, 3 erros comuns e 5 perguntas de revisão. Organiza com títulos e espaços pra ficar fácil de bater o olho."],
+["FIRST PRINCIPLES","Primeiros princípios","Desmonta o tema até as verdades mais básicas e reconstrói o raciocínio, sem decoreba.","Quebra esse tema nas verdades mais básicas, as que não dependem de decorar nada. A partir delas, reconstrói o raciocínio passo a passo até chegar no conceito completo, mostrando por que cada passo é necessário."],
+["SOCRATES","Método socrático","Não te dá a resposta. Te faz perguntas até você chegar nela sozinho.","Não me dá a resposta. Me guia só com perguntas, uma de cada vez, partindo do que eu já sei, até eu chegar sozinho na explicação. Se eu travar duas vezes seguidas, me dá uma dica pequena e continua perguntando."],
+["MAKE SCHEMATIC","Esquema / diagrama","Mostra as partes, como elas se ligam e a ordem do processo. Ótimo pra biologia, física e processos.","Desenha um esquema mostrando as partes, como elas se conectam e a ordem do processo. Primeiro em texto com setas (→), depois em código Mermaid (flowchart) pra eu visualizar. Explica cada bloco em uma linha."]]],
+["Resumir e entender",[
+["TLDR","Resumo de 5 linhas","Pra quando você só precisa da ideia central, rápido.","Resume em no máximo 5 linhas, com a ideia principal na primeira. Sem introdução, sem enrolação."],
+["EXPLIQUE COM ANALOGIA","Analogia do dia a dia","Liga o conceito novo a algo que você já conhece.","Explica usando 3 analogias diferentes do dia a dia (cozinha, futebol, trânsito ou o que fizer sentido). Pra cada uma, mostra onde a comparação funciona e onde ela deixa de valer."],
+["RESUMO EM 3 NÍVEIS","Iniciante, intermediário e avançado","O mesmo tema em três profundidades. Você sobe de nível quando estiver pronto.","Explica em 3 níveis: iniciante (3 linhas, sem termo técnico), intermediário (1 parágrafo com os termos certos) e avançado (detalhes, exceções e nuances). Separa cada nível com um título."],
+["PRÉ-REQUISITOS","O que saber antes","Mostra a base que falta antes de você se perder no tema.","Lista o que eu preciso saber antes de estudar esse tema, em ordem. Pra cada pré-requisito, uma explicação de 2 linhas e uma pergunta rápida pra eu testar se já domino."],
+["CASO PRÁTICO","Exemplo da vida real","Tira o tema do livro e coloca numa situação concreta.","Cria um caso prático realista em que esse conceito aparece, do jeito que acontece numa [empresa / hospital / escola / dia a dia]. Conta a situação, mostra onde o conceito entra e termina com uma pergunta pra eu resolver."],
+["COMPARE E CONTRASTE","Diferenças e semelhanças","Pra quando dois conceitos parecidos te confundem.","Compara [conceito A] e [conceito B] numa tabela: definição, como funciona, exemplo, quando usar, semelhanças e diferenças. No fim, um macete de uma linha pra eu nunca mais confundir os dois."],
+["LINHA DO TEMPO","Ordem dos acontecimentos","Organiza datas e fatos em sequência, com causa e consequência.","Monta uma linha do tempo com os principais acontecimentos, em ordem: data, o que aconteceu e por que importa. Marca com (!) os que costumam cair em prova e avisa se tiver alguma data que você não tem certeza."],
+["VISUALIZE LEARNING","Assunto travado vira diagrama","Pra quando você leu três vezes e não entrou. Ele desenha o assunto e mostra como as partes se ligam.","Esse assunto travou pra mim. Transforma num diagrama visual: acha o conceito central, as partes e como elas se ligam (causa e efeito, sequência, comparação ou hierarquia) e escolhe o formato que mais ajuda (fluxograma, ciclo, árvore, linha do tempo ou lado a lado). Gera a imagem do diagrama com rótulos curtos e, embaixo, o mesmo diagrama em código Mermaid e 3 linhas explicando como ler. No fim, me faz uma pergunta pra ver se agora eu entendi."]]],
+["Testar e treinar",[
+["FLASHCARDS","Cartões de pergunta e resposta","Gera cartões prontos pra revisar ou importar no Anki.","Cria 20 flashcards, um conceito por cartão, com pergunta curta na frente e resposta direta no verso. Entrega no formato frente;verso, uma linha por cartão, pra eu importar no Anki ou no Quizlet."],
+["SIMULADO","Prova completa com gabarito","Monta uma prova no estilo que você vai enfrentar.","Monta um simulado com 15 questões de múltipla escolha no estilo [ENEM / concurso / prova da faculdade], com 5 alternativas cada, do fácil pro difícil. Mostra todas as questões primeiro e só me dá o gabarito comentado quando eu mandar as minhas respostas."],
+["CORRIJA MINHA RESPOSTA","Correção comentada","Você responde, ele corrige como um professor exigente.","Vou colar a pergunta e a minha resposta. Corrige como um professor exigente: dá uma nota de 0 a 10, mostra o que está certo, o que está errado ou incompleto e reescreve a resposta do jeito que tiraria nota máxima. Pergunta: [pergunta]. Minha resposta: [resposta]."],
+["ROLEPLAY PROFESSOR","Aula particular","O ChatGPT vira teu professor particular e adapta a aula ao teu nível.","Assume o papel de um professor particular paciente. Começa me fazendo 3 perguntas pra descobrir o meu nível, depois dá a aula em partes curtas e, ao fim de cada parte, confere se eu entendi antes de seguir."],
+["PERGUNTAS DE PROVA","As mais prováveis","Lista o que mais costuma ser cobrado sobre o tema.","Lista as 10 perguntas mais prováveis de cair numa prova sobre esse tema, da mais comum pra menos comum. Pra cada uma, uma resposta modelo curta. Se eu anexar o material da aula, usa só ele como base."],
+["DEBATE","Argumentos dos dois lados","Treina argumentação: ele defende o lado oposto ao teu.","Me mostra os 3 argumentos mais fortes a favor e os 3 mais fortes contra. Depois eu escolho um lado e você defende o outro, uma rodada por vez. No fim, avalia quem argumentou melhor e por quê."],
+["ENSINE DE VOLTA","Você explica, ele avalia","O jeito mais rápido de descobrir o que você ainda não entendeu.","Agora eu vou te explicar esse tema com as minhas palavras. Avalia a minha explicação: o que está certo, o que faltou, o que está errado. Depois me faz 2 perguntas sobre os pontos em que eu fui mais fraco."]]],
+["Organizar e revisar",[
+["PLANO DE ESTUDO 7 DIAS","Cronograma da semana","Divide o conteúdo em 7 dias com tempo, tarefa e revisão.","Monta um plano de estudo de 7 dias pra eu dominar esse tema, estudando [tempo] por dia. Pra cada dia: o que estudar, qual código usar (QUIZ ME, FEYNMAN, FLASHCARDS...), quanto tempo e como saber se cumpri. Deixa o dia 7 pra revisão e simulado."],
+["MNEMÔNICO","Macete de memória","Cria frases, siglas e rimas pra decorar listas e sequências.","Cria 3 macetes de memória diferentes pra decorar isso: uma sigla, uma frase engraçada e uma rima curta. Explica como cada um se liga ao conteúdo e indica qual é o mais fácil de lembrar."],
+["ERROS COMUNS","Onde todo mundo escorrega","Mostra as pegadinhas antes que elas te peguem.","Lista os 7 erros mais comuns de quem estuda esse tema. Pra cada erro: o que a pessoa pensa, por que está errado, qual é o certo e um exemplo de pegadinha de prova."],
+["CHECKLIST","Lista do que dominar","Transforma o conteúdo numa lista pra você ir marcando.","Cria um checklist com tudo que eu preciso dominar nesse tema, do básico ao avançado, em itens curtos que começam com verbo (explicar, calcular, diferenciar...). Separa em 3 blocos: essencial, importante e bônus."],
+["REVISÃO ESPAÇADA","Calendário pra não esquecer","Agenda revisões em intervalos crescentes, o jeito mais eficiente de fixar.","Monta um calendário de revisão espaçada começando hoje ([data]): revisões em 1, 3, 7, 15 e 30 dias. Pra cada revisão, o que revisar e qual atividade fazer (flashcards, quiz, explicar em voz alta), com no máximo 20 minutos cada."],
+["TABELA","Tudo organizado em tabela","Junta conceitos, datas, fórmulas ou classificações numa tabela só.","Organiza esse conteúdo numa tabela com as colunas que fizerem mais sentido (por exemplo: conceito, definição, exemplo, fórmula, observação). Sem texto fora da tabela, só uma linha de legenda no fim se precisar."],
+["HANDWRITTEN NOTES","Anotações viram página escrita à mão","Cola tuas anotações e ele devolve uma imagem de caderno escrito à mão, do jeito que dá vontade de revisar.","Gera uma imagem realista de uma página de caderno escrita à mão com as anotações que eu colar aqui: [cola as anotações]. Papel pautado, caneta azul, letra cursiva legível, títulos sublinhados, setas ligando ideias, destaques com marca-texto amarelo e um quadradinho no canto com o resumo em 3 linhas. Mantém todo o conteúdo, sem inventar nada e sem cortar termo técnico. Se o texto não couber numa página, divide em mais de uma imagem e numera."]]]];
+var INTRO="A partir de agora, nesta conversa, você vai ser meu tutor de estudos. Quando eu digitar um dos códigos abaixo seguido de um tema, faça exatamente o que o código pede. Regras: responda em português do Brasil; se eu anexar material, use ele como base principal; se tiver data, fórmula, número ou fato que você não tenha certeza, avise em vez de inventar; se eu combinar dois códigos, aplique os dois.";
+function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+var out='',n=0,lines=[];
+D.forEach(function(cat,i){out+='<div class="cat" id="c'+i+'"><h3>'+esc(cat[0])+'</h3>';
+ cat[1].forEach(function(x){n++;lines.push(x[0]+' = '+x[3]);
+  out+='<div class="cmd"><div class="cmd-top"><span class="cmd-num">'+String(n).padStart(2,'0')+'</span><span class="cmd-name">'+esc(x[0])+'</span><span class="cmd-desc">'+esc(x[1])+'</span></div><p class="cmd-what">'+esc(x[2])+'</p><div class="code"><button class="copy" type="button">Copiar</button><pre>'+esc(x[0]+': [tema]. '+x[3])+'</pre></div></div>'});
+ out+='</div>'});
+document.getElementById('lista').innerHTML=out;
+document.getElementById('ativ').textContent=INTRO+'\n\n'+lines.join('\n')+'\n\nResponda apenas "Pronto, me manda o código e o tema."';
+})();
+</script>
+
+<script>
+(function(){var s=document.getElementById('q');if(!s)return;s.addEventListener('input',function(){var q=s.value.trim().toLowerCase();
+document.querySelectorAll('.cmd').forEach(function(c){c.style.display=!q||c.innerText.toLowerCase().indexOf(q)>-1?'':'none'});
+document.querySelectorAll('.cat').forEach(function(c){var any=[].some.call(c.querySelectorAll('.cmd'),function(x){return x.style.display!=='none'});c.style.display=any?'':'none'})})})();
+</script>
+
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

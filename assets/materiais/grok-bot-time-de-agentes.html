@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grok Bot em time · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Guia · Agentes de IA</div>
+  <h1>Grok Bot no modo deus: <span>monte um time de bots que rende mais</span></h1>
+  <p class="sub">O que o estudo do Google e do MIT descobriu sobre times de agentes, os 4 papéis prontos pra copiar e a mensagem de largada.</p>
+  <div class="meta"><span>Ferramenta <strong>Grok Bot</strong></span><span>Base <strong>estudo Google e MIT</strong></span><span>Serve em <strong>qualquer time de agentes</strong></span></div>
+  <a class="btn" href="https://arxiv.org/abs/2512.08296" target="_blank" rel="noopener noreferrer">Ler o estudo original ↗</a>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">O estudo</div>
+    <h2>Mais bot nem sempre ajuda</h2>
+    <p>Pesquisadores do Google Research, Google DeepMind e MIT testaram 260 configurações de agentes, com modelos da OpenAI, do Google e da Anthropic, em seis tipos de tarefa. A forma de ligar os agentes mudou tudo.</p>
+    <div class="grid"><div class="card"><h4>17 vezes mais erro</h4><p>Agentes trabalhando soltos, sem ninguém conferindo, multiplicaram os erros 17 vezes. Com um supervisor central, 4 vezes.</p></div><div class="card"><h4>Até 80% melhor</h4><p>Em tarefas que dá pra dividir, como pesquisa e análise financeira, o time coordenado rendeu até 80% mais.</p></div><div class="card"><h4>Até 70% pior</h4><p>Em tarefas passo a passo, como planejamento em sequência, todo tipo de time perdeu pra um agente sozinho.</p></div></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Regra prática</div>
+    <h2>Quando usar time e quando usar um bot só</h2>
+    <ol class="steps"><li><strong>Dá pra dividir em partes independentes?</strong><br>Pesquisa de concorrentes, comparação de fornecedores, levantamento de dados. Use time.</li><li><strong>Cada passo depende do anterior?</strong><br>Planejar um projeto, escrever um texto longo coerente, montar um fluxo. Use um bot só.</li><li><strong>Vai usar time?</strong><br>Coloque sempre um bot supervisor conferindo antes de chegar em você.</li></ol>
+  </section>
+
+  <section class="section">
+    <div class="label">Os 4 papéis</div>
+    <h2>Copie e cole na descrição de cada bot</h2>
+    <div class="code"><button class="copy">Copiar</button><pre>PLANEJADOR: Você recebe o pedido, quebra em partes independentes, define quem faz cada parte e o formato de entrega. Você não executa. Quando tudo voltar, entrega pro Revisor.</pre></div>
+    <div class="code"><button class="copy">Copiar</button><pre>PESQUISADOR: Você executa só a parte de pesquisa que o Planejador te passar. Traga fontes com link, separe fato de opinião e avise quando não encontrar algo.</pre></div>
+    <div class="code"><button class="copy">Copiar</button><pre>REDATOR: Você transforma a pesquisa aprovada no entregável final, no tom e formato pedidos. Use só informação que veio do Pesquisador.</pre></div>
+    <div class="code"><button class="copy">Copiar</button><pre>REVISOR (SUPERVISOR): Você confere tudo antes de chegar no usuário. Cheque números, links, contradições e se o pedido foi atendido. Se achar erro, devolve pra quem fez com a correção exata. Só você libera a entrega final.</pre></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Montagem</div>
+    <h2>Como ligar o time no Grok Bot</h2>
+    <ol class="steps"><li><strong>Crie os 4 bots</strong><br>Um papel por bot, com a descrição acima. Papéis focados funcionam melhor.</li><li><strong>Coloque todos num grupo</strong><br>O Grok Bot deixa de 2 a 6 bots numa conversa em grupo, passando trabalho entre si.</li><li><strong>Exija aprovação</strong><br>Ative aprovação pra ações sensíveis, como enviar mensagem ou comprar algo.</li><li><strong>Mande a largada</strong><br>Use a mensagem abaixo no grupo.</li></ol>
+    <div class="code"><button class="copy">Copiar</button><pre>Time, a tarefa é: [descreva]. Planejador, divida em partes independentes e distribua. Pesquisador e Redator, entreguem só a parte de vocês. Revisor, nada sai do grupo sem a sua conferência. Entrega final em [formato] até [prazo].</pre></div>
+    <p>O Grok Bot é da xAI, lançado em agosto de 2026 em beta, com acesso inicial pra planos como SuperGrok Heavy. Os mesmos papéis funcionam em qualquer ferramenta de agentes. O estudo usou modelos de OpenAI, Google e Anthropic e não testou o Grok.</p>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

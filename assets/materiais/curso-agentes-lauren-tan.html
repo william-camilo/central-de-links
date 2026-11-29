@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workshop da engenheira do Cursor sobre agentes de IA</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+
+.linkcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.2rem;margin-bottom:.8rem}
+.linkcard h4{font-size:1rem;font-weight:800;margin-bottom:.3rem}
+.linkcard p{font-size:.9rem;color:var(--muted);margin:0 0 .8rem}
+.linkcard a{display:inline-block;text-decoration:none;font-weight:800;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;padding:.7rem 1.1rem;border-radius:9px;background:var(--accent);color:#fff}
+.cap{display:flex;gap:.9rem;align-items:baseline;padding:.6rem 0;border-bottom:1px solid var(--border);font-size:.95rem}
+.cap span{font-family:var(--mono);color:var(--orange);font-size:.82rem;flex-shrink:0}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Material gratuito · Curso</div>
+  <h1>O workshop da engenheira do <span>Cursor</span> sobre agentes de IA que funcionam de verdade</h1>
+  <p class="sub">Uma hora com Lauren Tan mostrando como a equipe do Cursor faz agentes entregarem código confiável, com verificação, skills e guardrails.</p>
+  <div class="meta"><span><strong>60</strong> minutos</span><span><strong>Grátis</strong></span><span>Em <strong>inglês</strong></span></div>
+  <a class="btn" href="https://maven.com/p/e23d9c/how-cursor-turned-ai-agents-into-better-engineers" target="_blank" rel="noopener noreferrer">Assistir a gravação ↗</a>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">O que é</div>
+    <h2>A aula que virou referência sobre agentes</h2>
+    <p>Lauren Tan é membro do time técnico do <strong>Cursor</strong> e antes passou pelo time do React na Meta e pela Netflix. Nesta aula, gravada em agosto de 2026 e liberada de graça pela Maven, ela mostra o sistema que os engenheiros do Cursor usam internamente para os agentes pararem de entregar código duvidoso.</p>
+    <p>É o material que está circulando no Instagram e no X. Muita publicação chama ela de engenheira da SpaceX, mas a fonte oficial da aula registra o cargo dela no Cursor.</p>
+  </section>
+
+  <section class="section">
+    <div class="label">Onde assistir</div>
+    <h2>Links</h2>
+    <div class="linkcard"><h4>Gravação oficial e gratuita (Maven)</h4><p>Pede só um cadastro gratuito. É a fonte original, com os capítulos marcados.</p><a href="https://maven.com/p/e23d9c/how-cursor-turned-ai-agents-into-better-engineers" target="_blank" rel="noopener noreferrer">Abrir ↗</a></div><div class="linkcard"><h4>Versão reupada no YouTube</h4><p>Mesma aula, sem cadastro. É um reupload de canal de terceiros, então pode sair do ar.</p><a href="https://www.youtube.com/watch?v=ONeM6YDmvqA" target="_blank" rel="noopener noreferrer">Abrir ↗</a></div><div class="linkcard"><h4>pstack, o repositório oficial</h4><p>As skills que ela usa, abertas com licença MIT.</p><a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener noreferrer">Abrir ↗</a></div><div class="linkcard"><h4>pstack na marketplace do Cursor</h4><p>Instalação direta pra quem usa o Cursor.</p><a href="https://cursor.com/marketplace/cursor/pstack" target="_blank" rel="noopener noreferrer">Abrir ↗</a></div><div class="linkcard"><h4>pstack adaptado pro Claude Code e Codex</h4><p>Port feito pela comunidade, para quem trabalha fora do Cursor.</p><a href="https://github.com/michael-denyer/pstack-claude" target="_blank" rel="noopener noreferrer">Abrir ↗</a></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Roteiro</div>
+    <h2>Capítulos da aula</h2>
+    <div class="cap"><span>00:04</span><div>Quem é a Lauren e a experiência dela liderando engenharia</div></div><div class="cap"><span>03:58</span><div>A curva de confiança no agente: da microgestão ao PR aprovado sozinho</div></div><div class="cap"><span>08:35</span><div>Skills de verificação e feature maps: como o agente prova que funcionou</div></div><div class="cap"><span>16:20</span><div>pstack: as skills que evitam que o agente alucine</div></div><div class="cap"><span>20:04</span><div>Manutenção das skills com evals, o playbook de avaliação</div></div><div class="cap"><span>26:34</span><div>Escalando a verificação: do teste local aos agentes na nuvem</div></div><div class="cap"><span>32:34</span><div>Refatoração do código e guardrails para o agente não se perder</div></div><div class="cap"><span>38:38</span><div>Tamanho de PR e como estruturar o trabalho para agentes</div></div><div class="cap"><span>41:00</span><div>CI rígido e a arquitetura Dune</div></div><div class="cap"><span>50:38</span><div>Gasto de tokens, retorno e o custo de um código feito para agentes</div></div><div class="cap"><span>55:58</span><div>Times de produto usando agentes e considerações finais</div></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Resumo</div>
+    <h2>As 6 ideias que mais importam</h2>
+    <div class="grid"><div class="card"><h4>Agente é como um contratado novo</h4><p>Talentoso, rápido e esquecido. Ele repete os mesmos erros até você escrever a regra em algum lugar que ele leia sempre.</p></div><div class="card"><h4>Curva de confiança</h4><p>Comece revisando tudo. Conforme a verificação fica sólida, você libera mais autonomia até chegar em PR que entra sozinho.</p></div><div class="card"><h4>Verificação acima de tudo</h4><p>O agente precisa rodar o produto de verdade, olhar o resultado e provar com evidência que funcionou, em vez de dizer que funcionou.</p></div><div class="card"><h4>Feature map</h4><p>Um índice do produto explicando cada funcionalidade, como chegar nela e onde costuma quebrar. É isso que impede o agente de se perder na interface.</p></div><div class="card"><h4>Evals são o teste unitário das skills</h4><p>Toda skill tem avaliação própria, então dá pra melhorar e trocar de modelo sem quebrar o que já funcionava.</p></div><div class="card"><h4>Código pensado para agente</h4><p>CI rígido, regras de dependência e PRs menores. O código organizado é o que permite rodar vários agentes ao mesmo tempo.</p></div></div>
+    <div class="tip"><strong>Dica:</strong> a aula é em inglês. Na versão do YouTube, ative a legenda automática e traduza para português nas configurações do player.</div>
+  </section>
+
+  <section class="section">
+    <div class="label">Como aplicar</div>
+    <h2>Por onde começar hoje</h2>
+    <ol class="steps">
+      <li><strong>Escreva as regras do seu projeto</strong><br>Antes de escalar agentes, deixe num arquivo as regras que você repete toda hora: estilo, o que pode e o que não pode, como rodar os testes.</li>
+      <li><strong>Exija prova</strong><br>Peça sempre que o agente rode o que fez e mostre a evidência (teste passando, print da tela, retorno da API) antes de dizer que terminou.</li>
+      <li><strong>Faça um feature map</strong><br>Um documento curto listando as telas e funções do seu produto, como chegar em cada uma e onde costuma quebrar.</li>
+      <li><strong>Diminua o tamanho das tarefas</strong><br>Tarefas menores geram alterações menores, que você consegue revisar rápido e confiar mais cedo.</li>
+      <li><strong>Só então rode vários agentes</strong><br>Paralelizar antes de ter verificação confiável multiplica o retrabalho.</li>
+    </ol>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

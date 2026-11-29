@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4 MCPs (e o bônus Miro) pra turbinar o Claude</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body><header class="hero">
+<div class="badge">Guia gratuito · Claude Code</div>
+<h1>4 <span>MCPs</span> pra o Claude fazer bem mais</h1>
+<p class="sub">Perplexity, Firecrawl, Playwright e Context7. O que cada um faz, o comando pra instalar no Claude Code e um pedido pronto pra testar.</p>
+<div class="meta"><span><strong>4</strong> servidores MCP</span><span>Comandos das <strong>docs oficiais</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que é</div>
+<h2>MCP em uma frase</h2>
+<p>MCP é o jeito padrão de ligar ferramentas externas ao Claude. Cada servidor MCP dá ao Claude uma habilidade nova: pesquisar na web, ler um site, controlar o navegador ou consultar documentação atualizada.</p><div class="tip"><strong>Sobre a frase "o Claude só usa 10%":</strong> é força de expressão do vídeo, não existe esse número. O ganho real depende da tua tarefa.</div>
+</section>
+
+<section class="section">
+<div class="label">1</div>
+<h2>Perplexity: pesquisa com fonte</h2>
+<p>Dá ao Claude busca na web e pesquisa com citações. Precisa de chave de API do Perplexity (a API é paga por uso).</p><div class="code"><button class="copy" type="button">Copiar</button><pre>export PERPLEXITY_API_KEY="cole_sua_chave_aqui"
+claude mcp add perplexity --env 'PERPLEXITY_API_KEY=${PERPLEXITY_API_KEY}' -- npx -y @perplexity-ai/mcp-server</pre></div><p>Ferramentas: perplexity_search, perplexity_ask, perplexity_research e perplexity_reason.</p><div class="code"><button class="copy" type="button">Copiar</button><pre>Usa o Perplexity pra pesquisar os 5 concorrentes do meu [nicho] no Brasil e me traz preço e fonte de cada um.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">2</div>
+<h2>Firecrawl: ler e raspar sites</h2>
+<p>Deixa o Claude buscar, ler e extrair o conteúdo de qualquer site. Serve pra pesquisa de concorrente ou pra puxar a identidade de um site. Conexão com login pelo navegador, sem chave:</p><div class="code"><button class="copy" type="button">Copiar</button><pre>claude mcp add --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp-oauth</pre></div><p>Depois, dentro do Claude Code, digita /mcp e faz o login. Respeita sempre os termos de uso e o robots do site que tu raspa.</p><div class="code"><button class="copy" type="button">Copiar</button><pre>Usa o Firecrawl pra ler o site [endereço] e me resumir a proposta de valor, os planos e os preços.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">3</div>
+<h2>Playwright: o Claude usa o navegador</h2>
+<p>Servidor oficial da Microsoft. O Claude abre páginas, clica, preenche formulário e testa site, lendo a estrutura da página.</p><div class="code"><button class="copy" type="button">Copiar</button><pre>claude mcp add playwright npx @playwright/mcp@latest</pre></div><div class="code"><button class="copy" type="button">Copiar</button><pre>Abre [endereço do teu site], testa o formulário de contato com dados fictícios e me diz o que quebrou.</pre></div><div class="warn"><strong>Cuidado:</strong> não deixa o Claude logar em conta bancária, e-mail ou rede social tua. Usa dados fictícios e só em site teu ou de teste.</div>
+</section>
+
+<section class="section">
+<div class="label">4</div>
+<h2>Context7: documentação sempre atual</h2>
+<p>Traz a documentação atual de bibliotecas pra dentro do pedido, em vez de o Claude responder com versão velha. Instalação guiada pelo próprio projeto (precisa do Node.js 22.13 ou mais novo):</p><div class="code"><button class="copy" type="button">Copiar</button><pre>npx ctx7 setup --claude</pre></div><p>Pra usar, escreve <strong>use context7</strong> no fim do pedido.</p><div class="code"><button class="copy" type="button">Copiar</button><pre>Como configuro o roteamento no Next.js? use context7</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Bônus</div>
+<h2>Miro: mapas e diagramas com o Claude</h2>
+<p>Plugin oficial da Miro. O Claude resume e busca nos teus boards, monta boards e gera diagramas. Usa o login da Miro (OAuth) e respeita as permissões que tu já tens nos boards. Funciona em todos os planos da Miro, inclusive o grátis.</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>claude plugin install miro@claude-plugins-official</pre></div>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Resume o board [nome do board] e monta um mapa mental com os próximos passos do projeto.</pre></div>
+<p style="font-size:.85rem;color:var(--muted)">Fonte: <a href="https://developers.miro.com/docs/miro-mcp" target="_blank" rel="noopener noreferrer">Miro MCP, documentação oficial</a>, conferido em 23/10/2026.</p>
+</section>
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de instalar</h2>
+<ul><li><strong>Só instala servidor de fonte confiável.</strong> Um MCP roda no teu computador e acessa o que tu liberar.</li><li><strong>Chaves de API</strong> ficam em variável de ambiente, nunca coladas em chat ou em arquivo que vai pro GitHub.</li><li><strong>LGPD:</strong> não deixa o Claude raspar nem guardar dado pessoal de terceiros sem base legal.</li></ul>
+</section>
+<section class="section">
+<div class="label">Fontes</div>
+<p style="font-size:.85rem;color:var(--muted)"><a href="https://docs.perplexity.ai/guides/mcp-server" target="_blank" rel="noopener noreferrer">Perplexity MCP</a> · <a href="https://docs.firecrawl.dev/mcp-server" target="_blank" rel="noopener noreferrer">Firecrawl MCP</a> · <a href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener noreferrer">Playwright MCP</a> · <a href="https://github.com/upstash/context7" target="_blank" rel="noopener noreferrer">Context7</a>. Comandos conferidos nas páginas oficiais em 23/10/2026; os produtos mudam, confere a doc se algo falhar.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: 5 plugins pro Claude Code parar de bater no limite</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Claude Code</div>
+<h1>5 plugins pro Claude Code <span>parar de bater no limite</span></h1>
+<p class="sub">O que cada plugin faz, o comando de instalação, a ordem certa e os cuidados de segurança que o vídeo não tem tempo de mostrar.</p>
+<div class="meta"><span><strong>5</strong> plugins</span><span><strong>Passo a passo</strong> de instalação</span><span>Ordem <strong>recomendada</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">Visão geral</div>
+<h2>Cada plugin resolve o problema que o anterior cria</h2>
+<table><thead><tr><th>#</th><th>Plugin</th><th>O que resolve</th><th>Quem faz</th></tr></thead><tbody>
+<tr><td>1</td><td>OmniRoute</td><td>Quando o limite de uso acaba, troca pro próximo modelo</td><td>Comunidade</td></tr>
+<tr><td>2</td><td>Claude Mem</td><td>Memória do projeto entre sessões</td><td>Comunidade</td></tr>
+<tr><td>3</td><td>Headroom</td><td>Menos tokens gastos com ruído</td><td>Comunidade</td></tr>
+<tr><td>4</td><td>Claude Code Setup</td><td>Aponta hooks, skills e servidores MCP que faltam no repositório</td><td>Anthropic (oficial)</td></tr>
+<tr><td>5</td><td>Task Observer</td><td>Aprende com as tuas correções e melhora as outras skills</td><td>Comunidade</td></tr>
+</tbody></table>
+<div class="warn"><strong>Leia antes:</strong> só o Claude Code Setup é da Anthropic. Os outros quatro são projetos da comunidade, mantidos por poucas pessoas. Plugin roda código na tua máquina e vê o teu projeto. Instala primeiro num projeto de teste e lê o que cada um grava.</div>
+</section>
+<section class="section">
+<div class="label">Plugin 1</div>
+<h2>OmniRoute: continua trabalhando quando o limite acaba</h2>
+<p>É um gateway que fica entre o Claude Code e vários provedores de IA. Quando um provedor bate no limite, ele passa pro próximo da fila que você montar (o projeto chama de "combo"). Repositório: <a href="https://github.com/diegosouzapw/OmniRoute" target="_blank" rel="noopener noreferrer">github.com/diegosouzapw/OmniRoute</a>.</p>
+<ol class="steps">
+<li><strong>Instala:</strong><div class="code"><button class="copy" type="button">Copiar</button><pre>npm install -g omniroute</pre></div></li>
+<li><strong>Define as tuas senhas e segredos antes de ligar.</strong> O guia do projeto manda configurar JWT_SECRET, API_KEY_SECRET e STORAGE_ENCRYPTION_KEY, e trocar a senha inicial do painel. Não pule essa parte.</li>
+<li><strong>Inicia o servidor</strong> e abre o painel em <code>http://localhost:20128</code>. Conecta os provedores que você quer usar e monta o combo.</li>
+<li><strong>Aponta o Claude Code pro OmniRoute</strong> no arquivo <code>~/.claude/settings.json</code>, usando as variáveis ANTHROPIC_BASE_URL (endereço local do OmniRoute) e ANTHROPIC_AUTH_TOKEN (a chave do OmniRoute). Segue o guia de Claude Code do próprio repositório pro formato exato.</li>
+</ol>
+<div class="warn"><strong>Cuidados:</strong> o número de "bilhões de tokens grátis" que circula é teto teórico, não saldo da tua conta. O OmniRoute guarda as chaves de todos os provedores conectados, então deixa só na tua máquina, nunca exposto na internet. Teu prompt passa por provedores de terceiros e o modelo reserva pode ser mais fraco. O pacote do npm já foi sinalizado pelo Socket.dev em maio de 2026 por comportamento suspeito no script de instalação (o mantenedor corrigiu duas vulnerabilidades e nenhum malware foi confirmado). Usa chaves descartáveis e não aponta pra projeto de cliente, cobrança ou conta que você não pode perder.</div>
+</section>
+<section class="section">
+<div class="label">Plugin 2</div>
+<h2>Claude Mem: o Claude lembra do teu projeto</h2>
+<p>Guarda o que aconteceu nas sessões e traz de volta nas próximas, pra você não reexplicar o projeto toda manhã. Repositório: <a href="https://github.com/thedotmack/claude-mem" target="_blank" rel="noopener noreferrer">github.com/thedotmack/claude-mem</a>.</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/plugin marketplace add thedotmack/claude-mem
+/plugin install claude-mem@thedotmack</pre></div>
+<p>Depois reinicia o Claude Code.</p>
+<div class="tip"><strong>Privacidade:</strong> os dados ficam num banco SQLite local, mas ele registra o que você faz. Escreve entre as tags <code>&lt;private&gt;</code> o que não pode ser guardado. Antes de usar em trabalho de cliente ou com contrato de sigilo, revisa o que ele captura.</div>
+</section>
+<section class="section">
+<div class="label">Plugin 3</div>
+<h2>Headroom: mesmas respostas, menos tokens</h2>
+<p>Comprime a saída de ferramentas (logs, JSON longo) antes de chegar no modelo. Ajuda a compensar o consumo extra que o Claude Mem traz. Repositório: <a href="https://github.com/headroomlabs-ai/headroom" target="_blank" rel="noopener noreferrer">github.com/headroomlabs-ai/headroom</a>.</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>pip install "headroom-ai[all]"
+headroom wrap claude</pre></div>
+<p>Precisa de Python 3.10 ou mais novo. Pra ver quanto economizou: <code>headroom perf</code> ou <code>headroom dashboard</code>.</p>
+<div class="tip"><strong>Expectativa realista:</strong> o fabricante fala em 60% a 95% de redução em conteúdo cheio de log e JSON. Testes de terceiros em trabalho normal de código apontam algo perto de 15% a 25% no total. Mede no teu caso.</div>
+</section>
+<section class="section">
+<div class="label">Plugin 4</div>
+<h2>Claude Code Setup: o único oficial da Anthropic</h2>
+<p>Lê o teu projeto e recomenda hooks, skills, subagentes, servidores MCP e comandos que combinam com ele. Só lê, não altera arquivo.</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/plugin marketplace add anthropics/claude-plugins-official
+/plugin install claude-code-setup@claude-plugins-official
+/reload-plugins</pre></div>
+<p>Se o marketplace oficial já estiver adicionado, pula a primeira linha. Depois pede:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>recommend automations for this project</pre></div>
+<p>Aplica só as sugestões que você entende. Página do plugin: <a href="https://claude.com/plugins/claude-code-setup" target="_blank" rel="noopener noreferrer">claude.com/plugins/claude-code-setup</a>.</p>
+</section>
+<section class="section">
+<div class="label">Plugin 5</div>
+<h2>Task Observer: aprende com as tuas correções</h2>
+<p>É uma skill (não um plugin de marketplace). Ela observa como você trabalha, registra as correções que você faz e propõe melhorias nas tuas outras skills. Repositório: <a href="https://github.com/rebelytics/one-skill-to-rule-them-all" target="_blank" rel="noopener noreferrer">github.com/rebelytics/one-skill-to-rule-them-all</a>, de Eoghan Henn.</p>
+<ol class="steps">
+<li>Baixa o repositório e copia a pasta <code>task-observer</code> pra <code>.claude/skills/task-observer/</code> (só neste projeto) ou pra pasta de skills do teu usuário (todos os projetos).</li>
+<li>Mantém a subpasta <code>references/</code> junto. Não tem comando de instalação.</li>
+<li>Ela registra o que observa em <code>skill-observations/log.md</code>. Lê esse arquivo de vez em quando.</li>
+</ol>
+<p>Funciona por completo no Claude Cowork e no app desktop do Claude Code. No claude.ai pela web ou celular, ela cai pro modo mais simples de nota de passagem.</p>
+</section>
+<section class="section">
+<div class="label">Ordem</div>
+<h2>Como instalar sem se perder</h2>
+<ol class="steps">
+<li><strong>Começa pelo Claude Code Setup.</strong> É oficial, só lê, e já mostra o que falta no teu projeto.</li>
+<li><strong>Depois Claude Mem e Headroom,</strong> um de cada vez, conferindo se o Claude Code continua abrindo normal.</li>
+<li><strong>Task Observer</strong> quando você já tiver skills próprias pra ele melhorar.</li>
+<li><strong>OmniRoute por último,</strong> e só se o limite de uso realmente te atrapalha. É o que mais mexe na tua máquina e nos teus dados.</li>
+</ol>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Revise a minha configuração atual do Claude Code e me diga, plugin por plugin, o que cada um instalado está gravando ou enviando pra fora da minha máquina.</pre></div>
+</section>
+
+<section class="section"><p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://justbeingresourceful.com/2026/08/21/5-claude-code-plugins-worth-installing-in-2026-and-the-fine-print-on-the-unlimited-tokens-claim/" target="_blank" rel="noopener noreferrer">Just Being Resourceful, 21/08/2026</a>, <a href="https://justbeingresourceful.com/2026/10/16/5-claude-code-plugins-and-skills-to-install-step-by-step/" target="_blank" rel="noopener noreferrer">16/10/2026</a> e os repositórios de cada projeto. Comandos e nomes podem mudar; confere no repositório antes de instalar.</p></section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

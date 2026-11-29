@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: Claude Meetings pro escritório de advocacia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Claude</div>
+<h1>Claude Meetings <span>pro escritório de advocacia</span></h1>
+<p class="sub">Como usar o Claude dentro da reunião do Google Meet pra fazer ata, lista de tarefas e cronograma de caso, com pedidos prontos e um checklist de sigilo pra não expor dado de cliente.</p>
+<div class="meta"><span><strong>6</strong> etapas</span><span><strong>6</strong> pedidos prontos</span><span>Checklist de <strong>sigilo e LGPD</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que saiu</div>
+<h2>O Claude agora entra na tua reunião</h2>
+<p>Na semana passada a Anthropic lançou o <strong>Claude Meetings</strong> em beta. O Claude entra na chamada como um participante visível, acompanha a conversa e trabalha durante a reunião: responde perguntas por escrito, monta documentos e quadros ao vivo e, no fim, entrega notas e próximos passos.</p>
+<p>Depois da chamada, tudo fica numa página da reunião no claude.ai: notas, transcrição e o que o Claude montou. Segundo a Anthropic, ele guarda transcrição, resumo e descrição da tela, e o áudio fica de fora.</p>
+<div class="tip"><strong>Quem tem acesso:</strong> beta nos planos <strong>Team</strong> e <strong>Enterprise</strong>, por enquanto só no <strong>Google Meet</strong>. No Team o convite já vem liberado e o administrador pode desligar. No Enterprise quem liga é o administrador. Organizações com retenção zero de dados (ZDR), configuração HIPAA ou chaves de criptografia próprias (CMEK) ainda ficam de fora no beta.</div>
+</section>
+
+<section class="section">
+<div class="label">Sigilo primeiro</div>
+<h2>O ponto que mais importa pro advogado</h2>
+<p>Por padrão, o Claude <strong>não entra</strong> em chamada que tem convidado de fora da organização, e <strong>sai sozinho</strong> se alguém de fora entrar no meio. Na prática, isso inclui o teu cliente. Pra usar em reunião com cliente, o administrador precisa liberar convidado externo, e aí o Claude posta o aviso no chat e o que o convidado fala entra nas notas e na transcrição.</p>
+<div class="warn"><strong>Regra do escritório:</strong> comece pelas reuniões internas (pauta de prazos, divisão de tarefas, estratégia com a equipe). Reunião com cliente só depois de o escritório decidir, por escrito, se vai usar, com consentimento de quem participa e respeito ao sigilo profissional e à LGPD.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Da agenda à ata revisada</h2>
+<ol class="steps">
+<li><strong>Confere o plano e a liberação.</strong> Vê se o escritório tá no Team ou no Enterprise e se o administrador deixou o convite ligado. A configuração detalhada tá na Central de Ajuda da Anthropic.</li>
+<li><strong>Escolhe uma reunião interna pra testar.</strong> A pauta semanal de prazos é um bom começo: tem decisão, responsável e data.</li>
+<li><strong>Avisa todo mundo antes.</strong> A própria Anthropic orienta confirmar que todos estão de acordo em ser transcritos antes de adicionar o Claude ou ligar a entrada automática.</li>
+<li><strong>Adiciona o Claude à chamada.</strong> Ele entra quando alguém adiciona ou quando a entrada automática tá ligada, e posta um aviso no chat da reunião.</li>
+<li><strong>Pede durante a conversa.</strong> Fala em voz alta ou escreve no chat. Usa os pedidos prontos abaixo. Resposta no chat da chamada fica visível pra todo mundo que tá nela.</li>
+<li><strong>Revisa a ata antes de virar tarefa.</strong> Confere nome, data e prazo na página da reunião. Todo prazo é conferido no sistema do tribunal antes de entrar na agenda.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Pedidos prontos</div>
+<h2>Fala ou cola no chat da reunião</h2>
+<p>Troca os colchetes. Os pedidos usam código interno no lugar do nome do cliente.</p>
+<h3>Pedido 1 · Ata da reunião de equipe</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Claude, no fim da reunião monta a ata com: resumo em até 5 linhas, decisões tomadas, próximos passos com responsável e data, e dúvidas que ficaram em aberto. Usa só o que foi dito aqui e marca com [conferir] tudo que tiver data ou prazo.</pre></div>
+<h3>Pedido 2 · Pauta de prazos da semana</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Claude, organiza numa tabela os prazos que a gente comentou: código do caso, providência, responsável, data combinada e status. Não preenche nenhuma data que ninguém falou. Deixa em branco e marca [confirmar no sistema].</pre></div>
+<h3>Pedido 3 · Cronograma de um caso no quadro</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Claude, monta um quadro com o cronograma do caso [código interno]: fases, o que cada fase precisa, quem cuida e até quando, do jeito que a equipe tá descrevendo agora. Deixa espaço pra gente editar junto.</pre></div>
+<h3>Pedido 4 · Preparação de audiência</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Claude, abre um documento "Preparação da audiência [código interno]" com: pontos que a equipe quer provar, documentos que faltam juntar, perguntas pras testemunhas que a gente listou e tarefas com responsável. Não inclui nenhuma lei ou julgado por conta própria.</pre></div>
+<h3>Pedido 5 · O que ficou pendente</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Claude, o que a gente ainda não decidiu nessa reunião? Lista só os pontos em aberto e quem ficou de trazer a resposta.</pre></div>
+<h3>Pedido 6 · Depois da reunião (no claude.ai)</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Com base nas notas da reunião de [data], escreve um e-mail interno pra equipe com as decisões e as tarefas de cada um, em tom direto e com no máximo 10 linhas. Não inclui dado pessoal de cliente.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Sem o plano Team</div>
+<h2>O mesmo resultado em qualquer IA</h2>
+<p>Se o escritório não tem Team ou Enterprise, grava a pauta em tópicos durante a reunião, anonimiza (código no lugar de nome) e cola no Claude ou em outra IA de chat com o Pedido 1. Dá um passo a mais e a ata sai no mesmo formato.</p>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Checklist de sigilo e conferência</h2>
+<ul>
+<li><strong>Código interno:</strong> fala o código do caso e evita nome completo, CPF e dado sensível do cliente durante a chamada com o Claude.</li>
+<li><strong>Convidado externo:</strong> mantém o padrão (Claude fora quando tem gente de fora) até o escritório decidir por escrito como usar em reunião com cliente.</li>
+<li><strong>Consentimento:</strong> todo mundo na chamada sabe que tá sendo transcrito antes do Claude entrar.</li>
+<li><strong>Prazo é conferido:</strong> data que aparece na ata passa pelo sistema do tribunal antes de entrar na agenda.</li>
+<li><strong>Nada de lei ou julgado sem conferência:</strong> qualquer citação que aparecer passa pela revisão do advogado na fonte oficial.</li>
+<li><strong>Quem pode ver:</strong> a página da reunião fica visível pra quem é da organização e tava no convite, e pode ser compartilhada dentro da organização. Combina quem pode compartilhar.</li>
+</ul>
+<div class="warn"><strong>Revisão humana:</strong> a IA ajuda a registrar. Quem responde pela decisão, pelo prazo e pela peça é o advogado.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://claude.com/resources/articles/claude-meetings" target="_blank" rel="noopener noreferrer">Anthropic, "Introducing Claude Meetings"</a> e <a href="https://techcrunch.com/?p=3186876" target="_blank" rel="noopener noreferrer">TechCrunch, "Anthropic launches Claude Meetings to turn workplace discussions into plans and tasks"</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

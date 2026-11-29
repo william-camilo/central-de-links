@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Duet: guia de configuração · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Agente proativo · Anthropic</div>
+  <h1>Claude <span>Duet</span></h1>
+  <p class="sub">O agente da Anthropic que te chama antes de você pedir. Como entrar na lista de espera, o que conectar primeiro e como montar a sua versão se você está fora dos EUA.</p>
+  <div class="meta"><span>Lançado em <strong>21/10/2026</strong></span><span>Roda no <strong>Claude Opus 5.5</strong></span><span>Planos <strong>Pro e Max</strong></span></div>
+  <a class="btn" href="https://claude.com/product/claude-duet" target="_blank" rel="noopener noreferrer">Entrar na lista de espera ↗</a>
+  <p style="margin-top:1rem"><a href="https://claude.com/resources/articles/claude-duet" target="_blank" rel="noopener noreferrer">Ler o anúncio oficial ↗</a></p>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">O que é</div>
+    <h2>Um agente que trabalha enquanto você está fora</h2>
+    <p>O <strong>Claude Duet</strong> é um agente proativo que a Anthropic lançou em 21 de outubro de 2026, ainda como research preview. Ele se conecta aos seus apps, manda um resumo de manhã com o que importa, confere as suas contas a cada poucas horas e te avisa quando algo precisa da sua atenção. Tudo acontece numa conversa só, que guarda o histórico.</p>
+    <div class="grid"><div class="card"><h4>Resumo da manhã</h4><p>Todo dia cedo ele junta o que importa nos apps conectados num resumo curto.</p></div><div class="card"><h4>Checagens ao longo do dia</h4><p>A cada poucas horas ele confere e-mail, agenda e apps e só te chama quando precisa.</p></div><div class="card"><h4>Trabalho pronto</h4><p>Devolve o resultado como documento, planilha ou apresentação pra você revisar.</p></div><div class="card"><h4>Usa o que você já tem</h4><p>Aproveita a memória, as skills e os apps conectados da sua conta Claude, então a configuração é mínima.</p></div></div>
+  </section>
+  <section class="section">
+    <div class="label">Segurança</div>
+    <h2>O que ele sempre pergunta e o que ele nunca faz</h2>
+    <p>Antes de enviar uma mensagem, fazer um pagamento, assinar um documento ou apagar qualquer coisa, ele mostra exatamente o que vai fazer e espera o seu OK. <strong>Negociar ações e mover dinheiro entre contas ficam bloqueados</strong> mesmo com a sua aprovação. Ele não vê as suas senhas, e um classificador barra o envio de dados como número de cartão e documentos pessoais.</p>
+  </section>
+  <section class="section">
+    <div class="label">Passo 1</div>
+    <h2>Como entrar na lista de espera</h2>
+    <ol class="steps"><li><strong>Tenha um plano Pro ou Max</strong><br>Por enquanto o Duet é só pra assinantes Pro e Max nos Estados Unidos.</li><li><strong>Acesse a página do Duet</strong><br>Entre em <a href="https://claude.com/product/claude-duet" target="_blank" rel="noopener noreferrer">claude.com/product/claude-duet</a> com a sua conta Claude e peça acesso.</li><li><strong>Espere o e-mail</strong><br>A Anthropic avisa por e-mail quando o acesso for liberado. Ele funciona no claude.ai e nos apps de iOS e Android.</li><li><strong>Fique longe de VPN</strong><br>Usar VPN pra driblar a restrição de país pode violar os termos de uso da sua conta.</li></ol>
+  </section>
+  <section class="section">
+    <div class="label">Passo 2</div>
+    <h2>O que conectar primeiro</h2>
+    <p>Comece com poucas conexões. Cada app conectado entra nas checagens, e as checagens gastam os limites do seu plano.</p>
+    <ol class="steps"><li><strong>E-mail</strong><br>Gmail ou Outlook. É de onde sai a maior parte dos avisos.</li><li><strong>Calendário</strong><br>Pra ele montar o resumo do dia e avisar quando uma reunião muda.</li><li><strong>Onde ficam as cobranças</strong><br>Stripe, QuickBooks ou a ferramenta financeira que você usa, pra ele lembrar das faturas vencidas.</li><li><strong>Chat da equipe</strong><br>Slack, pra ele filtrar só as mensagens que precisam de você.</li><li><strong>Depois, o resto</strong><br>Loja, CRM, folha de pagamento e assinatura de contratos. O Duet tem mais de 6.000 conectores e plugins no Claude Marketplace.</li></ol>
+  </section>
+  <section class="section">
+    <div class="label">Fora dos EUA</div>
+    <h2>Monte a sua versão com o Claude que você já tem</h2>
+    <p>Enquanto o Duet não chega aqui, dá pra montar um agente parecido com o que já funciona no Brasil.</p>
+    <ol class="steps"><li><strong>Conecte seus apps no Claude</strong><br>Em Configurações, na parte de conectores, ligue Gmail, Google Agenda e Google Drive (ou os equivalentes da Microsoft).</li><li><strong>Crie um projeto chamado "Meu assistente"</strong><br>Cole estas instruções no projeto:<div class="code"><button class="copy" type="button">Copiar</button><pre>Você é meu assistente executivo. Trabalho com [SEU NEGÓCIO].
+Sua função é me poupar tempo e me avisar só do que importa.
+
+Regras:
+1. Nunca envie mensagem, faça pagamento, assine ou apague nada sem me mostrar antes e esperar meu OK.
+2. Nunca mexa com investimentos nem transfira dinheiro.
+3. Seja curto: no máximo 5 itens por aviso, do mais urgente pro menos urgente.
+4. Quando der pra adiantar, deixe o rascunho pronto (e-mail, mensagem ou documento) e me peça só a aprovação.</pre></div></li><li><strong>Agende o resumo da manhã</strong><br>No Cowork, do app Claude Desktop, crie uma tarefa agendada pra todo dia útil às 7h30 com este prompt:<div class="code"><button class="copy" type="button">Copiar</button><pre>Faça meu resumo da manhã. Olhe meu e-mail, minha agenda de hoje e as pendências que eu te passei.
+
+Me entregue:
+1. Os compromissos de hoje, com horário.
+2. Os e-mails que precisam de resposta hoje, com um rascunho de resposta pra cada um.
+3. Os prazos dos próximos 7 dias.
+4. Qualquer cobrança vencida ou prestes a vencer.
+
+Se não tiver nada importante em algum item, escreva só "nada por aqui".</pre></div></li><li><strong>Agende as checagens do dia</strong><br>Crie uma segunda tarefa a cada 3 horas, em horário comercial:<div class="code"><button class="copy" type="button">Copiar</button><pre>Confira meu e-mail e minha agenda desde a última checagem.
+Só me avise se tiver algo urgente: cliente esperando resposta, reunião que mudou, cobrança vencida ou prazo pra hoje.
+Se estiver tudo certo, responda apenas "tudo tranquilo".</pre></div></li><li><strong>Prefere no-code?</strong><br>Dá pra montar o mesmo esquema no <a href="https://n8n.io/" target="_blank" rel="noopener noreferrer">n8n</a>: um gatilho de horário, a API do Claude com as instruções acima e o Telegram pra receber os avisos.</li></ol>
+  </section>
+  <section class="section">
+    <div class="label">Vale a pena?</div>
+    <h2>Onde ele ainda perde</h2>
+    <p>É research preview, então ainda pode interpretar mal uma conversa ou errar a urgência de um assunto. Por enquanto só funciona nos EUA e com lista de espera, as checagens em segundo plano consomem os limites do seu plano e ele não mostra o navegador enquanto trabalha. O Dots, da OpenAI, deixa você assistir a tela.</p>
+    <div class="grid"><div class="card"><h4>Claude Duet</h4><p>Vem no Claude Pro, de US$ 20 por mês, e no Max. Mais de 6.000 conectores.</p></div><div class="card"><h4>ChatGPT Dots</h4><p>Exige o ChatGPT Pro, a partir de US$ 100 por mês. Mais de 4.000 apps.</p></div></div>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

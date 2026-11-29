@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 skills do Claude pro teu Instagram</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Claude</div>
+<h1>5 skills do Claude pro <span>teu Instagram</span></h1>
+<p class="sub">Reels, carrossel, legenda, perfil e comentários. Cinco skills prontas pra tu copiar, subir no Claude e usar hoje, com o passo a passo de instalação.</p>
+<div class="meta"><span><strong>5</strong> skills completas</span><span><strong>6</strong> passos pra instalar</span><span>Funciona no plano <strong>Free</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que é</div>
+<h2>Skill é um manual que o Claude segue sozinho</h2>
+<p>Uma skill é uma pasta com um arquivo de instruções dentro. Tu ensina uma vez como quer o trabalho feito e o Claude usa esse manual toda vez que o assunto aparece na conversa. Sem precisar colar o mesmo prompt de novo.</p>
+<p>Cada skill tem um nome e uma descrição no topo do arquivo. É pela descrição que o Claude decide quando usar. Pediu um roteiro de reels? Ele puxa a skill de reels e segue as regras dela.</p>
+<div class="tip"><strong>Onde funciona:</strong> segundo a central de ajuda da Anthropic, skills funcionam nos planos Free, Pro, Max, Team e Enterprise, desde que a execução de código esteja ligada. Também funcionam no Claude Code.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Instalando uma skill no Claude</h2>
+<ol class="steps">
+<li><strong>Liga a execução de código.</strong> No claude.ai, vai em Settings, depois Capabilities, e liga a opção "Code execution and file creation". Nos planos Team e Enterprise quem libera é o administrador da empresa.</li>
+<li><strong>Cria a pasta da skill.</strong> O nome da pasta tem que ser igual ao nome da skill. Exemplo: pasta <strong>instagram-reels</strong> pra skill instagram-reels.</li>
+<li><strong>Salva o arquivo SKILL.md dentro da pasta.</strong> Copia o bloco da skill aqui embaixo, cola num editor de texto e salva com o nome SKILL.md. O arquivo começa com o bloco entre as linhas de três traços (name e description).</li>
+<li><strong>Compacta a pasta em ZIP.</strong> A pasta precisa ficar na raiz do ZIP: dentro do instagram-reels.zip tem a pasta instagram-reels, e dentro dela o SKILL.md. No Windows, botão direito na pasta e "Enviar para" pasta compactada. No Mac, botão direito e "Comprimir".</li>
+<li><strong>Sobe no Claude.</strong> Vai em Customize, depois Skills, clica no "+", depois em "Create skill" e escolhe "Upload a skill". Seleciona o ZIP.</li>
+<li><strong>Confere se tá ligada.</strong> Na mesma tela de Customize e Skills tu liga e desliga cada skill. Repete os passos pras outras quatro.</li>
+</ol>
+<div class="tip"><strong>Atalho:</strong> com a execução de código ligada, tu pode pedir pro próprio Claude montar o ZIP. Cola o conteúdo da skill e escreve: "Cria uma pasta chamada instagram-reels com um arquivo SKILL.md com esse conteúdo e me devolve a pasta em ZIP, com a pasta na raiz." Depois é só baixar e subir no passo 5.</div>
+<div class="warn"><strong>Se o upload falhar:</strong> a Anthropic lista como causas mais comuns o nome da pasta diferente do nome da skill, o arquivo de instruções faltando dentro da pasta, caractere inválido no nome ou na descrição e ZIP grande demais. A descrição tem limite de 200 caracteres e o nome, de 64. As cinco abaixo já respeitam isso.</div>
+</section>
+
+<section class="section">
+<div class="label">Skill 1 de 5</div>
+<h2>Reels: gancho, cenas e narração</h2>
+<p>Pasta: <strong>instagram-reels</strong>. Tu manda o tema e ela devolve 3 ganchos, o roteiro cena por cena e a fala de cada uma.</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>---
+name: instagram-reels
+description: Cria roteiro de reels pro Instagram com gancho, cenas e narração. Use quando pedirem roteiro de reels, vídeo curto, gancho ou ideia de vídeo pro Instagram.
+---
+
+# Roteiro de reels
+
+Quando a pessoa pedir um reels, siga estes passos.
+
+1. Se faltar informação, pergunte tudo numa mensagem só: tema, público, objetivo (seguir, salvar, comentar ou chamar no direct) e duração. Sem duração definida, use de 30 a 45 segundos.
+2. Escreva 3 opções de gancho para os primeiros 3 segundos. Cada gancho tem no máximo 12 palavras e promete algo concreto: um resultado, um erro comum, um número que a pessoa tenha passado ou uma pergunta que o público quer ver respondida. Marque a opção recomendada e explique o motivo em uma linha.
+3. Monte o roteiro em cenas numeradas, com uma troca de plano a cada 2 a 4 segundos. Para cada cena informe: tempo, o que aparece na tela, a fala e o texto na tela (até 6 palavras).
+4. Escreva a fala para ser dita em voz alta: frases curtas, uma ideia por frase, palavras do dia a dia. Termo técnico só com explicação logo em seguida.
+5. Termine com uma chamada só, ligada ao objetivo do vídeo.
+6. Depois do roteiro, entregue: duração estimada, sugestão de texto pra capa (até 5 palavras) e a primeira linha da legenda.
+
+Regras:
+- Comece direto pelo assunto. Nada de "nesse vídeo eu vou te mostrar".
+- Não invente número, estudo, cliente ou depoimento. Se precisar de um dado, escreva [DADO A CONFIRMAR].
+- Escreva no tom da pessoa. Se ela mandar exemplos de vídeos dela, siga o jeito de falar desses exemplos.
+- Formato da resposta: os 3 ganchos em lista e depois uma tabela com as colunas Cena, Tempo, Tela, Fala e Texto na tela.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Skill 2 de 5</div>
+<h2>Carrossel: 10 slides, da capa ao slide que a pessoa salva</h2>
+<p>Pasta: <strong>instagram-carrossel</strong>. Estrutura fixa de 10 slides, com um slide feito pra ser salvo.</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>---
+name: instagram-carrossel
+description: Cria carrossel de 10 slides pro Instagram, da capa ao slide que a pessoa salva. Use quando pedirem carrossel, post em slides ou conteúdo pra arrastar pro lado.
+---
+
+# Carrossel de 10 slides
+
+Quando a pessoa pedir um carrossel, siga esta estrutura de 10 slides.
+
+1. Capa: uma promessa em até 8 palavras e um subtítulo curto. Ela precisa dar vontade de arrastar pro lado.
+2. O problema: a situação que o público vive, com as palavras que ele mesmo usaria.
+3. A causa: por que esse problema acontece, em 2 ou 3 frases.
+4 a 8. O conteúdo: um passo, item ou ideia por slide. Cada um tem título curto, até 30 palavras de explicação e um exemplo prático.
+9. O slide pra salvar: resumo em lista, checklist ou modelo pronto pra copiar. Esse slide precisa fazer sentido sozinho, mesmo pra quem pular direto pra ele.
+10. Fechamento: uma chamada só (salvar, comentar uma palavra, mandar pra alguém ou seguir).
+
+Para cada slide, entregue: número, título, texto e uma linha de sugestão visual.
+
+Regras:
+- No máximo 40 palavras por slide.
+- Um assunto por carrossel. Se o tema for grande demais, sugira dividir em dois.
+- Se faltar informação (tema, público, objetivo), pergunte tudo numa mensagem só antes de escrever.
+- Não invente número, estudo, cliente ou depoimento. Se precisar de um dado, escreva [DADO A CONFIRMAR].
+- No fim, entregue mais 2 opções de capa e a primeira linha da legenda.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Skill 3 de 5</div>
+<h2>Legenda: a primeira linha antes do "mais"</h2>
+<p>Pasta: <strong>instagram-legenda</strong>. A primeira linha é a única que todo mundo lê. Essa skill capricha nela antes de escrever o resto.</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>---
+name: instagram-legenda
+description: Escreve legenda pra post e reels do Instagram com primeira linha forte antes do "mais". Use quando pedirem legenda, texto do post ou descrição de reels.
+---
+
+# Legenda com primeira linha forte
+
+No Instagram, só a primeira linha aparece antes do "mais". Ela decide se a pessoa toca pra ler o resto.
+
+1. Se faltar informação, pergunte numa mensagem só: sobre o que é o post, para quem é, qual o objetivo e qual o tom.
+2. Escreva 5 opções de primeira linha, curtas o bastante pra aparecer inteiras antes do corte. Use um tipo diferente em cada: curiosidade, erro comum, resultado, pergunta direta e opinião forte. Marque a recomendada e explique o motivo em uma linha.
+3. Escreva a legenda completa usando a primeira linha recomendada: abertura, desenvolvimento em parágrafos de 1 a 3 linhas e uma chamada clara no fim.
+4. Entregue também uma versão curta, com até 3 linhas.
+
+Regras:
+- A primeira linha não pode prometer o que o post não entrega.
+- Não coloque hashtag, a não ser que a pessoa peça.
+- No máximo 2 emojis, e só se combinarem com o tom da pessoa.
+- Escreva como a pessoa fala. Se ela mandar legendas antigas, siga o estilo delas.
+- Não invente número, estudo, cliente ou depoimento.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Skill 4 de 5</div>
+<h2>Perfil: analisa e reescreve a bio</h2>
+<p>Pasta: <strong>instagram-perfil</strong>. Tu manda o print do perfil e ela dá nota em cada parte e reescreve a bio.</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>---
+name: instagram-perfil
+description: Analisa o perfil do Instagram e reescreve a bio, o nome do perfil e os destaques. Use quando pedirem pra melhorar perfil, bio ou analisar um Instagram.
+---
+
+# Análise de perfil e bio
+
+1. Peça o que faltar: print do perfil ou o texto de nome do perfil, @, bio, link e nomes dos destaques. Peça também o que a pessoa faz, para quem e o que ela quer que o seguidor faça (comprar, chamar no direct, entrar numa lista).
+2. Dê uma nota de 0 a 10 para cada ponto, com uma frase de motivo:
+   - Clareza: em 3 segundos dá pra saber quem é, pra quem é e o que a pessoa ganha seguindo?
+   - Nome do perfil: tem uma palavra que alguém digitaria na busca?
+   - Bio: fala do benefício pro seguidor ou só da pessoa?
+   - Chamada e link: está claro o que fazer e pra onde o link leva?
+   - Destaques: ajudam quem acabou de chegar a entender e confiar?
+3. Reescreva a bio em 3 versões, dentro do limite de caracteres que o Instagram aceita. Estrutura: quem a pessoa ajuda, o que entrega, uma prova ou diferencial que ela mesma informou e a chamada pro link.
+4. Sugira um nome de perfil com palavra-chave, até 5 destaques com nome curto em ordem de prioridade e 3 ideias de post fixado.
+
+Regras:
+- Use só informação que a pessoa deu. Não invente número de seguidores, cliente, prêmio ou resultado.
+- Se faltar prova, diga o que a pessoa pode juntar pra ter uma (depoimento real, print de resultado, trabalho feito).
+- Mostre antes e depois lado a lado.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Skill 5 de 5</div>
+<h2>Comentários: respostas e mensagem de direct</h2>
+<p>Pasta: <strong>instagram-comentarios</strong>. Tu cola os comentários ou mensagens e ela escreve as respostas. Quem confere e publica é tu.</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>---
+name: instagram-comentarios
+description: Escreve respostas pra comentários e mensagens de direct do Instagram no tom da pessoa. Use quando colarem comentários ou DMs e pedirem resposta. Quem publica é a pessoa.
+---
+
+# Respostas pra comentários e direct
+
+A pessoa cola os comentários ou mensagens (texto ou print). Você escreve as respostas, ela confere e publica. Você nunca publica, envia ou responde nada por conta própria.
+
+1. Separe cada mensagem por tipo: dúvida, elogio, crítica, pedido de material ou palavra-chave, interesse em comprar, spam ou ofensa.
+2. Para cada uma, escreva uma resposta pública curta (até 2 frases, no tom da pessoa) e, quando fizer sentido, uma mensagem de direct pra continuar a conversa.
+3. Crítica: reconheça o ponto e responda com fato, sem discutir.
+4. Spam ou ofensa: sugira ignorar, ocultar ou apagar. Não escreva resposta.
+5. Interesse em comprar: resposta pública que leva pro direct e uma mensagem de direct com uma pergunta pra entender o que a pessoa precisa.
+
+Regras:
+- Não invente preço, prazo, link, desconto ou promessa. Se precisar, deixe [PREÇO], [PRAZO] ou [LINK] pra pessoa preencher.
+- Varie as respostas. Comentários parecidos não podem receber texto igual.
+- Não coloque dado pessoal de cliente em resposta pública.
+- Formato: tabela com as colunas Mensagem, Tipo, Resposta pública e Direct.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Como usar</div>
+<h2>Pedidos pra testar hoje</h2>
+<p>Com as skills ligadas, é só conversar normal. O Claude puxa a skill certa pelo assunto.</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Faz um roteiro de reels de 40 segundos sobre [tema] pra [público]. Objetivo: [salvar, comentar ou chamar no direct].</pre></div>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Cria um carrossel sobre [tema] pra [público]. No slide 9 quero um checklist pra salvar.</pre></div>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Escreve a legenda desse reels: [cola o roteiro ou descreve o vídeo]. Tom: [descreve teu jeito de falar].</pre></div>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Analisa meu perfil [anexa o print]. Eu ajudo [público] a [resultado] e quero que a pessoa [chame no direct, compre, entre na lista].</pre></div>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Responde esses comentários do meu último post no meu tom: [cola os comentários].</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de usar</h2>
+<ul>
+<li><strong>Tu revisa tudo:</strong> roteiro, legenda e resposta passam pelo teu olho antes de ir pro ar.</li>
+<li><strong>Dado de cliente:</strong> antes de colar print de direct, tira nome, telefone e qualquer coisa que identifique a pessoa.</li>
+<li><strong>Ajusta pro teu jeito:</strong> as skills são texto. Muda as regras, o número de slides e o tom do jeito que tu trabalha e sobe de novo.</li>
+</ul>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude" target="_blank" rel="noopener noreferrer">Central de ajuda do Claude, "Using Skills in Claude"</a> e <a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills" target="_blank" rel="noopener noreferrer">Central de ajuda do Claude, "How to create custom Skills"</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

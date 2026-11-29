@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4 skills de design pro Claude Code · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.card .num{font-size:.7rem;font-weight:800;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.3rem}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">4 links · Claude Code</div>
+  <h1>4 skills de design pro <span>Claude Code</span></h1>
+  <p class="sub">Da mais geral pra mais de nicho: tirar a cara de IA, usar componentes prontos, deixar o Claude ver a tela e seguir as diretrizes de design da Apple.</p>
+  <div class="meta"><span>Funciona no <strong>Claude Code</strong></span><span>Todas <strong>gratuitas</strong></span><span><strong>4</strong> links oficiais</span></div>
+  <a class="btn" href="#instalar">Ir pra instalação ↓</a>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">As 4, na ordem do vídeo</div>
+    <h2>O que cada uma faz</h2>
+    <div class="grid">
+      <div class="card"><div class="num">1 · Skill</div><h4>Impeccable</h4><p>Ensina o Claude a reconhecer e corrigir a cara genérica de IA, como degradê roxo pra azul, fonte Inter em tudo e card dentro de card. Tem comandos como critique, audit, polish e bolder. Licença Apache 2.0. <a href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener noreferrer">Abrir no GitHub ↗</a></p></div>
+      <div class="card"><div class="num">2 · MCP</div><h4>shadcn MCP</h4><p>Liga o Claude à biblioteca de componentes do shadcn/ui. Ele procura e instala botões, menus, diálogos e formulários prontos direto no seu projeto. <a href="https://ui.shadcn.com/docs/mcp" target="_blank" rel="noopener noreferrer">Ver a documentação ↗</a></p></div>
+      <div class="card"><div class="num">3 · MCP</div><h4>Chrome DevTools MCP</h4><p>Repositório oficial do time do Chrome DevTools. Deixa o Claude abrir o navegador, navegar, tirar print e ler o console, então ele vê o que construiu sem você mandar print. Licença Apache 2.0. <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener noreferrer">Abrir no GitHub ↗</a></p></div>
+      <div class="card"><div class="num">4 · Skill da comunidade</div><h4>Apple Design Skill</h4><p>Revisa e melhora telas de app e desktop com base nas Human Interface Guidelines, as diretrizes públicas de design da Apple. Feita pela comunidade (dickwu), sem vínculo com a Apple. <a href="https://github.com/dickwu/apple-design-skill" target="_blank" rel="noopener noreferrer">Abrir no GitHub ↗</a></p></div>
+    </div>
+    <div class="tip"><strong>Sobre a skill Apple Design:</strong> a Apple não publicou uma skill oficial. Esta é um projeto da comunidade, e existem outras skills com nome parecido no GitHub. O próprio autor avisa no README que o projeto não é afiliado nem endossado pela Apple, e o repositório não traz um arquivo de licença.</div>
+  </section>
+
+  <section class="section" id="instalar">
+    <div class="label">Passo a passo</div>
+    <h2>Como instalar no Claude Code</h2>
+    <p>Abra o terminal na pasta do seu projeto. Os comandos com barra (/plugin) você digita dentro do Claude Code. Os outros vão no terminal.</p>
+
+    <h3>1. Impeccable</h3>
+    <ol class="steps"><li><strong>Instale pelo plugin</strong><br>Dentro do Claude Code, adicione o marketplace e depois abra <strong>/plugin</strong> e instale o Impeccable.</li></ol>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>/plugin marketplace add pbakaus/impeccable</pre></div>
+    <ol class="steps" start="2"><li><strong>Ou pelo instalador</strong><br>No terminal, na raiz do projeto. Ele detecta suas ferramentas e pergunta se instala no projeto ou no computador todo.</li></ol>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>npx impeccable install</pre></div>
+    <ol class="steps" start="3"><li><strong>Prepare o projeto</strong><br>Reabra o Claude Code e rode uma vez por projeto. Ele lê o código, faz poucas perguntas e cria o PRODUCT.md.</li></ol>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>/impeccable init</pre></div>
+    <p><strong>Prompt pronto:</strong></p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>/impeccable critique a página inicial. Liste o que deixa ela com cara de feita por IA (cores, fontes, cards, espaçamento), em ordem de prioridade, e corrija os 3 primeiros itens.</pre></div>
+
+    <h3>2. shadcn MCP</h3>
+    <ol class="steps"><li><strong>Rode na pasta do projeto</strong><br>Comando da documentação oficial do shadcn pra Claude Code. Depois reinicie o Claude Code e confira com <strong>/mcp</strong>.</li></ol>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>npx shadcn@latest mcp init --client claude</pre></div>
+    <p><strong>Prompt pronto:</strong></p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Use o MCP do shadcn. Mostre os componentes disponíveis pra uma tela de login e crie um formulário com e-mail, senha, botão de entrar e link de esqueci a senha, usando só componentes do registro do shadcn.</pre></div>
+
+    <h3>3. Chrome DevTools MCP</h3>
+    <ol class="steps"><li><strong>Adicione o servidor</strong><br>Comando do guia oficial de configuração pra Claude Code (só o MCP):</li></ol>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>claude mcp add chrome-devtools --scope user npx chrome-devtools-mcp@latest</pre></div>
+    <ol class="steps" start="2"><li><strong>Ou instale como plugin (MCP + skills)</strong><br>Dentro do Claude Code, um comando de cada vez, e depois reinicie:</li></ol>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>/plugin marketplace add ChromeDevTools/chrome-devtools-mcp</pre></div>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>/plugin install chrome-devtools-mcp@chrome-devtools-plugins</pre></div>
+    <p>Precisa do Google Chrome instalado. Escolha um dos dois caminhos: se já instalou pelo comando, remova antes de instalar o plugin.</p>
+    <p><strong>Prompt pronto:</strong></p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Abra http://localhost:3000 no navegador com o Chrome DevTools MCP. Tire um print da página no celular e no desktop, leia o console e me diga o que está quebrado ou desalinhado. Corrija e confira de novo no navegador.</pre></div>
+
+    <h3>4. Apple Design Skill (comunidade)</h3>
+    <ol class="steps"><li><strong>Instale pelo skills CLI</strong><br>Comando do README do projeto, só pro Claude Code:</li></ol>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>npx skills add dickwu/apple-design-skill -a claude-code</pre></div>
+    <ol class="steps" start="2"><li><strong>Ou à mão</strong><br>Clone direto na pasta de skills do Claude Code:</li></ol>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>git clone https://github.com/dickwu/apple-design-skill.git ~/.claude/skills/apple-design</pre></div>
+    <p><strong>Prompt pronto:</strong></p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Use a skill apple-design. Revise a tela de configurações do meu app com base nas Human Interface Guidelines: navegação, tipografia, espaçamento, modo escuro e acessibilidade. Liste os problemas por prioridade e aplique as correções.</pre></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Combinação</div>
+    <h2>Chrome DevTools MCP + Impeccable</h2>
+    <p>Sozinho, o Claude escreve o código e não vê o resultado. Com o Chrome DevTools MCP ele abre a página. Com o Impeccable ele compara o que viu com as diretrizes de design e corrige sozinho, em ciclo.</p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Abra http://localhost:3000 com o Chrome DevTools MCP e tire um print da página inteira. Depois rode /impeccable critique nessa página usando o que você viu no navegador. Corrija os problemas de prioridade mais alta, recarregue a página, tire um novo print e repita até não sobrar nenhum problema grave. No fim, me mostre o antes e o depois.</pre></div>
+    <div class="tip"><strong>Dica:</strong> peça uma seção por vez (só o topo, só a tabela de preços). O próprio Impeccable recomenda alvos pequenos: uma seção revisada de perto rende mais que a página inteira de uma vez.</div>
+  </section>
+
+  <section class="section">
+    <div class="label">Cuidados</div>
+    <h2>Antes de instalar</h2>
+    <ul>
+      <li><strong>Leia o que vai instalar.</strong> Abra o repositório e veja o README antes. O instalador do Impeccable oferece um hook que roda a cada arquivo editado, e o README avisa que hooks rodam mesmo quando você nega comandos do Claude.</li>
+      <li><strong>Navegador com perfil separado.</strong> O Chrome DevTools MCP expõe ao Claude tudo o que está aberto naquele navegador. Por padrão ele já usa um perfil próprio, fora do seu Chrome do dia a dia. Não faça login lá com suas contas pessoais. Existe ainda a opção <strong>--isolated</strong>, que cria um perfil temporário apagado ao fechar (veja o <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/configuration.md" target="_blank" rel="noopener noreferrer">guia de configuração</a>).</li>
+      <li><strong>Estatísticas de uso.</strong> O Chrome DevTools MCP envia estatísticas de uso pro Google por padrão. Dá pra desligar com a opção <strong>--no-usage-statistics</strong>, explicada no README.</li>
+      <li><strong>Dados de cliente fora.</strong> Não abra painéis com dados de clientes nem cole informação pessoal durante os testes. Use dados fictícios. Isso protege você e mantém o trabalho dentro da LGPD.</li>
+      <li><strong>Skill da comunidade.</strong> A Apple Design Skill não é da Apple. Confira o autor do repositório antes de instalar qualquer skill com nome de marca.</li>
+    </ul>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

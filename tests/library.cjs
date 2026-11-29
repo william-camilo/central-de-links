@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
+const materialHeaders = require('../vercel.json').headers[0].headers;
 const categories = [{id:'cat-1',name:'Tecnologia e IA',color:'#8ac9ff'}, {id:'cat-2',name:'Estilo de Vida',color:'#70e0c0'}];
 const links = Array.from({length:17}, (_,i)=>({
   id:'link-'+i,category_id:i%2?'cat-2':'cat-1',raw_url:'https://example.com/'+i,
@@ -20,7 +21,9 @@ let revision = 0, conflictNext = false, failRest = false, writes = 0;
 
 const server = http.createServer((request,response)=>{
   const name = new URL(request.url,'http://localhost').pathname;
-  if(!['/','/index.html','/layout.css','/pilot-guides.js','/github-library.js','/central-materials.js'].includes(name)){response.writeHead(404);response.end();return;}
+  const material = /^\/assets\/materiais\/[a-z0-9-]+\.html$/.test(name);
+  if(!material&&!['/','/index.html','/layout.css','/pilot-guides.js','/github-library.js','/central-materials.js'].includes(name)){response.writeHead(404);response.end();return;}
+  if(material)for(const {key,value} of materialHeaders)response.setHeader(key,value);
   response.setHeader('Content-Type',name.endsWith('.js')?'application/javascript':name.endsWith('.css')?'text/css':'text/html; charset=utf-8');
   response.end(fs.readFileSync(path.join(root,name==='/'?'index.html':name.slice(1))));
 });
@@ -75,7 +78,6 @@ const server = http.createServer((request,response)=>{
     await guest.page.goto(base+'/#/relatorio/__uncategorized');
     await guest.page.locator('.paper-item').waitFor();
     assert.equal(await guest.page.locator('.paper-item').count(),1);
-    await guest.context.route('https://central-material-gmia.vercel.app/guias/**/conteudo', route=>route.fulfill({contentType:'text/html',body:'<h1>Leitura incorporada</h1>'}));
     await guest.page.locator('.sidebar [href="#/materiais"]').click();
     await guest.page.locator('#material-count').waitFor();
     assert.equal(await guest.page.locator('.material-card').count(),196);
@@ -87,12 +89,24 @@ const server = http.createServer((request,response)=>{
     assert.equal(await guest.page.locator('.material-card').count(),1);
     await guest.page.getByRole('link',{name:'100 comandos do Claude Code',exact:true}).click();
     assert.equal(new URL(guest.page.url()).origin,base);
-    const guide = 'https://central-material-gmia.vercel.app/guias/100-comandos-do-claude-code';
-    await guest.page.frameLocator('.material-frame').getByRole('heading',{name:'Leitura incorporada'}).waitFor();
-    assert.equal(await guest.page.locator('.material-frame').getAttribute('src'),guide+'/conteudo');
-    assert.equal(await guest.page.getByRole('link',{name:'Baixar material'}).getAttribute('href'),guide+'/download');
+    const guide = '/assets/materiais/100-comandos-do-claude-code.html';
+    await guest.page.frameLocator('.material-frame').getByRole('heading',{name:/100 comandos/i}).first().waitFor();
+    assert.equal(await guest.page.locator('.material-frame').getAttribute('src'),guide);
+    const materialDownload = guest.page.waitForEvent('download');
+    await guest.page.getByRole('link',{name:'Baixar material'}).click();
+    const materialFile = await materialDownload;
+    assert.equal(materialFile.suggestedFilename(),'100-comandos-do-claude-code.html');
+    assert.equal(await materialFile.failure(),null);
     await guest.page.getByRole('link',{name:'Voltar para Claude'}).click();
     await guest.page.locator('.material-filters [aria-current=page][href="#/materiais/claude"]').waitFor();
+    await guest.page.goto(base+'/#/materiais/todos/prompt-grupo-secreto-das-ias');
+    await guest.context.grantPermissions(['clipboard-read'],{origin:base});
+    const reader = guest.page.frameLocator('.material-frame');
+    const sample = await reader.locator('pre').first().innerText();
+    assert.equal(await reader.locator('body').evaluate(()=>self.origin),'null');
+    await reader.getByRole('button',{name:'Copiar',exact:true}).first().click();
+    await reader.getByRole('button',{name:'Copiado',exact:true}).waitFor();
+    assert.equal(await guest.page.evaluate(()=>navigator.clipboard.readText()),sample);
     await guest.page.setViewportSize({width:390,height:844});
     await guest.page.locator('#mobile-nav [href="#/materiais"]').click();
     await guest.page.locator('.material-filters [aria-current=page][href="#/materiais"]').waitFor();

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Da gravação à ata pronta com o ChatGPT · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · ChatGPT</div>
+<h1>Da gravação à <span>ata pronta</span> com o ChatGPT</h1>
+<p class="sub">O ChatGPT agora aceita arquivo de áudio na conversa. Sobe a gravação da reunião, da aula ou da entrevista e recebe transcrição, resumo, próximos passos e o e-mail de follow-up.</p>
+<div class="meta"><span><strong>5</strong> etapas</span><span><strong>6</strong> prompts prontos</span><span>Áudios de até <strong>512 MB</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>Áudio direto na conversa</h2>
+<p>No dia 6 de outubro de 2026 a OpenAI liberou o envio de arquivos de áudio no ChatGPT. Você anexa a gravação pelo botão de mais, ao lado da caixa de mensagem, e pede o que quer: transcrição, resumo, notas organizadas ou um rascunho de e-mail.</p>
+<p>Também dá pra fazer pergunta sobre o conteúdo, tipo "o que foi combinado sobre o prazo de entrega?". O ChatGPT procura a resposta dentro da gravação.</p>
+<div class="tip"><strong>Quem tem acesso:</strong> planos pagos e espaços de trabalho do ChatGPT, incluindo o Enterprise. No plano Free o envio de áudio ainda não tá disponível, segundo a central de ajuda da OpenAI. A liberação também pode variar por região, versão do app e modelo escolhido.</div>
+<h3>Formatos aceitos</h3>
+<p>WAV, MP3, OGG, FLAC, AAC, M4A, PCM, além de WebM e MP4 que tenham só áudio. Cada arquivo pode ter até <strong>512 MB</strong>. Arquivo de vídeo é recusado: se tua reunião foi gravada em vídeo, exporta só o áudio antes de subir.</p>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Da gravação à ata em 5 etapas</h2>
+<ol class="steps">
+<li><strong>Grava com autorização.</strong> Avisa todo mundo no começo da reunião que ela vai ser gravada e pra quê. Isso vale pra Zoom, Meet, Teams ou o gravador do celular.</li>
+<li><strong>Exporta o áudio.</strong> O app de reunião costuma salvar em MP4 ou M4A. Se o arquivo for vídeo, converte pra MP3 ou M4A. Se não subir, confere se o formato tá na lista acima.</li>
+<li><strong>Anexa no ChatGPT.</strong> Abre uma conversa nova, clica no botão de mais ao lado da caixa de mensagem e escolhe o arquivo.</li>
+<li><strong>Pede o resultado com um prompt claro.</strong> Usa o Prompt 1 pra ata ou o Prompt 2 pra transcrição. Diz quem participou e qual era o objetivo da reunião: isso melhora muito o resumo.</li>
+<li><strong>Confere antes de mandar.</strong> A própria OpenAI avisa que a transcrição pode ter erro e que a identificação de quem falou pode falhar. Prazo, valor e nome você confirma na gravação original.</li>
+</ol>
+<div class="tip"><strong>Gravação longa:</strong> o processamento é de melhor esforço e áudio muito longo pode dar tempo esgotado. Se travar, divide a gravação em partes de 30 a 40 minutos e pede o resumo de cada uma.</div>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>Copia, troca os colchetes e usa</h2>
+<p>Anexa o áudio e cola o prompt na mesma mensagem.</p>
+<h3>Prompt 1 · Ata da reunião</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Esse áudio é a reunião de [assunto] com [participantes e cargos]. Monta a ata com: decisões tomadas, tarefas com responsável e prazo, dúvidas que ficaram em aberto e próximos passos. Se algum responsável ou prazo não foi dito claramente, escreve "não definido" e não invente.</pre></div>
+<h3>Prompt 2 · Transcrição organizada</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Transcreve esse áudio em português, separando por quem fala quando der pra identificar. Marca com [inaudível] os trechos que você não entendeu e com [verificar] os nomes próprios, números e valores, pra eu conferir na gravação.</pre></div>
+<h3>Prompt 3 · Pergunta direta</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Nesse áudio, o que foi dito sobre [prazo / preço / entrega / responsável]? Me mostra o trecho com as palavras de quem falou e diz em que parte da gravação isso aparece, se conseguir.</pre></div>
+<h3>Prompt 4 · E-mail de follow-up</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Com base nessa reunião, escreve um e-mail de follow-up pra [nome e empresa]. Tom: [cordial / direto]. Resume o que foi combinado em tópicos curtos, lista os próximos passos com data e termina com uma pergunta que confirme o combinado. Máximo de 150 palavras.</pre></div>
+<h3>Prompt 5 · Aula ou palestra</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Esse áudio é uma [aula / palestra / podcast] sobre [tema]. Me entrega: as 4 ideias principais com uma frase cada, os exemplos citados, os termos que eu preciso pesquisar depois e 4 perguntas pra eu testar se entendi.</pre></div>
+<h3>Prompt 6 · Entrevista com cliente</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Essa é uma conversa com um cliente sobre [produto ou serviço]. Lista as dores que ele citou, as objeções, o que ele mais valorizou e as frases dele que eu posso usar como referência interna. Não inclua nome, telefone nem dado pessoal na resposta.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Onde usar</div>
+<h2>Ideias pro dia a dia</h2>
+<ul>
+<li><strong>Reunião de time:</strong> ata e lista de tarefas prontas no fim da call.</li>
+<li><strong>Call de venda:</strong> resumo da conversa e e-mail de follow-up no mesmo dia.</li>
+<li><strong>Aula e curso:</strong> resumo e perguntas de revisão de uma aula gravada.</li>
+<li><strong>Ideia gravada no carro:</strong> aquele áudio solto vira texto organizado em tópicos.</li>
+</ul>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de subir qualquer gravação</h2>
+<ul>
+<li><strong>Consentimento:</strong> só grava e sobe conversa de quem sabe que tá sendo gravado.</li>
+<li><strong>Dado sensível:</strong> conversa com dado de saúde, financeiro ou documento pessoal de cliente segue a política da tua empresa. Na dúvida, não sobe.</li>
+<li><strong>Revisão humana:</strong> transcrição erra nome, número e quem falou. O que vai pro cliente passa pelo teu olho antes.</li>
+<li><strong>Limite de envio:</strong> o limite de upload vale pra todos os arquivos, áudio incluído, e a OpenAI pode reduzir em horário de pico.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> voz e conteúdo de conversa podem ser dado pessoal. Informa a finalidade da gravação, guarda só o necessário e apaga o arquivo quando não precisar mais.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI, central de ajuda "Uploading files and audio to ChatGPT"</a>, <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener noreferrer">OpenAI, notas de versão do ChatGPT (06/10/2026)</a> e <a href="https://mixed-news.com/en/chatgpt-audio-uploads-512mb-paid-plans-hidden-upload-quota/" target="_blank" rel="noopener noreferrer">Mixed News, 07/10/2026</a>.</p>
+</section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: 5 certificações de IA pra colocar no currículo</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+code{font-family:var(--mono);font-size:.84em;background:#161616;padding:.1em .35em;border-radius:4px}
+.steps .code code,.code pre{background:none}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Certificações</div>
+<h1>5 certificações de IA <span>pra colocar no currículo</span></h1>
+<p class="sub">Link oficial, como fazer, preço e duração de cada uma, conforme as páginas oficiais em 05/11/2026. Inclui uma que tem restrição de acesso.</p>
+<div class="meta"><span><strong>5</strong> certificações</span><span>Preços em <strong>dólar</strong></span><span>Conferido em <strong>05/11/2026</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">Resumo</div>
+<h2>Preço e duração lado a lado</h2>
+<table>
+<tr><th>Certificação</th><th>Formato</th><th>Preço na fonte oficial</th><th>Duração na fonte oficial</th></tr>
+<tr><td><strong>Google AI Essentials</strong></td><td>Curso on-line com certificado</td><td>US$ 49 por mês, após 7 dias de teste (EUA e Canadá). Pode ser menor em outros países</td><td>Menos de 5 horas, em 5 módulos, no ritmo próprio</td></tr>
+<tr><td><strong>IBM Generative AI Engineering</strong></td><td>Programa de 16 cursos no Coursera</td><td>Por assinatura. Valor aparece na inscrição, com auxílio financeiro disponível</td><td>6 meses, a 6 horas por semana</td></tr>
+<tr><td><strong>GitHub Foundations</strong></td><td>Prova supervisionada (GH-900)</td><td>US$ 99, varia por país</td><td>Prova de 100 minutos</td></tr>
+<tr><td><strong>AWS Certified AI Practitioner</strong></td><td>Prova supervisionada (AIF-C01)</td><td>US$ 100</td><td>Prova de 90 minutos, 65 questões</td></tr>
+<tr><td><strong>Claude Certified Architect</strong></td><td>Prova supervisionada</td><td>US$ 125 (Foundations)</td><td>Prova de 120 minutos. <strong>Só pra quem trabalha em empresa parceira</strong></td></tr>
+</table>
+<div class="tip"><strong>Sobre os preços:</strong> os valores podem mudar, e imposto e câmbio podem alterar o total. Confere o preço final na tela de pagamento.</div>
+</section>
+
+<section class="section">
+<div class="label">1 · Google</div>
+<h2>Google AI Essentials</h2>
+<p>Curso pra iniciante, sem exigência de experiência, sobre uso de IA no trabalho.</p>
+<ol class="steps">
+<li>Abre a <a href="https://grow.google/certificates/ai-essentials/" target="_blank" rel="noopener">página oficial do Google</a> ou a <a href="https://www.coursera.org/learn/google-ai-essentials" target="_blank" rel="noopener">página no Coursera</a>.</li>
+<li>Inscreve-se e confere o preço em reais na tela de inscrição. O Google informa que o valor pode ser menor fora de EUA e Canadá.</li>
+<li>Se precisar, procura o link de auxílio financeiro ("Financial aid available") ao lado do botão de inscrição.</li>
+<li>Conclui os 5 módulos e adiciona o certificado ao LinkedIn.</li>
+</ol>
+<p><strong>Atenção:</strong> os US$ 49 são uma assinatura mensal, então quanto antes terminar, menos você paga. O Google diz que muita gente conclui em até um mês, e a página do Coursera menciona "menos de 10 horas". Considera esses dois números ao planejar.</p>
+</section>
+
+<section class="section">
+<div class="label">2 · IBM</div>
+<h2>IBM Generative AI Engineering</h2>
+<p>A mais longa da lista: 16 cursos, nível iniciante, com Python, modelos de linguagem, agentes e chatbots. A página informa recomendação ACE de até 17 créditos universitários, regra que vale pro sistema americano.</p>
+<ol class="steps">
+<li>Abre a <a href="https://www.coursera.org/professional-certificates/ibm-generative-ai-engineering" target="_blank" rel="noopener">página oficial no Coursera</a>.</li>
+<li>Clica no botão de inscrição ("Enroll for free") e lê as condições e o valor antes de confirmar. A oferta é por assinatura e também aparece incluída no Coursera Plus.</li>
+<li>Se o valor pesar, pede o auxílio financeiro indicado na página.</li>
+<li>Faz os cursos na ordem recomendada pela IBM. Cada um usa o que veio antes.</li>
+</ol>
+<div class="warn"><strong>Não conte com grátis:</strong> "Enroll for free" é o texto do botão, e a oferta está cadastrada como assinatura. A página oficial não confirma certificado sem custo. Se quer um selo gratuito da IBM, veja o IBM SkillsBuild no <a href="https://central-de-links-black.vercel.app/#/materiais/todos/5-certificacoes-ia-gratis" target="_blank" rel="noopener noreferrer">guia de certificações grátis</a>. É outro programa, mais curto.</div>
+</section>
+
+<section class="section">
+<div class="label">3 · GitHub</div>
+<h2>GitHub Foundations (GH-900)</h2>
+<p>Valida fundamentos de GitHub: colaboração, contribuição e trabalho em repositórios. Útil pra quem programa com agentes de IA e usa GitHub todo dia, embora não seja uma prova específica de IA. A Microsoft informa que esta certificação não exige renovação.</p>
+<ol class="steps">
+<li>Abre a <a href="https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/" target="_blank" rel="noopener">página oficial do exame</a> ou o <a href="https://learn.github.com/credentials" target="_blank" rel="noopener">GitHub Learn</a>.</li>
+<li>Estuda com o guia de estudo GH-900 da página e usa a sandbox pra conhecer a interface.</li>
+<li>Agenda a prova e confere o preço do teu país. A prova é supervisionada.</li>
+</ol>
+<div class="tip"><strong>Estudante:</strong> o <a href="https://education.github.com/experiences/foundations_certificate" target="_blank" rel="noopener">GitHub Education</a> tem um caminho pra estudante verificado. Confere a disponibilidade de voucher lá antes de pagar.</div>
+<div class="tip"><strong>Use conta pessoal:</strong> a Microsoft alerta que, com conta de escola ou trabalho, os registros de prova se perdem se você sair da organização.</div>
+</section>
+
+<section class="section">
+<div class="label">4 · AWS</div>
+<h2>AWS Certified AI Practitioner (AIF-C01)</h2>
+<p>Prova sobre conceitos de IA, machine learning e IA generativa na AWS, disponível em português do Brasil, em centro Pearson VUE ou on-line com supervisão. Vale por 3 anos.</p>
+<ol class="steps">
+<li>Abre a <a href="https://aws.amazon.com/certification/certified-ai-practitioner/" target="_blank" rel="noopener">página oficial</a> e lê o guia do exame.</li>
+<li>Segue o plano de preparação de quatro etapas no AWS Skill Builder, indicado na página.</li>
+<li>Agenda em "Schedule your exam", escolhendo centro de prova ou on-line.</li>
+</ol>
+<p><strong>Quanto tempo estudar:</strong> a AWS não define um prazo de estudo. O <a href="https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html" target="_blank" rel="noopener">guia do exame</a> descreve o candidato ideal como quem tem até 6 meses de contato com IA na AWS. Calcula teu prazo a partir do teu ponto de partida e de um simulado oficial.</p>
+</section>
+
+<section class="section">
+<div class="label">5 · Anthropic</div>
+<h2>Claude Certified Architect</h2>
+<div class="warn"><strong>Restrição importante:</strong> segundo o <a href="https://anthropic-partners.skilljar.com/page/faq-certifications" target="_blank" rel="noopener">FAQ oficial</a>, a certificação é pra pessoas de organizações da Claude Partner Network. O registro pede e-mail corporativo de parceiro, e endereço pessoal não serve. Também é preciso ter pelo menos 18 anos. Se você não trabalha em empresa parceira, hoje não dá pra fazer a prova.</div>
+<ul>
+<li><strong>Preço:</strong> US$ 125 no nível Foundations, antes de eventual desconto do parceiro. Subiu de US$ 99 em 30/06/2026.</li>
+<li><strong>Prova:</strong> 120 minutos, cerca de 135 no total com check-in e pesquisa final, on-line com supervisão ou em centro Pearson.</li>
+<li><strong>Validade:</strong> 12 meses.</li>
+<li><strong>Como fazer, se você é elegível:</strong> registra e paga com cartão na <a href="https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification" target="_blank" rel="noopener">Anthropic Partner Academy</a> e recebe por e-mail o link pra agendar na Pearson.</li>
+</ul>
+<p><strong>Sem acesso à prova?</strong> A Anthropic tem cursos abertos na <a href="https://anthropic.skilljar.com/" target="_blank" rel="noopener">Anthropic Academy</a>, como Claude 101 e Claude Code in Action. Eles ensinam a ferramenta e não dão o título de Claude Certified Architect.</p>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de pagar</h2>
+<ul>
+<li><strong>Nenhuma certificação garante emprego:</strong> nenhuma dessas fontes oficiais promete contratação. Junta o certificado a um projeto real que você possa mostrar.</li>
+<li><strong>Assinatura:</strong> anota a data de fim do teste e cancela se não for continuar.</li>
+<li><strong>Golpes:</strong> compra só pelas páginas oficiais deste guia. Desconfia de "gabarito" e de quem vende a prova pronta.</li>
+<li><strong>Prova supervisionada:</strong> pode pedir documento e verificação do ambiente. Lê as regras na página de agendamento e passa teus dados só nela.</li>
+</ul>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: páginas oficiais de <a href="https://grow.google/certificates/ai-essentials/" target="_blank" rel="noopener">Google</a>, <a href="https://www.coursera.org/professional-certificates/ibm-generative-ai-engineering" target="_blank" rel="noopener">IBM no Coursera</a>, <a href="https://learn.github.com/credentials" target="_blank" rel="noopener">GitHub Learn</a>, <a href="https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/" target="_blank" rel="noopener">Microsoft Learn</a>, <a href="https://aws.amazon.com/certification/certified-ai-practitioner/" target="_blank" rel="noopener">AWS</a> e <a href="https://anthropic-partners.skilljar.com/page/faq-certifications" target="_blank" rel="noopener">Anthropic</a>, consultadas em 05/11/2026.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

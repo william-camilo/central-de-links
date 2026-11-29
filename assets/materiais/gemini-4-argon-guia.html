@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: Gemini 4 Argon</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Gemini</div>
+<h1>Primeiros passos no <span>Gemini 4 Argon</span></h1>
+<p class="sub">O modelo mais forte do Google chegou ao app do Gemini. Aqui tá onde ativar, como pedir trabalho de verdade pra ele e 6 prompts prontos pra testar hoje.</p>
+<div class="meta"><span><strong>5</strong> etapas</span><span><strong>6</strong> prompts prontos</span><span>Planos <strong>AI Pro e Ultra</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>O Argon saiu do laboratório</h2>
+<p>No dia 30 de setembro de 2026 o Google apresentou o <strong>Gemini 4 Argon</strong>, primeiro modelo da família Gemini 4, liberado só pra parceiros de cibersegurança. Em 13 de outubro ele chegou ao app do Gemini pra quem assina o <strong>Google AI Pro</strong> ou o <strong>Ultra</strong>.</p>
+<p>Segundo o Google, o Argon vai melhor em trabalho longo e com várias etapas (código, finanças, jurídico, ciência), responde de forma mais direta, segue melhor o estilo que você pede e avisa o andamento quando a tarefa demora.</p>
+<p>Junto veio um botão novo na tela principal que troca o modo conversa pelo modo <strong>tarefas</strong>: o Gemini continua trabalhando enquanto você tá longe do computador.</p>
+<div class="tip"><strong>Quem tem acesso:</strong> assinantes do Google AI Pro e do Ultra. O Google fala em liberação global e gradual, então pode levar alguns dias pra aparecer na tua conta. O anúncio não cita o plano gratuito.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Do login ao primeiro resultado</h2>
+<ol class="steps">
+<li><strong>Abre o Gemini.</strong> Pelo site gemini.google.com ou pelo app no celular, logado na conta Google que tem o plano AI Pro ou Ultra.</li>
+<li><strong>Escolhe o modelo.</strong> No seletor de modelo, toca em <strong>4 Argon</strong>. Se ainda não aparecer, a liberação não chegou na tua conta: os prompts abaixo funcionam no modelo que você já tem.</li>
+<li><strong>Dá contexto de verdade.</strong> Diz quem você é, o objetivo, o formato da resposta e anexa o material (planilha, PDF, print). O Argon rende mais em pedido completo.</li>
+<li><strong>Pede o plano antes do resultado.</strong> Em tarefa grande, pede primeiro as etapas que ele vai seguir. Você corrige o rumo antes de ele gastar tempo no caminho errado.</li>
+<li><strong>Confere e refina.</strong> Número, nome, data e lei você confere na fonte original. Depois pede o ajuste pontual mantendo o resto igual.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>Copia, troca os colchetes e usa</h2>
+<p>Feitos pro Argon, e funcionam em qualquer IA de chat.</p>
+<h3>Prompt 1 · Análise de planilha</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Analisa a planilha anexada de [vendas / despesas / estoque] dos últimos [período]. Me mostra os 4 pontos que mais chamam atenção, o que pode estar causando cada um e uma ação prática pra semana que vem. Usa só os números da planilha e marca qualquer conta que você não conseguiu fazer.</pre></div>
+<h3>Prompt 2 · Documento longo</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Lê o documento anexado ([contrato / relatório / proposta]) e me devolve: um resumo de 10 linhas, as datas e valores importantes numa tabela, os pontos que merecem atenção e 5 perguntas que eu deveria fazer antes de assinar ou aprovar. Cita a página de cada ponto.</pre></div>
+<h3>Prompt 3 · Plano com etapas</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Quero [objetivo] em [prazo]. Hoje eu tenho [recursos, equipe, orçamento]. Antes de responder, me faz até 5 perguntas pra entender o cenário. Depois monta um plano semana a semana com responsável, entrega e como medir se deu certo.</pre></div>
+<h3>Prompt 4 · Página do zero</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Cria uma página de uma tela só, em HTML e CSS num arquivo único, pra [produto / evento / serviço]. Público: [quem]. Seções: título forte, 3 benefícios, prova, perguntas frequentes e botão de [ação]. Estilo: [cores e clima]. Me mostra o resultado pronto pra visualizar.</pre></div>
+<h3>Prompt 5 · Pesquisa que roda sozinha</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>No modo tarefas: pesquisa [tema] em fontes oficiais e veículos sérios e monta um relatório com o que mudou nos últimos [período], o impacto pra [meu tipo de negócio] e os links de cada informação. Me avisa o andamento a cada etapa.</pre></div>
+<h3>Prompt 6 · No meu estilo</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Lê esses 3 textos que eu escrevi: [cola os textos]. Descreve meu estilo em 6 regras curtas. Depois escreve [e-mail / post / mensagem] sobre [assunto] seguindo essas regras, com no máximo [número] linhas.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Modo tarefas</div>
+<h2>Trabalho que continua sem você</h2>
+<p>Na tela principal do app tem um botão que alterna entre <strong>conversa</strong> e <strong>tarefas</strong>. No modo tarefas você descreve o trabalho inteiro (pesquisa, comparação, rascunho) e o Gemini segue sozinho, mostrando o andamento.</p>
+<p>Ele combina bem com o Prompt 5. Começa com uma tarefa curta, olha como ele trabalhou e só depois passa as maiores.</p>
+<div class="tip"><strong>Dica:</strong> termina todo pedido no modo tarefas dizendo o formato final que você quer receber (tabela, lista, documento). Isso evita relatório enorme que ninguém lê.</div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de usar no trabalho</h2>
+<ul>
+<li><strong>Dado sensível:</strong> evita colar CPF, telefone, dado de saúde ou contrato de cliente sem tirar as informações pessoais antes.</li>
+<li><strong>Número e lei:</strong> o Argon erra menos, e ainda assim erra. Tudo que vai pra cliente, banco ou contador passa pela tua conferência.</li>
+<li><strong>Liberação gradual:</strong> nome, lugar do botão e limite de uso podem mudar nas próximas semanas. O jeito de pedir continua valendo.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> informação de cliente e de funcionário segue a política da tua empresa. Na dúvida, testa com dados fictícios.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://blog.google/innovation-and-ai/products/gemini-app/gemini-4-argon-availability/" target="_blank" rel="noopener noreferrer">Google, "Gemini 4 Argon is now available in the Gemini app"</a>, <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/" target="_blank" rel="noopener noreferrer">Google, "Introducing Gemini 4 Argon"</a>, <a href="https://9to5google.com/2026/10/13/gemini-app-4-argon/" target="_blank" rel="noopener noreferrer">9to5Google, 13/10/2026</a> e <a href="https://techcrunch.com/2026/09/30/google-releases-gemini-4-argon-called-its-most-powerful-model-yet/" target="_blank" rel="noopener noreferrer">TechCrunch, 30/09/2026</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

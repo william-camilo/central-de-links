@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: o Gemini agora guarda o estilo da tua marca</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Gemini</div>
+<h1>O Gemini agora <span>guarda o estilo da tua marca</span></h1>
+<p class="sub">Passo a passo da nova área de negócios do Gemini: salva logo, cores e fontes uma vez e cria posts, fotos de produto e campanhas sempre com a mesma cara.</p>
+<div class="meta"><span><strong>6</strong> etapas</span><span><strong>6</strong> prompts prontos</span><span>Liberação <strong>gradual</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>Uma área de negócios dentro do Gemini</h2>
+<p>No dia 20 de outubro de 2026 o Google anunciou uma página nova no app do Gemini feita pra quem tem negócio, perfil ou projeto. Ali você monta o <strong>estilo da marca</strong> (site, logo, cores e fontes), analisa números de planilhas e recibos e entende melhor teus clientes.</p>
+<p>O ponto mais legal pra quem cria conteúdo: depois que o estilo tá salvo, o Gemini lembra dele. Você pede um post ou uma foto de produto e ele já usa tuas cores e tuas fontes, sem precisar subir tudo de novo a cada pedido. As imagens saem do <strong>Nano Banana 2.1</strong>, o gerador de imagens do Google.</p>
+<p>Também dá pra conectar apps: Perfil da Empresa no Google, Google Ads e Workspace, além de Canva, Adobe, Dropbox, Shopify, Wix, Zoho e Xero.</p>
+<div class="tip"><strong>Quem tem acesso:</strong> segundo o Google, a novidade chega pra todos os usuários do app do Gemini, no mundo todo, ao longo dos próximos dias. A liberação é gradual, então pode levar um tempo pra aparecer na tua conta. O anúncio não detalha idioma nem plano.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Do logo ao primeiro post</h2>
+<ol class="steps">
+<li><strong>Abre o Gemini atualizado.</strong> No app ou em gemini.google.com, procura a área de negócios na tela inicial. No anúncio ela aparece com atalhos como montar a marca, analisar finanças, entender clientes e crescer o negócio.</li>
+<li><strong>Monta o estilo da marca.</strong> Escolhe a opção de configurar o estilo e sobe o link do teu site ou do Instagram, o logo, as cores e as fontes. Se não tiver um manual de marca, usa o Prompt 1 pra ele propor um.</li>
+<li><strong>Confere o que ele salvou.</strong> O Gemini mostra a paleta, as fontes e o resumo do estilo. Ajusta o que não ficou com a tua cara antes de criar qualquer coisa.</li>
+<li><strong>Chama a marca pelo nome no pedido.</strong> No vídeo de lançamento o Google mostra o atalho de citar a marca com @ no prompt. Usa os Prompts 2 a 4 pra post, foto de produto e campanha.</li>
+<li><strong>Conecta os apps que você já usa.</strong> Canva pra terminar a arte, Perfil da Empresa no Google pra acompanhar avaliações e buscas, Shopify ou Wix se você vende online. Só conecta o que faz sentido pra ti.</li>
+<li><strong>Revisa antes de postar.</strong> IA erra texto dentro da imagem, troca detalhe de produto e inventa informação. Tudo passa pelo teu olho antes de ir pro ar.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>Copia, troca os colchetes e usa</h2>
+<p>Funcionam na área de negócios do Gemini. Se o recurso ainda não chegou pra ti, os mesmos prompts rodam numa conversa normal: anexa o logo e descreve as cores no pedido.</p>
+<h3>Prompt 1 · Estilo da marca do zero</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Meu negócio é [o que você vende ou faz] pra [quem é teu cliente]. Quero que a marca passe [3 sensações, ex.: confiança, leveza, sofisticação]. Analisa meu logo anexo e o site [link] e me propõe uma paleta de 4 cores com o código de cada uma, um par de fontes (título e texto) e uma frase que resuma o estilo. Depois salva isso como o estilo da minha marca.</pre></div>
+<h3>Prompt 2 · Post pro Instagram</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Cria um post quadrado pro Instagram usando o estilo da marca @[nome da marca]. Tema: [assunto do post]. Texto na arte: "[frase curta, até 8 palavras]". Deixa espaço livre no topo pro título e usa só as cores salvas. Me entrega 3 variações diferentes.</pre></div>
+<h3>Prompt 3 · Foto de produto</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Usando a foto anexa do meu produto, cria uma foto profissional no estilo da marca @[nome da marca]. Cenário: [ex.: mesa de madeira com luz da manhã]. Mantém o produto exatamente igual, sem mudar formato, cor, rótulo ou texto da embalagem.</pre></div>
+<h3>Prompt 4 · Kit de campanha</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Monta um kit de campanha pra [data ou ação, ex.: Black Friday] no estilo da marca @[nome da marca]: 1 post de feed, 1 story vertical, 1 banner pro site e 3 legendas curtas. Público: [quem você quer atingir]. Oferta: [o que você vai oferecer]. Não inventa preço nem prazo que eu não te passei.</pre></div>
+<h3>Prompt 5 · Entender os números</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Anexei a planilha de vendas de [período]. Me mostra em gráfico o que mais vendeu, o que caiu em relação ao mês anterior e 3 perguntas que eu deveria fazer sobre esses números. Se algum dado estiver faltando ou estranho, me avisa antes de concluir.</pre></div>
+<h3>Prompt 6 · Ler as avaliações</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Lê as avaliações recentes do meu Perfil da Empresa no Google e agrupa por tema: o que os clientes mais elogiam e o que mais reclamam. Sugere uma resposta educada pra cada reclamação, que eu vou revisar antes de publicar.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Ainda não apareceu</div>
+<h2>O mesmo resultado enquanto espera</h2>
+<p>Abre uma conversa normal no Gemini, anexa o logo e uma ou duas artes que você já usa e cola o Prompt 1. Guarda a resposta com a paleta e as fontes num documento. Daí em diante, cola esse resumo no começo de cada pedido de imagem. Dá um pouco mais de trabalho, e o resultado fica bem parecido.</p>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de postar</h2>
+<ul>
+<li><strong>Imagem de pessoa:</strong> só usa foto de cliente, funcionário ou modelo com autorização. Editar foto de terceiro sem permissão pode dar problema de direito de imagem.</li>
+<li><strong>Produto fiel:</strong> confere rótulo, cor e detalhe. Foto que mostra um produto diferente do que o cliente recebe gera reclamação.</li>
+<li><strong>Números:</strong> gráfico de IA ajuda a enxergar tendência. Decisão de dinheiro e imposto confere na planilha original e com teu contador.</li>
+<li><strong>Recurso novo:</strong> nome de botão, lugar do menu e limites podem mudar nas primeiras semanas. Se algo daqui não bater com a tua tela, o fluxo de montar o estilo e citar a marca no pedido continua valendo.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> antes de subir planilha ou recibo, tira nome, CPF e telefone de cliente. Conectar apps dá ao Gemini acesso aos dados deles, então revisa as permissões e desconecta o que não usa.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://blog.google/innovation-and-ai/products/gemini-app/new-tools-small-business-owners/" target="_blank" rel="noopener noreferrer">Google, "New Gemini tools for small business owners", 20/10/2026</a> e <a href="https://www.adgully.com/post/22576/google-launches-dedicated-gemini-business-suite-for-smb-marketing-finance-and-platform-integrations" target="_blank" rel="noopener noreferrer">Adgully, 21/10/2026</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duas contas do ChatGPT no mesmo celular · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · ChatGPT</div>
+<h1>Duas contas do <span>ChatGPT no mesmo celular</span></h1>
+<p class="sub">A troca de contas chegou ao app do ChatGPT pra iPhone e Android. Aqui tá o passo a passo, o que fica separado em cada conta e como organizar a conta pessoal e a do trabalho.</p>
+<div class="meta"><span><strong>3</strong> toques pra ativar</span><span><strong>2</strong> prompts prontos</span><span>Funciona no <strong>iOS, Android e web</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>Troca de conta sem sair do app</h2>
+<p>No dia <strong>30 de outubro de 2026</strong> a OpenAI começou a liberar a troca de contas nos apps do ChatGPT pra iOS e Android. Na web o recurso já existia.</p>
+<p>Você deixa até <strong>2 contas conectadas</strong> ao mesmo tempo e alterna entre elas sem precisar sair e digitar a senha de novo. Só uma conta fica ativa por vez, marcada com um tique no seletor.</p>
+<div class="tip"><strong>Não apareceu pra você?</strong> A liberação é gradual. Se a opção Alternar conta ainda não estiver em Configurações, atualiza o app e confere de novo nos próximos dias.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Como adicionar a segunda conta</h2>
+<ol class="steps">
+<li><strong>Atualiza o app.</strong> Baixa a versão mais recente do ChatGPT na App Store ou na Google Play.</li>
+<li><strong>Abre Configurações.</strong> Toca no teu nome ou no menu do perfil e entra em Configurações.</li>
+<li><strong>Toca em Alternar conta.</strong> Aparece a conta que você já usa, com o tique de ativa.</li>
+<li><strong>Toca em Adicionar conta.</strong> Entra com o e-mail da segunda conta. Criar uma conta nova é de graça e ela começa no plano Gratuito.</li>
+<li><strong>Troca quando quiser.</strong> Configurações, Alternar conta e escolhe a outra. Na web é pelo menu da conta, no canto da tela.</li>
+<li><strong>Pra tirar uma conta.</strong> Em Alternar conta, toca nos três pontinhos ao lado dela e escolhe Sair.</li>
+</ol>
+<div class="tip"><strong>Já tem 2 contas conectadas?</strong> O botão Adicionar conta some. Sai de uma delas primeiro pra liberar o espaço.</div>
+</section>
+
+<section class="section">
+<div class="label">O que fica separado</div>
+<h2>Cada conta guarda o que é dela</h2>
+<p>Ao trocar, as conversas, a memória, os arquivos e as configurações passam a ser os da conta escolhida. Segundo a OpenAI, a troca de contas:</p>
+<ul>
+<li><strong>Mantém as conversas</strong> de cada conta no lugar delas, sem mover nada de uma pra outra.</li>
+<li><strong>Mantém a memória separada.</strong> O que o ChatGPT lembra de você na conta pessoal fica na conta pessoal.</li>
+<li><strong>Mantém os arquivos separados.</strong> Upload feito numa conta só aparece nela.</li>
+<li><strong>Mantém cada assinatura na sua conta.</strong> Plano pago numa conta continua só nela. A outra precisa da própria assinatura se você quiser plano pago nas duas.</li>
+</ul>
+<p>As notificações das duas contas podem chegar no celular. Ao tocar numa notificação da outra conta, o app troca sozinho pra ela.</p>
+</section>
+
+<section class="section">
+<div class="label">Pessoal e trabalho</div>
+<h2>Deixa cada conta com a cara dela</h2>
+<p>Com as contas separadas, vale configurar as instruções personalizadas de cada uma. Assim a conta do trabalho já responde no tom da empresa e a pessoal fica do teu jeito.</p>
+<h3>Prompt 1 · Conta do trabalho</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Eu trabalho em [empresa], no setor de [setor], e uso esta conta só pra trabalho. Responde em português do Brasil, com linguagem [direta / formal], pensando em [quem são os clientes]. Quando eu pedir texto pra cliente, entrega pronto pra colar no WhatsApp ou no e-mail. Se faltar informação pra responder bem, me pergunta antes de inventar.</pre></div>
+<h3>Prompt 2 · Conta pessoal</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Esta é minha conta pessoal. Me ajuda com estudo, viagens, finanças da casa e ideias. Responde de um jeito leve e curto, com exemplos práticos. Não precisa usar linguagem de empresa aqui.</pre></div>
+<p>Cola cada um em Configurações, Personalização, Instruções personalizadas, com a conta certa ativa.</p>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de mandar qualquer coisa</h2>
+<ul>
+<li><strong>Olha a conta ativa:</strong> a OpenAI recomenda conferir qual conta tá ativa antes de começar uma conversa ou fazer uma compra.</li>
+<li><strong>Evita cobrança dobrada:</strong> se você já paga e o plano sumiu, confere em qual conta a assinatura tá antes de assinar de novo.</li>
+<li><strong>Conta gerenciada:</strong> se a conta do trabalho é administrada pela empresa, o administrador pode acessar os dados dela e as regras da empresa continuam valendo, mesmo no teu celular.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> contrato, planilha de cliente, CPF e dado de saúde só entram na conta autorizada pela empresa. Na dúvida, anonimiza antes de colar.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://help.openai.com/pt-br/articles/20001068-using-multiple-chatgpt-accounts-on-web-and-mobile" target="_blank" rel="noopener noreferrer">Central de Ajuda da OpenAI, "Como usar várias contas do ChatGPT"</a>, <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener noreferrer">notas de versão do ChatGPT, 30/10/2026</a> e <a href="https://mixed-news.com/en/chatgpt-mobile-switch-two-accounts-without-signing-out/" target="_blank" rel="noopener noreferrer">MIXED, 02/11/2026</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

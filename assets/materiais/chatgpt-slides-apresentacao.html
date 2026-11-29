@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apresentação pronta com o Slides do ChatGPT · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · ChatGPT</div>
+<h1>Apresentação pronta com o <span>Slides do ChatGPT</span></h1>
+<p class="sub">O ChatGPT ganhou o Slides: tu descreve a apresentação, ele monta, o time edita junto e sai em PowerPoint, PDF ou Google Slides. Aqui tá o passo a passo e os prompts prontos.</p>
+<div class="meta"><span><strong>6</strong> etapas</span><span><strong>6</strong> prompts prontos</span><span>Exporta em <strong>PowerPoint, PDF e Google Slides</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>Slides dentro do ChatGPT</h2>
+<p>Em 16 de outubro de 2026 a OpenAI começou a liberar o <strong>ChatGPT Slides</strong>. A apresentação nasce de uma conversa, de arquivos, de um roteiro ou de um deck de exemplo que serve de referência de estilo e layout.</p>
+<p>Depois de pronta, tu edita texto, imagem, forma e gráfico direto no slide ou pede a mudança pro ChatGPT. Dá pra chamar o time pra editar junto em tempo real, deixar comentários, apresentar de dentro do ChatGPT e exportar pra <strong>PowerPoint</strong>, <strong>PDF</strong> ou <strong>Google Slides</strong> na versão web. No app de computador, o deck abre no PowerPoint ou no Keynote se eles estiverem instalados.</p>
+<div class="tip"><strong>Quem tem acesso:</strong> a liberação é gradual pros planos Pro, Business e Enterprise que têm acesso ao Space (o espaço de trabalho compartilhado do ChatGPT), na web e no app de computador. Plus e Free ficaram fora desse anúncio. Se ainda não apareceu pra ti, usa o fluxo da seção "Sem o Slides liberado".</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Do pedido ao arquivo</h2>
+<ol class="steps">
+<li><strong>Abre o ChatGPT no modo Work.</strong> A própria OpenAI orienta pedir ali pra criar uma apresentação no Space.</li>
+<li><strong>Manda o briefing com o material.</strong> Usa o Prompt 1 e anexa o que tu já tem: planilha, PDF, anotações ou um deck antigo pra servir de modelo visual.</li>
+<li><strong>Aprova o roteiro primeiro.</strong> Pede o título e a mensagem de cada slide antes do visual. Mexer no roteiro leva um minuto.</li>
+<li><strong>Ajusta slide por slide.</strong> Edita direto na tela ou usa o Prompt 3 pra pedir a mudança mantendo o resto igual.</li>
+<li><strong>Chama o time.</strong> Convida quem precisa revisar pra editar e comentar no mesmo deck, sem ficar trocando arquivo no WhatsApp.</li>
+<li><strong>Confere e exporta.</strong> Número, nome e data passam pelo teu olho. Depois apresenta do próprio ChatGPT ou exporta em PowerPoint, PDF ou Google Slides.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>Copia, troca os colchetes e usa</h2>
+<p>Funcionam no Slides do ChatGPT e em qualquer outra IA de chat.</p>
+<h3>Prompt 1 · Briefing</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Cria uma apresentação de [número] slides sobre [tema]. Público: [quem vai assistir e o que essa pessoa já sabe]. Objetivo: no fim, quero que o público [decida / aprove / entenda] [o quê]. Tom: [direto / formal / leve]. Usa como base o material anexado e não invente número que não esteja nele. Antes de montar os slides, me mostra só o roteiro com o título e a mensagem principal de cada slide.</pre></div>
+<h3>Prompt 2 · Deck de exemplo como modelo</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Usa a apresentação anexada só como referência de estilo: cores, fontes, tamanho de título e jeito de organizar cada slide. O conteúdo vem do roteiro que a gente aprovou. Mantém no máximo [número] linhas de texto por slide.</pre></div>
+<h3>Prompt 3 · Ajuste pontual</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>No slide [número], troca o título por uma frase que diga a conclusão do slide, transforma o texto em um gráfico de [barras / pizza / linha] com os dados de [aba ou arquivo] e mantém o resto da apresentação igual.</pre></div>
+<h3>Prompt 4 · Proposta comercial</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Monta uma proposta comercial em [número] slides pra [tipo de cliente]. Estrutura: o problema do cliente nas palavras dele, a solução, como funciona na prática, prazos, próximos passos. Usa as informações das anotações anexadas da reunião e deixa em branco o que não estiver nelas.</pre></div>
+<h3>Prompt 5 · Notas do apresentador</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Escreve as notas do apresentador de cada slide em linguagem falada, com no máximo 60 segundos de fala por slide, e marca onde eu devo fazer uma pausa ou uma pergunta pro público.</pre></div>
+<h3>Prompt 6 · Versão pra mandar depois</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Cria uma versão de [número] slides dessa apresentação pra eu mandar por e-mail pra quem não estava na reunião, com o essencial e um slide final de próximos passos.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Sem o Slides liberado</div>
+<h2>O mesmo fluxo em qualquer plano</h2>
+<p>Manda o Prompt 1 em qualquer versão do ChatGPT, aprova o roteiro e pede o conteúdo final de cada slide com título, texto e sugestão de imagem. Depois cola no PowerPoint, no Google Slides ou no Canva. A parte que mais toma tempo, pensar a apresentação, fica pronta do mesmo jeito.</p>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de apresentar</h2>
+<ul>
+<li><strong>Dado de cliente:</strong> evita colar CPF, telefone, contrato ou dado de saúde. Se precisar, anonimiza antes.</li>
+<li><strong>Recurso novo muda:</strong> a liberação é gradual e o botão pode mudar de lugar. O fluxo de briefing, roteiro e ajuste continua valendo.</li>
+<li><strong>Revisão final é tua:</strong> confere cada número com a planilha original. Quem responde pela apresentação na reunião é tu.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> deck com dado real de cliente compartilhado no Space precisa seguir a política da tua empresa. Na dúvida, monta o rascunho com dado fictício e troca só no arquivo final.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener noreferrer">OpenAI, ChatGPT release notes, 16/10/2026</a> e <a href="https://techcrunch.com/2026/09/29/openai-takes-on-microsoft-with-the-launch-of-what-feels-a-whole-lot-like-chatgpts-own-office-suite/" target="_blank" rel="noopener noreferrer">TechCrunch, 29/09/2026</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

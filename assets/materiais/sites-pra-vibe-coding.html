@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sites pra vibe coding · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Lista de sites · Vibe coding</div>
+  <h1>70 sites pra <span>vibe coding</span></h1>
+  <p class="sub">Os sites que deixam o que você cria com IA com cara de produto de verdade: inspiração, componentes, animação, design system, mockup, cores, prompts e teste de velocidade.</p>
+  <div class="meta"><span><strong>12</strong> categorias</span><span><strong>70</strong> links conferidos</span><span>A maioria <strong>grátis</strong></span></div>
+  <a class="btn" href="#categorias">Ver a lista completa ↓</a>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">O que é</div>
+    <h2>Referência boa é o que muda o resultado da IA</h2>
+    <p>Quando você só pede pro Claude, Cursor ou Lovable "deixar bonito", ele cai no visual genérico de sempre. Quando você manda um site de exemplo, um componente pronto ou um arquivo DESIGN.md, ele copia o padrão e o resultado sobe de nível.</p>
+    <p>A lista está organizada pela ordem em que você usa num projeto: inspiração, peças prontas, identidade visual, conteúdo visual e teste. Onde a ferramenta é paga ou tem plano limitado, está marcado do lado do nome.</p>
+  </section>
+  <section class="section" id="categorias">
+    <div class="label">01 · Pro seu site não ficar com cara de IA genérica</div>
+    <h2>Inspiração de design</h2>
+    <div class="grid"><div class="card"><h4><a href="https://www.awwwards.com" target="_blank" rel="noopener noreferrer">Awwwards ↗</a></h4><p>Sites premiados por júri de designers. Bom pra ver o que está no topo.</p></div><div class="card"><h4><a href="https://godly.website" target="_blank" rel="noopener noreferrer">Godly ↗</a></h4><p>Layouts diferentes e ideias criativas. Hoje o endereço redireciona pra galeria recent.design.</p></div><div class="card"><h4><a href="https://minimal.gallery" target="_blank" rel="noopener noreferrer">Minimal Gallery ↗</a></h4><p>Sites limpos e minimalistas, com filtro por tipo e plataforma.</p></div><div class="card"><h4><a href="https://land-book.com" target="_blank" rel="noopener noreferrer">Landbook ↗</a></h4><p>Inspiração de SaaS, landing pages e portfólios.</p></div><div class="card"><h4><a href="https://www.siteinspire.com" target="_blank" rel="noopener noreferrer">SiteInspire ↗</a></h4><p>Sites organizados por estilo, tipo e assunto.</p></div><div class="card"><h4><a href="https://refs.gallery" target="_blank" rel="noopener noreferrer">Refs.Gallery ↗</a></h4><p>Referências de design com curadoria, atualizadas toda semana.</p></div></div>
+  </section>
+  <section class="section">
+    <div class="label">02 · Peças prontas pra copiar e colar</div>
+    <h2>Componentes de UI</h2>
+    <div class="grid"><div class="card"><h4><a href="https://21st.dev" target="_blank" rel="noopener noreferrer">21st.dev ↗</a></h4><p>Milhares de componentes React e Tailwind, com instalação direto pro seu agente de IA.</p></div><div class="card"><h4><a href="https://uiverse.io" target="_blank" rel="noopener noreferrer">Uiverse ↗</a></h4><p>Botões, toggles, loaders e outros elementos open source feitos pela comunidade.</p></div><div class="card"><h4><a href="https://ui.aceternity.com" target="_blank" rel="noopener noreferrer">Aceternity UI ↗</a></h4><p>Mais de 200 componentes animados e chamativos em React e Tailwind.</p></div><div class="card"><h4><a href="https://magicui.design" target="_blank" rel="noopener noreferrer">Magic UI ↗</a></h4><p>Componentes animados em React, grátis e open source, pensados pra usar junto do shadcn/ui.</p></div><div class="card"><h4><a href="https://ui.shadcn.com" target="_blank" rel="noopener noreferrer">shadcn/ui ↗</a></h4><p>Componentes limpos e acessíveis que viram a base do seu design system.</p></div><div class="card"><h4><a href="https://pageui.shipixen.com" target="_blank" rel="noopener noreferrer">Page UI ↗</a></h4><p>Seções de landing page prontas em React e Next.js. Grátis e open source.</p></div></div>
+  </section>
+  <section class="section">
+    <div class="label">03 · Pro seu site não parecer um PowerPoint de 2007</div>
+    <h2>Animações de UI/UX</h2>
+    <div class="grid"><div class="card"><h4><a href="https://www.ripplix.com" target="_blank" rel="noopener noreferrer">Ripplix ↗</a></h4><p>Milhares de animações reais de UI com prompts de IA pra recriar.</p></div><div class="card"><h4><a href="https://60fps.design" target="_blank" rel="noopener noreferrer">60fps.design ↗</a></h4><p>Microinterações e animações tiradas de apps reais.</p></div><div class="card"><h4><a href="https://animista.net" target="_blank" rel="noopener noreferrer">Animista ↗</a></h4><p>Animações CSS que você ajusta na tela e baixa só o que usar. Grátis.</p></div><div class="card"><h4><a href="https://motion.dev" target="_blank" rel="noopener noreferrer">Motion ↗</a></h4><p>Biblioteca de animação pra React, Vue e JavaScript (antigo Framer Motion). Open source.</p></div><div class="card"><h4><a href="https://lottiefiles.com" target="_blank" rel="noopener noreferrer">LottieFiles ↗</a></h4><p>Animações Lottie leves e prontas pra site e app.</p></div><div class="card"><h4><a href="https://gsap.com" target="_blank" rel="noopener noreferrer">GSAP ↗</a></h4><p>Biblioteca de animação profissional, com scroll e movimento avançados. Hoje é grátis pra todo mundo.</p></div></div>
+  </section>
+  <section class="section">
+    <div class="label">04 · Pra IA parar de trocar sua fonte a cada 2 minutos</div>
+    <h2>Design systems</h2>
+    <div class="grid"><div class="card"><h4><a href="https://designmd.ai" target="_blank" rel="noopener noreferrer">DesignMD ↗</a></h4><p>Centenas de design systems grátis no formato DESIGN.md, que o Claude Code e o Cursor leem.</p></div><div class="card"><h4><a href="https://freedesignmd.com" target="_blank" rel="noopener noreferrer">FreeDesignMD ↗</a></h4><p>DESIGN.md grátis, componentes React e templates de landing page pra ferramentas de IA.</p></div><div class="card"><h4><a href="https://designmd.app" target="_blank" rel="noopener noreferrer">designmd.app ↗</a></h4><p>Biblioteca aberta com centenas de arquivos DESIGN.md com cores, tipografia e regras de componente.</p></div><div class="card"><h4><a href="https://designsystemsrepo.com" target="_blank" rel="noopener noreferrer">Design Systems Repo ↗</a></h4><p>Coleção de design systems de marcas reais, com ferramentas e artigos.</p></div><div class="card"><h4><a href="https://component.gallery" target="_blank" rel="noopener noreferrer">Component Gallery ↗</a></h4><p>Componentes de UI comparados entre vários design systems reais.</p></div><div class="card"><h4><a href="https://tokens.studio" target="_blank" rel="noopener noreferrer">Tokens Studio ↗</a> <span style="color:var(--muted);font-weight:500;font-size:.8rem">· tem plano pago</span></h4><p>Tokens de cor, fonte e espaçamento consistentes entre design e código.</p></div></div>
+  </section>
+  <section class="section">
+    <div class="label">05 · Pro seu app não parecer um site espremido no celular</div>
+    <h2>Inspiração de app mobile</h2>
+    <div class="grid"><div class="card"><h4><a href="https://mobbin.com" target="_blank" rel="noopener noreferrer">Mobbin ↗</a> <span style="color:var(--muted);font-weight:500;font-size:.8rem">· plano grátis limitado</span></h4><p>Biblioteca enorme de telas de apps mobile e web famosos.</p></div><div class="card"><h4><a href="https://pageflows.com" target="_blank" rel="noopener noreferrer">Pageflows ↗</a> <span style="color:var(--muted);font-weight:500;font-size:.8rem">· pago</span></h4><p>Gravações de fluxos reais de onboarding, cadastro e uso.</p></div><div class="card"><h4><a href="https://www.banani.co" target="_blank" rel="noopener noreferrer">Banani ↗</a> <span style="color:var(--muted);font-weight:500;font-size:.8rem">· plano grátis limitado</span></h4><p>Gera telas de app e wireframes a partir de texto com IA.</p></div><div class="card"><h4><a href="https://screensdesign.com" target="_blank" rel="noopener noreferrer">ScreensDesign ↗</a></h4><p>Telas reais de apps iOS, onboarding e paywalls.</p></div><div class="card"><h4><a href="https://appshots.design" target="_blank" rel="noopener noreferrer">Appshots ↗</a></h4><p>Prints de apps iOS e Android pra estudar layout e fluxo.</p></div><div class="card"><h4><a href="https://developer.apple.com/design/resources/" target="_blank" rel="noopener noreferrer">Apple Design Resources ↗</a></h4><p>Kits oficiais de UI da Apple pra Figma e Sketch, fontes SF e SF Symbols.</p></div></div>
+  </section>
+  <section class="section">
+    <div class="label">06 · Porque nem toda seção precisa de um emoji de foguete</div>
+    <h2>Ícones, ilustrações e 3D</h2>
+    <div class="grid"><div class="card"><h4><a href="https://3dicons.co" target="_blank" rel="noopener noreferrer">3dicons ↗</a></h4><p>Mais de 1.400 ícones 3D open source, sem precisar dar crédito.</p></div><div class="card"><h4><a href="https://www.lummi.ai" target="_blank" rel="noopener noreferrer">Lummi ↗</a></h4><p>Imagens, ilustrações e fotos geradas por IA pra usar no site.</p></div><div class="card"><h4><a href="https://undraw.co" target="_blank" rel="noopener noreferrer">unDraw ↗</a></h4><p>Ilustrações SVG open source na cor da sua marca.</p></div><div class="card"><h4><a href="https://www.drawkit.com" target="_blank" rel="noopener noreferrer">DrawKit ↗</a></h4><p>Ilustrações 2D e 3D e ícones, com parte grátis.</p></div><div class="card"><h4><a href="https://www.openpeeps.com" target="_blank" rel="noopener noreferrer">Open Peeps ↗</a></h4><p>Ilustrações de pessoas desenhadas à mão pra montar combinando partes. Licença CC0.</p></div><div class="card"><h4><a href="https://www.figma.com/community" target="_blank" rel="noopener noreferrer">Figma Community ↗</a></h4><p>Ícones, kits de UI e arquivos grátis da comunidade do Figma.</p></div></div>
+  </section>
+  <section class="section">
+    <div class="label">07 · Pra cada seção sair do retângulo sem graça</div>
+    <h2>Fundos e texturas</h2>
+    <div class="grid"><div class="card"><h4><a href="https://haikei.app" target="_blank" rel="noopener noreferrer">Haikei ↗</a></h4><p>Gera ondas, blobs e formas em SVG.</p></div><div class="card"><h4><a href="https://www.magicpattern.design" target="_blank" rel="noopener noreferrer">MagicPattern ↗</a></h4><p>Mais de 30 ferramentas de gradiente mesh, padrões e fundos.</p></div><div class="card"><h4><a href="https://texturelabs.org" target="_blank" rel="noopener noreferrer">Texturelabs ↗</a></h4><p>Texturas grátis de grão, papel e muito mais.</p></div><div class="card"><h4><a href="https://www.toptal.com/designers/subtlepatterns/" target="_blank" rel="noopener noreferrer">Subtle Patterns ↗</a></h4><p>Padrões que se repetem pra fundos discretos.</p></div><div class="card"><h4><a href="https://gradientshub.com" target="_blank" rel="noopener noreferrer">GradientsHub ↗</a></h4><p>Fundos em gradiente e ferramentas de gradiente grátis.</p></div><div class="card"><h4><a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer">Pexels ↗</a></h4><p>Fotos e vídeos grátis.</p></div></div>
+  </section>
+  <section class="section">
+    <div class="label">08 · Pro seu app ou site parecer produto de verdade</div>
+    <h2>Mockups, aparelhos e prints</h2>
+    <div class="grid"><div class="card"><h4><a href="https://shots.so" target="_blank" rel="noopener noreferrer">Shots.so ↗</a></h4><p>Mockups e prints bonitos pra post e site.</p></div><div class="card"><h4><a href="https://rotato.app" target="_blank" rel="noopener noreferrer">Rotato ↗</a> <span style="color:var(--muted);font-weight:500;font-size:.8rem">· grátis pra começar</span></h4><p>Mockups e animações 3D de aparelhos. Mac.</p></div><div class="card"><h4><a href="https://smartmockups.com" target="_blank" rel="noopener noreferrer">Smartmockups ↗</a></h4><p>Mockups de apps, sites e mais, direto no navegador.</p></div><div class="card"><h4><a href="https://placeit.net" target="_blank" rel="noopener noreferrer">Placeit ↗</a> <span style="color:var(--muted);font-weight:500;font-size:.8rem">· pago</span></h4><p>Mockups, vídeos e peças com a sua marca.</p></div><div class="card"><h4><a href="https://mockuuups.studio" target="_blank" rel="noopener noreferrer">Mockuuups Studio ↗</a></h4><p>Mais de 5 mil mockups de iPhone, MacBook e cenas.</p></div><div class="card"><h4><a href="https://screen.studio" target="_blank" rel="noopener noreferrer">Screen Studio ↗</a> <span style="color:var(--muted);font-weight:500;font-size:.8rem">· pago</span></h4><p>Gravação de tela com zoom automático, bonita pra demo. Só Mac.</p></div></div>
+  </section>
+  <section class="section">
+    <div class="label">09 · Pro seu design sair do gradiente roxo com fonte Inter</div>
+    <h2>Cores e fontes</h2>
+    <div class="grid"><div class="card"><h4><a href="https://coolors.co" target="_blank" rel="noopener noreferrer">Coolors ↗</a></h4><p>Gera paletas de cores que combinam.</p></div><div class="card"><h4><a href="https://color.adobe.com" target="_blank" rel="noopener noreferrer">Adobe Color ↗</a></h4><p>Roda de cores, contraste e paleta tirada de imagem.</p></div><div class="card"><h4><a href="https://www.grabient.com" target="_blank" rel="noopener noreferrer">Grabient ↗</a></h4><p>Gradientes CSS bonitos e editáveis.</p></div><div class="card"><h4><a href="https://cssgradient.io" target="_blank" rel="noopener noreferrer">CSS Gradient ↗</a></h4><p>Gera o gradiente e já entrega o CSS.</p></div><div class="card"><h4><a href="https://fonts.google.com" target="_blank" rel="noopener noreferrer">Google Fonts ↗</a></h4><p>Fontes grátis pra site.</p></div><div class="card"><h4><a href="https://www.fontshare.com" target="_blank" rel="noopener noreferrer">Fontshare ↗</a></h4><p>Fontes de qualidade grátis da Indian Type Foundry.</p></div></div>
+  </section>
+  <section class="section">
+    <div class="label">10 · Pra você parar de digitar “deixa mais premium”</div>
+    <h2>Prompts melhores de vibe coding</h2>
+    <div class="grid"><div class="card"><h4><a href="https://www.vibecodesource.com" target="_blank" rel="noopener noreferrer">Vibe Code Source ↗</a></h4><p>Prompts e guias open source de programação com IA.</p></div><div class="card"><h4><a href="https://www.nxcode.io" target="_blank" rel="noopener noreferrer">nxcode ↗</a> <span style="color:var(--muted);font-weight:500;font-size:.8rem">· plano grátis limitado</span></h4><p>Construtor de apps com IA que estrutura o prompt do app.</p></div><div class="card"><h4><a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener noreferrer">awesome-design-md ↗</a></h4><p>Arquivos DESIGN.md tirados de design systems de marcas famosas.</p></div><div class="card"><h4><a href="https://github.com/google-labs-code/design.md" target="_blank" rel="noopener noreferrer">design.md do Google ↗</a></h4><p>Formato aberto do Google pra descrever a identidade visual pra agentes de IA.</p></div><div class="card"><h4><a href="https://www.notion.com/en-gb/templates/ai-prompt-library" target="_blank" rel="noopener noreferrer">AI Prompt Library (Notion) ↗</a></h4><p>Template do Notion pra organizar prompts reutilizáveis.</p></div><div class="card"><h4><a href="https://www.siteofsites.co" target="_blank" rel="noopener noreferrer">Site of Sites ↗</a></h4><p>Galeria com centenas de sites pra usar de referência com a IA.</p></div></div>
+  </section>
+  <section class="section">
+    <div class="label">11 · Pra você parar de reinventar a seção hero 50 vezes</div>
+    <h2>Seções de landing page</h2>
+    <div class="grid"><div class="card"><h4><a href="https://supahero.io" target="_blank" rel="noopener noreferrer">Supahero ↗</a></h4><p>Biblioteca de seções hero escolhidas a dedo.</p></div><div class="card"><h4><a href="https://shuffle.dev" target="_blank" rel="noopener noreferrer">Shuffle.dev ↗</a> <span style="color:var(--muted);font-weight:500;font-size:.8rem">· pago</span></h4><p>Editor visual com milhares de componentes de UI.</p></div><div class="card"><h4><a href="https://www.untitledui.com" target="_blank" rel="noopener noreferrer">Untitled UI ↗</a> <span style="color:var(--muted);font-weight:500;font-size:.8rem">· tem plano pago</span></h4><p>Kit de Figma e componentes React limpos. Tem versão grátis.</p></div><div class="card"><h4><a href="https://onepagelove.com" target="_blank" rel="noopener noreferrer">One Page Love ↗</a></h4><p>Milhares de sites de uma página, seções e templates.</p></div><div class="card"><h4><a href="https://preline.co" target="_blank" rel="noopener noreferrer">Preline ↗</a></h4><p>Componentes e seções em Tailwind, open source.</p></div><div class="card"><h4><a href="https://daisyui.com" target="_blank" rel="noopener noreferrer">DaisyUI ↗</a></h4><p>Componentes pra Tailwind com temas já embutidos. Grátis e open source.</p></div></div>
+  </section>
+  <section class="section">
+    <div class="label">12 · Porque “no meu notebook funciona” não basta</div>
+    <h2>Testar antes de publicar</h2>
+    <div class="grid"><div class="card"><h4><a href="https://pagespeed.web.dev" target="_blank" rel="noopener noreferrer">PageSpeed Insights ↗</a></h4><p>Ferramenta do Google que acha problemas de velocidade.</p></div><div class="card"><h4><a href="https://gtmetrix.com" target="_blank" rel="noopener noreferrer">GTmetrix ↗</a></h4><p>Mostra o que deixa a página lenta e como corrigir.</p></div><div class="card"><h4><a href="https://www.webpagetest.org" target="_blank" rel="noopener noreferrer">WebPageTest ↗</a></h4><p>Teste detalhado de carregamento.</p></div><div class="card"><h4><a href="https://github.com/destefanis/design-lint" target="_blank" rel="noopener noreferrer">Design Lint ↗</a></h4><p>Plugin do Figma que acha estilos faltando ou inconsistentes.</p></div></div>
+  </section>
+  <section class="section">
+    <div class="label">Passo a passo</div>
+    <h2>Como usar a lista num projeto com IA</h2>
+    <ol class="steps"><li><strong>Escolha 2 ou 3 referências</strong><br>Abra o Awwwards, o Landbook ou o Site of Sites e salve os links dos sites que têm a cara que você quer.</li><li><strong>Defina a identidade num DESIGN.md</strong><br>Pegue um arquivo pronto no DesignMD, no designmd.app ou no awesome-design-md e coloque na raiz do projeto como DESIGN.md.</li><li><strong>Peça usando componentes prontos</strong><br>Diga pra IA usar shadcn/ui, Magic UI ou Aceternity UI. Ela monta em cima de peças testadas.</li><li><strong>Coloque vida</strong><br>Ícones do 3dicons ou unDraw, fundo do Haikei, cores do Coolors, fonte do Fontshare e animação com Motion ou GSAP.</li><li><strong>Teste antes de publicar</strong><br>Rode o PageSpeed Insights e o GTmetrix e cole o relatório na IA pedindo as correções.</li></ol>
+    <p>Um prompt base pra colar no Claude Code ou no Cursor:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Leia o DESIGN.md da raiz do projeto e siga as cores, fontes e espaçamentos dele.
+Crie a landing page usando componentes do shadcn/ui.
+Referências de estilo: &lt;cole aqui 2 ou 3 links de sites&gt;.
+Use animações sutis com Motion na entrada das seções.
+No fim, me diga o que eu devo testar no PageSpeed Insights.</pre></div>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

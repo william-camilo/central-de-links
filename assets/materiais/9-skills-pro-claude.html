@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9 skills que deixam o Claude em outro nível · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Lista de skills · GitHub</div>
+  <h1>9 skills que deixam o <span>Claude em outro nível</span></h1>
+  <p class="sub">As pastas de skills que transformam o Claude genérico num designer, num caçador de bugs e num construtor de apps. Todas open source, com o link oficial de cada uma e o passo a passo pra instalar.</p>
+  <div class="meta"><span><strong>9</strong> skills</span><span>Repositórios <strong>oficiais</strong></span><span>Claude Code e <strong>app do Claude</strong></span></div>
+  <a class="btn" href="https://github.com/anthropics/skills" target="_blank" rel="noopener noreferrer">Abrir o repositório oficial da Anthropic ↗</a>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">O que é</div>
+    <h2>Skills são atualizações pro Claude</h2>
+    <p>Uma <strong>skill</strong> é uma pasta com instruções (o arquivo SKILL.md) e, às vezes, scripts e modelos. Quando o pedido combina com a skill, o Claude lê essas instruções e passa a trabalhar do jeito que ela ensina. Você instala uma vez e ela fica disponível sempre.</p>
+    <p>Seis das nove skills desta lista estão no repositório oficial da Anthropic. As outras vêm do Superpowers (Jesse Vincent) e do MassGen.</p>
+  </section>
+
+  <section class="section">
+    <div class="label">A lista</div>
+    <h2>As 9 skills e o link de cada uma</h2>
+    <div class="grid">
+      <div class="card"><h4>1. Frontend Design</h4><p>Antes de escrever código, o Claude escolhe uma direção estética (brutalismo, minimalismo, retrofuturismo) e constrói o site inteiro seguindo ela. Chega de site com cara de IA genérica. <a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design" target="_blank" rel="noopener noreferrer">Abrir ↗</a></p></div>
+      <div class="card"><h4>2. Algorithmic Art</h4><p>Arte generativa com p5.js: o Claude entrega um playground interativo em HTML, com parâmetros ajustáveis, variações e exportação. <a href="https://github.com/anthropics/skills/tree/main/skills/algorithmic-art" target="_blank" rel="noopener noreferrer">Abrir ↗</a></p></div>
+      <div class="card"><h4>3. Systematic Debugging</h4><p>Processo de 4 fases pra caçar bug: investigar a causa raiz, analisar padrões, testar hipóteses e só então corrigir. Faz parte do Superpowers. <a href="https://github.com/obra/superpowers/tree/main/skills/systematic-debugging" target="_blank" rel="noopener noreferrer">Abrir ↗</a></p></div>
+      <div class="card"><h4>4. Canvas Design</h4><p>Pôsteres, capas, infográficos e peças pra redes em PNG e PDF. O Claude define uma filosofia de design primeiro e executa a peça em cima dela. <a href="https://github.com/anthropics/skills/tree/main/skills/canvas-design" target="_blank" rel="noopener noreferrer">Abrir ↗</a></p></div>
+      <div class="card"><h4>5. Theme Factory</h4><p>10 temas prontos com paleta e par de fontes, aplicáveis em slides, documentos, relatórios e landing pages. Também cria tema novo na hora. <a href="https://github.com/anthropics/skills/tree/main/skills/theme-factory" target="_blank" rel="noopener noreferrer">Abrir ↗</a></p></div>
+      <div class="card"><h4>6. Web Artifacts Builder</h4><p>Artifacts com React 18, TypeScript, Tailwind e mais de 40 componentes do shadcn/ui, empacotados num único arquivo HTML. <a href="https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder" target="_blank" rel="noopener noreferrer">Abrir ↗</a></p></div>
+      <div class="card"><h4>7. Superpowers</h4><p>Um método completo de desenvolvimento com cerca de 15 skills: TDD, brainstorming, planos, revisão de código, git worktrees e subagentes. <a href="https://github.com/obra/superpowers" target="_blank" rel="noopener noreferrer">Abrir ↗</a></p></div>
+      <div class="card"><h4>8. File Search</h4><p>Skill do MassGen que ensina o agente a usar o ripgrep (busca de texto) e o ast-grep (busca pela estrutura do código). <a href="https://github.com/massgen/massgen/tree/main/massgen/skills/file-search" target="_blank" rel="noopener noreferrer">Abrir ↗</a></p></div>
+      <div class="card"><h4>9. Skill Creator</h4><p>A meta-skill: ajuda a criar, testar, medir e melhorar as suas próprias skills, com casos de teste e benchmarks. <a href="https://github.com/anthropics/skills/tree/main/skills/skill-creator" target="_blank" rel="noopener noreferrer">Abrir ↗</a></p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="label">Passo a passo</div>
+    <h2>Instalar no Claude Code</h2>
+    <ol class="steps"><li><strong>Adicione o marketplace oficial da Anthropic</strong><br>Dentro do Claude Code, rode:<div class="code"><button class="copy" type="button">Copiar</button><pre>/plugin marketplace add anthropics/skills</pre></div></li><li><strong>Instale o pacote com as skills de exemplo</strong><br>Ele traz frontend-design, algorithmic-art, canvas-design, theme-factory, web-artifacts-builder e skill-creator:<div class="code"><button class="copy" type="button">Copiar</button><pre>/plugin install example-skills@anthropic-agent-skills</pre></div></li><li><strong>Instale o Superpowers</strong><br>Ele já vem com o systematic-debugging:<div class="code"><button class="copy" type="button">Copiar</button><pre>/plugin install superpowers@claude-plugins-official</pre></div></li><li><strong>Skill avulsa (como a File Search)</strong><br>Baixe a pasta da skill e copie pra <strong>~/.claude/skills/</strong>, com o SKILL.md dentro. Pra ela funcionar, o ripgrep e o ast-grep precisam estar instalados no seu computador.</li><li><strong>Reinicie o Claude Code</strong><br>Feche e abra de novo pra ele carregar as skills novas.</li></ol>
+  </section>
+
+  <section class="section">
+    <div class="label">Passo a passo</div>
+    <h2>Instalar no app do Claude (site e desktop)</h2>
+    <ol class="steps"><li><strong>Ative a execução de código</strong><br>Em Configurações → Capacidades, ligue “Execução de código e criação de arquivos”.</li><li><strong>Zipe a pasta da skill</strong><br>Baixe a pasta do GitHub e compacte em .zip, com o SKILL.md dentro.</li><li><strong>Faça o upload</strong><br>Na seção Skills, clique em “Upload skill” e escolha o .zip. Funciona nos planos Pro, Max, Team e Enterprise.</li></ol>
+  </section>
+
+  <section class="section">
+    <div class="label">Como usar</div>
+    <h2>Chame a skill pelo nome</h2>
+    <p>Depois de instalada, o Claude usa a skill sozinho quando o pedido combina. Pra garantir, cite o nome dela:</p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Usando a skill frontend-design, crie uma landing page pra minha consultoria de IA, com uma direção estética marcante.</pre></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Antes de usar</div>
+    <h2>Pontos de atenção</h2>
+    <div class="grid"><div class="card"><h4>Leia antes de instalar</h4><p>Skill pode rodar scripts no seu computador. Use só repositórios confiáveis e dê uma olhada no SKILL.md antes.</p></div><div class="card"><h4>Números do post</h4><p>Os ganhos de tempo citados no carrossel (3 a 4x, 15 a 30 minutos) são estimativas do autor original, sem teste publicado.</p></div><div class="card"><h4>Comandos mudam</h4><p>Os comandos de instalação vêm dos READMEs oficiais de 06/11/2026. Confira o repositório se algo não funcionar.</p></div></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Links oficiais</div>
+    <h2>Repositórios</h2>
+    <p><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener noreferrer">https://github.com/anthropics/skills</a></p>
+    <p><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener noreferrer">https://github.com/obra/superpowers</a></p>
+    <p><a href="https://github.com/massgen/massgen" target="_blank" rel="noopener noreferrer">https://github.com/massgen/massgen</a></p>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

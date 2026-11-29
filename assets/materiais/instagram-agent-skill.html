@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repositório: Instagram Agent Skill, 13 agentes pro teu Instagram</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Repositório</div>
+<h1>Instagram Agent Skill: <span>13 agentes pro teu Instagram</span> dentro do Claude</h1>
+<p class="sub">O pacote grátis de skills que acha o que está viralizando no teu nicho, escreve roteiro de reel, legenda, analisa teu perfil e ajuda a responder comentários. Você aprova e posta.</p>
+<div class="meta"><span><strong>13</strong> skills</span><span>Roda no <strong>Claude Code</strong></span><span>Licença <strong>MIT</strong></span></div>
+<a class="btn" href="#instalar">Instalar agora</a>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que é</div>
+<h2>Vários agentes, um pra cada parte do Instagram</h2>
+<p>A Instagram Agent Skill é um conjunto de 13 skills pro Claude, cada uma com um comando. Grátis, sem cadastro e sem chave de API. Repositório oficial: <a href="https://github.com/Jakeschincariol/instagram-agent-skill" target="_blank" rel="noopener noreferrer">github.com/Jakeschincariol/instagram-agent-skill</a> (licença MIT).</p>
+<div class="grid">
+<div class="card"><h4>/ig-viral</h4><p>Acha os reels que estão funcionando no teu nicho, ranqueia pelo quanto cada um passou da média da própria conta e diz qual fórmula de gancho ele usou.</p></div>
+<div class="card"><h4>/ig-reel</h4><p>Transforma uma ideia em reel: 3 ganchos a partir de 26 fórmulas, com nota, roteiro, texto da tela e o tempo de cada trecho.</p></div>
+<div class="card"><h4>/ig-caption</h4><p>Escreve e revisa a legenda e mostra os cerca de 125 caracteres que aparecem no feed antes do "mais".</p></div>
+<div class="card"><h4>/ig-profile</h4><p>Dá nota de 0 a 100 pro teu perfil e reescreve o que perdeu ponto, na ordem do que corrigir primeiro.</p></div>
+<div class="card"><h4>/ig-reply</h4><p>Organiza os comentários do teu post (palavra-chave, lead, pergunta, apoio, ruído) e escreve as respostas.</p></div>
+<div class="card"><h4>/ig-human</h4><p>Limpa o texto com cara de IA: tira travessão, palavras batidas e caracteres invisíveis, e dá uma nota pro resultado.</p></div>
+</div>
+<p style="margin-top:1.2rem">E tem mais: <code>/ig-carousel</code> (carrossel), <code>/ig-story</code> (sequência de stories), <code>/ig-plan</code> (plano da semana), <code>/ig-comment</code> (comentar no post dos outros), <code>/ig-dm</code> (mensagens de DM), <code>/ig-repurpose</code> (um vídeo vira uma semana de posts) e <code>/ig-audit</code> (análise do que você já postou).</p>
+<div class="warn"><strong>Ela não posta nada sozinha.</strong> O próprio README diz: nada é publicado até você dizer sim. As skills escrevem, você posta. Ela também não se conecta à tua conta: não pede senha, não faz login e não usa a API do Instagram. O <code>/ig-viral</code> lê os reels com você navegando no teu próprio navegador, em ritmo humano.</div>
+</section>
+<section class="section">
+<div class="label">Antes de começar</div>
+<h2>O que você precisa</h2>
+<ul>
+<li><strong>Claude Code</strong> pra ter as 13 skills completas.</li>
+<li><strong>Python 3</strong> pras 5 ferramentas que rodam no teu computador (nota de gancho, tempo do roteiro, revisão de legenda, limpeza do texto e ranking de virais). Elas não precisam de internet nem de nenhum pacote extra.</li>
+<li><strong>Sem Claude Code?</strong> Dá pra colar um arquivo <code>SKILL.md</code> no começo de um chat comum do Claude e ele funciona como um modo. Você perde as ferramentas em Python, que são o forte do <code>/ig-reel</code> e do <code>/ig-human</code>, mas o resto funciona.</li>
+</ul>
+</section>
+<section class="section" id="instalar">
+<div class="label">Instalar</div>
+<h2>Cola o link no Claude</h2>
+<p>O jeito mais fácil, do próprio README: cola isto no Claude.</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>https://github.com/Jakeschincariol/instagram-agent-skill
+
+Install this skill, then confirm /ig-reel works.</pre></div>
+<p>Ou manualmente, no Claude Code:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>git clone https://github.com/Jakeschincariol/instagram-agent-skill.git
+cp -r instagram-agent-skill/skills/ig-* ~/.claude/skills/</pre></div>
+<p>Ou como plugin:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/plugin marketplace add Jakeschincariol/instagram-agent-skill
+/plugin install instagram-agent</pre></div>
+<p>Quer só num projeto? Copie as mesmas pastas pra <code>.claude/skills/</code> dentro do teu repositório.</p>
+</section>
+<section class="section">
+<div class="label">Primeiro passo</div>
+<h2>Ensine a tua voz pra ela</h2>
+<ol class="steps">
+<li><strong>Abra o arquivo <code>templates/voice.md</code></strong> do repositório.</li>
+<li><strong>Copie pra <code>~/.claude/instagram/voice.md</code></strong> e preencha. Ou mande 3 reels teus pro Claude e peça "write my voice.md from these".</li>
+<li><strong>Pronto.</strong> Todas as skills leem esse arquivo, então é ele que faz o texto sair com o teu jeito de falar.</li>
+</ol>
+<div class="tip"><strong>Teste rápido:</strong> rode <code>/ig-profile</code> pra ver a nota do teu perfil, depois <code>/ig-viral</code> pra montar a lista de referências do teu nicho e <code>/ig-reel</code> pra transformar a melhor ideia em roteiro.</div>
+</section>
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Segurança, conta e LGPD</h2>
+<ul>
+<li><strong>Nunca passe tua senha do Instagram</strong> pra skill, pro Claude ou pra qualquer ferramenta que prometa automatizar. A skill não pede, e o README avisa que automação de postar, comentar, seguir ou mandar DM por navegador ou ferramenta de terceiros viola os Termos de Uso do Instagram e pode bloquear a conta.</li>
+<li><strong>Dados de seguidores são dados pessoais.</strong> Quando colar comentários ou DMs no Claude pra ajudar a responder, cole só o necessário e não junte nome, contato e mensagens numa lista pra outro uso. Isso entra na LGPD.</li>
+<li><strong>Revise antes de postar.</strong> A skill não inventa números: se o texto precisar de um dado que você não deu, ele volta com um marcador pra você preencher. Confira cada um.</li>
+<li><strong>As notas são estimativas.</strong> O próprio autor testou: a nota de gancho é boa pra cortar ganchos fracos, mas não prevê qual gancho bom vai viralizar.</li>
+<li><strong>Regras do Instagram mudam.</strong> Se algo da skill contradiz o que o Instagram faz hoje, vale o Instagram.</li>
+</ul>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

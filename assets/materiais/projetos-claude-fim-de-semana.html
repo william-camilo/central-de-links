@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 projetos pra montar com o Claude num fim de semana</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.need{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:10px;padding:.9rem 1.1rem;margin:0 0 1.4rem;font-size:.93rem;color:#CFCFCF}
+.need strong{color:var(--green)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.9rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.toc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.toc a{background:var(--card);border:1px solid var(--border);border-radius:100px;padding:.35rem .85rem;font-size:.8rem;color:var(--text);text-decoration:none}
+.toc a:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Material gratuito · Claude</div>
+<h1>5 projetos pra montar com o <span>Claude</span> num fim de semana</h1>
+<p class="sub">Painel da tua vida, segundo cérebro, agente de revisão, kit da marca e biblioteca do que você aprende. Passo a passo de cada um, o que precisa ligar e os prompts prontos pra copiar.</p>
+<div class="meta"><span><strong>5</strong> projetos</span><span><strong>12</strong> prompts prontos</span><span>Conferido na <strong>ajuda oficial</strong> do Claude</span></div>
+</header>
+<main class="wrap">
+
+<section class="section">
+<div class="label">Antes de começar</div>
+<h2>As 5 peças que você vai usar</h2>
+<p>Todos os projetos são montados com recursos que já existem no Claude. Vale entender cada um antes:</p>
+<ul>
+<li><strong>Conectores:</strong> ligam o Claude às tuas contas. Os do Gmail, Google Agenda e Google Drive funcionam em todos os planos, inclusive o gratuito. No Gmail ele busca, lê, cria rascunho e envia, e por padrão pede tua aprovação antes de enviar.</li>
+<li><strong>Projetos:</strong> uma área com conversas, instruções e arquivos próprios. Todo mundo tem, e no plano gratuito o limite é de 5 projetos. Nos planos pagos, quando os arquivos passam do limite, o Claude ativa um modo de busca que aumenta a capacidade em até 10 vezes.</li>
+<li><strong>Artefatos:</strong> páginas, painéis e mini apps que o Claude cria na conversa. Todos os planos têm. Nos planos Pro, Max, Team e Enterprise, o artefato também pode usar teus conectores e guardar dados entre uma visita e outra (até 20 MB de texto por artefato).</li>
+<li><strong>Tarefas agendadas:</strong> ficam no Cowork, disponível nos planos pagos (Pro, Max, Team e Enterprise). Rodam de hora em hora, todo dia, toda semana, em dias úteis ou quando você mandar, mesmo com o computador em suspensão, desde que não dependam de arquivo do teu computador.</li>
+<li><strong>Skills:</strong> pacotes de instruções que o Claude usa sozinho quando o pedido combina. Funcionam em todos os planos, com a execução de código ligada.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Projeto</th><th>O que usa</th><th>Plano</th></tr>
+<tr><td><a href="#p1">1. Painel da tua vida</a></td><td>Gmail, Google Agenda, artefato, tarefa agendada</td><td>Pro ou acima pra versão completa</td></tr>
+<tr><td><a href="#p2">2. Segundo cérebro</a></td><td>Projeto com teus documentos</td><td>Funciona no gratuito</td></tr>
+<tr><td><a href="#p3">3. Agente de revisão</a></td><td>Tarefas agendadas, Gmail, Google Agenda</td><td>Pro ou acima</td></tr>
+<tr><td><a href="#p4">4. Kit da marca</a></td><td>Projeto, artefato, skill</td><td>Funciona no gratuito</td></tr>
+<tr><td><a href="#p5">5. Biblioteca da vida</a></td><td>Artefato com dados salvos, projeto</td><td>Pro ou acima pra salvar no artefato</td></tr>
+</table></div>
+<div class="tip"><strong>Liga isto primeiro:</strong> em <strong>Configurações → Capacidades</strong>, ativa <strong>Execução de código e criação de arquivos</strong>. Artefatos e skills dependem disso. No Team e no Enterprise, quem libera é o administrador.</div>
+</section>
+
+<section class="section" id="p1">
+<div class="label">Projeto 1 · Sábado de manhã</div>
+<h2>Painel da tua vida</h2>
+<p>Uma página só com a agenda do dia, os e-mails que pedem resposta e a tua lista de tarefas. E, toda manhã, um resumo pronto antes de você abrir o celular.</p>
+<div class="need"><strong>O que precisa:</strong> conectores do Gmail e do Google Agenda (todos os planos). Pro, Max, Team ou Enterprise pro painel puxar dados ao vivo e guardar as tarefas. Cowork (planos pagos) pro resumo automático.</div>
+<ol class="steps">
+<li><strong>Conecta o Gmail e o Google Agenda.</strong> Numa conversa, clica no <strong>+</strong>, passa o mouse em <strong>Conectores</strong> e ativa os dois. Na primeira vez, faz login com a tua conta Google e autoriza. Pra desconectar depois: <strong>Personalizar → Conectores</strong>.</li>
+<li><strong>Pede o painel.</strong> Usa o prompt 1. O Claude cria um artefato com três blocos: agenda, e-mails e tarefas.</li>
+<li><strong>Testa e ajusta.</strong> Pede mudanças em português mesmo: "tira os e-mails de newsletter", "mostra a semana inteira", "deixa no modo escuro".</li>
+<li><strong>Agenda o resumo da manhã.</strong> No Cowork, abre <strong>Scheduled</strong> (tarefas agendadas) na barra lateral, clica em <strong>New task</strong> e escolhe criar com o Claude ou configurar na mão. Cola o prompt 2 e escolhe a frequência <strong>diária</strong>.</li>
+</ol>
+<h3>Prompt 1 · Criar o painel</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Cria um artefato chamado "Meu dia" que funcione como painel pessoal, usando meus conectores do Google Agenda e do Gmail:
+1. Agenda: meus compromissos de hoje e amanhã, com horário, título e local.
+2. E-mails: os e-mails das últimas 48 horas que parecem pedir resposta minha (ignora newsletter, promoção e notificação automática), com remetente, assunto e uma linha de resumo.
+3. Tarefas: uma lista onde eu adiciono, marco como feita e apago tarefas, e que fica salva quando eu voltar.
+Layout limpo, em português, que funcione no celular, com um botão "Atualizar" que busca os dados de novo.</pre></div>
+<h3>Prompt 2 · Resumo de toda manhã (tarefa agendada)</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Todo dia às 7h, monta meu resumo da manhã:
+- Compromissos de hoje no Google Agenda, em ordem, avisando se algum se sobrepõe ou se tem menos de 30 minutos entre um e outro.
+- E-mails das últimas 24 horas no Gmail que precisam de resposta minha, em no máximo 5 itens, com uma sugestão de resposta de uma linha pra cada.
+- Os 3 pontos mais importantes do dia, em uma frase cada.
+Cria esse resumo como rascunho no meu Gmail com o assunto "Resumo do dia [data]". Não envia nada pra ninguém.</pre></div>
+<div class="tip"><strong>No plano gratuito:</strong> os conectores funcionam, então dá pra pedir o resumo numa conversa todo dia ("monta meu resumo da manhã com a minha agenda e os meus e-mails") e pedir um artefato com a foto do momento. O que fica de fora é a atualização ao vivo dentro do artefato, as tarefas salvas e o agendamento automático.</div>
+</section>
+
+<section class="section" id="p2">
+<div class="label">Projeto 2 · Sábado à tarde</div>
+<h2>Segundo cérebro dos teus documentos</h2>
+<p>Junta contratos, apólice de seguro, notas fiscais, garantias e manuais num projeto. Depois é só perguntar: "quando vence meu seguro?", "a garantia da geladeira ainda vale?", "quanto eu pago de condomínio?".</p>
+<div class="need"><strong>O que precisa:</strong> Projetos (todos os planos; no gratuito, até 5 projetos). Nos planos pagos cabe bem mais documento, por causa do modo de busca que aumenta a capacidade em até 10 vezes.</div>
+<ol class="steps">
+<li><strong>Separa os arquivos.</strong> PDF ou foto legível de cada documento. Dá um nome claro pra cada arquivo, tipo "seguro-carro-2026.pdf".</li>
+<li><strong>Cria o projeto.</strong> Em <strong>Projetos</strong> na barra lateral, cria um novo chamado "Documentos da casa".</li>
+<li><strong>Coloca as instruções.</strong> Cola o prompt 3 nas instruções do projeto.</li>
+<li><strong>Sobe os arquivos</strong> na área de conhecimento do projeto.</li>
+<li><strong>Pergunta.</strong> Abre uma conversa dentro do projeto e usa o prompt 4 pra montar o mapa de vencimentos. Depois, pergunta o que quiser.</li>
+</ol>
+<h3>Prompt 3 · Instruções do projeto</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Você é o arquivista dos meus documentos pessoais. Responda só com base nos arquivos deste projeto. Em toda resposta, diga de qual arquivo tirou a informação e, quando houver, a página ou cláusula. Se a informação não estiver nos arquivos, diga "não encontrei nos documentos" em vez de supor. Datas sempre no formato dia/mês/ano e valores em reais.</pre></div>
+<h3>Prompt 4 · Mapa de vencimentos</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Lê todos os documentos do projeto e monta uma tabela com: documento, o que é, data de início, data de vencimento ou renovação, valor, multa ou condição importante e o que eu preciso fazer antes de vencer. Ordena do vencimento mais próximo pro mais distante e marca com (!) o que vence nos próximos 60 dias.</pre></div>
+<h3>Perguntas pra testar</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Quando vence meu seguro e o que ele cobre em caso de roubo?
+A garantia da [produto] ainda vale? Até quando?
+Quais contratos renovam sozinhos se eu não avisar?
+Quanto eu gastei com [categoria] nas notas fiscais deste ano?</pre></div>
+<div class="warn"><strong>Cuidado com dado sensível:</strong> não sobe senha, foto de cartão ou documento que você não colocaria num e-mail. Se um contrato tiver número de conta ou CPF, cobre essa parte antes.</div>
+</section>
+
+<section class="section" id="p3">
+<div class="label">Projeto 3 · Domingo de manhã</div>
+<h2>Agente de revisão: toda noite e toda semana</h2>
+<p>Uma tarefa que roda toda noite, olha o teu dia e anota o que foi bem e o que travou. No domingo, outra tarefa lê as revisões da semana e te entrega o que melhorar.</p>
+<div class="need"><strong>O que precisa:</strong> Cowork com tarefas agendadas (Pro, Max, Team ou Enterprise) e os conectores do Gmail e do Google Agenda.</div>
+<ol class="steps">
+<li><strong>Cria a tarefa da noite.</strong> No Cowork, <strong>Scheduled → New task</strong>. Nome: "Revisão do dia". Frequência: <strong>diária</strong>, às 21h. Cola o prompt 5.</li>
+<li><strong>Cria a tarefa da semana.</strong> Outra tarefa, "Revisão da semana", frequência <strong>semanal</strong>, domingo às 18h. Cola o prompt 6.</li>
+<li><strong>Testa na hora.</strong> Na lista de tarefas agendadas dá pra rodar uma tarefa sob demanda. Roda as duas uma vez pra ver se o resultado sai do jeito que você quer.</li>
+<li><strong>Alimenta o agente.</strong> Quanto mais o teu dia estiver na agenda, melhor a revisão. Se quiser, manda pra você mesmo um e-mail rápido à noite com o assunto "Diário" contando como foi.</li>
+</ol>
+<h3>Prompt 5 · Revisão do dia</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Revisa o meu dia de hoje:
+1. Lê os compromissos de hoje no Google Agenda.
+2. Lê no Gmail os e-mails que eu enviei hoje e, se existir, o e-mail com assunto "Diário" que eu mandei pra mim mesmo.
+3. Escreve uma revisão curta: o que eu fiz, o que ficou pendente, onde o tempo escapou e uma coisa pra fazer diferente amanhã.
+Salva como rascunho no meu Gmail com o assunto "Revisão do dia [data de hoje]". Não envia nada.</pre></div>
+<h3>Prompt 6 · Resumo da semana</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Busca no meu Gmail os rascunhos com assunto "Revisão do dia" dos últimos 7 dias e lê todos. Monta o resumo da semana:
+- 3 padrões que se repetiram (bons e ruins).
+- O que mais roubou meu tempo.
+- 3 mudanças práticas pra próxima semana, cada uma com um jeito simples de medir.
+- Uma pergunta pra eu pensar no domingo à noite.
+Salva como rascunho com o assunto "Revisão da semana [data]".</pre></div>
+<div class="tip"><strong>Por que rascunho:</strong> o Gmail do Claude cria rascunho e, por padrão, pede tua aprovação antes de enviar. Rascunho deixa a revisão guardada na tua caixa sem depender de aprovação toda noite.</div>
+</section>
+
+<section class="section" id="p4">
+<div class="label">Projeto 4 · Domingo à tarde</div>
+<h2>Kit da marca</h2>
+<p>Você descreve o teu tom e os teus valores. O Claude devolve paleta de cores, fontes, jeito de escrever e peças que você reaproveita. No fim, vira uma skill: toda vez que pedir post, slide ou e-mail, ele já segue a tua marca.</p>
+<div class="need"><strong>O que precisa:</strong> Projetos, artefatos e skills (todos os planos, com a execução de código ligada). Opcional nos planos pagos: o Claude Design, que monta um sistema de design a partir dos teus arquivos de marca.</div>
+<ol class="steps">
+<li><strong>Cria o projeto "Minha marca"</strong> e sobe o que já tiver: logo, posts antigos, site, apresentação.</li>
+<li><strong>Roda o prompt 7.</strong> Responde às perguntas dele com calma. É aqui que a marca ganha cara.</li>
+<li><strong>Pede o guia visual</strong> com o prompt 8. Ele monta um artefato com cores, fontes e exemplos de peças.</li>
+<li><strong>Transforma em skill</strong> com o prompt 9. O Claude gera o ZIP. Baixa e carrega em <strong>Personalizar → Skills → + → Criar skill → Carregar uma skill</strong>.</li>
+</ol>
+<h3>Prompt 7 · Descobrir o tom e os valores</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Quero montar o kit da minha marca. Me entrevista com uma pergunta por vez (no máximo 10) sobre: o que eu faço, pra quem, como quero que as pessoas se sintam, 3 marcas que admiro e por quê, palavras que eu uso e palavras que eu nunca usaria. Se eu subi arquivos no projeto, usa eles como base. No fim, me entrega: missão em uma frase, 3 valores com o que cada um significa na prática, tom de voz com 5 regras de escrita e uma lista de palavras proibidas.</pre></div>
+<h3>Prompt 8 · Guia visual em artefato</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Com base no tom e nos valores que definimos, cria um artefato "Guia da marca" com:
+- Paleta de 5 cores (principal, apoio, fundo, texto, destaque) com código hex e quando usar cada uma, conferindo o contraste do texto.
+- 2 fontes do Google Fonts (título e corpo) com tamanhos sugeridos.
+- 4 peças de exemplo já aplicando tudo: post quadrado, capa de story, cabeçalho de e-mail e slide de título.
+- Uma seção "Faça e não faça" com 5 itens cada.</pre></div>
+<h3>Prompt 9 · Virar skill</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Transforma tudo o que definimos numa skill pro Claude chamada "minha-marca". Cria uma pasta minha-marca com um arquivo SKILL.md que comece com o cabeçalho YAML (name: minha-marca e uma description de até 200 caracteres dizendo pra usar sempre que eu pedir post, slide, e-mail ou texto da marca) e depois traga o tom de voz, as regras de escrita, as palavras proibidas, as cores em hex e as fontes. Compacta a pasta em minha-marca.zip, com a pasta na raiz, e me dá o arquivo pra baixar.</pre></div>
+<div class="tip"><strong>Testa a skill:</strong> numa conversa nova, pede "escreve um post sobre [tema]" sem falar da marca. Se o texto já sair no teu tom, deu certo. Se não, ajusta a description da skill pra deixar mais claro quando usar.</div>
+</section>
+
+<section class="section" id="p5">
+<div class="label">Projeto 5 · Domingo à noite</div>
+<h2>Biblioteca da vida</h2>
+<p>Um lugar pra registrar todo livro, artigo, vídeo e podcast que você consome, com o que você tirou de cada um. Depois, você pergunta: "o que eu já li sobre negociação?", "quais ideias se repetem?".</p>
+<div class="need"><strong>O que precisa:</strong> artefato que guarda dados (Pro, Max, Team ou Enterprise) e um projeto pra fazer perguntas. No gratuito, use só o projeto, como explicado no fim.</div>
+<ol class="steps">
+<li><strong>Cria o projeto "Biblioteca".</strong> Usa o prompt 10 pra pedir o artefato de registro dentro dele.</li>
+<li><strong>Registra o que consumir.</strong> Abre o artefato e preenche: título, tipo, autor, data e as tuas anotações.</li>
+<li><strong>Exporta de vez em quando.</strong> O artefato tem um botão que copia tudo em texto. Cola num arquivo e sobe no projeto (ou atualiza o que já estiver lá).</li>
+<li><strong>Pergunta.</strong> Numa conversa do projeto, usa os prompts 11 e 12.</li>
+</ol>
+<h3>Prompt 10 · Artefato de registro</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Cria um artefato "Minha biblioteca" que salva os dados entre uma visita e outra. Cada item tem: título, tipo (livro, artigo, vídeo, podcast, curso), autor ou canal, link, data em que terminei, nota de 1 a 5, 3 ideias principais e uma frase de como vou aplicar. Quero filtrar por tipo e por tema, buscar por palavra e ter um botão "Exportar tudo" que copia todos os itens em texto organizado. Layout limpo e que funcione no celular.</pre></div>
+<h3>Prompt 11 · O que eu aprendi sobre um tema</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Com base no arquivo da minha biblioteca neste projeto, me mostra tudo o que eu já consumi sobre [tema]: o que cada fonte disse, onde elas concordam, onde discordam e o que eu anotei que ia aplicar. Fecha com o que ainda falta eu estudar sobre isso.</pre></div>
+<h3>Prompt 12 · Retrospectiva</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Olhando a minha biblioteca inteira, me diz: os 5 temas que mais aparecem, as 3 ideias que se repetem em fontes diferentes, o que eu disse que ia aplicar e provavelmente não apliquei, e 5 sugestões do que ler ou ver em seguida, explicando por que cada uma combina com o meu histórico.</pre></div>
+<div class="tip"><strong>No plano gratuito:</strong> cria um documento de texto com a mesma estrutura (título, tipo, autor, ideias, como aplicar), vai preenchendo e sobe a versão nova no projeto quando quiser perguntar. Funciona igual pra fazer perguntas.</div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de ligar tudo</h2>
+<ul>
+<li><strong>Permissões:</strong> conectar o Gmail e o Google Agenda dá ao Claude acesso a esses dados. Lê o que está autorizando e desconecta em <strong>Personalizar → Conectores</strong> o que não usar mais.</li>
+<li><strong>Conta de empresa:</strong> no Team e no Enterprise, o administrador precisa liberar os conectores, o Cowork e os recursos de artefato antes de você usar.</li>
+<li><strong>Nomes em inglês:</strong> algumas telas do Cowork, como Scheduled e New task, aparecem em inglês na ajuda oficial. Se a tua tela estiver em português, procura pelo equivalente.</li>
+<li><strong>Uso do plano:</strong> tarefas agendadas e artefatos que chamam o Claude gastam o limite de uso do teu plano. Começa com poucas tarefas.</li>
+<li><strong>Confere o que importa:</strong> data de vencimento, valor e cláusula você confirma no documento original antes de tomar decisão.</li>
+</ul>
+<p style="font-size:.85rem;color:var(--muted)">Fontes (Ajuda do Claude): <a href="https://support.claude.com/pt-BR/articles/10166901-use-google-workspace-connectors" target="_blank" rel="noopener">conectores do Google Workspace</a>, <a href="https://support.claude.com/pt-BR/articles/9517075-what-are-projects" target="_blank" rel="noopener">o que são projetos</a>, <a href="https://support.claude.com/pt-BR/articles/9487310-what-are-artifacts-and-how-do-i-use-them" target="_blank" rel="noopener">o que são artefatos</a>, <a href="https://support.claude.com/pt-BR/articles/13345190" target="_blank" rel="noopener">primeiros passos no Cowork</a>, <a href="https://support.claude.com/pt-BR/articles/13854387-schedule-recurring-tasks-in-claude-cowork" target="_blank" rel="noopener">tarefas recorrentes no Cowork</a>, <a href="https://support.claude.com/pt-BR/articles/12512180-using-skills-in-claude" target="_blank" rel="noopener">usar skills no Claude</a> e <a href="https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design" target="_blank" rel="noopener">sistema de design no Claude Design</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

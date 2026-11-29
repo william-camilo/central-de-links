@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3 plugins pra instalar no ChatGPT</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Material gratuito · ChatGPT</div>
+<h1>3 plugins pra instalar no <span>ChatGPT</span></h1>
+<p class="sub">Firecrawl pra puxar qualquer site, Remotion pra editar vídeo no Codex e Indeed pra achar vaga a partir do teu perfil. Como instalar cada um e os prompts prontos pra usar hoje.</p>
+<div class="meta"><span><strong>3</strong> plugins</span><span><strong>12</strong> prompts prontos</span><span>Fontes <strong>oficiais</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">Antes de começar</div>
+<h2>O que é um plugin no ChatGPT</h2>
+<p>Plugin é um pacote que junta <strong>habilidades</strong> (instruções de como fazer uma tarefa) e <strong>apps conectados</strong> (a tua conta em outro serviço). Instalou, o ChatGPT passa a fazer coisas que sozinho não faz: entrar num site e trazer os dados, montar um vídeo, buscar vaga na tua conta do Indeed.</p>
+<div class="grid">
+<div class="card"><h4>Firecrawl</h4><p>Busca, raspa e rastreia sites inteiros. Traz o conteúdo limpo pra dentro da conversa.</p></div>
+<div class="card"><h4>Remotion</h4><p>Cria e edita vídeo com código pelo Codex, no app do ChatGPT pra computador: legenda, corte e animação.</p></div>
+<div class="card"><h4>Indeed</h4><p>Busca vagas com base no teu perfil e currículo do Indeed. A candidatura você faz no site do Indeed.</p></div>
+</div>
+<div class="tip" style="margin-top:1.4rem"><strong>Disponibilidade:</strong> segundo a OpenAI, o diretório de plugins existe nos planos do ChatGPT, mas instalar e usar cada plugin depende do teu plano, espaço de trabalho, função e região. Se algum não aparecer pra você, ainda não foi liberado na tua conta.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Como instalar qualquer plugin</h2>
+<ol class="steps">
+<li><strong>Abre os Plugins.</strong> Na barra lateral do ChatGPT (web, computador ou celular), clica em <strong>Plugins</strong>.</li>
+<li><strong>Busca pelo nome.</strong> Digita Firecrawl, Remotion ou Indeed e abre a página do plugin. Lá aparecem as habilidades, os apps incluídos e o que precisa configurar. O selo <strong>Somente no computador</strong> indica que ele só roda no app pra computador.</li>
+<li><strong>Clica em Instalar plugin.</strong> Se o plugin usar um app que precisa da tua conta, aparece o botão <strong>Conectar</strong>: faz o login no serviço e autoriza.</li>
+<li><strong>Usa na conversa.</strong> O ChatGPT chama o plugin sozinho quando faz sentido. Pra garantir, menciona com <strong>@</strong> (tipo <strong>@firecrawl</strong>) ou clica em <strong>+</strong> e digita o nome.</li>
+</ol>
+<div class="warn"><strong>Permissão:</strong> conectar um app dá ao ChatGPT acesso a dados daquela conta. Lê o que está sendo autorizado antes de aceitar e desconecta o que não usa mais.</div>
+</section>
+
+<section class="section">
+<div class="label">Plugin 1</div>
+<h2>Firecrawl: qualquer site vira dado</h2>
+<p>O Firecrawl lançou o plugin oficial pro ChatGPT e pro Codex. Ele traz dados da web ao vivo e limpos pra conversa, com estas ferramentas:</p>
+<table>
+<tr><th>Ferramenta</th><th>O que faz</th></tr>
+<tr><td><strong>Search</strong></td><td>Busca na web e já traz o conteúdo das páginas</td></tr>
+<tr><td><strong>Scrape</strong></td><td>Raspa uma página ou documento (PDF, DOCX) e devolve organizado</td></tr>
+<tr><td><strong>Crawl</strong></td><td>Rastreia um site inteiro, página por página</td></tr>
+<tr><td><strong>Interact</strong></td><td>Lida com página dinâmica: formulário, paginação, rolagem infinita</td></tr>
+<tr><td><strong>Monitor</strong></td><td>Acompanha uma página e avisa quando ela muda</td></tr>
+</table>
+<p><strong>Pra instalar:</strong> Plugins → busca <strong>Firecrawl</strong> → Instalar plugin → conecta a tua conta Firecrawl quando ele pedir. Se você não tem conta, cria no site do Firecrawl antes. O uso gasta créditos da tua conta Firecrawl, então confere o saldo no painel deles.</p>
+<h3>Prompt 1 · Identidade visual de um site</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>@firecrawl Raspa o site [link] e extrai a identidade visual: cores principais com o código hex, fontes usadas, estilo dos botões, tom de voz dos textos e como as imagens são usadas. Monta um mini guia de marca em tabela que eu possa usar como referência num projeto meu.</pre></div>
+<h3>Prompt 2 · Pesquisa de concorrente</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>@firecrawl Rastreia o site do meu concorrente [link] e me traz: produtos ou serviços, preços que aparecerem, promessa principal da página inicial, provas (depoimentos, números, clientes) e chamadas pra ação. No fim, compara com o meu negócio, que é [descreve], e me diz 3 pontos em que eu posso me diferenciar.</pre></div>
+<h3>Prompt 3 · Puxar dados pra planilha</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>@firecrawl Entra em [link da página com lista de produtos / imóveis / eventos] e extrai todos os itens numa tabela com as colunas [nome, preço, link, descrição curta]. Se tiver mais de uma página, segue a paginação. Me entrega a tabela pronta pra colar no Google Planilhas.</pre></div>
+<h3>Prompt 4 · Monitorar uma página</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>@firecrawl Monitora a página [link] e me avisa quando mudar [preço / lista de vagas / edital / novidades do blog]. Quando mudar, me mostra o que tinha antes, o que tem agora e um resumo de uma linha.</pre></div>
+<div class="tip"><strong>Use só em site público</strong> e respeita os termos de uso do site. Nada de raspar dado pessoal de terceiros.</div>
+</section>
+
+<section class="section">
+<div class="label">Plugin 2</div>
+<h2>Remotion: vídeo editado por código, no Codex</h2>
+<p>O Remotion é uma ferramenta que cria vídeo com código. O plugin dele é feito pra agentes de código e, no caso da OpenAI, roda no <strong>Codex dentro do app do ChatGPT pra computador</strong>. Você descreve o vídeo e o Codex escreve e roda o projeto: legenda, corte, título animado, gráfico, transição.</p>
+<ol class="steps">
+<li><strong>Instala:</strong> abre o app do ChatGPT no computador, vai na aba <strong>Plugins</strong> e busca <strong>Remotion</strong>.</li>
+<li><strong>Cria um projeto novo</strong> no Codex.</li>
+<li><strong>Chama o plugin:</strong> no campo do prompt, digita <strong>$remotion</strong> e aceita o plugin quando ele for sugerido.</li>
+<li><strong>Pede o vídeo.</strong> Usa um dos prompts abaixo. Na primeira vez o Codex pode pedir pra instalar coisas no teu computador (o Remotion usa o Node.js): lê e aprova só o que você entende.</li>
+</ol>
+<h3>Prompt 5 · Legenda no meu vídeo</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>$remotion Pega o vídeo [nome-do-arquivo.mp4] desta pasta, transcreve a fala e coloca legenda palavra por palavra no centro da tela, fonte grossa, branca com contorno preto, destacando em [cor] a palavra que está sendo falada. Formato vertical 9:16. Renderiza e salva como [nome-final.mp4].</pre></div>
+<h3>Prompt 6 · Cortar pausas e montar</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>$remotion Usa o vídeo [arquivo.mp4]. Remove os silêncios maiores que meio segundo sem cortar nenhuma palavra, coloca um título animado nos 2 primeiros segundos com o texto "[título]" e termina com uma tela de 2 segundos escrito "[chamada final]". Me mostra a prévia antes de renderizar.</pre></div>
+<h3>Prompt 7 · Animação do zero</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>$remotion Cria um vídeo de 15 segundos, vertical, com fundo [cor], que mostra 3 dicas sobre [tema], uma por vez, com o texto entrando de baixo pra cima e um número grande ao lado de cada dica. Trilha opcional: [arquivo.mp3]. Renderiza em MP4.</pre></div>
+<h3>Prompt 8 · Vídeo de dados</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>$remotion Lê a planilha [arquivo.csv] e cria um vídeo de 20 segundos com um gráfico de barras animado mostrando [o que os dados mostram]. Título no topo, números aparecendo em cima de cada barra e destaque na maior. Formato 16:9.</pre></div>
+<div class="tip"><strong>Licença:</strong> o Remotion é grátis pra uso pessoal e pra empresas pequenas. Empresa maior precisa de licença paga. Confere as regras no site do Remotion antes de usar em trabalho de cliente.</div>
+</section>
+
+<section class="section">
+<div class="label">Plugin 3</div>
+<h2>Indeed: vaga certa a partir do teu perfil</h2>
+<p>O Indeed tem um app dentro do ChatGPT. Conectando a tua conta, o ChatGPT busca vagas que combinam com o teu currículo e os teus objetivos, mostra informações e avaliações de empresas e usa o teu perfil e as tuas preferências pra filtrar.</p>
+<ol class="steps">
+<li><strong>Tem conta no Indeed:</strong> cria ou entra na tua e deixa o perfil e o currículo atualizados. É deles que o ChatGPT puxa.</li>
+<li><strong>Conecta:</strong> nos Plugins (ou apps) do ChatGPT, busca <strong>Indeed</strong> e clica em <strong>Conectar</strong>.</li>
+<li><strong>Chama na conversa:</strong> escreve <strong>@Indeed</strong> no começo do pedido.</li>
+<li><strong>Candidata no site:</strong> a candidatura não acontece no ChatGPT. Quando achar a vaga, ele te manda pro site do Indeed pra se candidatar.</li>
+</ol>
+<h3>Prompt 9 · Vagas pra mim</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>@Indeed Com base no meu perfil, busca vagas de [cargo] em [cidade ou remoto], com salário a partir de [valor] se a vaga informar. Lista as 10 melhores numa tabela: empresa, cargo, cidade, modelo de trabalho, por que combina comigo e o link.</pre></div>
+<h3>Prompt 10 · Avaliar a empresa</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>@Indeed Me mostra o que os funcionários falam da [empresa]: nota geral, pontos positivos e negativos que mais se repetem nas avaliações e como é a rotina na área de [área]. Fecha com 3 perguntas que eu deveria fazer na entrevista.</pre></div>
+<h3>Prompt 11 · Ajustar o currículo pra vaga</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>@Indeed Pega a vaga [link ou nome da vaga] e compara com o meu perfil. Me diz quais requisitos eu já cumpro, quais faltam e como reescrever o resumo do meu currículo pra destacar o que essa vaga pede, sem inventar experiência que eu não tenho.</pre></div>
+<h3>Prompt 12 · Treino de entrevista</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>@Indeed Com base na vaga [nome da vaga] da [empresa], faz uma simulação de entrevista comigo: uma pergunta por vez, espera a minha resposta, me dá nota de 0 a 10 e mostra como eu poderia responder melhor.</pre></div>
+<div class="tip"><strong>Teus dados:</strong> segundo o Indeed, ao conectar o ChatGPT acessa nome, localização geral, resumo do perfil, experiência, escolaridade, competências e preferências de vaga. O Indeed diz que não compartilha com a OpenAI teus dados de contato nem o histórico de candidaturas. A página de ajuda não lista os países atendidos, então confere se o app aparece na tua conta.</div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de usar no trabalho</h2>
+<ul>
+<li><strong>Nome e botão mudam:</strong> plugins são novos no ChatGPT. Se o caminho mudar, procura por "Plugins" na barra lateral ou nas configurações.</li>
+<li><strong>Confere o resultado:</strong> dado raspado de site, legenda gerada e informação de vaga podem vir com erro. Revisa antes de usar com cliente ou de mandar candidatura.</li>
+<li><strong>Conta de empresa:</strong> no ChatGPT Business ou Enterprise, o administrador decide quais plugins ficam liberados. Se não aparecer, fala com ele.</li>
+</ul>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://help.openai.com/pt-br/articles/20001256-plugins-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI, "Plugins no ChatGPT"</a>, <a href="https://www.firecrawl.dev/blog/firecrawl-official-chatgpt-plugin" target="_blank" rel="noopener noreferrer">Firecrawl, "Firecrawl official ChatGPT plugin"</a>, <a href="https://www.remotion.dev/docs/ai/plugins" target="_blank" rel="noopener noreferrer">Remotion, "Plugins"</a>, <a href="https://www.remotion.dev/docs/ai/codex-plugin" target="_blank" rel="noopener noreferrer">Remotion, "Codex plugin"</a> e <a href="https://www.indeed.com/help/job-seekers/articles/43197872743565-about-the-indeed-app-on-chatgpt" target="_blank" rel="noopener noreferrer">Indeed, "About the Indeed app on ChatGPT"</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

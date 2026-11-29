@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4 códigos pra transformar foto em vídeo no Gemini (+30 extras)</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+.cat{margin-top:2.5rem}
+.cmd{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.15rem;margin-bottom:1rem}
+.cmd-top{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:.35rem}
+.cmd-name{font-family:var(--mono);font-weight:600;color:var(--orange);font-size:1rem}
+.cmd-num{font-family:var(--mono);color:var(--muted);font-size:.75rem}
+.cmd-desc{font-weight:600;font-size:.95rem}
+.cmd-what{font-size:.92rem;color:var(--muted);margin:0 0 .2rem}
+.cmd .code{margin:.6rem 0 .7rem}
+.cmd .code pre{font-family:var(--font);font-size:.88rem;color:#D8D8D8}
+.cmd-info{font-size:.88rem;color:#BDBDBD;margin:.35rem 0 0}
+.cmd-info strong{color:var(--text)}
+.toc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.toc a{background:var(--card);border:1px solid var(--border);border-radius:100px;padding:.35rem .85rem;font-size:.8rem;color:var(--text);text-decoration:none}
+.toc a:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Material gratuito · Gemini</div>
+<h1>4 códigos pra transformar <span>foto em vídeo</span> no Gemini</h1>
+<p class="sub">Fachada vista do espaço, produto em comercial, unboxing e logo de abertura. Os 4 do vídeo e mais 30 extras pra produto, comida, imóvel, moda, equipe, pet, viagem e evento, cada um com prompt pronto, dica de foto e o que fazer quando não sai.</p>
+<div class="meta"><span><strong>4</strong> códigos do vídeo</span><span><strong>+30</strong> extras</span><span>Botão de <strong>copiar</strong> em todos</span></div>
+</header>
+<main class="wrap">
+
+<section class="section">
+<div class="label">Antes de começar</div>
+<h2>O que esses códigos são</h2>
+<p>Satélite zoom, photoshoot ad, unboxing e logo reveal são apelidos pra <strong>prompts prontos</strong>. Esses nomes não vêm do Google e o Gemini não tem nenhum comando oficial com eles. Cada código é um texto que descrevem o sujeito, o movimento de câmera, o cenário, o estilo e o som do vídeo. Você manda a foto, cola o prompt, troca o que estiver entre colchetes e o Gemini gera o vídeo.</p>
+<p>Escrever "satélite zoom" sozinho até pode dar algo parecido, mas o resultado muda muito de uma vez pra outra. O prompt completo é o que deixa o vídeo previsível.</p>
+</section>
+
+<section class="section">
+<div class="label">A função</div>
+<h2>Como funciona o foto em vídeo do Gemini</h2>
+<p>O Google lançou a função em julho de 2025: você manda uma foto, descreve a cena e o som, e o Gemini devolve um vídeo de 8 segundos com áudio, feito com o modelo Veo 3. Na época, o caminho era escolher <strong>Vídeos</strong> no menu da caixa de mensagem, e a função foi liberada pra assinantes do Google AI Pro e Ultra. Em dicas publicadas depois, o Google explicou que <strong>a tua imagem vira o primeiro quadro do vídeo</strong> e que, quanto mais perto e nítido estiver o assunto da foto, melhor o resultado.</p>
+<p>Hoje a ajuda do Gemini descreve a geração de vídeo com o <strong>Gemini Omni</strong>, o modelo novo de vídeo do Google, e a página do Gemini fala em vídeos de 10 segundos com áudio. O passo a passo atual no computador:</p>
+<ol class="steps">
+<li><strong>Abre</strong> o <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a>, clica pra abrir a barra lateral e depois em <strong>Criar vídeo</strong>.</li>
+<li><strong>Escolhe um modelo</strong> se quiser (é opcional).</li>
+<li><strong>Cola o prompt</strong> do código e clica em <strong>Adicionar imagem</strong> pra mandar a tua foto. Dá pra mandar até 5 imagens (e um vídeo).</li>
+<li><strong>Envia</strong> e espera. A geração pode levar alguns minutos, e enquanto isso a mesma conversa fica ocupada.</li>
+</ol>
+<ul>
+<li><strong>Plano:</strong> precisa de um plano pago de IA do Google na conta pessoal (ou licença do Workspace que inclua o recurso). O que cada plano libera varia por plano e por país.</li>
+<li><strong>Formato:</strong> quando você manda imagem, o vídeo segue o formato dela, e dá pra escolher o formato antes de gerar. Pra Reels, manda foto vertical.</li>
+<li><strong>Som:</strong> peça o áudio no prompt (música, efeito, ambiente). Todos os códigos daqui já pedem.</li>
+<li><strong>Idade:</strong> o recurso não está disponível pra menores de 18 anos.</li>
+<li><strong>Marca d'água:</strong> todo vídeo gerado no app do Gemini leva o SynthID, uma marca d'água invisível que identifica conteúdo feito por IA.</li>
+</ul>
+<div class="tip"><strong>Primeiro quadro:</strong> como o vídeo parte da tua foto, os códigos que terminam numa imagem (satélite zoom e logo reveal) às vezes saem ao contrário. Pra isso cada um tem um plano B no card.</div>
+</section>
+
+<section class="section">
+<div class="label">A estrutura</div>
+<h2>O molde de todo código</h2>
+<p>Todos os prompts seguem o mesmo esqueleto. Se quiser criar o teu próprio código, preenche este:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Vídeo de [duração] segundos a partir da imagem enviada.
+Sujeito: [o que aparece na foto e o que NÃO pode mudar: logo, cores, rótulo, rosto].
+Ação: [o que acontece, do começo ao fim].
+Movimento de câmera: [aproximação lenta, volta ao redor, plano de cima, câmera parada...].
+Cenário: [lugar, hora do dia, luz].
+Estilo: [comercial de TV, realista, cinematográfico, caseiro de celular...].
+Áudio: [música, efeitos sonoros, som ambiente, com ou sem fala].</pre></div>
+<p>Quer adaptar um código pro teu negócio antes de gerar? A própria ajuda do Gemini sugere refinar o prompt numa conversa normal primeiro. Usa este:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Tenho [tipo de negócio] e quero transformar uma foto de [o que tem na foto] num vídeo de 8 a 10 segundos pra [Reels / anúncio / site]. Reescreve o prompt abaixo pro meu caso, mantendo a estrutura (sujeito, ação, movimento de câmera, cenário, estilo, áudio), sem mudar o que aparece na foto e deixando claro o que não pode ser alterado:
+
+[cola aqui o código escolhido]</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Os códigos</div>
+<h2>Os 4 do vídeo + 30 extras</h2>
+<div class="toc"><a href="#c0">Os 4 do vídeo</a><a href="#c1">Produto e loja</a><a href="#c2">Comida</a><a href="#c3">Imóvel e espaço</a><a href="#c4">Pessoas e moda</a><a href="#c5">Pet, viagem e evento</a></div>
+<div id="lista"></div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de postar</h2>
+<ul>
+<li><strong>Direito de imagem:</strong> a ajuda do Gemini exige que você tenha os direitos sobre as imagens que manda. Foto de cliente, funcionário ou produto de outra marca só com autorização.</li>
+<li><strong>Nada de enganar:</strong> não apresenta vídeo gerado como gravação real de cliente, nem coloca na boca de alguém uma fala que a pessoa não disse. Em anúncio, confere as regras da plataforma sobre conteúdo feito com IA.</li>
+<li><strong>Texto e logo podem deformar:</strong> letras costumam sair tortas em vídeo de IA. Quando o texto for importante, coloca ele na edição, por cima do vídeo.</li>
+<li><strong>Cenário é inventado:</strong> no satélite zoom, a cidade, a rua e a vista do espaço são criadas pela IA. Não é o mapa real do teu endereço.</li>
+<li><strong>Tenta mais de uma vez:</strong> o próprio Google avisa que pode levar algumas tentativas. Muda uma coisa por vez no prompt pra saber o que funcionou.</li>
+</ul>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://blog.google/products/gemini/photo-to-video/" target="_blank" rel="noopener">Google, "Turn your photos into videos in Gemini" (jul/2025)</a>, <a href="https://blog.google/products/gemini/gemini-photo-to-video-tips/" target="_blank" rel="noopener">Google, "3 ways to use photo-to-video in Gemini" (set/2025)</a>, <a href="https://support.google.com/gemini/answer/16126339?hl=pt-BR" target="_blank" rel="noopener">Ajuda do Gemini, "Gerar vídeos com os apps do Gemini"</a> e <a href="https://gemini.google/overview/video-generation/" target="_blank" rel="noopener">Gemini, página de geração de vídeo</a>.</p>
+</section>
+</main>
+
+<script>
+(function(){
+// [nome, o que faz, descrição, foto boa, prompt, se não sair]
+var D=[["Os 4 do vídeo",[
+["SATÉLITE ZOOM","Tua fachada vista do espaço","O vídeo começa com a Terra vista do espaço e desce num zoom contínuo até parar na fachada da tua empresa.","Fachada de frente, de dia, com o letreiro legível e sem gente ou carro na frente. Foto vertical se for pra Reels.",
+"Vídeo de 8 a 10 segundos.\nSujeito: a fachada da empresa da imagem enviada, sem mudar o nome, as cores nem o letreiro.\nAção: a câmera começa com a Terra vista do espaço e desce num zoom contínuo e rápido, atravessando as nuvens, passando pela vista de satélite da cidade, do bairro e da rua, até parar de frente pra fachada, enquadrada exatamente como na foto.\nMovimento de câmera: zoom vertical contínuo, sem cortes, desacelerando no final.\nCenário: dia claro, céu limpo, rua com movimento leve.\nEstilo: realista, imagem de satélite que vira filmagem de drone, transição suave.\nÁudio: vento forte no começo, som crescente durante a descida e som ambiente de rua no final. Sem música e sem fala.",
+"Se o vídeo começar na fachada e não no espaço, pede o caminho inverso: \"começa na fachada e a câmera se afasta até a Terra vista do espaço\". Depois inverte o vídeo no editor (no CapCut, Inverter), tira o áudio e coloca o som na edição. Se o letreiro deformar, escreve o nome por cima na edição."],
+["PHOTOSHOOT AD","Produto em vídeo de comercial","Pega a foto simples do produto e transforma num comercial de estúdio, com luz, movimento e câmera lenta.","Produto sozinho, fundo liso, bem iluminado, rótulo de frente e sem reflexo forte. Quanto mais perto e nítido, melhor.",
+"Comercial de produto de 8 a 10 segundos a partir da imagem enviada.\nSujeito: o produto da foto, idêntico: mesma forma, cor, rótulo e logo, sem nenhuma alteração.\nAção: [gotas d'água / grãos de café / pétalas / faíscas de luz] caem em câmera lenta ao redor do produto, que continua parado e nítido.\nMovimento de câmera: começa num close lento, faz meia volta suave ao redor do produto e termina num plano frontal com ele centralizado.\nCenário: estúdio com fundo [cor] liso e base refletiva.\nEstilo: comercial de TV, luz de estúdio com recorte nas bordas, cores vivas, foco nítido.\nÁudio: trilha eletrônica leve e moderna, um whoosh na volta da câmera e um impacto suave no final. Sem narração.",
+"Se o rótulo derreter ou mudar, diminui o movimento (troca a meia volta por \"aproximação lenta, câmera quase parada\") e acrescenta \"o produto não muda de forma em nenhum momento\". Se o fundo ficar poluído, tira o elemento caindo e deixa só a luz."],
+["UNBOXING","Caixa abrindo e produto na mão","Mãos abrem a tua embalagem, tiram o produto e mostram pra câmera, do jeito que o cliente vê em casa.","Duas imagens: a caixa fechada da tua marca em cima de uma mesa e o produto sozinho, os dois bem iluminados.",
+"Vídeo de unboxing de 8 a 10 segundos.\nSujeito: a caixa da primeira imagem e o produto da segunda imagem, sem alterar logo, cores ou embalagem.\nAção: mãos de uma pessoa abrem a caixa devagar, afastam o papel de seda, tiram o produto e seguram ele perto da câmera no final.\nMovimento de câmera: plano de cima levemente inclinado, que acompanha as mãos e termina num close do produto na mão.\nCenário: mesa de madeira clara, luz natural de janela, ambiente de casa.\nEstilo: caseiro e realista, como gravado no celular, sem efeito exagerado.\nÁudio: som de papelão abrindo, papel de seda amassando e um suspiro curto de surpresa no final. Sem música.",
+"Mão com dedo a mais ou movimento estranho é o erro mais comum: gera de novo e acrescenta \"mãos naturais, movimentos lentos\". Se o produto sair diferente, manda uma imagem só, com o produto já dentro da caixa aberta, e pede só a parte de tirar e mostrar."],
+["LOGO REVEAL","Teu logo como abertura de comercial","Partículas de luz se juntam e formam o teu logo, como a vinheta de abertura de um comercial.","Logo em alta resolução, grande e centralizado, sobre fundo liso que contraste com ele. Sem texto a mais na imagem.",
+"Abertura de comercial de 6 a 8 segundos.\nSujeito: o logo da imagem enviada, exatamente igual: mesmas letras, cores e proporções, sem acrescentar nenhum texto.\nAção: partículas de luz [cor da marca] surgem do escuro, giram e se juntam formando o logo, que termina parado e nítido no centro, com um brilho passando por cima.\nMovimento de câmera: aproximação lenta e contínua até o logo.\nCenário: fundo escuro com leve névoa e reflexo no chão.\nEstilo: vinheta de comercial premium, cinematográfica, contraste alto.\nÁudio: som grave crescendo, um impacto forte quando o logo se forma e um brilho sonoro no final. Sem fala.",
+"Como o vídeo parte da tua imagem, ele pode começar com o logo pronto. Plano B: pede \"o logo começa parado e se desfaz em partículas de luz\" e inverte o vídeo na edição. Se as letras saírem erradas, pede só o fundo animado (névoa, luz, partículas) e coloca o logo original por cima na edição."]]],
+["Produto e loja online",[
+["VITRINE GIRATÓRIA","Produto girando num pedestal","Mostra o produto por todos os lados, como numa vitrine de loja. Bom pra e-commerce e catálogo.","Produto inteiro, fundo liso, foto de frente com um pouco de ângulo pra mostrar volume.",
+"Vídeo de 8 segundos.\nSujeito: o produto da foto, idêntico, sem mudar forma, cor ou rótulo.\nAção: o produto está num pedestal redondo e gira devagar uma volta completa.\nMovimento de câmera: parada, na altura do produto.\nCenário: vitrine de loja com fundo [cor] e luz suave vinda de cima.\nEstilo: limpo, elegante, foco nítido o tempo todo.\nÁudio: trilha ambiente suave e um clique leve quando a volta termina.",
+"Se o lado de trás sair inventado, manda até 5 fotos do produto de ângulos diferentes junto com o prompt."],
+["PRODUTO FLUTUANDO","Produto no ar, girando devagar","O produto sobe da mesa e fica flutuando no ar com luz de estúdio. Bom pra fone, perfume, tênis, cosmético e eletrônico.","Produto sozinho em cima de uma superfície lisa, fundo limpo, bem iluminado e com o logo de frente.",
+"Vídeo de 8 segundos.\nSujeito: o produto da foto, idêntico: mesma forma, cor, rótulo e logo.\nAção: o produto se solta da superfície, sobe devagar e fica flutuando no ar, gira meia volta e termina de novo de frente pra câmera.\nMovimento de câmera: parada no começo e aproximação lenta quando o produto chega no alto.\nCenário: estúdio com fundo [cor] liso e uma sombra suave no chão, embaixo do produto.\nEstilo: comercial de tecnologia, minimalista, foco nítido, luz de recorte nas bordas.\nÁudio: som grave e suave quando o produto sobe e trilha eletrônica leve. Sem fala.",
+"Se o produto mudar quando girar, troca a meia volta por \"balança de leve no ar, sempre de frente pra câmera\". Se ele não sair da mesa, usa uma foto do produto recortado sobre fundo liso."],
+["SPLASH","Líquido explodindo ao redor do produto","Uma onda de água, suco ou creme envolve o produto em câmera lenta. Bom pra bebida, cosmético, perfume e produto de limpeza.","Garrafa, pote ou frasco em pé, rótulo de frente, fundo liso e luz forte.",
+"Vídeo de 8 segundos.\nSujeito: a embalagem da foto, idêntica: mesma forma, cor, rótulo e tampa.\nAção: um jato de [água / suco / leite / creme] sobe por trás e envolve o produto em câmera lenta, com gotas voando, e o líquido assenta deixando a embalagem molhada e brilhando.\nMovimento de câmera: close lento que abre pra um plano frontal no final.\nCenário: fundo [cor] liso, luz de estúdio forte vinda de trás.\nEstilo: comercial de bebida, câmera lenta, gotas nítidas, cores vivas.\nÁudio: líquido espirrando, gotas caindo e uma trilha curta e refrescante. Sem fala.",
+"Se o líquido cobrir o rótulo, pede \"o líquido passa por trás e pelos lados, o rótulo fica sempre visível\". Usa a cor do líquido do teu próprio produto, pra não sugerir um sabor ou uma textura que você não vende."],
+["PRODUTO NO CENÁRIO","A câmera abre e mostra o produto num lugar bonito","Começa no produto de perto e a câmera se afasta revelando um cenário de campanha. Bom quando você só tem a foto de estúdio.","Produto bem de perto, ocupando boa parte da foto, sem fundo poluído.",
+"Vídeo de 8 segundos.\nSujeito: o produto da foto, sem mudar forma, cor, rótulo ou logo.\nAção: começa num close do produto e, conforme a câmera se afasta, aparece o cenário ao redor: o produto está em cima de [uma pedra na beira da praia / uma mesa de café / uma bancada de mármore].\nMovimento de câmera: recuo lento e contínuo, do close até um plano aberto.\nCenário: [lugar escolhido], [manhã / pôr do sol], luz natural.\nEstilo: foto de campanha ganhando movimento, cinematográfico, cores suaves.\nÁudio: som ambiente do lugar (ondas, cafeteria, água correndo) e trilha leve.",
+"Se o produto encolher ou mudar no recuo, pede um afastamento menor (\"até um plano médio\"). O cenário é criado pela IA: não usa o vídeo pra dizer que o produto foi fotografado naquele lugar."],
+["PRODUTO EM USO","Mão usando o produto","Mostra o produto sendo usado: creme aplicado, caneca indo até a boca, aparelho ligando. Ajuda o cliente a se imaginar com ele.","Uma mão segurando o produto, luz natural, fundo simples e rótulo visível.",
+"Vídeo de 8 segundos.\nSujeito: a mão e o produto da foto, sem mudar o produto, o rótulo nem a cor.\nAção: a mão [abre a tampa e espalha um pouco do creme nas costas da outra mão / leva a caneca até a boca / liga o aparelho] com movimentos lentos e naturais.\nMovimento de câmera: close parado, com uma aproximação bem leve.\nCenário: [bancada de banheiro / mesa de escritório / cozinha], luz natural de manhã.\nEstilo: realista e caseiro, como vídeo de criador de conteúdo.\nÁudio: os sons do próprio uso (tampa abrindo, líquido, clique) e trilha leve ao fundo.",
+"Mão é o ponto fraco do vídeo de IA. Se sair dedo a mais, gera de novo pedindo \"uma mão só, cinco dedos, movimento lento\". Mostra só o uso que o produto tem de verdade, sem efeito que ele não entrega."],
+["KIT MONTADO","Os itens do combo se arrumando sozinhos","Os produtos do kit entram na cena um por um e se arrumam na mesa. Bom pra combo, cesta, kit presente e lançamento de linha.","Foto de cima (flat lay) com todos os itens do kit já arrumados numa superfície lisa.",
+"Vídeo de 8 segundos.\nSujeito: os itens da foto, todos iguais ao original, terminando na mesma posição da imagem.\nAção: a mesa começa vazia e os itens deslizam pra dentro do quadro um de cada vez, com um pequeno pulo, até formar a arrumação da foto.\nMovimento de câmera: plano de cima, parado.\nCenário: superfície [cor ou material] lisa, luz suave e uniforme.\nEstilo: stop motion limpo e divertido.\nÁudio: um pop a cada item que entra e uma trilha animada curta.",
+"Como a foto vira o primeiro quadro, o vídeo pode começar com o kit pronto. Plano B: pede \"os itens saem do quadro um por um até a mesa ficar vazia\" e inverte o vídeo na edição."],
+["EMBRULHO DE PRESENTE","Produto virando presente","Papel e laço envolvem o produto como num passe de mágica. Bom pra Dia das Mães, Natal, Dia dos Namorados e qualquer data de presente.","Produto sozinho numa mesa clara, com espaço livre ao redor.",
+"Vídeo de 8 segundos.\nSujeito: o produto da foto, idêntico, até ser coberto pelo embrulho.\nAção: uma folha de papel de presente [cor] desliza pela mesa, envolve o produto sozinha e uma fita se amarra formando um laço no alto.\nMovimento de câmera: plano levemente de cima, com aproximação lenta até o laço.\nCenário: mesa clara, luz quente e enfeites da data desfocados no fundo.\nEstilo: realista com um toque mágico, delicado.\nÁudio: papel dobrando, fita deslizando, um brilho sonoro no laço e trilha [natalina / romântica / alegre].",
+"Se o embrulho sair estranho, faz dois vídeos: um a partir da foto do produto e outro a partir de uma foto da caixa já embrulhada, e junta os dois na edição."],
+["CHEGADA DO PEDIDO","A caixa chegando na casa do cliente","Mostra o momento em que o pedido chega na porta. Bom pra loja online e delivery.","Tua embalagem fechada, com etiqueta ou logo visível, num tapete de porta ou degrau.",
+"Vídeo de 8 segundos.\nSujeito: a embalagem da foto, com logo e cores iguais.\nAção: a caixa está na porta; a campainha toca, a porta abre e mãos pegam a caixa e levam pra dentro.\nMovimento de câmera: parada no começo, sobe devagar acompanhando a caixa.\nCenário: porta de casa, fim de tarde, luz quente.\nEstilo: realista, aconchegante.\nÁudio: campainha, porta abrindo, passos e uma trilha leve e feliz.",
+"Se a caixa mudar de cor ou de logo, mostra a caixa mais de perto na foto e repete \"a embalagem não muda em nenhum momento\"."]]],
+["Comida e restaurante",[
+["CARDÁPIO VIVO","Prato saindo fumaça na tela","Faz o prato do teu cardápio parecer recém-saído da cozinha. Bom pra delivery, restaurante e confeitaria.","Prato de cima ou em 45 graus, luz natural, fundo limpo e sem mão aparecendo.",
+"Vídeo de 8 segundos.\nSujeito: o prato da foto, com os mesmos ingredientes e a mesma montagem.\nAção: vapor sobe do prato, [o queijo derrete / a calda escorre / o molho brilha] devagar.\nMovimento de câmera: aproximação lenta até um close do detalhe mais apetitoso.\nCenário: mesa de restaurante, luz quente lateral.\nEstilo: comercial de comida, cores vivas, câmera lenta.\nÁudio: chiado de frigideira no fundo, som ambiente de restaurante baixinho e trilha leve.",
+"Se ele mudar o prato, tira o movimento do ingrediente e deixa só o vapor e a câmera. Não usa pra mostrar prato diferente do que você entrega."],
+["EXPLOSÃO DE INGREDIENTES","O lanche se abre no ar e mostra o recheio","As camadas se separam e flutuam, mostrando cada ingrediente, e depois voltam pro lugar. Bom pra hambúrguer, sanduíche, bolo de camadas e açaí.","O lanche de lado, na altura dos olhos, com as camadas aparecendo e fundo escuro ou liso.",
+"Vídeo de 8 segundos.\nSujeito: o [hambúrguer / sanduíche / bolo] da foto, com os mesmos ingredientes, sem acrescentar nada.\nAção: as camadas se separam e sobem flutuando em câmera lenta, uma acima da outra ([pão, carne, queijo, salada, molho]), giram de leve e descem de volta, se encaixando no lugar.\nMovimento de câmera: frontal, com aproximação lenta.\nCenário: fundo [escuro / cor] liso, luz de estúdio quente.\nEstilo: comercial de lanchonete, câmera lenta, migalhas e gotas de molho voando, cores vivas.\nÁudio: whoosh quando as camadas sobem, impacto suave quando elas se encaixam e trilha animada.",
+"Se ele inventar ingrediente, escreve nos colchetes a lista exata do que vai no teu lanche e acrescenta \"nenhum ingrediente além desses\". Se as camadas embolarem, pede só o queijo derretendo e o vapor."],
+["BEBIDA SERVIDA","Café, drinque ou chope enchendo o copo","O copo enche na tela, com espuma, gelo e uma gota escorrendo. Bom pra cafeteria, bar, hamburgueria e casa de suco.","O copo ou a xícara já cheio no balcão, de lado, com luz quente.",
+"Vídeo de 8 segundos.\nSujeito: o copo e a bebida da foto, com a mesma cor, o mesmo copo e a mesma decoração.\nAção: a bebida é servida em câmera lenta, [o café forma a crema / o chope sobe com espuma / o drinque cai sobre o gelo], e no final uma gota escorre pelo lado de fora do copo.\nMovimento de câmera: close lateral, subindo devagar até a borda do copo.\nCenário: balcão de [cafeteria / bar], luz quente e fundo desfocado com luzes.\nEstilo: comercial de bebida, câmera lenta, reflexos nítidos.\nÁudio: a bebida caindo, gelo batendo no copo e som ambiente baixinho.",
+"Como a foto mostra o copo cheio, o vídeo pode começar já servido. Aí pede só o final: \"o gelo se mexe, a espuma assenta e uma gota escorre\". Se for bebida alcoólica, confere as regras da plataforma antes de anunciar."],
+["FATIA PUXADA","Pedaço saindo com o recheio esticando","Uma fatia é levantada e o queijo ou o recheio estica. Bom pra pizzaria, confeitaria, lasanha e torta.","A pizza, torta ou bolo inteiro, já cortado, de cima ou em 45 graus, com o recheio aparecendo no corte.",
+"Vídeo de 8 segundos.\nSujeito: a [pizza / torta / bolo] da foto, com a mesma cobertura e o mesmo recheio.\nAção: uma espátula levanta devagar uma fatia já cortada e [o queijo estica / o recheio escorre / as camadas de creme aparecem], com vapor subindo.\nMovimento de câmera: close em 45 graus, acompanhando a fatia subir.\nCenário: mesa de madeira, luz quente lateral, fundo desfocado.\nEstilo: comercial de comida, câmera lenta, detalhes nítidos.\nÁudio: massa crocante, queijo esticando e trilha leve.",
+"Se a fatia sair torta ou o recheio mudar, manda uma segunda foto só da fatia e pede menos movimento. O recheio do vídeo precisa ser o mesmo que o cliente recebe."],
+["MESA FARTA","A câmera passa por cima da mesa cheia","Mostra vários pratos de uma vez, com a câmera deslizando por cima da mesa. Bom pra restaurante, buffet, café da manhã e rodízio.","Mesa posta com vários pratos, foto de cima, com luz boa em todos.",
+"Vídeo de 8 a 10 segundos.\nSujeito: a mesa da foto, com os mesmos pratos, travessas e louças, sem acrescentar comida.\nAção: vapor sobe dos pratos quentes e mãos entram no quadro pra se servir, sem aparecer rosto.\nMovimento de câmera: plano de cima, deslizando devagar de uma ponta à outra da mesa.\nCenário: o mesmo da foto, luz quente de almoço.\nEstilo: comercial de restaurante, cores vivas, aconchegante.\nÁudio: talheres, conversa baixa ao fundo, uma risada leve e trilha acústica.",
+"Se aparecer prato que não está no teu cardápio, tira as mãos do prompt e deixa só o vapor e a câmera. Mesa com muita coisa erra mais: começa com 4 ou 5 pratos."],
+["SAINDO DO FORNO","Pão, pizza ou bolo recém-assado","Mostra o produto quentinho, com vapor e casca dourada. Bom pra padaria, pizzaria a lenha e confeitaria.","O produto pronto na assadeira ou na pá, de lado, com a casca bem iluminada.",
+"Vídeo de 8 segundos.\nSujeito: o [pão / pizza / bolo] da foto, com o mesmo formato, cor e cobertura.\nAção: o produto acabou de sair do forno, o vapor sobe forte, a casca brilha e uma luva coloca a assadeira no balcão.\nMovimento de câmera: close lateral, recuando devagar pra mostrar o balcão.\nCenário: cozinha de [padaria / pizzaria], brilho alaranjado do forno no fundo.\nEstilo: realista, quente, câmera lenta no vapor.\nÁudio: porta do forno, casca estalando, assadeira no balcão e som ambiente de cozinha.",
+"Se a cozinha do vídeo ficar muito diferente da tua, tira o forno e a luva do prompt e pede só \"vapor subindo e a casca estalando\", com o fundo da própria foto."]]],
+["Imóvel e espaço",[
+["ANTES E DEPOIS","Transformação do teu serviço","Mostra a diferença entre o antes e o depois numa transição só. Funciona pra reforma, limpeza, salão, estética, jardinagem.","Duas fotos reais tiradas do mesmo ângulo e com a mesma luz: uma do antes e uma do depois.",
+"Vídeo de 8 segundos.\nSujeito: o mesmo ambiente das duas imagens. A primeira imagem é o antes, a segunda é o depois.\nAção: começa no antes, parado por 2 segundos, e uma faixa de luz atravessa a tela da esquerda pra direita revelando o depois.\nMovimento de câmera: aproximação muito lenta durante todo o vídeo.\nCenário: o próprio ambiente das fotos, sem acrescentar nada.\nEstilo: realista, transição limpa.\nÁudio: um whoosh na hora da transição e um som de brilho no final. Trilha leve e animada.",
+"Se ele inventar detalhes no depois, pede \"não acrescenta nenhum objeto que não esteja na segunda imagem\". Usa sempre fotos reais do teu trabalho: o vídeo só mostra a transição."],
+["TOUR DO IMÓVEL","A câmera entra no cômodo","Transforma a foto de um ambiente num passeio curto, como se a pessoa estivesse entrando. Bom pra corretor, aluguel por temporada, arquiteto e hotel.","Foto do cômodo arrumado, tirada da porta, com luz de dia e sem gente.",
+"Vídeo de 8 segundos.\nSujeito: o cômodo da foto, com os mesmos móveis, cores, janelas e acabamentos, sem acrescentar nem tirar nada.\nAção: a câmera entra no ambiente devagar, como alguém caminhando, e a cortina se mexe de leve com o vento.\nMovimento de câmera: avanço lento e estável na altura dos olhos, com uma leve virada pra janela no final.\nCenário: o próprio cômodo, luz natural da manhã entrando pela janela.\nEstilo: vídeo de imobiliária, realista, estabilizado, cores naturais.\nÁudio: som ambiente calmo (passarinho lá fora, vento leve) e trilha suave.",
+"Se aparecer móvel, janela ou porta que não existe, diminui o avanço (\"aproximação bem curta\"). Em anúncio de imóvel, o vídeo tem que mostrar o imóvel como ele é: confere cada detalhe antes de postar."],
+["DRONE DO IMÓVEL","Volta aérea ao redor da casa","Simula um voo de drone ao redor do imóvel a partir de uma foto tirada do alto. Bom pra casa, sítio, pousada e condomínio.","Foto do imóvel inteiro, tirada de cima ou de longe (do alto de um prédio, de um morro ou de um drone), de dia.",
+"Vídeo de 8 segundos.\nSujeito: o imóvel da foto, com o mesmo telhado, fachada, piscina e jardim, sem acrescentar construções.\nAção: voo aéreo suave ao redor do imóvel, mostrando a fachada e o terreno.\nMovimento de câmera: órbita lenta de drone, meia volta, com o imóvel sempre no centro.\nCenário: [dia de sol / fim de tarde], céu limpo.\nEstilo: filmagem de drone, cinematográfica, estável.\nÁudio: vento suave, passarinhos e trilha leve.",
+"Os lados que não aparecem na foto são inventados pela IA. Se o fundo ou a lateral do imóvel importam, faz um vídeo pra cada foto em vez de pedir a volta inteira."],
+["DIA VIRA NOITE","Timelapse com as luzes acendendo","O céu passa do dia pra noite em poucos segundos e as luzes do lugar acendem. Bom pra bar, restaurante, loja, hotel e imóvel.","Fachada ou vista de frente, de dia ou no fim da tarde, com o celular firme (apoiado ou no tripé).",
+"Vídeo de 8 segundos.\nSujeito: a fachada da foto, com o mesmo letreiro, cores e formato, sem mudar nada.\nAção: timelapse: o céu passa do dia pro pôr do sol e depois pra noite, as nuvens correm, as luzes do letreiro e das janelas acendem e pessoas passam rápido na calçada.\nMovimento de câmera: parada, como num tripé.\nCenário: a rua da fachada, do fim da tarde até a noite.\nEstilo: timelapse realista, cores quentes no pôr do sol e luz azulada à noite.\nÁudio: trilha que cresce aos poucos e som de rua que vai mudando pro movimento da noite.",
+"Se o letreiro deformar, escreve o nome por cima na edição. Se as pessoas saírem estranhas, pede \"calçada vazia\" e deixa só o céu e as luzes."],
+["ENTRADA DA LOJA","A câmera passa pela porta e entra","Começa na porta e a câmera entra até o balcão, como um convite pra visitar. Bom pra loja física, clínica, salão e academia.","Foto da entrada de frente, com a porta aberta e o interior aparecendo, bem iluminada.",
+"Vídeo de 8 segundos.\nSujeito: a entrada e o interior da foto, com as mesmas cores, móveis e letreiro.\nAção: a câmera passa pela porta e entra no espaço até parar de frente pro [balcão / recepção / provador].\nMovimento de câmera: avanço contínuo e estável na altura dos olhos, como um steadicam.\nCenário: o próprio espaço da foto, luzes acesas, horário de funcionamento.\nEstilo: realista, acolhedor, cores naturais.\nÁudio: sininho da porta, som ambiente baixinho e trilha leve.",
+"O interior que não aparece na foto é inventado. Se ficar diferente do teu espaço, para o vídeo na porta (\"a câmera se aproxima da porta e para\") e grava o lado de dentro com o celular."]]],
+["Pessoas, moda e equipe",[
+["RETRATO VIVO","Tua foto de perfil com movimento","Dá vida a um retrato teu: cabelo mexendo, respiração e um olhar pra câmera. Bom pra perfil, apresentação, página do site e palestra.","Retrato teu do peito pra cima, rosto nítido e bem iluminado, fundo simples.",
+"Vídeo de 8 segundos.\nSujeito: a pessoa da foto, com o mesmo rosto, cabelo, roupa e expressão.\nAção: movimento sutil e natural: o vento mexe o cabelo de leve, a pessoa respira, vira o rosto pra câmera e sorri com o canto da boca. Não fala.\nMovimento de câmera: aproximação muito lenta.\nCenário: o mesmo fundo da foto, levemente desfocado.\nEstilo: retrato cinematográfico, luz suave lateral, pele natural.\nÁudio: trilha ambiente suave, sem voz.",
+"Se o rosto ficar diferente do teu, corta a ação pela metade: \"quase parada, só respiração e piscar\". Usa só foto tua ou de quem autorizou."],
+["DEPOIMENTO ANIMADO","Foto do cliente ganhando vida","Dá movimento sutil à foto de um cliente real com o teu produto. A frase dele entra como legenda na edição.","Foto de um cliente real, com autorização por escrito, segurando o produto ou no teu espaço. Rosto bem iluminado.",
+"Vídeo de 6 a 8 segundos.\nSujeito: a pessoa da foto, mantendo rosto, roupa e o produto exatamente iguais.\nAção: movimento sutil e natural: ela respira, sorri de leve e olha pra câmera. Não fala.\nMovimento de câmera: aproximação lenta até um plano médio.\nCenário: o mesmo da foto, com leve desfoque no fundo.\nEstilo: realista, luz quente e natural.\nÁudio: trilha acústica suave, sem voz.",
+"Se o rosto mudar, diminui a ação (\"quase parada, só respiração\"). Coloca na legenda só o que o cliente disse de verdade. Fala gerada por IA na boca de cliente real engana quem assiste."],
+["LOOK EM MOVIMENTO","A roupa desfilando","A pessoa da foto anda, vira e mostra o caimento da peça. Bom pra loja de roupa, brechó e marca autoral.","Corpo inteiro, de frente, roupa bem visível, fundo liso ou rua limpa e modelo com autorização.",
+"Vídeo de 8 segundos.\nSujeito: a pessoa e a roupa da foto, sem mudar tecido, estampa, cor, modelagem nem rosto.\nAção: a pessoa dá dois passos pra frente, vira de lado e mostra o caimento da peça, e o tecido balança com o movimento.\nMovimento de câmera: plano de corpo inteiro, recuando devagar enquanto a pessoa anda.\nCenário: [estúdio com fundo liso / rua de calçada clara], luz de dia.\nEstilo: vídeo de moda, editorial, cores fiéis às da peça.\nÁudio: trilha [pop / eletrônica] com batida marcada e som de passos.",
+"Estampa e logo na roupa costumam deformar. Se acontecer, pede menos movimento (\"vira devagar no lugar\"). Confere se a cor do vídeo bate com a da peça antes de vender com ele."],
+["PEÇA NO CABIDE","Roupa mostrada sem modelo","A peça pendurada balança e a câmera passa pelos detalhes: tecido, botão, costura. Bom pra quem vende roupa e ainda não tem modelo.","Peça passada, no cabide, pendurada numa parede lisa, com luz de janela.",
+"Vídeo de 8 segundos.\nSujeito: a peça da foto, com o mesmo tecido, cor, estampa, botões e etiqueta.\nAção: a peça balança de leve, como se tivesse vento, e o tecido mostra textura e movimento.\nMovimento de câmera: começa no plano inteiro e desce devagar fazendo close no tecido e nos detalhes.\nCenário: parede lisa clara, luz natural de janela.\nEstilo: vídeo de loja de moda, minimalista, foco nos detalhes.\nÁudio: som leve de tecido e trilha acústica calma.",
+"Se o close inventar detalhe que a peça não tem, manda uma segunda foto do tecido de perto e pede \"close só nos detalhes que aparecem nas imagens\"."],
+["BASTIDORES","Tua equipe trabalhando","Mostra o dia a dia da empresa a partir de uma foto do espaço ou da equipe.","Foto do espaço de trabalho com 1 a 3 pessoas, bem iluminada, todas autorizadas.",
+"Vídeo de 8 a 10 segundos.\nSujeito: o lugar e as pessoas da foto, sem mudar rostos nem roupas.\nAção: as pessoas trabalham de forma natural: [mexem no computador / embalam pedidos / preparam o produto], sem olhar pra câmera.\nMovimento de câmera: travelling lateral lento, da esquerda pra direita.\nCenário: o próprio ambiente da foto, luz de dia.\nEstilo: documental, realista, cores naturais.\nÁudio: som ambiente do trabalho (teclado, fita adesiva, conversa baixa) e trilha leve.",
+"Quanto mais gente na foto, mais chance de erro. Começa com uma ou duas pessoas. Se alguém deformar, pede movimento menor."],
+["EQUIPE REUNIDA","Foto do time ganhando vida","Transforma a foto da equipe num vídeo de apresentação: todo mundo sorri, se ajeita e olha pra câmera. Bom pra página Sobre, vaga aberta e aniversário da empresa.","Foto do time em grupo, até 5 pessoas, todos de frente, bem iluminados e com autorização.",
+"Vídeo de 8 segundos.\nSujeito: as pessoas da foto, com os mesmos rostos, roupas e posições.\nAção: o grupo está posando, todos sorriem, um deles ri de leve e o grupo se aproxima um pouco, como na hora de tirar a foto.\nMovimento de câmera: recuo lento, do plano médio pro plano aberto.\nCenário: o mesmo lugar da foto, luz de dia.\nEstilo: realista, alegre, cores naturais.\nÁudio: risadas leves, som ambiente e trilha animada. Sem fala.",
+"Quanto mais gente, mais rosto pode sair errado. Com mais de 5 pessoas, usa movimento quase parado. Se alguém sair com outro rosto, não posta: gera de novo."]]],
+["Pet, viagem, evento e criador",[
+["PET ESTRELA","Teu pet como protagonista","O pet da foto inclina a cabeça, mexe as orelhas e olha pra câmera. Bom pra pet shop, banho e tosa, veterinário e perfil de pet.","Pet de frente, com a câmera na altura dos olhos dele, parado, com luz boa e fundo simples.",
+"Vídeo de 8 segundos.\nSujeito: o [cachorro / gato] da foto, com a mesma raça, pelagem, cor e acessórios.\nAção: o pet inclina a cabeça, mexe as orelhas, [abana o rabo / pisca devagar] e olha direto pra câmera.\nMovimento de câmera: na altura do pet, com aproximação lenta.\nCenário: o mesmo lugar da foto, luz natural.\nEstilo: realista, fofo, cores naturais.\nÁudio: [um latido curto / um miado] baixinho, som ambiente e trilha divertida.",
+"Se a pelagem ou as manchas mudarem, diminui a ação e acrescenta \"mesmas manchas e mesma cor de pelo\". No banho e tosa, usa foto real do pet depois do serviço, com autorização do tutor."],
+["MEMÓRIA DE VIAGEM","Foto de viagem virando cena de filme","A paisagem ganha vento, água e nuvens andando, e a câmera se afasta mostrando o lugar. Bom pra agência de turismo, pousada e criador de viagem.","Foto de paisagem ou da pessoa de costas olhando a vista, com horizonte reto e céu aparecendo.",
+"Vídeo de 8 segundos.\nSujeito: o lugar e a pessoa da foto, sem mudar a paisagem, as construções nem a roupa.\nAção: o vento mexe o cabelo e a roupa, as nuvens andam, [as ondas quebram / as folhas balançam / a água corre] e a pessoa continua olhando a vista.\nMovimento de câmera: recuo lento com subida suave, como um drone se afastando.\nCenário: o lugar da foto, na mesma hora do dia.\nEstilo: cinematográfico, cores quentes, clima de lembrança.\nÁudio: som ambiente do lugar (mar, vento, cidade) e trilha emocionante.",
+"Quando a câmera se afasta, a IA inventa o que estava fora da foto. Em anúncio de pousada ou destino, prefere só o vento e a água, sem recuo, pra não mostrar o que o lugar não tem."],
+["FESTA PRONTA","Decoração do evento acendendo","A decoração ganha luz, balão se mexendo e confete caindo. Bom pra decoradora, buffet, cerimonial e espaço de eventos.","Mesa ou salão decorado, sem convidados, de frente e com tudo montado.",
+"Vídeo de 8 segundos.\nSujeito: a decoração da foto, com as mesmas cores, flores, balões, mesa e painel.\nAção: as luzinhas acendem aos poucos, os balões balançam de leve e confete dourado cai devagar no final.\nMovimento de câmera: aproximação lenta e contínua até a mesa principal.\nCenário: o salão da foto, à noite, luz quente.\nEstilo: cinematográfico, festivo, elegante.\nÁudio: trilha [festiva / romântica] crescendo e um som de brilho quando o confete cai.",
+"Se mudar flor, balão ou painel, tira o confete e pede só as luzes e o movimento leve. Quem contrata compara o vídeo com a festa: mantém igual à decoração real."],
+["SETUP DO CRIADOR","Tua mesa de trabalho ligando","As luzes e as telas do teu setup acendem uma por uma. Bom pra abrir vídeo, mostrar onde você grava ou divulgar estúdio.","A mesa ou o estúdio inteiro, de frente, com câmera, luz e computador aparecendo.",
+"Vídeo de 8 segundos.\nSujeito: o setup da foto, com os mesmos equipamentos, móveis e posições.\nAção: o ambiente começa escuro e as coisas ligam uma por uma: a fita de LED, a luz de gravação, o monitor e a câmera, até tudo ficar aceso.\nMovimento de câmera: parada no começo e aproximação lenta quando tudo acende.\nCenário: o próprio espaço da foto, à noite.\nEstilo: cinematográfico, contraste alto, luz [cor] do LED.\nÁudio: clique de interruptor a cada luz que acende, zumbido leve dos equipamentos e trilha eletrônica.",
+"Como a foto vira o primeiro quadro, o vídeo pode começar já aceso. Plano B: pede \"as luzes apagam uma por uma até ficar escuro\" e inverte na edição. Se a tela do monitor sair estranha, cobre com uma imagem tua na edição."],
+["HISTÓRIA DA MARCA","Foto antiga da empresa ganhando vida","Dá movimento sutil a uma foto do começo da empresa. Bom pra aniversário da marca e post contando a história.","Foto antiga real da fundação, da primeira loja ou dos fundadores, digitalizada em boa resolução.",
+"Vídeo de 8 segundos.\nSujeito: as pessoas e o lugar da foto antiga, com os mesmos rostos, roupas e cores da época.\nAção: movimento sutil: as pessoas respiram, sorriem de leve, uma delas acena e poeira flutua na luz.\nMovimento de câmera: aproximação muito lenta.\nCenário: o mesmo da foto, com a textura de foto antiga preservada.\nEstilo: memória afetiva, granulação de filme antigo, cores da foto original.\nÁudio: som de projetor antigo e trilha de piano suave.",
+"Se os rostos mudarem, deixa as pessoas paradas e pede só a poeira na luz e a câmera se aproximando. Pede autorização de quem aparece (ou da família) e avisa na legenda que a foto foi animada com IA."]]]];
+function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+var out='',n=0;
+D.forEach(function(cat,i){out+='<div class="cat" id="c'+i+'"><h3>'+esc(cat[0])+'</h3>';
+ cat[1].forEach(function(x){n++;
+  out+='<div class="cmd"><div class="cmd-top"><span class="cmd-num">'+String(n).padStart(2,'0')+'</span><span class="cmd-name">'+esc(x[0])+'</span><span class="cmd-desc">'+esc(x[1])+'</span></div><p class="cmd-what">'+esc(x[2])+'</p><p class="cmd-info"><strong>Foto boa:</strong> '+esc(x[3])+'</p><div class="code"><button class="copy" type="button">Copiar</button><pre>'+esc(x[4])+'</pre></div><p class="cmd-info"><strong>Se não sair:</strong> '+esc(x[5])+'</p></div>'});
+ out+='</div>'});
+document.getElementById('lista').innerHTML=out;
+})();
+</script>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

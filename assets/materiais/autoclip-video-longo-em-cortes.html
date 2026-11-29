@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: Um vídeo longo vira 10 cortes prontos com o AutoClip</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · AutoClip</div>
+<h1>Um vídeo longo vira <span>10 cortes prontos</span> com o AutoClip</h1>
+<p class="sub">O programa grátis e de código aberto que bombou no GitHub: tu cola o link de uma entrevista ou podcast e recebe cortes verticais com legenda, capa e texto do post. Instalação, configuração da IA e os cuidados antes de postar.</p>
+<div class="meta"><span><strong>6</strong> etapas</span><span><strong>3</strong> pedidos prontos</span><span>Windows e <strong>Mac</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que é</div>
+<h2>Teu editor de cortes no computador</h2>
+<p>O <strong>AutoClip</strong> é um app de código aberto (licença MIT) mantido por um desenvolvedor independente. Em 22/11/2026 ele apareceu entre os repositórios em alta do dia no GitHub.</p>
+<p>Ele assiste o vídeo inteiro, escolhe os trechos com mais chance de prender atenção e corta na vertical, com o quadro acompanhando quem tá falando. Cada plataforma recebe até <strong>10 cortes</strong> mais bem avaliados, e cada corte vem com <strong>legenda, capa, título, descrição e hashtags</strong>. Os outros trechos ficam como alternativa pra gerar depois.</p>
+<div class="tip"><strong>Quanto custa:</strong> o programa é grátis. Quem escolhe os cortes é uma IA que tu conecta nele. Se for uma IA da nuvem, ela cobra por uso direto de quem fornece. Se for uma IA local pelo Ollama ou LM Studio, roda no teu computador sem chave de API.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Do download ao primeiro corte</h2>
+<ol class="steps">
+<li><strong>Confere o computador.</strong> O app pronto roda em Mac com chip Apple (M1 em diante) e em Windows 10 ou 11 de 64 bits. Mac com Intel e Linux só pelo Docker, que é pra quem já mexe com terminal.</li>
+<li><strong>Baixa o instalador.</strong> Na página de Releases do projeto no GitHub: no Mac, o arquivo .dmg; no Windows, o arquivo que termina em -setup.exe. O Python e o FFmpeg já vêm dentro.</li>
+<li><strong>Libera a primeira abertura.</strong> No Windows, se aparecer o aviso azul do SmartScreen, clica em "Mais informações" e depois em "Executar assim mesmo". No Mac, se bloquear, vai em Ajustes do Sistema, Privacidade e Segurança, e clica em "Abrir mesmo assim".</li>
+<li><strong>Testa com o projeto de exemplo.</strong> Antes de configurar qualquer coisa, clica no botão de ver o projeto de exemplo na tela inicial. Ele vem dentro do instalador e funciona sem chave de API. Assim tu vê o resultado antes de gastar tempo.</li>
+<li><strong>Conecta a IA.</strong> Em Configurações, escolhe o fornecedor e cola a tua chave de API, ou aponta pro Ollama (endereço padrão http://localhost:11434/v1) com um modelo já baixado. Testa a conexão e salva.</li>
+<li><strong>Cola o link, escolhe Reels ou Shorts e gera.</strong> Começa por uma entrevista ou podcast que já tenha legenda, que o processo fica mais rápido e mais certo. No fim, assiste cada corte, confere a legenda e baixa o pacote.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Macetes</div>
+<h2>Pra sair corte bom logo de cara</h2>
+<ul>
+<li><strong>Vídeo com legenda primeiro:</strong> quando o vídeo já tem legenda, o app pula a transcrição. Sem legenda, ele precisa transcrever o áudio: a transcrição local baixa um pacote de uns 220 MB na primeira vez, e a da nuvem envia o áudio pra fora.</li>
+<li><strong>Formato certo pro Instagram:</strong> pra Reels, TikTok e Shorts o padrão é o podcast em tela cheia. Dá pra trocar pelo formato de entrevista nas opções do vertical.</li>
+<li><strong>Tira a assinatura do app:</strong> o encerramento com a marca do AutoClip vem ligado. Desliga nas configurações se não quiser no teu vídeo.</li>
+<li><strong>Pede mais cortes:</strong> se os 10 primeiros não agradarem, gera os alternativos que ficaram na fila.</li>
+</ul>
+</section>
+
+<section class="section">
+<div class="label">Pedidos prontos</div>
+<h2>Pra deixar o post com a tua cara</h2>
+<p>O AutoClip já entrega título e descrição. Esses pedidos funcionam no ChatGPT, no Claude ou no Gemini pra ajustar o texto antes de postar.</p>
+<h3>Pedido 1 · Legenda no teu tom</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Reescreve essa legenda de Reels no meu jeito de falar: [cola 2 legendas antigas tuas]. Mantém a ideia principal do corte, abre com uma frase que prenda nos 2 primeiros segundos e termina com uma pergunta que puxe comentário. Legenda original: [cola a legenda do AutoClip].</pre></div>
+<h3>Pedido 2 · Escolher qual corte postar</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Vou te mandar o título e o texto de [número] cortes do mesmo vídeo. Meu público é [quem te segue e o que essa pessoa quer]. Ordena do corte com mais chance de prender atenção pro de menos chance e explica em uma linha o motivo de cada posição.</pre></div>
+<h3>Pedido 3 · Gancho na tela</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Me dá 5 opções de frase curta, com no máximo 8 palavras, pra aparecer escrita no começo desse corte. O corte fala sobre: [resume o trecho]. Evita clickbait que o vídeo não entrega.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de postar</h2>
+<ul>
+<li><strong>Direito de imagem e autoral:</strong> corta vídeo teu ou de quem te autorizou. Cortar entrevista de outra pessoa e postar como teu pode derrubar o post e gerar problema.</li>
+<li><strong>Confere a legenda:</strong> IA erra nome, número e palavra técnica. Assiste o corte inteiro antes de publicar.</li>
+<li><strong>Privacidade:</strong> o corte e o render acontecem no teu computador. Se tu usar IA da nuvem, ela recebe a legenda, o texto e, conforme o recurso, quadros do vídeo ou o áudio. Com IA e transcrição locais, nada disso sai da máquina.</li>
+<li><strong>Projeto independente:</strong> o app é mantido por uma pessoa só, sem suporte ao vivo. Se algo travar, a página de problemas conhecidos do projeto ajuda.</li>
+</ul>
+<div class="warn"><strong>Chave de API:</strong> trata a tua chave como senha. Não manda print dela pra ninguém e define limite de gasto no painel do fornecedor antes de começar.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noopener noreferrer">repositório oficial do AutoClip no GitHub</a>, <a href="https://github.com/zhouxiaoka/autoclip/blob/main/README-PT.md" target="_blank" rel="noopener noreferrer">README em português</a>, <a href="https://zhouxiaoka.github.io/autoclip_intro/" target="_blank" rel="noopener noreferrer">site oficial</a> e <a href="https://github.com/trending" target="_blank" rel="noopener noreferrer">GitHub Trending, 22/11/2026</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

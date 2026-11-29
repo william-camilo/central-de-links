@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: plugins oficiais do Claude por área</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Claude</div>
+<h1>Os plugins oficiais que deixam o <span>Claude especialista na tua área</span></h1>
+<p class="sub">A Anthropic deixou aberto no GitHub um pacote de plugins pra vendas, atendimento, marketing, jurídico, financeiro, dados e produtividade. Aqui tá como instalar, o que cada um faz e prompts pra testar hoje.</p>
+<div class="meta"><span><strong>11</strong> plugins descritos</span><span><strong>6</strong> prompts prontos</span><span>Licença <strong>Apache 2.0</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que é</div>
+<h2>Um especialista por função, pronto pra instalar</h2>
+<p>O repositório <strong>anthropics/knowledge-work-plugins</strong> junta plugins feitos pela própria Anthropic. Cada plugin reúne skills (instruções de como fazer uma tarefa), comandos com barra, conectores e subagentes de uma área de trabalho.</p>
+<p>Tudo é feito de arquivos de texto (markdown e JSON). Dá pra ler, copiar e adaptar pro teu jeito de trabalhar sem programar nada. O projeto tem licença Apache 2.0 e passou de 26 mil estrelas no GitHub.</p>
+<div class="tip"><strong>Onde funciona:</strong> os plugins foram feitos pro Claude Cowork e também rodam no Claude Code. Segundo a central de ajuda da Anthropic, plugins estão disponíveis nos planos pagos (Pro, Max, Team e Enterprise).</div>
+</section>
+
+<section class="section">
+<div class="label">Os plugins</div>
+<h2>O que cada um faz</h2>
+<ul>
+<li><strong>productivity:</strong> tarefas, agenda, rotina do dia e contexto pessoal.</li>
+<li><strong>sales:</strong> pesquisa de cliente, preparação de reunião, revisão do funil, abordagem e comparativo com concorrente.</li>
+<li><strong>customer-support:</strong> triagem de chamado, rascunho de resposta, escalonamento e artigo de base de conhecimento a partir do que foi resolvido.</li>
+<li><strong>marketing:</strong> conteúdo, campanha, tom de voz da marca, concorrentes e relatório de desempenho.</li>
+<li><strong>legal:</strong> revisão de contrato, triagem de NDA, conformidade e avaliação de risco.</li>
+<li><strong>finance:</strong> lançamentos, conciliação, demonstrativos, análise de variação e fechamento.</li>
+<li><strong>data:</strong> SQL, análise estatística, dashboard e conferência antes de compartilhar.</li>
+<li><strong>product-management:</strong> especificação, roadmap, pesquisa com usuário e atualização pros envolvidos.</li>
+<li><strong>enterprise-search:</strong> uma busca só em e-mail, chat, documentos e wiki.</li>
+<li><strong>bio-research:</strong> ferramentas de pesquisa pré-clínica em ciências da vida.</li>
+<li><strong>cowork-plugin-management:</strong> cria plugin novo ou adapta um existente pra tua empresa.</li>
+</ul>
+<p>O repositório também tem pastas de design, engenharia, RH, operações e pequenos negócios.</p>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Instalando no Claude</h2>
+<ol class="steps">
+<li><strong>Abre o Claude no computador.</strong> Pra usar no Cowork, entra primeiro na aba Cowork.</li>
+<li><strong>Vai em Customize.</strong> Fica na barra lateral esquerda.</li>
+<li><strong>Abre a aba Plugins e depois Discover.</strong> O marketplace Knowledge Work já vem adicionado por padrão, segundo a Anthropic.</li>
+<li><strong>Escolhe o plugin da tua área e clica em Add.</strong> Começa por um só pra entender como ele trabalha.</li>
+<li><strong>Testa com um pedido real.</strong> As skills entram sozinhas quando o assunto bate, e os comandos aparecem quando tu digita barra, tipo /sales:call-prep.</li>
+<li><strong>Quer adaptar?</strong> Instala o cowork-plugin-management e pede pra ele ajustar o plugin ao teu processo, teus termos e tuas ferramentas.</li>
+</ol>
+<h3>No Claude Code</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install sales@knowledge-work-plugins</pre></div>
+<p>Troca <strong>sales</strong> pelo nome do plugin que tu quer (marketing, legal, finance, data e assim por diante).</p>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>Pra testar cada plugin hoje</h2>
+<h3>Prompt 1 · Produtividade</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Olha minhas tarefas e compromissos de [dia] e monta meu plano: o que eu faço primeiro, o que dá pra delegar e o que pode ficar pra amanhã. Me mostra em uma lista curta.</pre></div>
+<h3>Prompt 2 · Vendas</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Prepara minha reunião com [empresa ou cliente]. Pesquisa o que é público sobre ela, lista 5 perguntas pra eu fazer e 3 objeções que podem aparecer, com uma resposta curta pra cada.</pre></div>
+<h3>Prompt 3 · Atendimento</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Aqui estão as últimas [número] mensagens de clientes [cola sem nome e telefone]. Agrupa por motivo, escreve uma resposta modelo pra cada grupo e me diz quais precisam de alguém do time.</pre></div>
+<h3>Prompt 4 · Marketing</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Com base no meu público [descreve] e no meu tom de voz [descreve ou cola exemplos], monta um calendário de [número] posts pras próximas [número] semanas, com tema, formato e chamada de cada um.</pre></div>
+<h3>Prompt 5 · Contrato</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Lê esse contrato [anexa] e me mostra: prazo, multa, renovação automática, reajuste e cláusulas que pesam contra mim. Marca o que eu devo levar pro meu advogado.</pre></div>
+<h3>Prompt 6 · Dados</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Analisa essa planilha [anexa]. Me diz as 3 coisas que mais mudaram em relação ao período anterior e monta um gráfico simples. Confere cada número antes de me responder.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de instalar</h2>
+<ul>
+<li><strong>Fonte confiável:</strong> a Anthropic recomenda instalar plugin só de fonte em que tu confia. Plugin pode trazer servidor MCP local, que roda com as permissões do teu computador.</li>
+<li><strong>Revisão humana:</strong> contrato, número financeiro e resposta pra cliente passam pelo teu olho (e pelo do advogado ou contador, quando for o caso) antes de valer.</li>
+<li><strong>Plano:</strong> plugins estão nos planos pagos do Claude. Se o menu Plugins não aparecer pra ti, confere teu plano ou a liberação feita pelo administrador da empresa.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> antes de mandar dado de cliente pro Claude (nome, CPF, telefone, contrato), confere a política da tua empresa. Na dúvida, tira o que identifica a pessoa.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://github.com/anthropics/knowledge-work-plugins" target="_blank" rel="noopener noreferrer">GitHub, anthropics/knowledge-work-plugins</a>, <a href="https://support.claude.com/en/articles/13837440-use-plugins-in-claude" target="_blank" rel="noopener noreferrer">Central de ajuda do Claude, "Use plugins in Claude"</a> e <a href="https://claude.com/plugins/" target="_blank" rel="noopener noreferrer">diretório de plugins do Claude</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

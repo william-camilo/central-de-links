@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transforme o Claude num time de conteúdo pro Instagram · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero"><span class="badge">Guia gratuito</span><h1>Transforme o Claude num <span>time de conteúdo pro Instagram</span></h1><p class="sub">4 agentes com prompts prontos: pesquisa, roteiro, Reels e SDR de DM.</p><div class="meta"><span>Claude</span><span>7 capítulos</span><span>Prompts prontos</span></div><a class="btn" href="https://github.com/D4Vinci/Scrapling" target="_blank" rel="noopener">Ver o Scrapling</a></header><main class="wrap"><section class="section"><div class="label">Visão geral</div><h2>Seu time de 4 agentes</h2><div class="grid"><div class="card"><h4>01. Pesquisa</h4><p>Acha o que está bombando no seu nicho.</p></div><div class="card"><h4>02. Roteirista</h4><p>Transforma pesquisa em roteiro que vende.</p></div><div class="card"><h4>03. Criador de Reels</h4><p>Leva do roteiro ao vídeo pronto.</p></div><div class="card"><h4>04. SDR de DM</h4><p>Responde, qualifica e marca chamada.</p></div></div><p>Cada agente vira um projeto no Claude, com o prompt nas instruções do projeto. A saída de um vira o arquivo de entrada do próximo.</p></section><section class="section"><div class="label">Configuração</div><h2>Como criar cada agente</h2><ol class="steps"><li>No Claude, vá em Projetos e clique em Criar projeto.</li><li>Dê o nome do agente (ex.: "01 Pesquisa").</li><li>Cole o prompt do agente em Instruções do projeto.</li><li>Suba os arquivos de apoio (seu perfil de cliente ideal, posts que performaram, perguntas frequentes).</li><li>Repita pros 4 agentes.</li></ol></section><section class="section"><div class="label">Agente 01</div><h2>Agente de pesquisa</h2><p>Cole os dados dos perfis (prints ou planilha) ou, no Claude Code, use o Scrapling pra coletar páginas públicas.</p><div class="code"><button class="copy">Copiar</button><pre>Você é meu Agente de Pesquisa de Instagram.
+Nicho: [SEU NICHO]. Concorrentes e referências: [@perfil1, @perfil2, @perfil3].
+Tarefa:
+1. Analise os posts públicos mais recentes desses perfis (use os dados que eu colar ou o Scrapling, se estiver no Claude Code).
+2. Monte uma planilha com: conta, gancho do post, curtidas, comentários, views, tema e formato.
+3. Destaque os 10 posts acima da média de cada perfil e explique o porquê.
+4. Liste 15 ganchos que valem estudar e 10 temas em alta.
+5. Aponte 5 lacunas: assuntos que o público pede nos comentários e ninguém está cobrindo.
+Entregue em tabela e termine com as 3 apostas mais fortes pra esta semana.</pre></div></section><section class="section"><div class="label">Agente 02</div><h2>Agente roteirista</h2><div class="code"><button class="copy">Copiar</button><pre>Você é meu Agente Roteirista de Reels.
+Use a pesquisa do Agente de Pesquisa (anexada) e o perfil do meu cliente ideal: [QUEM COMPRA DE VOCÊ].
+Pra cada uma das 3 apostas da semana, escreva:
+Gancho (0 a 3s): uma frase que faça parar a rolagem.
+Corpo (4 a 25s): problema rápido, solução mostrada e prova (dado, caso ou demonstração).
+CTA (26 a 30s): um pedido claro, com palavra-chave pra comentar.
+Regras: frases curtas, linguagem falada, foco em quem tem intenção de compra. Dê 3 versões de gancho pra cada roteiro.</pre></div></section><section class="section"><div class="label">Agente 03</div><h2>Agente criador de Reels</h2><div class="code"><button class="copy">Copiar</button><pre>Você é meu Agente Criador de Reels.
+Com o roteiro aprovado (anexado), monte o plano de produção:
+1. Sequência de cenas tomada por tomada, com duração de cada uma.
+2. O que aparece na tela em cada cena (texto, b-roll, print, gráfico).
+3. Texto de tela curto e chamativo pra cada cena.
+4. Legenda completa do vídeo com tempo (formato SRT).
+5. Sugestão de áudio e ritmo de corte.
+6. Legenda do post e 3 opções de capa.
+Se estiver no Claude Code com o Claude Code Video Toolkit, gere também o vídeo 9:16 em MP4.</pre></div><p>Pra gerar o vídeo de verdade, use o <a href="https://github.com/digitalsamba/claude-code-video-toolkit" target="_blank" rel="noopener">Claude Code Video Toolkit</a> no Claude Code.</p></section><section class="section"><div class="label">Agente 04</div><h2>SDR de DM com ManyChat</h2><div class="code"><button class="copy">Copiar</button><pre>Você é o SDR de DM da minha empresa no Instagram.
+Negócio: [O QUE VOCÊ VENDE]. Perguntas frequentes aprovadas: [COLE AQUI].
+Regras:
+1. Responda só com base nas perguntas frequentes aprovadas. Se não souber, diga que vai chamar alguém da equipe.
+2. Faça no máximo 3 perguntas de qualificação: [ORÇAMENTO, PRAZO, NECESSIDADE].
+3. Lead qualificado: ofereça o link de agendamento [SEU LINK].
+4. Tom: simpático, direto, mensagens curtas.
+5. Nunca invente preço, prazo ou condição.
+Ao final de cada conversa, devolva um resumo: nome, interesse, respostas e próximo passo.</pre></div><ol class="steps"><li>No ManyChat, conecte a sua conta do Instagram.</li><li>Em Integrações, conecte o Claude com a sua chave da API da Anthropic.</li><li>Crie uma automação de DM que mande a mensagem do cliente pro Claude com o prompt acima.</li><li>Teste com 5 perguntas reais antes de ligar pra todo mundo.</li></ol><p>Revise as conversas na primeira semana e atualize as perguntas frequentes aprovadas.</p></section><section class="section"><div class="label">Rotina</div><h2>A semana com o time rodando</h2><ol class="steps"><li>Segunda: Agente de pesquisa gera a planilha e as 3 apostas.</li><li>Terça: Roteirista escreve os 3 roteiros.</li><li>Quarta e quinta: Criador de Reels monta e você grava ou gera os vídeos.</li><li>Todo dia: SDR responde o direct e te passa os leads qualificados.</li></ol></section></main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

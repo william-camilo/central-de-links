@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>/brag · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Repositório open source · GitHub</div>
+  <h1>/<span>brag</span></h1>
+  <p class="sub">Uma skill que transforma o seu projeto num vídeo de lançamento pronto pra postar, com trilha, motion graphics e texto de divulgação, a partir de um único comando no Claude Code.</p>
+  <div class="meta"><span><strong>+10 mil</strong> estrelas</span><span>Licença <strong>MIT</strong></span><span>Claude Code, <strong>Codex</strong> e opencode</span></div>
+  <a class="btn" href="https://github.com/latent-spaces/brag" target="_blank" rel="noopener noreferrer">Abrir o repositório no GitHub ↗</a>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">O que é</div>
+    <h2>Seu projeto vira um vídeo de lançamento</h2>
+    <p>O /brag é uma skill para agentes de programação. Você digita <strong>/brag</strong> dentro do projeto e o agente lê o que você construiu, decide o ângulo da história e o tom, escreve o roteiro e manda tudo pro Hyperframes, a ferramenta que monta e renderiza o vídeo.</p>
+    <p>No fim você recebe uma pasta <strong>brag-output/</strong> com o plano, o briefing, o texto de divulgação e o arquivo <strong>brag.mp4</strong>, um vídeo em loop com música e efeitos sonoros já inclusos.</p>
+  </section>
+
+  <section class="section">
+    <div class="label">O que dá pra fazer</div>
+    <h2>Usos práticos</h2>
+    <div class="grid"><div class="card"><h4>Anunciar um produto</h4><p>Terminou um app, site ou ferramenta? Gere o vídeo de lançamento sem abrir editor.</p></div><div class="card"><h4>Conteúdo pro Instagram e LinkedIn</h4><p>O vídeo sai com o texto de divulgação junto, pronto pra adaptar na legenda.</p></div><div class="card"><h4>Mostrar entrega pro cliente</h4><p>Transforme o projeto que você entregou num vídeo de apresentação.</p></div><div class="card"><h4>Brincar com o tom</h4><p>Peça um tom específico, como anúncio de startup de 2016, e o roteiro muda inteiro.</p></div><div class="card"><h4>Com narração</h4><p>Ative a voz e o vídeo ganha locução gerada por IA.</p></div><div class="card"><h4>Portfólio</h4><p>Um vídeo curto por projeto deixa o portfólio muito mais fácil de mostrar.</p></div></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Antes de instalar</div>
+    <h2>O que você precisa ter</h2>
+    <div class="grid"><div class="card"><h4>Um agente com skills</h4><p>Claude Code, Codex CLI ou opencode. Também funciona no Google Antigravity e em outros agentes apontando pro arquivo da skill.</p></div><div class="card"><h4>Node.js 22 ou mais novo</h4><p>Confira com <strong>node -v</strong> no terminal.</p></div><div class="card"><h4>FFmpeg instalado</h4><p>Precisa estar acessível no terminal. Confira com <strong>ffmpeg -version</strong>.</p></div><div class="card"><h4>Hyperframes</h4><p>Roda via <strong>npx hyperframes</strong>, sem instalação separada. A versão slim dispensa ele.</p></div></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Passo a passo</div>
+    <h2>Como instalar e gerar seu primeiro vídeo</h2>
+    <ol class="steps"><li><strong>Adicione o marketplace no Claude Code</strong><br>Dentro do Claude Code, rode:<div class="code"><button class="copy" type="button">Copiar</button><pre>/plugin marketplace add latent-spaces/brag</pre></div></li><li><strong>Instale o plugin</strong><div class="code"><button class="copy" type="button">Copiar</button><pre>/plugin install brag@brag</pre></div></li><li><strong>Ou instale pelo skills CLI</strong><br>Serve pra vários agentes ao mesmo tempo (Codex, opencode e outros):<div class="code"><button class="copy" type="button">Copiar</button><pre>npx skills add https://github.com/latent-spaces/brag --skill brag</pre></div></li><li><strong>Abra o agente dentro do projeto</strong><br>Entre na pasta do projeto que você quer divulgar e abra o Claude Code ali. A skill usa o contexto dessa pasta pra entender o que foi construído.</li><li><strong>Gere o vídeo</strong><div class="code"><button class="copy" type="button">Copiar</button><pre>/brag</pre></div></li><li><strong>Pegue o resultado</strong><br>Abra a pasta <strong>brag-output/</strong>. O vídeo é o <strong>brag.mp4</strong>, e o texto de divulgação fica junto.</li></ol>
+  </section>
+
+  <section class="section">
+    <div class="label">Comandos</div>
+    <h2>Variações que você pode pedir</h2>
+    <ol class="steps"><li><strong>Mudar o tom do vídeo</strong><div class="code"><button class="copy" type="button">Copiar</button><pre>/brag --tone "lançamento de startup de 2016"</pre></div></li><li><strong>Ligar a narração</strong><br>A voz vem desligada por padrão. Com esta opção o vídeo ganha locução gerada pelo Kokoro:<div class="code"><button class="copy" type="button">Copiar</button><pre>/brag --voice</pre></div></li><li><strong>Versão leve (/brag-slim)</strong><br>Uma variante mais leve, pensada pro Claude Opus 5.5, que não depende do Hyperframes. Boa opção se a instalação do Hyperframes der problema.</li><li><strong>Forçar o fluxo completo</strong><br>No Opus 5.5, use esta opção quando quiser o fluxo clássico com Hyperframes:<div class="code"><button class="copy" type="button">Copiar</button><pre>/brag --full</pre></div></li></ol>
+  </section>
+
+  <section class="section">
+    <div class="label">Onde a skill fica</div>
+    <h2>Compatibilidade com outros agentes</h2>
+    <div class="grid"><div class="card"><h4>Claude Code</h4><p>Reconhece sozinho pela pasta .claude-plugin/ ou .claude/skills/.</p></div><div class="card"><h4>opencode</h4><p>Lê de .opencode/skills/.</p></div><div class="card"><h4>Codex CLI</h4><p>Lê de .agents/skills/.</p></div><div class="card"><h4>Google Antigravity</h4><p>Usa .agents/skills/ ou ~/.gemini/config/skills/.</p></div></div>
+    <p>Em outros agentes, basta uma instrução personalizada apontando pro arquivo <strong>skills/brag/SKILL.md</strong>.</p>
+  </section>
+
+  <section class="section">
+    <div class="label">Cuidados</div>
+    <h2>Antes de postar</h2>
+    <div class="grid"><div class="card"><h4>Revise o texto</h4><p>O roteiro é escrito pela IA a partir do projeto. Confira números, promessas e nomes antes de publicar.</p></div><div class="card"><h4>Trilha e efeitos</h4><p>A música vem do ende.app e os efeitos do Kenney, incluídos no repositório. Se for usar em anúncio pago, confira a licença de cada um.</p></div><div class="card"><h4>Projetos de cliente</h4><p>A skill lê a pasta do projeto. Não rode em código de cliente com dados sensíveis sem autorização.</p></div><div class="card"><h4>Primeira renderização</h4><p>A primeira execução baixa dependências e demora mais. As próximas são mais rápidas.</p></div></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Link oficial</div>
+    <h2>Repositório</h2>
+    <p>Tudo que está aqui vem do README oficial. Comandos e versões mudam com o tempo, então confira sempre o repositório antes de instalar:</p>
+    <p><a href="https://github.com/latent-spaces/brag" target="_blank" rel="noopener noreferrer">https://github.com/latent-spaces/brag</a></p>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

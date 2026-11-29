@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude de graça: o que dá pra fazer hoje · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Claude</div>
+<h1>Claude <span>de graça</span>: o que dá pra fazer hoje</h1>
+<p class="sub">A empresa que faz o Claude acabou de estrear na bolsa americana. Aqui tá o caminho pra você usar o Claude no plano grátis, com o passo a passo, pedidos prontos e os cuidados.</p>
+<div class="meta"><span><strong>5</strong> passos</span><span><strong>6</strong> pedidos prontos</span><span>Plano <strong>Free</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que aconteceu</div>
+<h2>A dona do Claude abriu capital</h2>
+<p>No dia 18 de novembro de 2026 a <strong>Anthropic</strong>, empresa que cria o Claude, definiu o preço das ações na oferta pública inicial. As ações começaram a ser negociadas na Nasdaq no dia 19, com o código <strong>ANT</strong>.</p>
+<p>Muita gente ouviu falar do Claude pela primeira vez essa semana. A boa notícia: dá pra começar hoje, de graça, no navegador ou no celular.</p>
+<div class="tip"><strong>Plano Free, segundo a página oficial de preços:</strong> conversa na web, no computador e no celular; pesquisa na internet, criação de arquivos e execução de código; memória entre conversas; conexão com apps e ferramentas; Artifacts; Claude Design, Slides e Docs. O uso tem limite a cada 5 horas e por semana.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Do cadastro ao primeiro resultado</h2>
+<ol class="steps">
+<li><strong>Cria a conta.</strong> Entra em claude.ai e faz o cadastro com teu e-mail ou conta Google. Também tem app pra Android, iPhone, Windows e Mac.</li>
+<li><strong>Conta quem você é.</strong> Usa o Pedido 1 logo na primeira conversa. O Claude guarda o que for útil na memória e as próximas respostas já chegam no teu contexto.</li>
+<li><strong>Traz o que outra IA já sabe de ti.</strong> Se você usa outro assistente, a página oficial de importação de memória (claude.com/import-memory) te dá um texto pra colar lá e trazer o resultado pras configurações de memória do Claude.</li>
+<li><strong>Pede um arquivo pronto.</strong> Planilha, documento, apresentação ou página: o Claude cria na própria conversa (os Artifacts) e você baixa ou ajusta ali mesmo.</li>
+<li><strong>Confere antes de usar.</strong> Número, nome, data e link passam pelo teu olho. A IA acelera o trabalho e ainda erra.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Pedidos prontos</div>
+<h2>Copia, troca os colchetes e manda</h2>
+<h3>Pedido 1 · Apresentação pro Claude</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Quero que você me conheça antes de me ajudar. Eu trabalho com [o que você faz], meu dia a dia tem [tarefas que mais tomam teu tempo] e eu prefiro respostas [curtas e diretas / detalhadas]. Guarda isso na memória e me faz 3 perguntas pra entender melhor o que eu preciso.</pre></div>
+<h3>Pedido 2 · Planilha do zero</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Cria uma planilha pra eu controlar [gastos da casa / clientes / estoque]. Colunas: [lista]. Coloca 5 linhas de exemplo, uma aba de resumo com totais por mês e me explica em 3 linhas como preencher.</pre></div>
+<h3>Pedido 3 · Apresentação rápida</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Monta uma apresentação de [número] slides sobre [tema] pra [quem vai assistir]. Antes dos slides, me mostra só o título e a mensagem principal de cada um pra eu aprovar.</pre></div>
+<h3>Pedido 4 · Pesquisa com fonte</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Pesquisa na internet [assunto] e me traz um resumo de 10 linhas com o link de cada fonte. Separa o que é fato confirmado do que é opinião ou estimativa.</pre></div>
+<h3>Pedido 5 · Texto no teu tom</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Aqui vão 3 textos que eu escrevi: [cola os textos]. Analisa meu jeito de escrever e reescreve o texto abaixo no mesmo tom, sem inventar informação: [texto].</pre></div>
+<h3>Pedido 6 · Página simples</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Cria uma página de uma tela só pra divulgar [evento / produto / serviço], com título, 3 benefícios, um botão de contato e cores [cores]. Deixa pronta pra eu ver aqui na conversa.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Pra render mais no grátis</div>
+<h2>Como gastar menos do teu limite</h2>
+<ul>
+<li><strong>Uma conversa por assunto:</strong> conversa muito longa consome mais. Quando mudar de tema, abre outra.</li>
+<li><strong>Pedido completo de primeira:</strong> manda contexto, formato e exemplo no mesmo pedido e evita o vai e volta.</li>
+<li><strong>Arquivo leve:</strong> anexa só as páginas que importam do PDF ou da planilha.</li>
+</ul>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de confiar na resposta</h2>
+<ul>
+<li><strong>Dado pessoal:</strong> evita colar CPF, telefone, senha, dado de saúde ou contrato de outra pessoa. Se precisar, troca por dado fictício.</li>
+<li><strong>Memória:</strong> você pode ver e editar tudo o que o Claude lembra nas configurações. Apaga o que não quiser que ele guarde.</li>
+<li><strong>Revisão final é tua:</strong> confere número, data e link antes de mandar qualquer coisa pra frente.</li>
+</ul>
+<div class="warn"><strong>Ação na bolsa:</strong> este guia fala do uso do Claude. Ele não traz recomendação de investimento. Decisão de compra de ação é com um profissional habilitado.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://www.anthropic.com/news/anthropic-prices-initial-public-offering" target="_blank" rel="noopener noreferrer">Anthropic, "Anthropic prices initial public offering", 18/11/2026</a>, <a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">Claude, página de planos</a>, <a href="https://claude.com/import-memory" target="_blank" rel="noopener noreferrer">Claude, importar memória</a> e <a href="https://exame.com/invest/mercados/dona-do-claude-anthropic-estreia-hoje-na-bolsa-o-que-se-sabe-ate-agora/" target="_blank" rel="noopener noreferrer">Exame, 19/11/2026</a>.</p>
+</section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

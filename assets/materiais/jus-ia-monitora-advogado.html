@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jus IA Monitora no escritório de advocacia · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Jusbrasil</div>
+<h1>Tuas publicações no <span>Jus IA Monitora</span> sem perder prazo</h1>
+<p class="sub">A ferramenta gratuita do Jusbrasil que procura no DJEN as publicações da tua OAB, avisa por e-mail e resume tudo numa caixa de entrada. Passo a passo, pedidos prontos pra analisar cada publicação e um checklist de conferência.</p>
+<div class="meta"><span><strong>5</strong> passos</span><span><strong>6</strong> pedidos prontos</span><span>Checklist de <strong>sigilo e revisão</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que saiu</div>
+<h2>Monitoramento da tua OAB, de graça</h2>
+<p>No dia 12 de novembro de 2026 o Jusbrasil lançou o <strong>Jus IA Monitora</strong>. Ele procura no <strong>DJEN</strong> (Diário de Justiça Eletrônico Nacional) as publicações com o teu nome e o número da tua OAB, manda um e-mail sempre que sai publicação nova e coloca tudo na <strong>Caixa de entrada do Jus IA</strong>, com um Resumo do dia.</p>
+<p>Em cada publicação dá pra ler a íntegra, adiar, marcar como concluída ou clicar em <strong>Gerar análise</strong>, que traz uma leitura da IA sobre o próximo passo.</p>
+<div class="tip"><strong>O que é grátis:</strong> segundo a página oficial, o monitoramento, o aviso por e-mail e a Caixa de entrada são gratuitos, sem plano pago nem período de teste, pra um número de OAB por conta. Gerar análise ou fazer perguntas sobre a publicação usa mensagens do Jus IA: sem plano, a quantidade é limitada.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Ativando em poucos minutos</h2>
+<ol class="steps">
+<li><strong>Abre a página oficial.</strong> Entra em ia.jusbrasil.com.br/jusia-monitora e clica em "Cadastrar gratuitamente".</li>
+<li><strong>Entra na tua conta Jusbrasil.</strong> Se ainda não tiver, cria no mesmo passo.</li>
+<li><strong>Informa tua OAB.</strong> O Jusbrasil valida a inscrição na base oficial da OAB. A página diz que leva poucos minutos.</li>
+<li><strong>Confere o e-mail cadastrado.</strong> É pra ele que vai o aviso de cada publicação nova. Usa o e-mail que tu realmente lê todo dia.</li>
+<li><strong>Cria tua rotina de triagem.</strong> Abre a Caixa de entrada no mesmo horário todo dia, lê o Resumo do dia, adia o que pode esperar e marca como concluído o que já resolveu.</li>
+</ol>
+<div class="warn"><strong>Cobertura:</strong> o Jus IA Monitora olha o DJEN, e a cobertura do DJEN depende dos tribunais que publicam nele. Mantém o teu recorte atual e o acompanhamento do processo no sistema do tribunal. O próprio Jusbrasil apresenta a ferramenta como uma segunda fonte pra quem já recebe o recorte da OAB.</div>
+</section>
+
+<section class="section">
+<div class="label">Pedidos prontos</div>
+<h2>Pra usar em cada publicação</h2>
+<p>Use dentro do Jus IA, a partir da publicação, ou em outra IA com a íntegra colada. Troca o que está entre colchetes.</p>
+<h3>Pedido 1 · Entender a publicação</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Explica essa publicação em linguagem simples: o que o juiz ou o tribunal decidiu, quem é afetado e o que muda pro meu cliente [polo ativo / polo passivo]. Cita o trecho exato da publicação que sustenta cada ponto.</pre></div>
+<h3>Pedido 2 · Prazo e providência</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Com base nessa publicação, qual providência pode ser cabível e qual é o fundamento legal? Indica o artigo de lei que embasa a resposta e o que eu preciso conferir pra contar o prazo (data da disponibilização, data da publicação, dias úteis e feriados do tribunal). Não calcula a data final: me dá os elementos pra eu conferir.</pre></div>
+<h3>Pedido 3 · Triagem do dia</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Organiza as publicações de hoje em três grupos: exige ação nesta semana, pode aguardar e só registro. Pra cada uma, coloca o número do processo, o tipo de ato e uma linha sobre o motivo da classificação.</pre></div>
+<h3>Pedido 4 · Recado pro cliente</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Escreve uma mensagem curta pro meu cliente explicando essa publicação sem juridiquês, em tom calmo, sem prometer resultado, e dizendo qual é o próximo passo do escritório. Deixa um espaço pra eu revisar antes de enviar.</pre></div>
+<h3>Pedido 5 · Pontos de atenção da decisão</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Lista os pontos dessa decisão que merecem atenção: omissão, contradição, obscuridade ou erro material. Pra cada ponto, mostra o trecho da decisão. Se não encontrar nenhum, diz isso claramente.</pre></div>
+<h3>Pedido 6 · Registro interno</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Resume essa publicação em até cinco linhas pro registro interno do escritório: processo, ato, o que foi decidido, providência sugerida e responsável [nome]. Formato de lista.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Checklist antes de agir</h2>
+<ul>
+<li><strong>Lê a íntegra:</strong> resumo e análise da IA são ponto de partida. A decisão de recorrer, peticionar ou esperar é do advogado.</li>
+<li><strong>Prazo conferido por ti:</strong> confere a contagem no sistema do tribunal e na tua agenda de prazos antes de confiar em qualquer sugestão.</li>
+<li><strong>Lei e jurisprudência:</strong> todo artigo, súmula ou julgado citado por IA precisa ser conferido na fonte oficial antes de entrar numa peça.</li>
+<li><strong>Sigilo:</strong> processo em segredo de justiça e dado sensível de cliente pedem cuidado redobrado em qualquer ferramenta. Lê a política de privacidade do Jusbrasil e segue a política do teu escritório.</li>
+<li><strong>Mensagem pro cliente:</strong> o recado vai só pra quem já é cliente do escritório e passa pela tua revisão antes de sair.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> dado pessoal de cliente segue a LGPD e o sigilo profissional. Na dúvida, anonimiza o que colar em qualquer IA.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://ia.jusbrasil.com.br/jusia-monitora" target="_blank" rel="noopener noreferrer">Jusbrasil, página oficial do Jus IA Monitora</a> e <a href="https://conjur.com.br/2026-nov-12/jusbrasil-lanca-ferramenta-gratuita-com-ia-para-monitorar-publicacoes-judiciais/" target="_blank" rel="noopener noreferrer">Conjur, 12/11/2026</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

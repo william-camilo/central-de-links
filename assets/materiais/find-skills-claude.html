@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: find-skills, a skill que acha e instala outras skills</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Claude</div>
+<h1>find-skills: a skill que <span>acha e instala outras skills</span></h1>
+<p class="sub">Instalação, uso, comandos da linha de comando e como escolher skill sem instalar código perigoso.</p>
+<div class="meta"><span><strong>4</strong> etapas</span><span><strong>6</strong> comandos</span><span>Checagem de <strong>segurança</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que é</div>
+<h2>Uma skill que cuida das outras</h2>
+<p>A find-skills é uma skill da Vercel Labs. Você diz no que está trabalhando (conteúdo, design, código) e ela busca no diretório aberto <a href="https://skills.sh" target="_blank" rel="noopener noreferrer">skills.sh</a>, mostra as melhores opções com o número de instalações e quem publicou, e instala a que você aprovar. Ela usa a linha de comando <code>skills</code> do mesmo projeto. Repositório: <a href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener noreferrer">github.com/vercel-labs/skills</a>.</p>
+<p>Ela está entre as skills mais instaladas do diretório, com milhões de instalações.</p>
+</section>
+<section class="section">
+<div class="label">Instalação</div>
+<h2>Em 1 comando</h2>
+<ol class="steps">
+<li><strong>Precisa do Node.js</strong> instalado (o comando usa o npx).</li>
+<li><strong>Instala a find-skills:</strong><div class="code"><button class="copy" type="button">Copiar</button><pre>npx skills add vercel-labs/skills --skill find-skills</pre></div></li>
+<li><strong>Reinicia o Claude Code</strong> e confere se a skill aparece na lista.</li>
+</ol>
+<p>Por padrão, a skill instala só no projeto atual. Pra deixar disponível em todos os projetos, a linha de comando tem a opção <code>-g</code>. Pra escolher o agente, a opção <code>-a claude-code</code>.</p>
+</section>
+<section class="section">
+<div class="label">Uso</div>
+<h2>Peça em português, do jeito que você fala</h2>
+<h3>Prompt 1 · Achar skill pro que você faz</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Estou trabalhando em [conteúdo / design / código]. Use a find-skills pra procurar as 5 melhores skills pra isso. Pra cada uma me mostra o que faz, o número de instalações e quem publicou. Não instala nada ainda.</pre></div>
+<h3>Prompt 2 · Instalar a que você escolheu</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Instala a número [N]. Antes, me mostra o conteúdo do SKILL.md e me diz se tem algum comando que ela roda ou arquivo que ela acessa.</pre></div>
+<h3>Prompt 3 · Skill pra tarefa específica</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Preciso de uma skill pra [revisar pull request / criar carrossel / montar planilha]. Procura e me recomenda uma só, explicando por que escolheu essa.</pre></div>
+<h3>Comandos da linha de comando</h3>
+<table><thead><tr><th>Comando</th><th>Pra que serve</th></tr></thead><tbody>
+<tr><td><code>npx skills find [assunto]</code></td><td>Busca skills por assunto</td></tr>
+<tr><td><code>npx skills add dono/repositorio</code></td><td>Instala skills de um repositório</td></tr>
+<tr><td><code>npx skills list</code></td><td>Lista o que está instalado</td></tr>
+<tr><td><code>npx skills check</code></td><td>Verifica atualizações</td></tr>
+<tr><td><code>npx skills update</code></td><td>Atualiza as skills instaladas</td></tr>
+<tr><td><code>npx skills remove [skill]</code></td><td>Remove uma skill</td></tr>
+</tbody></table>
+</section>
+<section class="section">
+<div class="label">Segurança</div>
+<h2>Skill é código de outra pessoa</h2>
+<div class="warn"><strong>Instalar skill é rodar instruções e, às vezes, comandos de terceiros na tua máquina.</strong> Número de instalações ajuda, mas não prova que é seguro.</div>
+<ul>
+<li><strong>Lê o SKILL.md antes de aprovar.</strong> Desconfia de skill que pede pra baixar e rodar script, acessar chaves ou mandar dados pra fora.</li>
+<li><strong>Prefere quem é conhecido:</strong> Vercel Labs, Anthropic, Microsoft e outros publicadores oficiais.</li>
+<li><strong>Testa num projeto vazio</strong> antes de instalar em projeto de cliente.</li>
+<li><strong>Remove o que não usa.</strong> Skill instalada à toa só ocupa contexto.</li>
+</ul>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Liste todas as skills instaladas, diga o que cada uma faz e quais delas eu não usei nos últimos dias, para eu decidir o que remover.</pre></div>
+</section>
+
+<section class="section"><p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener noreferrer">repositório vercel-labs/skills</a>, <a href="https://skills.sh" target="_blank" rel="noopener noreferrer">skills.sh</a> e <a href="https://justbeingresourceful.com/2026/10/16/5-claude-code-plugins-and-skills-to-install-step-by-step/" target="_blank" rel="noopener noreferrer">Just Being Resourceful, 16/10/2026</a>. Comandos e números de instalação mudam com o tempo.</p></section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

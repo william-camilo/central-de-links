@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Completo: Edição de Vídeo com IA usando o Claude</title>
+<style>
+  :root {
+    --bg: #0A0A0A;
+    --bg-card: #111111;
+    --bg-card-hover: #161616;
+    --border: #1E1E1E;
+    --text: #E8E8E8;
+    --text-muted: #888888;
+    --accent: #E5342B;
+    --accent-orange: #FF8A3D;
+    --accent-green: #34D399;
+    --accent-blue: #60A5FA;
+    --accent-purple: #A78BFA;
+    --font: 'Inter', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.75; font-size: 17px; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--accent); color: white; }
+
+  .nav { position: fixed; top: 0; left: 0; right: 0; background: rgba(10,10,10,0.92); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); z-index: 100; padding: 0 2rem; }
+  .nav-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .nav-brand { font-weight: 800; font-size: 0.85rem; letter-spacing: 0.05em; color: var(--accent); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.82rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6rem 2rem 4rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -40%; left: 50%; transform: translateX(-50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(229,52,43,0.08) 0%, transparent 70%); pointer-events: none; }
+  .hero-badge { display: inline-block; padding: 0.35rem 1rem; border: 1px solid var(--accent); border-radius: 100px; font-size: 0.75rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2rem; }
+  .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -0.03em; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { font-size: 1.15rem; color: var(--text-muted); max-width: 600px; line-height: 1.7; }
+  .hero-meta { margin-top: 3rem; display: flex; gap: 2rem; font-size: 0.8rem; color: var(--text-muted); }
+  .hero-meta strong { color: var(--text); }
+
+  .toc { max-width: 900px; margin: 0 auto; padding: 4rem 2rem; }
+  .toc h2 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 2rem; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.75rem; }
+  .toc-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--text); font-size: 0.9rem; font-weight: 500; transition: all 0.2s; }
+  .toc-item:hover { background: var(--bg-card-hover); border-color: var(--accent); }
+  .toc-num { color: var(--accent); font-weight: 800; font-size: 0.8rem; font-family: var(--mono); min-width: 2rem; }
+
+  .section { max-width: 900px; margin: 0 auto; padding: 5rem 2rem; border-top: 1px solid var(--border); }
+  .section-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 0.75rem; }
+  .section h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 800; line-height: 1.2; margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+  .section h3 { font-size: 1.25rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1rem; color: var(--text); }
+  .section h4 { font-size: 1.05rem; font-weight: 600; margin-top: 2rem; margin-bottom: 0.75rem; color: var(--accent-orange); }
+  .section p { margin-bottom: 1.25rem; color: var(--text); }
+
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 1.75rem; margin: 1.5rem 0; }
+  .card.accent { border-left: 3px solid var(--accent); }
+  .card.orange { border-left: 3px solid var(--accent-orange); }
+  .card.green { border-left: 3px solid var(--accent-green); }
+  .card.blue { border-left: 3px solid var(--accent-blue); }
+  .card.purple { border-left: 3px solid var(--accent-purple); }
+  .card-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; }
+  .card.accent .card-title { color: var(--accent); }
+  .card.orange .card-title { color: var(--accent-orange); }
+  .card.green .card-title { color: var(--accent-green); }
+  .card.blue .card-title { color: var(--accent-blue); }
+  .card.purple .card-title { color: var(--accent-purple); }
+
+  pre { background: #0D0D0D; border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; overflow-x: auto; font-family: var(--mono); font-size: 0.85rem; line-height: 1.6; margin: 1.25rem 0; color: #C9D1D9; }
+  code { font-family: var(--mono); font-size: 0.88em; background: rgba(229,52,43,0.1); padding: 0.15em 0.4em; border-radius: 4px; color: var(--accent); }
+  pre code { background: none; padding: 0; color: inherit; }
+
+  .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th { text-align: left; padding: 0.75rem 1rem; background: var(--bg-card); border-bottom: 2px solid var(--accent); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:hover td { background: var(--bg-card); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0; }
+
+  .prompt-box { border: 2px dashed var(--accent); border-radius: 10px; padding: 1.5rem; margin: 1.5rem 0; background: rgba(229,52,43,0.03); }
+  .prompt-box .label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 0.75rem; }
+  .prompt-box p { margin-bottom: 0.5rem; font-size: 0.95rem; }
+
+  .step { display: flex; gap: 1.25rem; margin: 1.75rem 0; align-items: flex-start; }
+  .step-num { min-width: 36px; height: 36px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0; margin-top: 0.15rem; }
+  .step-content h4 { margin-top: 0; color: var(--text); font-size: 1rem; }
+  .step-content p { color: var(--text-muted); font-size: 0.95rem; }
+
+  .footer { border-top: 1px solid var(--border); padding: 3rem 2rem; text-align: center; color: var(--text-muted); font-size: 0.82rem; }
+  .divider { height: 1px; background: var(--border); margin: 3rem 0; }
+  .tag { display: inline-block; padding: 0.2rem 0.6rem; background: rgba(229,52,43,0.12); color: var(--accent); border-radius: 4px; font-size: 0.78rem; font-weight: 600; margin-right: 0.4rem; }
+  .tag.orange { background: rgba(255,138,61,0.12); color: var(--accent-orange); }
+  .tag.green { background: rgba(52,211,153,0.12); color: var(--accent-green); }
+  .tag.blue { background: rgba(96,165,250,0.12); color: var(--accent-blue); }
+
+  @media (max-width: 768px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-meta { flex-direction: column; gap: 0.5rem; }
+    .toc-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">Edição de vídeo com Claude · Guia</div>
+    <div class="nav-links">
+      <a href="#c2">Qual Claude</a>
+      <a href="#c4">Projeto</a>
+      <a href="#c5">Fluxo</a>
+      <a href="#c9">Motions</a>
+      <a href="#c14">Prompts</a>
+      <a href="#c15">Erros</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">Guia prático · Setembro 2026</div>
+  <h1>Edição de vídeo com <span>IA</span> usando o <span>Claude</span></h1>
+  <p>O passo a passo para transformar um vídeo bruto em reel pronto com o Claude: transcrição palavra a palavra, corte de silêncios, legenda animada, motions, trilha, efeitos e revisão final.</p>
+  <div class="hero-meta">
+    <span>Atualizado <strong>30 de setembro de 2026</strong></span>
+    <span>Nível: <strong>iniciante a intermediário</strong></span>
+  </div>
+</header>
+
+<!-- TOC -->
+<section class="toc">
+  <h2>Índice de capítulos</h2>
+  <div class="toc-grid">
+    <a href="#c1" class="toc-item"><span class="toc-num">01</span> Como o Claude edita vídeo</a>
+    <a href="#c2" class="toc-item"><span class="toc-num">02</span> Qual Claude usar</a>
+    <a href="#c3" class="toc-item"><span class="toc-num">03</span> As ferramentas por trás</a>
+    <a href="#c4" class="toc-item"><span class="toc-num">04</span> Montando o projeto</a>
+    <a href="#c5" class="toc-item"><span class="toc-num">05</span> Passo 1: transcrição</a>
+    <a href="#c6" class="toc-item"><span class="toc-num">06</span> Passo 2: cortes de silêncio</a>
+    <a href="#c7" class="toc-item"><span class="toc-num">07</span> Passo 3: roteiro visual</a>
+    <a href="#c8" class="toc-item"><span class="toc-num">08</span> Passo 4: legenda animada</a>
+    <a href="#c9" class="toc-item"><span class="toc-num">09</span> Passo 5: motions e animações</a>
+    <a href="#c10" class="toc-item"><span class="toc-num">10</span> Passo 6: zona segura</a>
+    <a href="#c11" class="toc-item"><span class="toc-num">11</span> Passo 7: trilha e efeitos</a>
+    <a href="#c12" class="toc-item"><span class="toc-num">12</span> Passo 8: revisão e entrega</a>
+    <a href="#c13" class="toc-item"><span class="toc-num">13</span> Transforme o fluxo em skill</a>
+    <a href="#c14" class="toc-item"><span class="toc-num">14</span> 10 prompts prontos</a>
+    <a href="#c15" class="toc-item"><span class="toc-num">15</span> Erros comuns</a>
+    <a href="#c16" class="toc-item"><span class="toc-num">16</span> Próximos passos</a>
+  </div>
+</section>
+
+<!-- CAP 1 -->
+<section class="section" id="c1">
+  <div class="section-label">Capítulo 01</div>
+  <h2>Como o Claude edita vídeo</h2>
+
+  <p>O Claude trabalha com vídeo escrevendo e rodando código. Você explica o que quer em português, ele monta os comandos de edição, executa, confere o resultado e ajusta. Na prática, você troca a linha do tempo do editor por uma conversa.</p>
+
+  <p>Isso muda o tipo de trabalho que fica fácil. Tarefas repetitivas e precisas, que tomam horas no CapCut ou no Premiere, viram um pedido de uma linha:</p>
+
+  <div class="grid-3">
+    <div class="card accent">
+      <div class="card-title">O que ele faz muito bem</div>
+      <p>Cortar pausas e tropeços, gerar legenda sincronizada palavra a palavra, criar animações com texto e dados, mixar voz com trilha, exportar várias versões e formatos de uma vez.</p>
+    </div>
+    <div class="card orange">
+      <div class="card-title">O que exige sua revisão</div>
+      <p>Escolha de cena, ritmo e humor do vídeo. O Claude analisa frames e forma de onda, mas o olhar final sobre o que ficou bom continua sendo seu.</p>
+    </div>
+    <div class="card blue">
+      <div class="card-title">O que ele não faz</div>
+      <p>Gerar vídeo realista do zero, como um Veo ou um Sora. Aqui a proposta é editar o que você gravou e criar motions a partir de código.</p>
+    </div>
+  </div>
+
+  <div class="card green">
+    <div class="card-title">Para quem este guia serve</div>
+    <p>Criadores de conteúdo, empresários que gravam os próprios vídeos e social medias que editam reels falados toda semana. Você não precisa saber programar: o Claude escreve o código. Precisa só saber pedir e saber revisar.</p>
+  </div>
+</section>
+
+<!-- CAP 2 -->
+<section class="section" id="c2">
+  <div class="section-label">Capítulo 02</div>
+  <h2>Qual Claude usar</h2>
+
+  <p>O mesmo modelo aparece em três lugares diferentes, e cada um entrega uma parte do fluxo. Para editar o vídeo de verdade, o Claude precisa conseguir rodar comandos nos seus arquivos.</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Onde</th><th>O que dá para fazer</th><th>Quando usar</th></tr>
+      <tr><td><strong>Claude.ai (chat)</strong></td><td>Roteiro, plano de edição cena a cena, ganchos, legendas a partir de uma transcrição, lista de imagens e efeitos</td><td>Planejamento e texto. Ele até processa arquivos enviados, mas com limite de tamanho e sem acesso ao seu computador</td></tr>
+      <tr><td><strong>Claude no app desktop com pasta conectada</strong></td><td>Lê e grava arquivos da sua pasta de vídeos e roda os comandos de edição</td><td>Quem quer editar sem abrir terminal</td></tr>
+      <tr><td><strong>Claude Code</strong></td><td>Pipeline completo no terminal: instala ferramentas, roda FFmpeg, Whisper, HyperFrames ou Remotion, renderiza e confere</td><td>Quem edita com frequência e quer o fluxo mais rápido e automatizado</td></tr>
+    </table>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Recomendação</div>
+    <p>Comece pelo chat para planejar e, quando for editar, passe para o Claude Code ou para o app desktop com a pasta do vídeo conectada. O planejamento feito no chat vira o briefing da edição.</p>
+  </div>
+</section>
+
+<!-- CAP 3 -->
+<section class="section" id="c3">
+  <div class="section-label">Capítulo 03</div>
+  <h2>As ferramentas por trás</h2>
+
+  <p>Você não vai operar nenhuma delas diretamente, mas saber o nome ajuda a pedir e a entender o que o Claude está fazendo. Todas são gratuitas.</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Ferramenta</th><th>Função</th></tr>
+      <tr><td><strong>FFmpeg</strong></td><td>O canivete suíço do vídeo: corta, junta, recorta, redimensiona, queima legenda, mixa áudio e exporta</td></tr>
+      <tr><td><strong>Whisper</strong></td><td>Transcrição da fala com o tempo de cada palavra, base da legenda sincronizada e dos cortes</td></tr>
+      <tr><td><strong>HyperFrames</strong></td><td>Motions em HTML: você descreve a cena, o Claude escreve a página animada e ela vira vídeo</td></tr>
+      <tr><td><strong>Remotion</strong></td><td>Motions em React, com mais recursos para projetos grandes e renderização na nuvem</td></tr>
+      <tr><td><strong>Legenda ASS</strong></td><td>Formato de legenda que aceita fonte, cor por palavra, contorno e animação de entrada</td></tr>
+    </table>
+  </div>
+
+  <h3>Skills que ensinam o Claude a usar essas ferramentas</h3>
+  <p>Skills são pacotes de instrução que o Claude carrega quando precisa. As duas principais de vídeo instalam com um comando dentro do projeto:</p>
+
+  <div class="prompt-box">
+    <div class="label">Instalar skills de vídeo no Claude Code</div>
+    <p>npx skills add heygen-com/hyperframes</p>
+    <p>npx skills add remotion-dev/skills</p>
+  </div>
+
+  <p>Se preferir, peça direto ao Claude: "instale a skill do HyperFrames neste projeto e confirme que está funcionando". Ele roda o comando e testa.</p>
+</section>
+
+<!-- CAP 4 -->
+<section class="section" id="c4">
+  <div class="section-label">Capítulo 04</div>
+  <h2>Montando o projeto</h2>
+
+  <p>Uma pasta organizada economiza metade das instruções. Crie uma pasta para cada vídeo e uma biblioteca fixa para o que você reutiliza.</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Pasta</th><th>O que vai dentro</th></tr>
+      <tr><td><code>bruto/</code></td><td>O vídeo como saiu da câmera ou do celular</td></tr>
+      <tr><td><code>musicas/</code></td><td>Trilhas que você tem direito de usar, com uma nota de clima e duração de cada uma</td></tr>
+      <tr><td><code>efeitos/</code></td><td>Whoosh, pop, clique, impacto e outros efeitos curtos</td></tr>
+      <tr><td><code>imagens/</code></td><td>Fotos, logos e prints que vão aparecer no vídeo</td></tr>
+      <tr><td><code>saida/</code></td><td>As versões finais exportadas</td></tr>
+      <tr><td><code>REPERTORIO.md</code></td><td>Suas regras de edição: fonte, cores, estilo de legenda, quantidade de efeitos, CTA</td></tr>
+    </table>
+  </div>
+
+  <div class="card orange">
+    <div class="card-title">O arquivo que faz a diferença</div>
+    <p>O <code>REPERTORIO.md</code> é onde mora o seu padrão. Cada vez que você corrigir algo na edição ("legenda menor", "menos efeito"), peça ao Claude para registrar a regra ali. Em poucas semanas ele edita no seu estilo sem você repetir nada.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Prompt: criar o projeto</div>
+    <p>Crie a estrutura de pastas para edição de reels nesta pasta: bruto, musicas, efeitos, imagens e saida. Crie também um REPERTORIO.md com seções para: formato do vídeo, estilo de legenda, cores da marca, fontes, regras de efeitos sonoros, regras de trilha e CTA final. Deixe as seções com campos para eu preencher.</p>
+  </div>
+</section>
+
+<!-- CAP 5 -->
+<section class="section" id="c5">
+  <div class="section-label">Capítulo 05</div>
+  <h2>Passo 1: transcrição palavra a palavra</h2>
+
+  <p>Tudo começa pela transcrição com o tempo exato de cada palavra. Ela alimenta os cortes, a legenda e o sincronismo das animações.</p>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Coloque o bruto na pasta</h4>
+      <p>Salve o vídeo em <code>bruto/</code> com um nome simples, como <code>reel-01.mp4</code>.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Peça a transcrição com tempos</h4>
+      <p>O Claude instala o Whisper, roda em português e salva um arquivo com cada palavra e seu início e fim.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h4>Corrija os nomes próprios</h4>
+      <p>Nomes de ferramentas, marcas e pessoas costumam sair errados ("Cloud" no lugar de "Claude"). Passe a lista certa para o Claude corrigir.</p>
+    </div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Prompt: transcrição</div>
+    <p>Transcreva o vídeo bruto/reel-01.mp4 em português com o tempo de cada palavra. Salve em transcricao.json e me mostre o texto corrido. Corrija estes nomes se aparecerem errados: Claude, ChatGPT, Instagram, [outros nomes do seu nicho].</p>
+  </div>
+</section>
+
+<!-- CAP 6 -->
+<section class="section" id="c6">
+  <div class="section-label">Capítulo 06</div>
+  <h2>Passo 2: cortes de silêncio e tropeços</h2>
+
+  <p>Com a transcrição e a análise do áudio, o Claude encontra pausas, respiros longos, "éééé" e frases repetidas, e corta tudo mantendo a fala natural.</p>
+
+  <div class="card blue">
+    <div class="card-title">Um ponto de partida que funciona</div>
+    <p>Cortar pausas acima de 0,35 segundo em que o áudio fica abaixo de -30 dB. Para fala mais calma, aumente para 0,5 segundo. Para reel acelerado, reduza para 0,25.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Prompt: cortes</div>
+    <p>Usando a transcricao.json, corte do vídeo as pausas acima de 0,35 s com áudio abaixo de -30 dB, as repetições em que eu recomeço a frase e as hesitações tipo "é..." e "tipo". Me mostre a lista do que vai cortar com o tempo de cada trecho antes de aplicar. Depois gere a transcrição com os tempos novos.</p>
+  </div>
+
+  <div class="card orange">
+    <div class="card-title">Por que pedir a lista antes</div>
+    <p>Às vezes uma pausa é intencional, para dar peso a uma frase. Revisar a lista leva um minuto e evita um vídeo corrido demais.</p>
+  </div>
+</section>
+
+<!-- CAP 7 -->
+<section class="section" id="c7">
+  <div class="section-label">Capítulo 07</div>
+  <h2>Passo 3: roteiro visual</h2>
+
+  <p>Antes de criar qualquer animação, peça ao Claude para dividir a fala em cenas e propor o que aparece em cada uma. É aqui que o vídeo ganha ritmo.</p>
+
+  <div class="prompt-box">
+    <div class="label">Prompt: roteiro visual</div>
+    <p>Divida a fala deste vídeo em cenas de 2 a 5 segundos. Para cada cena, monte uma tabela com: tempo de início e fim, trecho da fala, o que aparece na tela (texto, imagem real, animação ou só meu rosto), efeito sonoro se houver e o motivo da escolha. Marque o gancho dos primeiros 3 segundos e o CTA final.</p>
+  </div>
+
+  <h3>Regras boas para o roteiro</h3>
+  <div class="grid-2">
+    <div class="card accent">
+      <div class="card-title">Imagem real quando citar algo real</div>
+      <p>Falou de uma empresa, pessoa ou produto: mostre a foto ou o logo verdadeiro, com crédito quando a licença exigir.</p>
+    </div>
+    <div class="card green">
+      <div class="card-title">Números só se forem verdadeiros</div>
+      <p>Proíba o Claude de inventar números nas animações (curtidas, porcentagens, valores). Se o dado não está na fala ou numa fonte, fica fora.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CAP 8 -->
+<section class="section" id="c8">
+  <div class="section-label">Capítulo 08</div>
+  <h2>Passo 4: legenda animada</h2>
+
+  <p>A legenda estilo reels, com a palavra falada destacada em cor, sai direto da transcrição. Descreva o estilo uma vez e salve no repertório.</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Parâmetro</th><th>Exemplo de padrão</th></tr>
+      <tr><td>Fonte</td><td>Montserrat Black, caixa alta</td></tr>
+      <tr><td>Cor base</td><td>Branco com contorno preto grosso</td></tr>
+      <tr><td>Destaque</td><td>Palavra falada na cor da marca</td></tr>
+      <tr><td>Tamanho do bloco</td><td>Até 3 palavras por vez</td></tr>
+      <tr><td>Posição</td><td>Centro da tela ou na linha de divisão, nunca colada na borda</td></tr>
+      <tr><td>Entrada</td><td>Leve pop de escala em cada bloco</td></tr>
+    </table>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Prompt: legenda</div>
+    <p>Gere uma legenda ASS a partir da transcrição com os tempos novos. Estilo: Montserrat Black, caixa alta, branca com contorno preto, até 3 palavras por bloco, palavra que está sendo falada em [cor da marca em hex], leve pop de escala na entrada, centralizada. Queime a legenda no vídeo e me mande 3 frames de exemplo para eu aprovar.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Aprove o estilo por frames</div>
+    <p>Aprovar o estilo por 3 ou 4 imagens é muito mais rápido do que renderizar o vídeo inteiro a cada ajuste de fonte ou cor.</p>
+  </div>
+</section>
+
+<!-- CAP 9 -->
+<section class="section" id="c9">
+  <div class="section-label">Capítulo 09</div>
+  <h2>Passo 5: motions e animações</h2>
+
+  <p>É a parte que mais impressiona. Você descreve a cena ("tela escura com brilho laranja, o logo entra girando e o nome aparece embaixo") e o Claude escreve a animação, sincronizada com a fala.</p>
+
+  <h3>HyperFrames ou Remotion</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Critério</th><th>HyperFrames</th><th>Remotion</th></tr>
+      <tr><td>Linguagem</td><td>HTML, CSS e JavaScript</td><td>React e TypeScript</td></tr>
+      <tr><td>Configuração</td><td>Leve, começa rápido</td><td>Mais estrutura de projeto</td></tr>
+      <tr><td>Pré-visualização</td><td>Snapshot de frames e preview local</td><td>Remotion Studio no navegador</td></tr>
+      <tr><td>Melhor para</td><td>Reels do dia a dia, cenas com texto, fotos e dados</td><td>Projetos longos, templates reaproveitados em escala</td></tr>
+    </table>
+  </div>
+
+  <div class="card green">
+    <div class="card-title">Layout que funciona para reel falado</div>
+    <p>Tela dividida: animações na parte de cima (cerca de 40% da altura) e seu rosto embaixo (60%), com a legenda na linha da divisão. O olho fica no meio da tela, onde está a informação.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Prompt: motions sincronizados</div>
+    <p>Use a skill do HyperFrames. Crie as animações da parte de cima do vídeo (1080x768) seguindo o roteiro visual. Fundo [cor de fundo] com um brilho suave em [cor da marca]. Cada cena entra no tempo exato da palavra indicada na transcrição. Fotos reais com zoom lento. Antes de renderizar, me mande um snapshot de cada cena.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Prompt: montar a tela dividida</div>
+    <p>Monte o vídeo final 1080x1920 a 30 fps: animações em cima (1080x768) e meu rosto embaixo (1080x1152), recortado com o rosto alto no quadro. Confira em frames se o recorte não cortou a testa nem o queixo.</p>
+  </div>
+</section>
+
+<!-- CAP 10 -->
+<section class="section" id="c10">
+  <div class="section-label">Capítulo 10</div>
+  <h2>Passo 6: zona segura</h2>
+
+  <p>O Instagram e o TikTok cobrem partes da tela com nome do perfil, legenda do post e botões. Texto nessas áreas some. É o erro mais comum em vídeo editado fora do app.</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Área (vídeo 1080x1920)</th><th>O que evitar</th></tr>
+      <tr><td>Topo, cerca de 250 px</td><td>Títulos e textos importantes</td></tr>
+      <tr><td>Base, abaixo de cerca de 1500 px</td><td>Legenda, CTA, logos</td></tr>
+      <tr><td>Lateral direita, cerca de 150 px</td><td>Qualquer texto, fica atrás dos botões de curtir e comentar</td></tr>
+    </table>
+  </div>
+  <p>Os valores são aproximados e mudam conforme o app e o aparelho. Trate como margem de segurança.</p>
+
+  <div class="prompt-box">
+    <div class="label">Prompt: conferir zona segura</div>
+    <p>Crie uma máscara da zona segura do Instagram (topo 250 px, base a partir de 1500 px, direita 150 px) e sobreponha em frames de todas as cenas do vídeo final. Me diga se algum texto, legenda ou logo cai na área coberta e corrija o que cair.</p>
+  </div>
+</section>
+
+<!-- CAP 11 -->
+<section class="section" id="c11">
+  <div class="section-label">Capítulo 11</div>
+  <h2>Passo 7: trilha e efeitos</h2>
+
+  <h3>Trilha</h3>
+  <p>Mande o MP3 e peça para o Claude analisar a forma de onda: ele pula a introdução fraca, alinha a subida da música com o clímax da fala e faz o fade no final.</p>
+
+  <div class="card accent">
+    <div class="card-title">Direito autoral</div>
+    <p>Use só trilha que você tem direito de usar (bibliotecas livres ou licenciadas). Para música em alta, a saída é exportar uma versão sem trilha e adicionar a música pelo próprio Instagram ou TikTok.</p>
+  </div>
+
+  <h3>Efeitos sonoros</h3>
+  <p>Efeito demais cansa. Uma boa medida é no máximo um efeito a cada 3 ou 4 segundos, concentrado no gancho, nas revelações, nas trocas de assunto e no CTA. Evite whoosh em toda cena e dois efeitos no mesmo segundo.</p>
+
+  <h3>Mix</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Elemento</th><th>Referência</th></tr>
+      <tr><td>Voz</td><td>Sempre na frente, volume constante</td></tr>
+      <tr><td>Trilha</td><td>Cerca de 15 dB abaixo da voz, baixando sozinha quando você fala (ducking)</td></tr>
+      <tr><td>Efeitos</td><td>Audíveis, sem passar da voz</td></tr>
+      <tr><td>Volume final</td><td>Por volta de -14 LUFS, referência comum para redes sociais</td></tr>
+    </table>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Prompt: mix e duas versões</div>
+    <p>Faça a mix: voz na frente, trilha musicas/[arquivo].mp3 cerca de 15 dB abaixo com ducking pela voz, efeitos nos pontos do roteiro visual, volume final perto de -14 LUFS. Exporte duas versões em saida/: uma COM música e uma SEM música (voz + efeitos). Confira se a duração final é igual à do vídeo.</p>
+  </div>
+</section>
+
+<!-- CAP 12 -->
+<section class="section" id="c12">
+  <div class="section-label">Capítulo 12</div>
+  <h2>Passo 8: revisão e entrega</h2>
+
+  <p>Peça ao Claude para revisar o próprio trabalho antes de você assistir. Ele pega a maioria dos problemas técnicos, e você fica com a revisão de gosto.</p>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Frames de todas as cenas</h4>
+      <p>Com a máscara da zona segura por cima.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Contagem de efeitos</h4>
+      <p>Dentro do limite que você definiu no repertório.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h4>Legenda contra a fala</h4>
+      <p>Palavras erradas, nomes próprios e blocos fora de sincronia.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      <h4>Fatos citados</h4>
+      <p>Se você citou um dado, o Claude confere na fonte e avisa o que não se confirma.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">5</div>
+    <div class="step-content">
+      <h4>Arquivo final</h4>
+      <p>1080x1920, 30 fps, duração certa, tamanho que o app aceita sem recomprimir demais.</p>
+    </div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Prompt: revisão final</div>
+    <p>Revise o vídeo final antes de me entregar: frames de cada cena com a máscara da zona segura, contagem de efeitos sonoros, legenda comparada com a fala, dados citados conferidos em fonte, resolução, fps e duração. Me entregue uma lista do que conferiu, do que corrigiu e do que só dá para resolver regravando.</p>
+  </div>
+</section>
+
+<!-- CAP 13 -->
+<section class="section" id="c13">
+  <div class="section-label">Capítulo 13</div>
+  <h2>Transforme o fluxo em skill</h2>
+
+  <p>Depois de editar dois ou três vídeos, você já tem um padrão. Transforme esse padrão numa skill e o próximo vídeo começa com um único pedido: "edita esse bruto".</p>
+
+  <div class="prompt-box">
+    <div class="label">Prompt: criar a skill de edição</div>
+    <p>Com base em tudo que fizemos nesta edição e nas regras do REPERTORIO.md, crie uma skill chamada editor-reels. Ela deve ter: o fluxo passo a passo (transcrição, cortes, roteiro visual, legenda, motions, zona segura, trilha, efeitos, revisão), o padrão visual, as regras de efeitos e trilha, os comandos técnicos que funcionaram e os erros que resolvemos no caminho. Use quando eu mandar um vídeo bruto para editar.</p>
+  </div>
+
+  <div class="card green">
+    <div class="card-title">A skill melhora com o uso</div>
+    <p>Terminou uma edição e corrigiu alguma coisa? Peça: "atualize a skill editor-reels com o que ajustamos hoje". Cada vídeo deixa a próxima edição mais perto do seu padrão.</p>
+  </div>
+</section>
+
+<!-- CAP 14 -->
+<section class="section" id="c14">
+  <div class="section-label">Capítulo 14</div>
+  <h2>10 prompts prontos</h2>
+
+  <p>Troque o que está entre colchetes e use no Claude Code ou no app desktop com a pasta do vídeo conectada.</p>
+
+  <div class="prompt-box">
+    <div class="label">1. Edição completa em um pedido</div>
+    <p>Edite o vídeo bruto/[arquivo].mp4 seguindo o REPERTORIO.md: transcrição, corte de pausas, roteiro visual, legenda animada, motions na parte de cima, zona segura, efeitos e trilha musicas/[arquivo].mp3. Pare e me mostre o roteiro visual antes de criar as animações.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">2. Só legenda, rápido</div>
+    <p>Coloque legenda animada neste vídeo no estilo do REPERTORIO.md, sem mexer em mais nada. Exporte em saida/.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">3. Cortes de um vídeo longo</div>
+    <p>Este vídeo tem [duração]. Encontre os 5 trechos de 30 a 60 segundos com mais potencial de reel (começo forte, ideia completa, frase de efeito). Me mostre a lista com tempo e motivo, e depois corte cada um em 9:16 com legenda.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">4. Gancho mais forte</div>
+    <p>Leia a transcrição e me proponha 3 formas de reorganizar os primeiros 5 segundos para prender mais atenção, usando só trechos que eu já falei. Monte a opção que eu escolher.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">5. Animação de dado ou comparação</div>
+    <p>No trecho entre [tempo] e [tempo], crie uma animação que mostre [comparação ou dado citado], com os números exatos da fala e a fonte no rodapé. Nada de número inventado.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">6. CTA final padrão</div>
+    <p>Crie uma cena final de 3 segundos com minha foto de perfil, meu @ em minúsculo e o texto "[seu CTA]", dentro da zona segura. Salve como modelo para os próximos vídeos.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">7. Versões para cada rede</div>
+    <p>A partir do vídeo final, exporte: versão 9:16 para Reels e TikTok, versão 1:1 para feed e versão 16:9 com o rosto centralizado para YouTube. Ajuste legenda e posição dos elementos em cada formato.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">8. Limpeza de áudio</div>
+    <p>Reduza o ruído de fundo e o eco da voz deste vídeo sem deixar a voz metálica. Me mande 10 segundos antes e depois para eu comparar.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">9. Legenda do post e capa</div>
+    <p>Com base na transcrição, escreva a legenda do post com gancho na primeira linha e CTA no final, e sugira o frame que funciona melhor como capa, com o tempo exato.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">10. Aprender com a correção</div>
+    <p>Anote no REPERTORIO.md as correções que fiz nesta edição como regras fixas, e me mostre o antes e depois do arquivo.</p>
+  </div>
+</section>
+
+<!-- CAP 15 -->
+<section class="section" id="c15">
+  <div class="section-label">Capítulo 15</div>
+  <h2>Erros comuns</h2>
+
+  <div class="card accent">
+    <div class="card-title">Pedir tudo de uma vez sem pontos de aprovação</div>
+    <p>Se o roteiro visual estiver errado, todas as animações saem erradas. Aprove o roteiro e o estilo da legenda antes da renderização.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Renderizar o vídeo inteiro a cada ajuste</div>
+    <p>Renderização demora. Para ajustes de estilo, peça frames ou um trecho de 5 segundos.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Texto fora da zona segura</div>
+    <p>O vídeo fica lindo no computador e perde o título no celular. Confira sempre com a máscara.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Efeito sonoro em toda cena</div>
+    <p>Quando tudo tem efeito, nada chama atenção. Reserve para os momentos que importam.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Deixar o Claude inventar dados na tela</div>
+    <p>Animação com número bonito e falso destrói credibilidade. Deixe essa proibição escrita no repertório.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Não registrar o padrão</div>
+    <p>Sem repertório ou skill, cada vídeo começa do zero e você repete as mesmas instruções toda semana.</p>
+  </div>
+</section>
+
+<!-- CAP 16 -->
+<section class="section" id="c16">
+  <div class="section-label">Capítulo 16</div>
+  <h2>Próximos passos</h2>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Escolha um vídeo curto</h4>
+      <p>Um reel falado de 30 a 60 segundos é o melhor primeiro teste.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Faça só os passos 1, 2 e 4</h4>
+      <p>Transcrição, cortes e legenda já entregam um vídeo publicável e mostram como o fluxo funciona.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h4>No segundo vídeo, adicione motions e trilha</h4>
+      <p>Com o básico funcionando, entre no roteiro visual, nas animações e na mix.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      <h4>No terceiro, crie sua skill</h4>
+      <p>Use o prompt do capítulo 13 e passe a editar com um único pedido.</p>
+    </div>
+  </div>
+
+  <div class="card green">
+    <div class="card-title">Referências</div>
+    <p>HyperFrames: github.com/heygen-com/hyperframes · Remotion com Claude Code: remotion.dev/docs/ai/claude-code · FFmpeg: ffmpeg.org</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>Guia completo · Setembro 2026</p>
+  <p style="margin-top:0.5rem">Material de estudo e referência</p>
+</footer>
+
+</body>
+</html>

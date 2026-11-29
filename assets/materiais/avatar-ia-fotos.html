@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avatar com IA a partir das suas fotos · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Guia gratuito · Imagem com IA</div>
+  <h1>Crie o seu <span>avatar com IA</span> a partir das suas fotos</h1>
+  <p class="sub">Como tirar as fotos de referência certas, montar a ficha do seu avatar e gerar imagens suas em qualquer cenário, mantendo o rosto parecido.</p>
+  <div class="meta"><span><strong>4</strong> etapas</span><span>ChatGPT e <strong>Gemini</strong></span><span>Prompts <strong>prontos</strong></span></div>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">Como funciona</div>
+    <h2>A IA precisa de boas referências</h2>
+    <p>Geradores de imagem como o do ChatGPT e o do Gemini aceitam fotos suas como referência. Quanto melhores as fotos, mais o resultado parece com você. Foto escura, com filtro ou de longe faz a IA inventar traços.</p>
+    <p>O caminho que funciona tem 4 etapas: tirar um kit de fotos, criar uma ficha escrita do seu rosto, gerar o avatar base e depois usar esse avatar como referência para todas as outras imagens.</p>
+  </section>
+
+  <section class="section">
+    <div class="label">Etapa 1</div>
+    <h2>O kit de fotos de referência</h2>
+    <p>Tire de 6 a 10 fotos com o celular, na câmera traseira se possível (a frontal distorce o rosto).</p>
+    <table>
+      <tr><th>Foto</th><th>Como tirar</th></tr>
+      <tr><td>1. Frente, neutro</td><td>Rosto de frente, olhando pra câmera, expressão neutra, ombros aparecendo.</td></tr>
+      <tr><td>2. Frente, sorrindo</td><td>Mesma posição, sorriso natural.</td></tr>
+      <tr><td>3. Três quartos esquerda</td><td>Rosto virado uns 45° para a esquerda.</td></tr>
+      <tr><td>4. Três quartos direita</td><td>Rosto virado uns 45° para a direita.</td></tr>
+      <tr><td>5. Perfil</td><td>De lado, mostrando nariz e queixo.</td></tr>
+      <tr><td>6. Meio corpo</td><td>Da cintura pra cima, postura natural.</td></tr>
+      <tr><td>7. Corpo inteiro</td><td>Em pé, pra IA entender proporção e altura.</td></tr>
+      <tr><td>8 a 10. Extras</td><td>Com óculos, barba ou cabelo do jeito que você mais usa.</td></tr>
+    </table>
+    <div class="tip"><strong>Regras de ouro:</strong> luz de janela na frente do rosto (sem sol direto), fundo liso, sem filtro, sem boné, sem óculos escuros, rosto nítido e ocupando boa parte da foto. Tire tudo no mesmo dia pra manter cabelo e barba iguais.</div>
+  </section>
+
+  <section class="section">
+    <div class="label">Etapa 2</div>
+    <h2>A ficha do seu avatar</h2>
+    <p>Mande 3 ou 4 fotos do kit pro ChatGPT ou Gemini com o prompt abaixo. Ele escreve uma descrição detalhada do seu rosto, que você vai reutilizar em todos os prompts. Isso ajuda muito a manter a consistência.</p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Analise estas fotos da mesma pessoa e escreva uma ficha de personagem para gerar imagens com IA. Descreva com precisão: formato do rosto, tom de pele, olhos (cor e formato), sobrancelhas, nariz, boca, cabelo (cor, comprimento, textura e corte), barba, marcas marcantes, faixa de idade aparente e tipo físico. Seja objetivo, sem elogios, em um parágrafo único que eu possa colar em outros prompts.</pre></div>
+    <p>Salve a resposta num bloco de notas. Revise e corrija o que não bater com você.</p>
+  </section>
+
+  <section class="section">
+    <div class="label">Etapa 3</div>
+    <h2>Gere o avatar base</h2>
+    <p>Numa conversa nova, anexe as fotos 1, 3 e 4 do kit e use:</p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Usando as fotos anexadas como referência de rosto, crie um retrato realista desta pessoa. Ficha: [cole sua ficha aqui]. Enquadramento do peito pra cima, de frente, fundo cinza liso, luz de estúdio suave, camiseta preta básica. Mantenha exatamente os traços do rosto, sem embelezar, sem mudar idade nem formato do rosto.</pre></div>
+    <p>Gere algumas vezes até sair uma imagem que realmente pareça você. Essa vira o seu <strong>avatar base</strong>: guarde ela junto com a ficha.</p>
+  </section>
+
+  <section class="section">
+    <div class="label">Etapa 4</div>
+    <h2>Use o avatar em qualquer cena</h2>
+    <p>Daqui pra frente, anexe o avatar base (e, se quiser, 1 ou 2 fotos reais) e troque só a cena:</p>
+    <h3>Foto profissional</h3>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Usando a pessoa da imagem anexada, mantendo rosto e traços idênticos, crie uma foto profissional para LinkedIn: camisa social azul-marinho, escritório moderno desfocado ao fundo, luz natural de janela, sorriso leve. Ficha: [cole a ficha].</pre></div>
+    <h3>Capa de conteúdo</h3>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Usando a pessoa da imagem anexada, mantendo rosto idêntico, crie uma imagem vertical 4:5 dela apontando para o lado direito com expressão de surpresa, fundo em degradê escuro, espaço livre à direita para texto. Ficha: [cole a ficha].</pre></div>
+    <h3>Estilizado</h3>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Transforme a pessoa da imagem anexada em um avatar 3D estilizado, mantendo formato do rosto, cabelo e barba reconhecíveis, fundo em cor sólida, iluminação de estúdio. Ficha: [cole a ficha].</pre></div>
+    <h3>Mesma roupa em várias cenas</h3>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Mantendo a mesma pessoa, a mesma roupa e o mesmo cabelo da imagem anexada, gere 4 variações: trabalhando no notebook, falando num palco, caminhando na rua e sentado num café. Mesma luz quente em todas.</pre></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Quando não fica parecido</div>
+    <h2>Ajustes que resolvem</h2>
+    <ul>
+      <li><strong>Rosto mudou:</strong> responda "o rosto ficou diferente da referência, mantenha exatamente os traços da foto anexada, principalmente [nariz, olhos, queixo]".</li>
+      <li><strong>Ficou mais novo ou mais bonito:</strong> peça "sem embelezar, mantenha idade, textura de pele e imperfeições reais".</li>
+      <li><strong>Perdeu consistência depois de várias imagens:</strong> comece uma conversa nova e anexe de novo o avatar base.</li>
+      <li><strong>Pose estranha:</strong> descreva a pose em detalhe ou anexe uma foto com a pose que você quer como segunda referência.</li>
+    </ul>
+    <div class="warn"><strong>Use com responsabilidade:</strong> faça avatar só de você ou de quem autorizou por escrito. Criar imagens realistas de outra pessoa sem permissão pode ser crime e as plataformas bloqueiam. E lembre que fotos enviadas ficam na sua conta: confira as configurações de privacidade da ferramenta.</div>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

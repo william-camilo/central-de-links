@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Testa o Claude Fable 5.2 antes da promoção acabar · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Claude</div>
+<h1>Testa o <span>Claude mais forte</span> antes da promoção acabar</h1>
+<p class="sub">O Claude Fable 5.2 saiu no dia 9 de novembro com uso extra pra quem assina até 16/11. Aqui tá quem pode usar, quando vale gastar teu limite com ele e 6 prompts prontos pra testar ainda essa semana.</p>
+<div class="meta"><span><strong>5</strong> etapas</span><span><strong>6</strong> prompts prontos</span><span>Uso extra até <strong>16/11</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>O Fable 5.2 em uma conversa</h2>
+<p>No dia <strong>9 de novembro de 2026</strong> a Anthropic lançou o <strong>Claude Fable 5.2</strong>. É o modelo dela pras tarefas mais pesadas: análise longa, planilha grande, leitura de gráfico, código e projeto com muitas etapas.</p>
+<p>Segundo a Anthropic, a versão nova responde mais rápido que a anterior, explica melhor o que fez e melhorou em raciocínio, programação e leitura de imagem. Ela também bloqueia menos pedidos legítimos por engano.</p>
+<div class="tip"><strong>Quem tem acesso:</strong> o Fable 5.2 tá liberado pra quem tem plano pago do Claude. Nessa semana, os planos Pro e os assentos padrão do Team podem usar o Fable dentro do limite semanal do plano (até metade dele), e quem já tinha o Fable incluído ganhou de um a três resets extras. A página da Anthropic não cita o plano gratuito.</div>
+<div class="warn"><strong>Depois de 16/11:</strong> segundo a cobertura do MakeUseOf, no Pro e no Team o Fable volta a usar créditos de uso à parte quando a promoção acabar. Confere as regras do teu plano na central de ajuda da Anthropic antes de planejar o uso.</div>
+</section>
+
+<section class="section">
+<div class="label">Quando usar</div>
+<h2>Fable pro pesado, Opus pro dia a dia</h2>
+<p>A própria Anthropic recomenda começar pelo <strong>Opus 5.5</strong> na maior parte do trabalho e chamar o Fable quando a tarefa é grande, aberta e cheia de etapas. O Fable gasta mais do teu limite, então vale guardar ele pro que realmente pede.</p>
+<ul>
+<li><strong>Vale chamar o Fable:</strong> analisar uma planilha inteira e achar padrão, ler gráficos de um relatório, planejar um projeto de várias semanas, montar uma ferramenta simples, revisar um documento longo com cuidado.</li>
+<li><strong>O Opus resolve:</strong> responder e-mail, resumir reunião, escrever legenda, tirar dúvida rápida, ajustar texto.</li>
+</ul>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Como testar essa semana</h2>
+<ol class="steps">
+<li><strong>Atualiza o app ou abre o claude.ai.</strong> O Fable 5.2 aparece no seletor de modelo da conversa pra quem tem plano pago.</li>
+<li><strong>Abre uma conversa nova e escolhe Claude Fable 5.2.</strong> Se ele não aparecer, confere se tua conta tá no plano pago e tenta de novo mais tarde.</li>
+<li><strong>Separa uma tarefa de verdade.</strong> Pega aquele trabalho que tu vem adiando por ser grande: a planilha do mês, o relatório, o projeto novo.</li>
+<li><strong>Anexa o material e usa um prompt abaixo.</strong> Quanto mais contexto tu dá (arquivo, objetivo, prazo), melhor o resultado.</li>
+<li><strong>Compara com o Opus.</strong> Roda o mesmo pedido nos dois modelos. Assim tu descobre onde o Fable faz diferença no teu trabalho e onde o Opus já basta.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>Copia, troca os colchetes e usa</h2>
+<p>Funcionam no Fable e em qualquer outro modelo do Claude.</p>
+<h3>Prompt 1 · Planilha inteira</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Analisa a planilha anexada de [vendas / despesas / estoque] dos últimos [período]. Me mostra os 5 padrões mais importantes, o que mudou de um mês pro outro e onde tem número que parece errado. Para cada ponto, diz em qual aba e linha tu viu. Não invente dado que não esteja no arquivo.</pre></div>
+<h3>Prompt 2 · Gráfico de relatório</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Lê os gráficos do relatório anexado e me explica em linguagem simples o que cada um mostra. Depois me diz as 3 conclusões que um dono de empresa deveria tirar disso e qual pergunta eu deveria fazer pra quem montou o relatório.</pre></div>
+<h3>Prompt 3 · Plano de projeto</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Quero [objetivo do projeto] até [data]. Tenho [pessoas, orçamento e ferramentas]. Monta um plano por semana com entregas, responsáveis e riscos. Antes de montar, me faz as perguntas que faltam pra o plano ficar realista.</pre></div>
+<h3>Prompt 4 · Revisão de proposta</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Revisa a proposta comercial anexada como se tu fosse o cliente [perfil do cliente]. Aponta o que tá confuso, o que falta de prova, o que pode gerar objeção e reescreve os trechos mais fracos mantendo o meu tom.</pre></div>
+<h3>Prompt 5 · Ferramenta simples</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Cria uma calculadora simples de [orçamento / margem / comissão] que eu possa usar no navegador. Os campos são [lista de campos] e a regra de cálculo é [regra]. Me mostra a prévia e explica como eu testo se a conta tá certa.</pre></div>
+<h3>Prompt 6 · Gargalo no processo</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Vou descrever como funciona hoje o [atendimento / pedido / entrega] da minha empresa, do primeiro contato até o fim. Me ajuda a achar onde o processo trava, o que dá pra automatizar e o que precisa continuar com uma pessoa. Processo: [descrição].</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de confiar no resultado</h2>
+<ul>
+<li><strong>Limite de uso:</strong> o Fable consome mais do teu limite semanal. Guarda ele pras tarefas grandes e usa o Opus no resto.</li>
+<li><strong>Confere número e fonte:</strong> modelo forte também erra. Todo número que for pra decisão, proposta ou cliente passa pelo teu olho.</li>
+<li><strong>Promoção tem data:</strong> as regras de uso extra valem até 16/11. Depois disso, o jeito de cobrar pode mudar no teu plano.</li>
+<li><strong>Revisão humana:</strong> a IA acelera a análise. Quem decide e responde pelo resultado é você.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> evita colar dado pessoal de cliente (CPF, telefone, endereço, dados de saúde) em qualquer IA. Se precisar analisar, anonimiza antes ou segue a política da tua empresa.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" target="_blank" rel="noopener noreferrer">Anthropic, "Claude Fable 5.2 and Mythos 5.2", 09/11/2026</a>, <a href="https://www.xda-developers.com/claude-fable-5-2-release/" target="_blank" rel="noopener noreferrer">XDA Developers</a> e <a href="https://www.makeuseof.com/fable-52-is-here-and-these-claude-users-get-a-week-to-try-it-at-no-extra-cost/" target="_blank" rel="noopener noreferrer">MakeUseOf, 09/11/2026</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

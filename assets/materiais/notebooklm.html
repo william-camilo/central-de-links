@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Completo: NotebookLM</title>
+<style>
+  :root {
+    --bg: #0A0A0A;
+    --bg-card: #111111;
+    --bg-card-hover: #161616;
+    --border: #1E1E1E;
+    --text: #E8E8E8;
+    --text-muted: #888888;
+    --accent: #E5342B;
+    --accent-orange: #FF8A3D;
+    --accent-green: #34D399;
+    --accent-blue: #60A5FA;
+    --accent-purple: #A78BFA;
+    --font: 'Inter', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--accent); color: white; }
+
+  /* ── NAV ── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0 2rem;
+  }
+  .nav-inner {
+    max-width: 900px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-brand { font-weight: 800; font-size: 0.85rem; letter-spacing: 0.05em; color: var(--accent); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.82rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -40%; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(229,52,43,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    border: 1px solid var(--accent);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.03em;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    line-height: 1.7;
+  }
+  .hero-meta {
+    margin-top: 3rem;
+    display: flex; gap: 2rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .hero-meta strong { color: var(--text); }
+
+  /* ── TOC ── */
+  .toc {
+    max-width: 900px; margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+  .toc h2 {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 2rem;
+  }
+  .toc-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.75rem;
+  }
+  .toc-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .toc-item:hover { background: var(--bg-card-hover); border-color: var(--accent); }
+  .toc-num { color: var(--accent); font-weight: 800; font-size: 0.8rem; font-family: var(--mono); min-width: 2rem; }
+
+  /* ── SECTION ── */
+  .section {
+    max-width: 900px; margin: 0 auto;
+    padding: 5rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .section h2 {
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  .section h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+  .section h4 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    color: var(--accent-orange);
+  }
+  .section p { margin-bottom: 1.25rem; color: var(--text); }
+  .section p.muted { color: var(--text-muted); }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.75rem;
+    margin: 1.5rem 0;
+  }
+  .card.accent { border-left: 3px solid var(--accent); }
+  .card.orange { border-left: 3px solid var(--accent-orange); }
+  .card.green { border-left: 3px solid var(--accent-green); }
+  .card.blue { border-left: 3px solid var(--accent-blue); }
+  .card-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+  }
+  .card.accent .card-title { color: var(--accent); }
+  .card.orange .card-title { color: var(--accent-orange); }
+  .card.green .card-title { color: var(--accent-green); }
+  .card.blue .card-title { color: var(--accent-blue); }
+
+  /* ── CODE ── */
+  pre {
+    background: #0D0D0D;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin: 1.25rem 0;
+    color: #C9D1D9;
+  }
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: rgba(229,52,43,0.1);
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    color: var(--accent);
+  }
+  pre code { background: none; padding: 0; color: inherit; }
+
+  /* ── TABLE ── */
+  .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    background: var(--bg-card);
+    border-bottom: 2px solid var(--accent);
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:hover td { background: var(--bg-card); }
+
+  /* ── GRID ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0; }
+
+  /* ── PROMPT BOX ── */
+  .prompt-box {
+    border: 2px dashed var(--accent);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    background: rgba(229,52,43,0.03);
+  }
+  .prompt-box .label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .prompt-box p { margin-bottom: 0.5rem; font-size: 0.95rem; }
+
+  /* ── STEP ── */
+  .step {
+    display: flex; gap: 1.25rem;
+    margin: 1.75rem 0;
+    align-items: flex-start;
+  }
+  .step-num {
+    min-width: 36px; height: 36px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+  .step-content h4 { margin-top: 0; color: var(--text); font-size: 1rem; }
+  .step-content p { color: var(--text-muted); font-size: 0.95rem; }
+
+  /* ── FOOTER ── */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-meta { flex-direction: column; gap: 0.5rem; }
+    .toc-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── HIGHLIGHT ── */
+  .highlight { color: var(--accent); font-weight: 600; }
+  .highlight-orange { color: var(--accent-orange); font-weight: 600; }
+  .tag {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    background: rgba(229,52,43,0.12);
+    color: var(--accent);
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-right: 0.4rem;
+  }
+  .tag.orange { background: rgba(255,138,61,0.12); color: var(--accent-orange); }
+  .tag.green { background: rgba(52,211,153,0.12); color: var(--accent-green); }
+  .tag.blue { background: rgba(96,165,250,0.12); color: var(--accent-blue); }
+  .tag.purple { background: rgba(167,139,250,0.12); color: var(--accent-purple); }
+
+  .divider { height: 1px; background: var(--border); margin: 3rem 0; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">NotebookLM — Guia Definitivo</div>
+    <div class="nav-links">
+      <a href="#fundamentos">Fundamentos</a>
+      <a href="#fontes">Fontes</a>
+      <a href="#studio">Studio</a>
+      <a href="#audio">Áudio</a>
+      <a href="#research">Deep Research</a>
+      <a href="#prompts">Prompts</a>
+      <a href="#workflows">Workflows</a>
+      <a href="#planos">Planos</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">Guia Completo · Edição 2026</div>
+  <h1>Domine o <span>NotebookLM</span><br>do zero ao avançado</h1>
+  <p>Tudo que você precisa saber para transformar documentos, PDFs e anotações em uma base de conhecimento pessoal alimentada por IA. Com prompts prontos, workflows reais e dicas que poucos conhecem.</p>
+  <div class="hero-meta">
+    <span>Atualizado <strong>Agosto 2026</strong></span>
+
+  </div>
+</header>
+
+<!-- TOC -->
+<section class="toc">
+  <h2>Índice de capítulos</h2>
+  <div class="toc-grid">
+    <a href="#cap1" class="toc-item"><span class="toc-num">01</span> O que é o NotebookLM</a>
+    <a href="#cap2" class="toc-item"><span class="toc-num">02</span> Criando seu primeiro Notebook</a>
+    <a href="#cap3" class="toc-item"><span class="toc-num">03</span> Tipos de fontes aceitas</a>
+    <a href="#cap4" class="toc-item"><span class="toc-num">04</span> Chat com suas fontes</a>
+    <a href="#cap5" class="toc-item"><span class="toc-num">05</span> Notebook Guide (resumo automático)</a>
+    <a href="#cap6" class="toc-item"><span class="toc-num">06</span> O painel Studio</a>
+    <a href="#cap7" class="toc-item"><span class="toc-num">07</span> Audio Overview (podcast por IA)</a>
+    <a href="#cap8" class="toc-item"><span class="toc-num">08</span> Video Overview</a>
+    <a href="#cap9" class="toc-item"><span class="toc-num">09</span> Infográficos, Slides e Mind Maps</a>
+    <a href="#cap10" class="toc-item"><span class="toc-num">10</span> Flashcards e Quizzes</a>
+    <a href="#cap11" class="toc-item"><span class="toc-num">11</span> Deep Research</a>
+    <a href="#cap12" class="toc-item"><span class="toc-num">12</span> Instruções personalizadas</a>
+    <a href="#cap13" class="toc-item"><span class="toc-num">13</span> Notas e organização</a>
+    <a href="#cap14" class="toc-item"><span class="toc-num">14</span> Integração com Gemini App</a>
+    <a href="#cap15" class="toc-item"><span class="toc-num">15</span> Workflows de produtividade</a>
+    <a href="#cap16" class="toc-item"><span class="toc-num">16</span> Prompts prontos para cada situação</a>
+    <a href="#cap17" class="toc-item"><span class="toc-num">17</span> Planos e limites (Free, Plus, Pro, Ultra)</a>
+    <a href="#cap18" class="toc-item"><span class="toc-num">18</span> Erros comuns e como evitar</a>
+    <a href="#cap19" class="toc-item"><span class="toc-num">19</span> Casos de uso reais</a>
+    <a href="#cap20" class="toc-item"><span class="toc-num">20</span> Próximos passos</a>
+  </div>
+</section>
+
+<!-- CAPÍTULO 1 -->
+<section class="section" id="cap1">
+  <div class="section-label">Capítulo 01</div>
+  <h2>O que é o NotebookLM</h2>
+
+  <p>O NotebookLM é um assistente de pesquisa criado pelo Google, alimentado pelo modelo Gemini. Ele funciona de um jeito diferente de chatbots tradicionais como ChatGPT ou o próprio Gemini: em vez de responder com base no conhecimento geral da internet, ele responde <strong>exclusivamente com base nos documentos que você carrega</strong>.</p>
+
+  <p>Isso significa que cada resposta vem com citações rastreáveis direto da sua fonte original. Se o NotebookLM afirma algo, você pode clicar na citação e ver exatamente de qual trecho do documento aquilo veio. Alucinação é minimizada de forma drástica porque o modelo trabalha sob a lógica de RAG (Retrieval Augmented Generation), onde a IA primeiro busca a informação nas suas fontes e só depois elabora a resposta.</p>
+
+  <p>O que torna o NotebookLM especial é o ecossistema de ferramentas que acompanha o chat. Além de conversar com seus documentos, você pode gerar podcasts completos (Audio Overview), vídeos explicativos (Video Overview), infográficos em estilos visuais diferentes, apresentações em slides exportáveis como PPTX, mind maps, flashcards para estudo e quizzes interativos. Tudo gerado a partir das suas fontes.</p>
+
+  <div class="card accent">
+    <div class="card-title">Conceito central</div>
+    <p>O NotebookLM é um <strong>assistente grounded</strong>. Ele só fala do que sabe pelas fontes que você deu. Se você perguntar algo fora do escopo das fontes, ele avisa que a informação não está disponível. Isso é uma vantagem, porque elimina o problema de respostas inventadas que assombra outros assistentes de IA.</p>
+  </div>
+
+  <h3>Para quem serve</h3>
+  <p>Qualquer pessoa que trabalha com informação densa ganha com o NotebookLM. Estudantes que precisam absorver livros, artigos e apostilas antes de uma prova. Profissionais que recebem dezenas de relatórios e precisam extrair o que importa. Pesquisadores que estão cruzando dados de publicações científicas. Empreendedores que querem digerir rapidamente análises de mercado, contratos ou atas de reunião.</p>
+
+  <p>O ponto comum é: você tem material escrito e precisa entender, conectar e produzir algo a partir dele sem ler tudo linha por linha.</p>
+
+  <h3>Como ele funciona por dentro</h3>
+  <p>Quando você carrega um documento no NotebookLM, ele indexa o conteúdo e cria um mapa semântico do material. Cada vez que você faz uma pergunta, o modelo Gemini vai até esse mapa, identifica os trechos mais relevantes, e monta a resposta referenciando exatamente quais partes do documento sustentam cada afirmação.</p>
+
+  <p>A janela de contexto do NotebookLM em 2026 é de 1 milhão de tokens. Isso permite carregar e analisar simultaneamente um volume enorme de conteúdo, desde que sejam materiais que você mesmo carrega ou autoriza.</p>
+
+  <div class="card orange">
+    <div class="card-title">Dado importante</div>
+    <p>O NotebookLM roda o Gemini 3.5 Flash (com a versão mais recente sendo o Gemini 3.6 Flash, lançado em julho de 2026). Isso garante respostas rápidas e de alta qualidade, especialmente em tarefas de análise e síntese de texto.</p>
+  </div>
+</section>
+
+<!-- CAPÍTULO 2 -->
+<section class="section" id="cap2">
+  <div class="section-label">Capítulo 02</div>
+  <h2>Criando seu primeiro Notebook</h2>
+
+  <p>Acesse <code>notebook.google.com</code> e faça login com qualquer conta Google. A tela inicial mostra todos os seus notebooks existentes, ordenados por última modificação.</p>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Clique em "New Notebook"</h4>
+      <p>Dê um nome específico que faça sentido daqui a seis meses. "Análise Concorrência Q3 — Segmento SaaS" funciona. "Pesquisa" sozinho não funciona, porque quando você tiver 30 notebooks vai ser impossível achar.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Carregue suas fontes</h4>
+      <p>Arraste PDFs, documentos, links de sites, vídeos do YouTube, ou conecte diretamente com o Google Drive. O NotebookLM aceita até 50 fontes por notebook no plano gratuito, e até 300 nos planos pagos.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h4>Aguarde a indexação</h4>
+      <p>O NotebookLM processa cada fonte e gera automaticamente um Notebook Guide — um resumo dos temas centrais, com perguntas sugeridas e opções de geração rápida (áudio, slides, quiz). Esse resumo se atualiza toda vez que você adiciona uma nova fonte.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      <h4>Comece a conversar</h4>
+      <p>O campo de chat está no centro da tela. Digite qualquer pergunta sobre o conteúdo das suas fontes. A IA vai responder com citações clicáveis que levam direto ao trecho original no documento.</p>
+    </div>
+  </div>
+
+  <div class="card green">
+    <div class="card-title">Dica de organização</div>
+    <p>Use prefixos nos nomes dos notebooks para criar uma taxonomia natural: <code>CLIENTE: Nome</code>, <code>PESQUISA: Tema</code>, <code>CURSO: Disciplina</code>. Como o NotebookLM organiza por ordem de última modificação e não tem pastas, essa convenção de nomes é o que salva quando o volume cresce. Notebooks finalizados podem receber o prefixo <code>CONCLUÍDO —</code> para ficar evidente que aquele trabalho já foi entregue.</p>
+  </div>
+</section>
+
+<!-- CAPÍTULO 3 -->
+<section class="section" id="cap3">
+  <div class="section-label">Capítulo 03</div>
+  <h2>Tipos de fontes aceitas</h2>
+
+  <p>O NotebookLM expandiu bastante os formatos aceitos ao longo de 2026. Entender as diferenças entre eles ajuda a escolher o melhor formato de upload para cada situação.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Tipo de fonte</th>
+          <th>Formatos</th>
+          <th>Observações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Documentos</strong></td>
+          <td>PDF, Google Docs, TXT, Markdown</td>
+          <td>PDFs escaneados passam por OCR automático. Google Docs sincronizam em tempo real.</td>
+        </tr>
+        <tr>
+          <td><strong>Slides</strong></td>
+          <td>Google Slides</td>
+          <td>O conteúdo textual é extraído slide a slide. Imagens nos slides não são interpretadas.</td>
+        </tr>
+        <tr>
+          <td><strong>Ebooks</strong></td>
+          <td>EPUB</td>
+          <td>Adicionado em 2026. Não precisa mais converter para PDF antes de subir.</td>
+        </tr>
+        <tr>
+          <td><strong>Links da web</strong></td>
+          <td>URLs públicas</td>
+          <td>O NotebookLM captura o conteúdo do site no momento do upload. A fonte não se atualiza automaticamente se o site mudar.</td>
+        </tr>
+        <tr>
+          <td><strong>YouTube</strong></td>
+          <td>Links de vídeos públicos</td>
+          <td>A IA transcreve o áudio do vídeo e usa a transcrição como fonte. Funciona melhor em vídeos com fala clara e pouco ruído de fundo.</td>
+        </tr>
+        <tr>
+          <td><strong>Áudio</strong></td>
+          <td>MP3, WAV, M4A</td>
+          <td>O áudio é transcrito e tratado como texto. Ideal para gravar reuniões e depois pesquisar dentro delas.</td>
+        </tr>
+        <tr>
+          <td><strong>Google Drive</strong></td>
+          <td>Conexão direta</td>
+          <td>Permite selecionar arquivos diretamente do Drive sem fazer download e upload manual.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Limites de fontes</h3>
+  <p>No plano gratuito, cada notebook aceita até 50 fontes. No plano Plus, esse limite sobe para 100. Nos planos Pro e Ultra, o limite chega a 300 fontes por notebook. Cada fonte individual pode ter até 500.000 palavras (o equivalente a um livro longo). A janela de contexto total do notebook é de 1 milhão de tokens.</p>
+
+  <div class="card blue">
+    <div class="card-title">Estratégia prática</div>
+    <p>Se você está trabalhando com um projeto de pesquisa longo, crie um ritmo: adicione fontes conforme encontrar material novo, faça perguntas que evoluam junto com seu entendimento, salve respostas valiosas como notas dentro do próprio notebook e revisite o Notebook Guide periodicamente (ele muda conforme as fontes crescem e as perguntas sugeridas se tornam mais sofisticadas).</p>
+  </div>
+
+  <h3>Boas práticas na hora de carregar</h3>
+  <p>Fontes com formatação limpa geram respostas melhores. PDFs que são imagens puras (como fotografias de documentos) funcionam pior do que PDFs com texto nativo. Google Docs com títulos e subtítulos organizados produzem resumos mais precisos. Links de sites que são muros de propaganda sem conteúdo real poluem o notebook sem agregar.</p>
+  <p>Se tiver escolha entre carregar um Google Doc ou exportar em PDF, prefira o Google Doc. Ele sincroniza automaticamente e mantém a formatação original, o que ajuda a IA na hora de interpretar hierarquias de títulos e listas.</p>
+</section>
+
+<!-- CAPÍTULO 4 -->
+<section class="section" id="cap4">
+  <div class="section-label">Capítulo 04</div>
+  <h2>Chat com suas fontes</h2>
+
+  <p>O coração do NotebookLM é o chat. Você pergunta, a IA responde usando exclusivamente o conteúdo das suas fontes. Cada resposta vem com números de citação que funcionam como links diretos para o trecho original no documento.</p>
+
+  <h3>Como as citações funcionam</h3>
+  <p>Quando o NotebookLM cita uma fonte, aparece um número clicável ao lado da informação. Ao clicar, o painel lateral abre o documento exatamente no trecho que sustenta aquela afirmação. Isso permite verificar se a IA interpretou corretamente o material, e também serve como referência rápida quando você está montando um trabalho ou relatório e precisa saber de onde veio cada dado.</p>
+
+  <h3>Seleção de fontes ativas</h3>
+  <p>Você pode selecionar quais fontes devem ser consideradas na conversa. Isso é poderoso quando o notebook tem muitos documentos, mas a pergunta se refere a um subconjunto específico. Por exemplo: se você tem 30 artigos acadêmicos carregados mas quer comparar apenas dois deles, selecione só esses dois antes de perguntar. As respostas ficam focadas e as citações vêm exclusivamente dos documentos selecionados.</p>
+
+  <h3>Tipos de perguntas que funcionam bem</h3>
+
+  <div class="grid-2">
+    <div class="card accent">
+      <div class="card-title">Síntese</div>
+      <p>"Quais são os argumentos centrais deste documento?"</p>
+      <p>"Resuma os pontos onde os autores discordam entre si."</p>
+    </div>
+    <div class="card orange">
+      <div class="card-title">Comparação</div>
+      <p>"Compare como o documento A e o documento B tratam a questão de precificação."</p>
+      <p>"Onde esses relatórios concordam e onde divergem?"</p>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card green">
+      <div class="card-title">Extração</div>
+      <p>"Liste todos os dados numéricos mencionados no relatório financeiro."</p>
+      <p>"Quais nomes de empresas aparecem no contrato?"</p>
+    </div>
+    <div class="card blue">
+      <div class="card-title">Aplicação</div>
+      <p>"Com base neste material, como eu poderia implementar essa estratégia num negócio local?"</p>
+      <p>"Crie um plano de ação baseado nas recomendações do estudo."</p>
+    </div>
+  </div>
+
+  <h3>Limites do chat</h3>
+  <p>No plano gratuito, são 50 mensagens por dia no chat. No Plus, o limite é expandido. No Pro e Ultra, o volume é suficiente para uso intenso diário. Se você está no plano gratuito e precisa fazer uma análise profunda, planeje suas perguntas antes de digitar, priorizando questões que pedem síntese ampla em vez de dezenas de perguntas específicas que poderiam ser respondidas por uma única pergunta mais abrangente.</p>
+</section>
+
+<!-- CAPÍTULO 5 -->
+<section class="section" id="cap5">
+  <div class="section-label">Capítulo 05</div>
+  <h2>Notebook Guide (resumo automático)</h2>
+
+  <p>Quando você carrega fontes em um notebook, o NotebookLM gera automaticamente o Notebook Guide. Ele aparece no topo da interface e funciona como um mapa do conteúdo: resume os temas principais, sugere perguntas relevantes e oferece atalhos para gerar artefatos (áudio, slides, quiz) com um clique.</p>
+
+  <p>O Notebook Guide se atualiza conforme você adiciona ou remove fontes. Isso significa que as perguntas sugeridas na semana 4 do projeto serão diferentes das perguntas da semana 1, porque o corpo de conhecimento mudou.</p>
+
+  <h3>Artefatos de um clique</h3>
+  <p>Direto do Notebook Guide você pode gerar com um único clique:</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Artefato</th>
+          <th>O que gera</th>
+          <th>Quando usar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Briefing Document</strong></td>
+          <td>Resumo estruturado dos temas centrais</td>
+          <td>Quando precisa entender rapidamente o corpo de material antes de mergulhar nos detalhes</td>
+        </tr>
+        <tr>
+          <td><strong>Study Guide</strong></td>
+          <td>Guia de estudo com pontos-chave destacados</td>
+          <td>Preparação para provas, certificações ou apresentações onde você precisa dominar os conceitos</td>
+        </tr>
+        <tr>
+          <td><strong>FAQ</strong></td>
+          <td>Perguntas e respostas extraídas do material</td>
+          <td>Quando quer ter uma visão rápida das questões que o material responde</td>
+        </tr>
+        <tr>
+          <td><strong>Timeline</strong></td>
+          <td>Linha cronológica de eventos mencionados</td>
+          <td>Materiais históricos, atas de reunião, relatórios que cobrem períodos sequenciais</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CAPÍTULO 6 -->
+<section class="section" id="cap6">
+  <div class="section-label">Capítulo 06</div>
+  <h2>O painel Studio</h2>
+
+  <p>O Studio é o painel onde o NotebookLM concentra todas as ferramentas de geração multimídia. Ele fica acessível pelo menu lateral e reúne as opções de criação: Audio Overview, Video Overview, Infográficos, Slides, Mind Maps, Flashcards e Quizzes.</p>
+
+  <p>Cada ferramenta do Studio trabalha a partir das fontes carregadas no notebook. Isso garante que tudo que é gerado — seja um podcast, uma apresentação ou um quiz — está fundamentado nos seus documentos e não em conhecimento genérico da internet.</p>
+
+  <h3>Estilos de infográfico disponíveis</h3>
+  <p>O NotebookLM oferece 10 estilos visuais para infográficos:</p>
+
+  <div class="grid-3">
+    <div class="card accent"><p style="text-align:center;font-weight:600;margin:0">Sketch Note</p></div>
+    <div class="card accent"><p style="text-align:center;font-weight:600;margin:0">Kawaii</p></div>
+    <div class="card accent"><p style="text-align:center;font-weight:600;margin:0">Professional</p></div>
+    <div class="card accent"><p style="text-align:center;font-weight:600;margin:0">Scientific</p></div>
+    <div class="card accent"><p style="text-align:center;font-weight:600;margin:0">Anime</p></div>
+    <div class="card accent"><p style="text-align:center;font-weight:600;margin:0">Clay</p></div>
+    <div class="card accent"><p style="text-align:center;font-weight:600;margin:0">Editorial</p></div>
+    <div class="card accent"><p style="text-align:center;font-weight:600;margin:0">Instructional</p></div>
+    <div class="card accent"><p style="text-align:center;font-weight:600;margin:0">Bento Grid</p></div>
+    <div class="card accent"><p style="text-align:center;font-weight:600;margin:0">Bricks</p></div>
+  </div>
+
+  <p>Cada estilo muda completamente a linguagem visual do infográfico. O estilo "Professional" é indicado para apresentações corporativas. O "Scientific" funciona bem para material acadêmico. O "Bento Grid" é ótimo para redes sociais. Experimente mais de um estilo com o mesmo conteúdo para ver qual comunica melhor a mensagem.</p>
+
+  <h3>Exportação de slides</h3>
+  <p>Os slides gerados pelo NotebookLM agora são editáveis e exportáveis como PPTX. Isso significa que você pode gerar uma apresentação dentro do NotebookLM, baixar o arquivo, abrir no Google Slides ou PowerPoint e refinar o design, trocar fontes, ajustar cores e adicionar sua marca antes de apresentar. A formatação se mantém intacta na exportação.</p>
+</section>
+
+<!-- CAPÍTULO 7 -->
+<section class="section" id="cap7">
+  <div class="section-label">Capítulo 07</div>
+  <h2>Audio Overview (podcast por IA)</h2>
+
+  <p>O Audio Overview é a funcionalidade que colocou o NotebookLM no mapa. Ele transforma as fontes do seu notebook em uma conversa entre dois apresentadores de IA que discutem o material como se fosse um episódio de podcast. A qualidade da fala e a naturalidade do diálogo impressionam — os apresentadores fazem perguntas uns aos outros, expressam curiosidade, discordam educadamente e usam linguagem acessível para explicar conceitos densos.</p>
+
+  <h3>Personalização do áudio</h3>
+  <p>Antes de gerar, você pode configurar:</p>
+
+  <div class="card accent">
+    <div class="card-title">Instruções de foco</div>
+    <p>Diga aos apresentadores o que priorizar. Exemplo: "Foque nos argumentos contra a regulamentação" ou "Enfatize as aplicações práticas para pequenas empresas". Isso muda drasticamente o conteúdo da conversa.</p>
+  </div>
+
+  <div class="card orange">
+    <div class="card-title">Duração</div>
+    <p>Escolha entre overview curto (resumo rápido) ou versão completa (discussão aprofundada de 10 a 20 minutos). A versão completa cobre mais nuances e conexões entre as fontes.</p>
+  </div>
+
+  <div class="card green">
+    <div class="card-title">Tom</div>
+    <p>Ajuste entre mais formal (pesquisa, ambiente profissional) e mais casual (aprendizado pessoal). O tom muda a linguagem, os exemplos e o ritmo da conversa.</p>
+  </div>
+
+  <div class="card blue">
+    <div class="card-title">Idioma</div>
+    <p>O Audio Overview suporta geração em diferentes idiomas. Se suas fontes estão em inglês mas você quer o podcast em português, isso é possível.</p>
+  </div>
+
+  <h3>Modo interativo</h3>
+  <p>Uma das adições mais impactantes de 2026: enquanto o áudio toca, você pode pausar e fazer uma pergunta por escrito. A IA responde usando as fontes do notebook, e depois retoma a discussão de onde parou. Isso transforma a escuta passiva em aprendizado ativo — você pode ouvir enquanto caminha ou dirige, pausar quando algo chama atenção, pedir aprofundamento, e seguir.</p>
+
+  <h3>Usos práticos</h3>
+  <p>Gere o podcast de manhã e ouça no trajeto para o trabalho. Uma viagem de 40 minutos se transforma numa sessão de estudo. Em vez de ler 20 papers acadêmicos, gere um Audio Overview que sintetize todos eles, ouça enquanto faz exercício, e depois abra os papers específicos que pareceram mais relevantes durante a escuta.</p>
+
+  <div class="prompt-box">
+    <div class="label">Prompt para Audio Overview otimizado</div>
+    <p>"Foque nas aplicações práticas desta pesquisa. Explique para alguém com conhecimento básico do tema. Inclua exemplos específicos e casos de uso reais. Quando houver dados numéricos, contextualize o que eles significam na prática."</p>
+  </div>
+</section>
+
+<!-- CAPÍTULO 8 -->
+<section class="section" id="cap8">
+  <div class="section-label">Capítulo 08</div>
+  <h2>Video Overview</h2>
+
+  <p>Lançado em 2026, o Video Overview gera vídeos estilo deep-dive com animações fluidas a partir das suas fontes. Ele aparece ao lado do Audio Overview no painel Studio. Os vídeos incluem texto na tela, transições animadas e narração sincronizada, criando um material visual que pode ser usado para apresentações internas, treinamentos ou publicação nas redes.</p>
+
+  <p>A geração leva alguns minutos dependendo do volume de fontes. O resultado é um vídeo autocontido que sintetiza os temas principais com suporte visual, facilitando a absorção para quem aprende melhor assistindo do que lendo.</p>
+</section>
+
+<!-- CAPÍTULO 9 -->
+<section class="section" id="cap9">
+  <div class="section-label">Capítulo 09</div>
+  <h2>Infográficos, Slides e Mind Maps</h2>
+
+  <h3>Infográficos</h3>
+  <p>O NotebookLM gera infográficos diretamente das fontes, nos 10 estilos mencionados anteriormente. O processo é simples: selecione as fontes relevantes, escolha o estilo visual, e opcionalmente escreva uma instrução de foco. O infográfico é gerado em segundos e pode ser baixado como imagem de alta resolução.</p>
+
+  <h3>Apresentações em slides</h3>
+  <p>A geração de slides produz uma apresentação estruturada com título, tópicos organizados e conclusão. O diferencial em relação a simplesmente pedir slides no chat é que a ferramenta do Studio já aplica um layout visual e a exportação em PPTX é nativa, preservando formatação.</p>
+
+  <p>Depois de exportar, abra no Google Slides ou PowerPoint para aplicar sua identidade visual, trocar a paleta de cores e adicionar o logo. O conteúdo já está estruturado de forma lógica — o trabalho manual fica apenas no acabamento visual.</p>
+
+  <h3>Mind Maps</h3>
+  <p>Os mind maps mostram a relação entre conceitos e temas presentes nas fontes. São úteis no início de um projeto de pesquisa, quando você precisa visualizar como os diferentes documentos se conectam e identificar lacunas de informação que precisam ser preenchidas com novas fontes.</p>
+</section>
+
+<!-- CAPÍTULO 10 -->
+<section class="section" id="cap10">
+  <div class="section-label">Capítulo 10</div>
+  <h2>Flashcards e Quizzes</h2>
+
+  <p>O NotebookLM gera flashcards de estudo a partir das suas fontes, com sistema de acompanhamento "Acertei" / "Errei" que salva o progresso entre sessões. Isso funciona para preparação de provas, certificações ou retenção de conceitos-chave de um material denso.</p>
+
+  <p>Os quizzes são gerados como perguntas de múltipla escolha baseadas no conteúdo das fontes. A IA cria questões que testam compreensão (não apenas memorização), com alternativas que refletem erros conceituais comuns. Depois de responder, o quiz mostra a explicação de cada resposta com referência à fonte original.</p>
+
+  <div class="prompt-box">
+    <div class="label">Prompt para quizzes eficazes</div>
+    <p>"Crie perguntas que testem compreensão profunda, não memorização superficial. Inclua questões que exijam comparação entre conceitos de fontes diferentes. Nas alternativas erradas, use confusões conceituais realistas que um aluno poderia cometer."</p>
+  </div>
+</section>
+
+<!-- CAPÍTULO 11 -->
+<section class="section" id="cap11">
+  <div class="section-label">Capítulo 11</div>
+  <h2>Deep Research</h2>
+
+  <p>O Deep Research permite que o NotebookLM realize uma pesquisa aprofundada na web e traga os resultados para dentro do notebook como novas fontes. O diferencial em relação a uma pesquisa comum é que você controla quais fontes a IA pode usar, mantendo o princípio grounded.</p>
+
+  <h3>Como funciona</h3>
+  <p>Quando você ativa o Deep Research, o NotebookLM vai buscar na web artigos, publicações e dados relevantes ao tema do notebook. Ele retorna os resultados como fontes candidatas, e você decide quais importar para o notebook. Depois de importar, essas fontes passam a ser tratadas como qualquer outra — citáveis, pesquisáveis e incluídas nas gerações de áudio, slides e infográficos.</p>
+
+  <div class="card accent">
+    <div class="card-title">Regra importante</div>
+    <p>Você precisa importar ou deletar os resultados do Deep Research antes de fazer uma nova pesquisa. O NotebookLM exige essa ação para manter a integridade do notebook — sem fontes fantasmas flutuando sem decisão.</p>
+  </div>
+
+  <h3>Fast Research vs Deep Research</h3>
+  <p>O Fast Research faz uma busca mais rápida e superficial, trazendo resultados em segundos. O Deep Research é mais minucioso, cruza mais fontes, e pode levar mais tempo. Use o Fast Research para verificações rápidas e o Deep Research quando precisa de uma análise abrangente de um tema.</p>
+
+  <h3>Pesquisa no Google Drive</h3>
+  <p>O Deep Research pode ser direcionado para pesquisar dentro do seu Google Drive em vez da web. Ajuste o dropdown "Web" para apontar para o Drive. Isso é útil quando você sabe que tem documentos relevantes salvos mas não lembra exatamente onde estão ou qual arquivo contém a informação que precisa.</p>
+</section>
+
+<!-- CAPÍTULO 12 -->
+<section class="section" id="cap12">
+  <div class="section-label">Capítulo 12</div>
+  <h2>Instruções personalizadas</h2>
+
+  <p>Você pode configurar instruções personalizadas para cada notebook, definindo como a IA deve se comportar ao responder. Isso muda o tom, a profundidade e o foco de todas as respostas do chat, e também influencia as gerações do Studio.</p>
+
+  <div class="prompt-box">
+    <div class="label">Exemplo de instrução personalizada</div>
+    <p>"Você é um analista de mercado sênior com 15 anos de experiência no setor de tecnologia. Responda com análise crítica, questione suposições dos documentos quando encontrar dados conflitantes, e sempre sugira implicações práticas para tomada de decisão. Use linguagem profissional mas acessível. Quando citar dados, contextualize com comparações do setor."</p>
+  </div>
+
+  <p>Investir cinco minutos configurando uma instrução personalizada forte transforma a qualidade de todas as interações daquele notebook. As perguntas sugeridas pelo Notebook Guide mudam, as respostas ficam mais alinhadas com seu objetivo, e os artefatos gerados pelo Studio ficam mais focados.</p>
+
+  <h3>Quando trocar a instrução</h3>
+  <p>Se o mesmo notebook serve a momentos diferentes do projeto, troque a instrução conforme a fase. Na fase de exploração, peça amplitude e conexões inesperadas. Na fase de análise, peça profundidade e rigor. Na fase de produção, peça objetividade e formato de entrega.</p>
+</section>
+
+<!-- CAPÍTULO 13 -->
+<section class="section" id="cap13">
+  <div class="section-label">Capítulo 13</div>
+  <h2>Notas e organização</h2>
+
+  <p>Respostas valiosas do chat podem ser salvas como notas dentro do notebook. As notas formam uma camada curada de output da IA sobre as fontes brutas. Elas servem como referência rápida e podem ser usadas como fonte adicional em perguntas futuras.</p>
+
+  <p>Use notas para salvar sínteses que você validou, decisões que tomou baseado na análise, e insights que conectam múltiplos documentos de um jeito que você quer preservar. Notas funcionam como marcadores inteligentes no meio do seu processo de pesquisa.</p>
+
+  <h3>Organização de notebooks múltiplos</h3>
+  <p>O dashboard do NotebookLM é uma lista plana ordenada por data de modificação. Sem pastas, sem tags, sem busca entre notebooks. Com poucos notebooks, isso funciona. Com dezenas, fica inviável. Estratégias para contornar:</p>
+
+  <p>Prefixe os nomes com categorias que ordenem bem alfabeticamente. Marque notebooks importantes com estrela para fixar no topo. Adicione "CONCLUÍDO —" ao nome de notebooks finalizados para saber visualmente quais ainda estão em andamento.</p>
+</section>
+
+<!-- CAPÍTULO 14 -->
+<section class="section" id="cap14">
+  <div class="section-label">Capítulo 14</div>
+  <h2>Integração com Gemini App</h2>
+
+  <p>Uma adição de 2026: você pode montar notebooks do NotebookLM diretamente como fontes de dados dentro do Gemini App. Isso resolve uma limitação antiga — antes, cada notebook era isolado. Agora, pelo Gemini App, você pode fazer perguntas que cruzam informações de múltiplos notebooks.</p>
+
+  <h3>Como conectar</h3>
+  <p>Abra o Gemini App, clique no botão "+" no campo de entrada do chat, e selecione o notebook que quer usar como fonte. Feito. Agora o Gemini pode acessar o conteúdo daquele notebook junto com todo o conhecimento geral que ele já tem.</p>
+
+  <p>Isso é especialmente útil quando você tem notebooks separados por tema (um para concorrentes, outro para análise financeira, outro para tendências de mercado) e precisa de uma análise que cruze dados de todos eles ao mesmo tempo.</p>
+</section>
+
+<!-- CAPÍTULO 15 -->
+<section class="section" id="cap15">
+  <div class="section-label">Capítulo 15</div>
+  <h2>Workflows de produtividade</h2>
+
+  <h3>Workflow de estudo para certificação</h3>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Carregue todo o material da certificação</h4>
+      <p>Apostilas, PDFs de referência, anotações de aula, transcrições de vídeos. Quanto mais completo, melhor a IA consegue cobrir o conteúdo.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Configure instrução personalizada de estudo</h4>
+      <p>"Você é um professor preparando um aluno para certificação. Seja rigoroso na precisão das respostas. Quando eu errar um conceito, explique por que está errado e reforce o conceito correto com contexto adicional."</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h4>Gere um Audio Overview focado nos temas mais difíceis</h4>
+      <p>Ouça no trajeto diário. A repetição auditiva reforça conceitos que a leitura sozinha não fixa.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      <h4>Gere flashcards e faça revisão espaçada</h4>
+      <p>O sistema de "Acertei"/"Errei" permite focar nos pontos fracos. Refaça o quiz a cada dois dias.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>Workflow de análise competitiva</h3>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Crie um notebook por concorrente</h4>
+      <p>Carregue site, materiais públicos, relatórios de analistas, reviews de clientes.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Use Deep Research para completar lacunas</h4>
+      <p>Peça ao NotebookLM pesquisar dados financeiros, lançamentos recentes e menções na mídia.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h4>Gere slides comparativos</h4>
+      <p>Exporte em PPTX, aplique sua marca visual, e use na reunião de estratégia.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      <h4>Conecte os notebooks no Gemini App</h4>
+      <p>Faça a pergunta que cruza todos os concorrentes: "Qual o ponto mais vulnerável de cada concorrente e como posicionar nosso produto?"</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>Workflow de reuniões</h3>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Grave a reunião e carregue o áudio</h4>
+      <p>O NotebookLM transcreve e indexa. Toda a conversa fica pesquisável.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Pergunte: "Quais decisões foram tomadas e quais ações ficaram pendentes?"</h4>
+      <p>A IA extrai os pontos de ação com citação do momento exato da reunião.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h4>Gere um Briefing Document para compartilhar com quem não participou</h4>
+      <p>Resumo executivo da reunião em segundos, com os pontos-chave e decisões organizados.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CAPÍTULO 16 -->
+<section class="section" id="cap16">
+  <div class="section-label">Capítulo 16</div>
+  <h2>Prompts prontos para cada situação</h2>
+
+  <p>A qualidade do que você extrai do NotebookLM depende diretamente da qualidade da pergunta. Aqui estão prompts testados para situações comuns.</p>
+
+  <div class="prompt-box">
+    <div class="label">Análise crítica de documento</div>
+    <p>"Analise os pontos fortes e fracos do argumento principal deste documento. Identifique suposições que o autor faz sem evidência direta e sugira quais dados adicionais seriam necessários para validar ou refutar cada suposição."</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Cruzamento de fontes</div>
+    <p>"Compare como a fonte A e a fonte B abordam [tema específico]. Onde concordam? Onde divergem? Qual fonte oferece evidências mais robustas para cada ponto de divergência?"</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Extração de dados para planilha</div>
+    <p>"Extraia todos os dados numéricos mencionados nas fontes selecionadas. Organize em formato de tabela com colunas: Dado, Valor, Fonte, Página/Trecho. Inclua datas quando mencionadas."</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Preparação de apresentação</div>
+    <p>"Crie uma estrutura de apresentação com 8 slides baseada nestas fontes. Cada slide deve ter um título de impacto, o ponto central em uma frase, e dois dados de suporte com citação. O público é [descrever público]. O objetivo é [definir ação desejada]."</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Revisão de literatura</div>
+    <p>"Faça uma revisão temática das fontes carregadas. Agrupe por subtema, identifique consenso e controvérsias, e aponte lacunas de pesquisa — temas que as fontes existentes não cobrem adequadamente."</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Geração de conteúdo a partir de pesquisa</div>
+    <p>"Com base nestas fontes, escreva um artigo de 800 palavras para um blog profissional sobre [tema]. Use dados das fontes como evidência, cite a origem de cada afirmação factual, e mantenha linguagem acessível para um leitor sem background técnico."</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Resumo executivo</div>
+    <p>"Resuma todo o material em um brief executivo de no máximo 300 palavras. Inclua: contexto, descobertas principais, implicações e recomendação de próximos passos. O leitor é um executivo com pouco tempo que precisa tomar uma decisão baseado neste resumo."</p>
+  </div>
+</section>
+
+<!-- CAPÍTULO 17 -->
+<section class="section" id="cap17">
+  <div class="section-label">Capítulo 17</div>
+  <h2>Planos e limites</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Recurso</th>
+          <th>Free</th>
+          <th>Plus</th>
+          <th>Pro</th>
+          <th>Ultra</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Fontes por notebook</strong></td>
+          <td>50</td>
+          <td>100</td>
+          <td>300</td>
+          <td>300</td>
+        </tr>
+        <tr>
+          <td><strong>Chats diários</strong></td>
+          <td>50</td>
+          <td>Expandido</td>
+          <td>Alto volume</td>
+          <td>Ilimitado*</td>
+        </tr>
+        <tr>
+          <td><strong>Audio Overviews</strong></td>
+          <td>3</td>
+          <td>Expandido</td>
+          <td>Ilimitado</td>
+          <td>Ilimitado</td>
+        </tr>
+        <tr>
+          <td><strong>Deep Research</strong></td>
+          <td>Limitado</td>
+          <td>Sim</td>
+          <td>Sim</td>
+          <td>Prioritário</td>
+        </tr>
+        <tr>
+          <td><strong>Video Overview</strong></td>
+          <td>Limitado</td>
+          <td>Sim</td>
+          <td>Sim</td>
+          <td>Sim</td>
+        </tr>
+        <tr>
+          <td><strong>Preço</strong></td>
+          <td>Grátis</td>
+          <td>~$14/mês (Google Workspace)</td>
+          <td>Parte do Google AI Premium</td>
+          <td>Parte do Google AI Ultra</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>O plano Free é surpreendentemente generoso para uso individual. Para quem está começando, 50 fontes por notebook e 50 chats por dia cobrem a maioria dos casos de uso. A limitação mais sentida no plano gratuito são os Audio Overviews (apenas 3), porque depois de experimentar, você vai querer gerar para cada novo notebook.</p>
+
+  <p>O Plus vem embutido no Google Workspace Standard (~$14/mês por usuário), então se você já usa Workspace na empresa, pode já ter acesso sem perceber. Vale verificar.</p>
+</section>
+
+<!-- CAPÍTULO 18 -->
+<section class="section" id="cap18">
+  <div class="section-label">Capítulo 18</div>
+  <h2>Erros comuns e como evitar</h2>
+
+  <div class="card accent">
+    <div class="card-title">Erro: subir fontes de qualidade baixa</div>
+    <p>PDFs escaneados com resolução ruim, sites cheios de anúncios sem conteúdo real, ou documentos genéricos que não trazem informação nova. O resultado é um notebook poluído com respostas rasas. Solução: invista tempo curadoria antes de carregar. Cada fonte deve justificar sua presença no notebook.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Erro: criar notebooks genéricos demais</div>
+    <p>Um notebook chamado "IA" com 50 fontes de temas completamente diferentes (regulação, ferramentas, modelos de linguagem, automação industrial, ética) gera respostas vagas. Solução: divida em notebooks focados. Um para regulação, outro para ferramentas, outro para cada tema específico.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Erro: ignorar as instruções personalizadas</div>
+    <p>O notebook sem instrução personalizada funciona no modo genérico, que é ok mas desperdiça potencial. Solução: gaste cinco minutos definindo quem a IA é naquele notebook, qual o objetivo do trabalho e como as respostas devem ser formatadas.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Erro: não selecionar fontes antes de perguntar</div>
+    <p>Se o notebook tem 40 documentos e você faz uma pergunta sem selecionar quais são relevantes, a IA pode trazer citações de fontes que não têm relação com o que você precisa. Solução: selecione as fontes relevantes antes de cada pergunta quando o notebook é grande.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Erro: tratar o Audio Overview como verdade absoluta</div>
+    <p>O podcast gerado é uma interpretação das fontes, não uma transcrição. Pode simplificar nuances ou dar mais peso a um argumento do que as fontes justificam. Solução: use o audio como porta de entrada para o material, mas valide os pontos importantes no chat com citações.</p>
+  </div>
+</section>
+
+<!-- CAPÍTULO 19 -->
+<section class="section" id="cap19">
+  <div class="section-label">Capítulo 19</div>
+  <h2>Casos de uso reais</h2>
+
+  <h3>Preparação para reunião de board</h3>
+  <p>Um diretor financeiro carrega os relatórios trimestrais de receita, atas das reuniões anteriores, projeções da equipe de planejamento e análises de mercado. Gera um briefing executivo e um Audio Overview de 15 minutos. Ouve no carro a caminho da reunião. Chega preparado para responder qualquer pergunta porque revisou todo o material em 40 minutos, ao invés das quatro horas que levaria lendo documento por documento.</p>
+
+  <h3>Análise competitiva de mercado</h3>
+  <p>Uma equipe de produto cria um notebook para cada concorrente direto, carregando sites, blogs, reviews de clientes e relatórios de analistas. Usa Deep Research para completar com dados financeiros e de mercado. Gera infográficos comparativos no estilo "Professional" e exporta slides em PPTX para a apresentação trimestral de estratégia.</p>
+
+  <h3>Estudo para certificação profissional</h3>
+  <p>Um profissional de TI carrega as apostilas da certificação AWS, transcrições de cursos online e artigos técnicos complementares. Configura a instrução personalizada como professor rigoroso. Gera flashcards e faz revisão espaçada diária. Gera quizzes semanais para simular o formato da prova. Na semana da prova, gera um Audio Overview focado nos temas que mais errou nos quizzes.</p>
+
+  <h3>Pesquisa acadêmica</h3>
+  <p>Um pesquisador carrega 25 artigos científicos sobre o tema da tese. Pede ao NotebookLM para identificar consenso e controvérsias entre os autores, mapear lacunas de pesquisa e sugerir questões que nenhum dos artigos responde adequadamente. Gera um mind map das relações entre os conceitos e usa como base para a revisão de literatura.</p>
+</section>
+
+<!-- CAPÍTULO 20 -->
+<section class="section" id="cap20">
+  <div class="section-label">Capítulo 20</div>
+  <h2>Próximos passos</h2>
+
+  <p>Agora que você conhece toda a superfície do NotebookLM, o caminho é começar com um caso de uso real. Escolha um projeto ou problema atual que envolva volume de informação e crie um notebook para ele. Carregue os materiais, configure uma instrução personalizada, e comece a conversar.</p>
+
+  <p>O valor do NotebookLM aparece quando você incorpora ele num hábito. O notebook que recebe fontes novas toda semana, que gera um Audio Overview toda segunda-feira e que produz slides atualizados todo mês se transforma num copiloto permanente do projeto.</p>
+
+  <div class="card green">
+    <div class="card-title">Para aprofundar</div>
+    <p>Acesse <code>notebook.google.com</code> e crie seu primeiro notebook agora. Use um dos prompts prontos deste guia e veja o resultado. </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>Guia completo · Agosto 2026</p>
+  <p style="margin-top:0.5rem">Material de estudo e referência</p>
+</footer>
+
+</body>
+</html>

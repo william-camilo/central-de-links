@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O método de pensar junto com a IA · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Claude, ChatGPT e Gemini</div>
+<h1>O método de <span>pensar junto com a IA</span></h1>
+<p class="sub">O jeito de trabalhar que ajudou um matemático a atacar a Hipótese de Riemann, adaptado pra estudar, planejar e resolver problema difícil no teu dia a dia.</p>
+<div class="meta"><span><strong>6</strong> passos</span><span><strong>6</strong> pedidos prontos</span><span>Funciona no <strong>Claude, ChatGPT e Gemini</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que aconteceu</div>
+<h2>Um problema de 167 anos e uma IA no meio</h2>
+<p>No dia 20 de novembro de 2026, o matemático <strong>Levent Alpöge</strong>, que trabalha na Anthropic, publicou uma prova da <strong>Hipótese de Riemann</strong> feita com ajuda do Claude. A prova veio escrita em Lean, uma linguagem em que o computador confere cada passo do raciocínio, com cerca de 17 milhões de linhas.</p>
+<p>No dia 21, as comunidades do Lean e do Mathlib publicaram uma declaração conjunta certificando que o enunciado e a prova formal estão corretos. A Hipótese de Riemann é um dos sete Problemas do Milênio do Instituto Clay e estava aberta desde 1859.</p>
+<div class="tip"><strong>O que ainda falta:</strong> a checagem do Lean confirma o código da prova. Os matemáticos ainda vão revisar o raciocínio por trás dele, e isso pode levar meses. James Maynard, medalha Fields, disse à IBM que, se tudo se confirmar, é um marco histórico.</div>
+</section>
+
+<section class="section">
+<div class="label">O método</div>
+<h2>Três papéis bem separados</h2>
+<p>O que dá pra copiar dessa história é a divisão de trabalho:</p>
+<div class="grid">
+<div class="card"><h4>Você decide o caminho</h4><p>Define o problema, o objetivo e o que conta como resposta boa.</p></div>
+<div class="card"><h4>A IA faz o trabalho pesado</h4><p>Explora opções, escreve rascunhos, organiza e calcula.</p></div>
+<div class="card"><h4>Alguém confere</h4><p>Uma fonte, uma ferramenta ou uma pessoa checa o que saiu antes de você usar.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Do problema travado à resposta conferida</h2>
+<ol class="steps">
+<li><strong>Escreve o problema em 3 linhas.</strong> O que você quer resolver, por que isso importa e como vai saber que deu certo.</li>
+<li><strong>Pede perguntas antes da resposta.</strong> Usa o Pedido 1. A IA erra menos quando entende o teu contexto.</li>
+<li><strong>Pede explicação em níveis.</strong> Se o assunto é novo pra você, começa pelo simples e sobe aos poucos com o Pedido 2.</li>
+<li><strong>Quebra em partes pequenas.</strong> Problema grande vira lista de etapas. Resolve uma por vez com o Pedido 3.</li>
+<li><strong>Manda a IA atacar a própria resposta.</strong> O Pedido 4 faz ela apontar os pontos fracos e como conferir cada um.</li>
+<li><strong>Confere antes de usar.</strong> Número, lei, preço, dado médico ou citação passa por fonte oficial ou por um profissional. O Pedido 5 ajuda a montar essa checagem.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Pedidos prontos</div>
+<h2>Copia, troca os colchetes e usa</h2>
+<p>Funcionam no Claude, no ChatGPT e no Gemini, inclusive nas versões gratuitas.</p>
+<h3>Pedido 1 · Perguntas primeiro</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Quero resolver [problema]. O objetivo é [resultado esperado]. Antes de me dar qualquer resposta, me faz até 5 perguntas sobre o meu contexto que mudariam a tua recomendação. Espera eu responder pra continuar.</pre></div>
+<h3>Pedido 2 · Explicação em níveis</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Me explica [assunto] em três níveis: primeiro como se eu tivesse 12 anos, depois como pra alguém que já trabalha na área e por último no nível de especialista. No fim, me faz 3 perguntas pra testar se eu entendi.</pre></div>
+<h3>Pedido 3 · Quebrar em etapas</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Divide [problema] em etapas pequenas, na ordem em que devem ser feitas. Pra cada etapa, me diz o que preciso ter em mãos e como sei que ela terminou. Depois vamos resolver só a etapa 1.</pre></div>
+<h3>Pedido 4 · Revisão crítica</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Agora revisa a tua própria resposta. Aponta os 3 pontos mais fracos, as premissas que podem estar erradas e como eu confiro cada um antes de colocar em prática.</pre></div>
+<h3>Pedido 5 · Plano de checagem</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Lista tudo na tua resposta que é fato verificável (número, data, nome, regra, preço). Pra cada item, me diz onde eu confiro numa fonte oficial e marca o que você não tem certeza.</pre></div>
+<h3>Pedido 6 · Resumo pra decidir</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Resume o que a gente concluiu em uma página: a decisão recomendada, as alternativas que ficaram de fora com o motivo, os riscos e os próximos 3 passos com prazo.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Onde usar</div>
+<h2>Funciona pra qualquer problema travado</h2>
+<ul>
+<li><strong>Estudo:</strong> entender um assunto novo, montar plano de estudo, revisar antes de prova.</li>
+<li><strong>Trabalho:</strong> organizar um projeto, comparar opções, preparar uma reunião difícil.</li>
+<li><strong>Decisão pessoal:</strong> planejar uma mudança, uma viagem ou a rotina da semana.</li>
+</ul>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de confiar na resposta</h2>
+<ul>
+<li><strong>IA inventa com confiança:</strong> resposta bem escrita pode estar errada. O Pedido 5 existe por isso.</li>
+<li><strong>Assunto sério pede profissional:</strong> saúde, dinheiro e questão legal passam por quem é habilitado pra isso.</li>
+<li><strong>A decisão final é tua:</strong> a IA acelera o raciocínio. Quem responde pelo resultado é você.</li>
+</ul>
+<div class="warn"><strong>Privacidade:</strong> evita colar dado pessoal (documento, telefone, endereço, dado de saúde) em qualquer IA. Se precisar, troca por informação fictícia.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener noreferrer">Lean FRO e Mathlib Initiative, 21/11/2026</a> e <a href="https://www.ibm.com/think/news/anthropic-claude-riemann-hypothesis-math-proof" target="_blank" rel="noopener noreferrer">IBM Think, 20/11/2026</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

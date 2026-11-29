@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3 dias grátis de Higgsfield no Claude · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Claude + Higgsfield</div>
+<h1>3 dias de <span>imagem, vídeo e áudio</span> grátis no Claude</h1>
+<p class="sub">Como conectar a Higgsfield no Claude, aproveitar as 72 horas de teste com prompts prontos pro teu negócio e cancelar a tempo se não quiser seguir no plano pago.</p>
+<div class="meta"><span><strong>6</strong> etapas</span><span><strong>6</strong> prompts prontos</span><span>Funciona no <strong>site, no app e no celular</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que é</div>
+<h2>A Higgsfield dentro da conversa</h2>
+<p>A <strong>Higgsfield</strong> é uma plataforma que reúne vários modelos de IA pra criar imagem, vídeo e áudio. Ela tem um conector pro Claude: depois de ligado, tu pede na conversa e o Claude usa a Higgsfield pra gerar o arquivo.</p>
+<p>No dia 10 de novembro de 2026 a Higgsfield anunciou um <strong>teste grátis de 72 horas</strong> desse conector, com acesso ilimitado aos principais modelos de vídeo, imagem e áudio da plataforma.</p>
+<div class="grid">
+<div class="card"><h4>Imagem</h4><p>Nano Banana Pro, Nano Banana 2.1, Seedream 5.5 e GPT Image 2.6, até 2K.</p></div>
+<div class="card"><h4>Vídeo</h4><p>Seedance 2.0 (720p, até 15 segundos) e Seedance 2.5 (480p, até 30 segundos).</p></div>
+<div class="card"><h4>Áudio</h4><p>Eleven v3, Minimax Speech 2.8 HD, Seed Audio e outros modelos de voz.</p></div>
+</div>
+<div class="warn"><strong>Leia antes de ativar:</strong> segundo a própria Higgsfield, o teste custa $0 agora e, depois das 72 horas, renova sozinho pro plano <strong>Higgsfield Ultra</strong>, com 40% de desconto no primeiro mês, se tu não cancelar. Ela diz que manda um e-mail antes do fim do teste.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Conectando em um minuto</h2>
+<ol class="steps">
+<li><strong>Entra no Claude pelo navegador.</strong> Acessa claude.ai e faz login. O conector funciona em todos os planos do Claude, inclusive o gratuito, que aceita um conector personalizado.</li>
+<li><strong>Adiciona o conector.</strong> Vai em Personalizar, depois Conectores, clica em adicionar conector personalizado, dá o nome Higgsfield e cola o link abaixo.</li>
+<li><strong>Entra na tua conta da Higgsfield.</strong> Clica em Conectar, faz login ou cria a conta na janela que abrir e autoriza.</li>
+<li><strong>Ativa o teste.</strong> Aceita a oferta de 72 horas que a Higgsfield mostrar. Anota a hora em que ativou.</li>
+<li><strong>Coloca um lembrete.</strong> Marca no celular um aviso pra 60 horas depois, com tempo de decidir se cancela ou se mantém.</li>
+<li><strong>Abre uma conversa nova e pede.</strong> Descreve a imagem, o vídeo ou o áudio que tu quer. O Claude escolhe o modelo e devolve o arquivo na conversa.</li>
+</ol>
+<h3>Link do conector</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>https://mcp.higgsfield.ai/mcp</pre></div>
+<div class="tip"><strong>Depois de conectado</strong> o Higgsfield aparece também no app do celular, porque os conectores do Claude valem em todos os aparelhos da tua conta.</div>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>Copia, troca os colchetes e usa</h2>
+<p>Funcionam numa conversa nova com o conector da Higgsfield ligado. Pra vídeo, o caminho mais seguro é gerar ou anexar uma imagem primeiro e pedir pra animar.</p>
+<h3>Prompt 1 · Foto de produto</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Usa a Higgsfield pra criar uma foto profissional de [produto] sobre uma bancada de [material], luz suave de janela vindo da esquerda, fundo desfocado em tons de [cor]. Formato vertical 4:5, estilo fotografia de catálogo, sem texto na imagem.</pre></div>
+<h3>Prompt 2 · Prato do cardápio</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Usa a Higgsfield pra criar uma foto de [prato] servido num prato [cor/material], vista de cima em 45 graus, com ingredientes frescos em volta e luz quente de restaurante. Visual apetitoso e realista, formato quadrado, sem texto.</pre></div>
+<h3>Prompt 3 · Vídeo de anúncio a partir da foto</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Usa a imagem anexada como primeiro quadro e cria com a Higgsfield um vídeo vertical de [5 a 10] segundos: a câmera se aproxima devagar do produto enquanto [movimento: vapor sobe / a embalagem gira / a luz passa]. Sem texto, sem pessoas, final limpo pra eu colocar a oferta depois.</pre></div>
+<h3>Prompt 4 · Narração</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Escreve um texto de 20 segundos pra anunciar [promoção / produto] da minha [tipo de negócio], em português do Brasil, tom [animado / acolhedor / direto]. Depois usa a Higgsfield pra gerar a narração com uma voz [masculina / feminina] natural.</pre></div>
+<h3>Prompt 5 · Variações pra testar anúncio</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Cria com a Higgsfield 3 versões da mesma imagem de [produto], uma com fundo [cor 1], outra com fundo [cor 2] e outra num cenário de [ambiente]. Mantém o produto idêntico nas três. Quero testar qual funciona melhor no anúncio.</pre></div>
+<h3>Prompt 6 · Antes de gastar o teste</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Antes de gerar qualquer coisa, me ajuda a planejar as próximas 72 horas: lista as imagens, vídeos e áudios que mais fazem sentido pro meu negócio de [tipo de negócio], em ordem de prioridade, com o prompt de cada um pronto pra eu aprovar.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Cancelamento</div>
+<h2>Se não quiser seguir no plano pago</h2>
+<p>Entra na tua conta no site da Higgsfield, abre a área de assinatura e cancela antes de completar 72 horas do início do teste. Se o botão mudar de lugar, o suporte e o e-mail de aviso da Higgsfield indicam o caminho.</p>
+<p>Gostou e vai usar no dia a dia? Aí vale comparar o preço do Ultra com o que tu paga hoje em foto, vídeo e locução antes de deixar renovar.</p>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de postar</h2>
+<ul>
+<li><strong>Rosto de cliente ou funcionário:</strong> só usa foto de pessoa real com autorização dela.</li>
+<li><strong>Marca de terceiros:</strong> evita gerar logotipo, personagem famoso ou produto de outra empresa.</li>
+<li><strong>Confere o produto:</strong> olha rótulo, cor e formato antes de usar em anúncio. IA às vezes muda detalhe.</li>
+<li><strong>Oferta muda:</strong> condição, modelos e prazo do teste são da Higgsfield e podem mudar. Confere na tela antes de ativar.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> foto ou voz de cliente é dado pessoal. Usa só com consentimento e segue a política da tua empresa.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://x.com/higgsfield/status/2120160293678641600" target="_blank" rel="noopener noreferrer">Higgsfield no X, 10/11/2026</a>, <a href="https://higgsfield.ai/mcp" target="_blank" rel="noopener noreferrer">página do Higgsfield MCP</a>, <a href="https://higgsfield.ai/creator-hub/help-center/mcp-cli/how-do-i-connect-higgsfield-to-claude" target="_blank" rel="noopener noreferrer">central de ajuda da Higgsfield</a> e <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener noreferrer">central de ajuda do Claude</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

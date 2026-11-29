@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clodfarm · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Repositório open source · GitHub</div>
+  <h1>Clodfarm: <span>fazenda de agentes do Claude Code</span></h1>
+  <p class="sub">Seus agentes do Claude Code continuam trabalhando enquanto você dorme e param antes de comer a sua semana de uso.</p>
+  <div class="meta"><span>Licença <strong>MIT</strong></span><span>Feito em <strong>Python</strong></span><span>Roda em <strong>Docker ou AWS</strong></span></div>
+  <a class="btn" href="https://github.com/matank001/clodfarm" target="_blank" rel="noopener noreferrer">Abrir o repositório no GitHub ↗</a>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">O que é</div>
+    <h2>Uma fazenda de Claudes trabalhando na sua missão</h2>
+    <p>O <strong>clodfarm</strong> roda vários agentes do Claude Code dentro de um container, dia e noite. Você escreve a missão num arquivo <strong>MISSION.md</strong>, ele quebra em tarefas, coloca os agentes pra trabalhar, roda os testes e só junta na branch principal o que passou.</p>
+    <div class="grid"><div class="card"><h4>Fila e trabalhadores</h4><p>Cada tarefa entra numa fila. Cada agente pega uma e trabalha na própria worktree do git, sem bagunçar o trabalho do outro.</p></div><div class="card"><h4>Planejador</h4><p>Quando a fila esvazia, um planejador lê a missão e o que já foi feito e cria as próximas tarefas.</p></div><div class="card"><h4>Testes antes de juntar</h4><p>Você define um comando de teste. Se falhar, o agente volta pra corrigir. A main só anda quando o teste passa.</p></div><div class="card"><h4>Subagentes</h4><p>Um agente pode abrir tarefas filhas. Quando elas terminam, o agente pai junta o resultado.</p></div></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Passo a passo</div>
+    <h2>Instale e fale com ele pelo celular</h2>
+    <ol class="steps"><li><strong>Instale com uma linha</strong><br>Numa máquina com Docker, rode o instalador oficial (abaixo). Ele baixa a imagem, sobe o container e já abre o login.</li><li><strong>Faça login</strong><br>O comando <strong>clodfarm login</strong> mostra um link. Você aprova em qualquer aparelho e cola o código de volta.</li><li><strong>Escreva a missão</strong><br>Descreva no MISSION.md o que a fazenda deve construir e qual comando de teste prova que ficou certo.</li><li><strong>Comande pelo app</strong><br>No app do Claude, abra a aba Code e entre na sessão da fazenda. Dá pra pedir coisas de qualquer lugar.</li></ol>
+    <div class="code"><button class="copy">Copiar</button><pre>curl -fsSL https://raw.githubusercontent.com/matank001/clodfarm/main/scripts/install.sh | sh</pre></div>
+    <p>Prefere a nuvem? O projeto tem um script pra AWS que cria uma máquina pequena sem nenhuma porta aberta. O próprio README estima uns US$ 25 por mês de máquina, mais centavos de banco de dados.</p>
+  </section>
+
+  <section class="section">
+    <div class="label">Controle de uso</div>
+    <h2>Ele respeita o seu limite do Claude</h2>
+    <div class="grid"><div class="card"><h4>Semana</h4><p>Os agentes param em 80% do seu uso semanal. Sobram 20% pra você usar o Claude normalmente.</p></div><div class="card"><h4>Janela de 5 horas</h4><p>O uso nunca passa de 85% da janela de 5 horas.</p></div><div class="card"><h4>Sem cobrança extra</h4><p>Quando bate o limite, ele espera o horário de liberação. Uso pago excedente nunca é ativado.</p></div><div class="card"><h4>Modo chave de API</h4><p>Com chave de API, você define um teto de gasto por dia em dólar.</p></div></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Prompt</div>
+    <h2>Modelo de missão pra começar</h2>
+    <div class="code"><button class="copy">Copiar</button><pre># MISSION.md
+Objetivo: construir [descreva o app ou a melhoria em uma frase].
+Escopo da primeira versão:
+- [funcionalidade 1]
+- [funcionalidade 2]
+- [funcionalidade 3]
+Regras:
+- Cada tarefa precisa de teste automatizado.
+- Não mexa em [pastas ou arquivos que devem ficar intactos].
+- Prefira tarefas pequenas, que caibam em uma sessão.
+Pronto quando: o comando de teste passar e [critério que você consegue conferir].</pre></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Antes de usar</div>
+    <h2>Cuidados importantes</h2>
+    <ol class="steps"><li><strong>Permissões liberadas</strong><br>Por padrão os agentes rodam com permissões liberadas, e o container faz o papel de caixa de areia. Monte só as pastas que eles podem alterar e dê acesso ao git de um repositório só.</li><li><strong>Assinatura é pra projeto seu</strong><br>O próprio projeto avisa: use a assinatura nos seus projetos, com o seu login. Pra trabalho comercial ou pra rodar pra cliente, use chave de API e leia os termos da Anthropic.</li><li><strong>Projeto independente</strong><br>O clodfarm é da comunidade e não tem ligação oficial com a Anthropic.</li></ol>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

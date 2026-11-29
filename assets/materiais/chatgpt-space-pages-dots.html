@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Completo: ChatGPT Space, Pages e Dots</title>
+<style>
+  :root {
+    --bg: #0A0A0A;
+    --bg-card: #111111;
+    --bg-card-hover: #161616;
+    --border: #1E1E1E;
+    --text: #E8E8E8;
+    --text-muted: #888888;
+    --accent: #E5342B;
+    --accent-orange: #FF8A3D;
+    --accent-green: #34D399;
+    --accent-blue: #60A5FA;
+    --accent-purple: #A78BFA;
+    --font: 'Inter', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.75; font-size: 17px; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--accent); color: white; }
+
+  .nav { position: fixed; top: 0; left: 0; right: 0; background: rgba(10,10,10,0.92); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); z-index: 100; padding: 0 2rem; }
+  .nav-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .nav-brand { font-weight: 800; font-size: 0.85rem; letter-spacing: 0.05em; color: var(--accent); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.82rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6rem 2rem 4rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -40%; left: 50%; transform: translateX(-50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(229,52,43,0.08) 0%, transparent 70%); pointer-events: none; }
+  .hero-badge { display: inline-block; padding: 0.35rem 1rem; border: 1px solid var(--accent); border-radius: 100px; font-size: 0.75rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2rem; }
+  .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -0.03em; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { font-size: 1.15rem; color: var(--text-muted); max-width: 600px; line-height: 1.7; }
+  .hero-meta { margin-top: 3rem; display: flex; gap: 2rem; font-size: 0.8rem; color: var(--text-muted); }
+  .hero-meta strong { color: var(--text); }
+
+  .toc { max-width: 900px; margin: 0 auto; padding: 4rem 2rem; }
+  .toc h2 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 2rem; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.75rem; }
+  .toc-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--text); font-size: 0.9rem; font-weight: 500; transition: all 0.2s; }
+  .toc-item:hover { background: var(--bg-card-hover); border-color: var(--accent); }
+  .toc-num { color: var(--accent); font-weight: 800; font-size: 0.8rem; font-family: var(--mono); min-width: 2rem; }
+
+  .section { max-width: 900px; margin: 0 auto; padding: 5rem 2rem; border-top: 1px solid var(--border); }
+  .section-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 0.75rem; }
+  .section h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 800; line-height: 1.2; margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+  .section h3 { font-size: 1.25rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1rem; color: var(--text); }
+  .section h4 { font-size: 1.05rem; font-weight: 600; margin-top: 2rem; margin-bottom: 0.75rem; color: var(--accent-orange); }
+  .section p { margin-bottom: 1.25rem; color: var(--text); }
+
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 1.75rem; margin: 1.5rem 0; }
+  .card.accent { border-left: 3px solid var(--accent); }
+  .card.orange { border-left: 3px solid var(--accent-orange); }
+  .card.green { border-left: 3px solid var(--accent-green); }
+  .card.blue { border-left: 3px solid var(--accent-blue); }
+  .card.purple { border-left: 3px solid var(--accent-purple); }
+  .card-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; }
+  .card.accent .card-title { color: var(--accent); }
+  .card.orange .card-title { color: var(--accent-orange); }
+  .card.green .card-title { color: var(--accent-green); }
+  .card.blue .card-title { color: var(--accent-blue); }
+  .card.purple .card-title { color: var(--accent-purple); }
+
+  pre { background: #0D0D0D; border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; overflow-x: auto; font-family: var(--mono); font-size: 0.85rem; line-height: 1.6; margin: 1.25rem 0; color: #C9D1D9; }
+  code { font-family: var(--mono); font-size: 0.88em; background: rgba(229,52,43,0.1); padding: 0.15em 0.4em; border-radius: 4px; color: var(--accent); }
+  pre code { background: none; padding: 0; color: inherit; }
+
+  .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th { text-align: left; padding: 0.75rem 1rem; background: var(--bg-card); border-bottom: 2px solid var(--accent); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:hover td { background: var(--bg-card); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0; }
+
+  .prompt-box { border: 2px dashed var(--accent); border-radius: 10px; padding: 1.5rem; margin: 1.5rem 0; background: rgba(229,52,43,0.03); }
+  .prompt-box .label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 0.75rem; }
+  .prompt-box p { margin-bottom: 0.5rem; font-size: 0.95rem; }
+
+  .step { display: flex; gap: 1.25rem; margin: 1.75rem 0; align-items: flex-start; }
+  .step-num { min-width: 36px; height: 36px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0; margin-top: 0.15rem; }
+  .step-content h4 { margin-top: 0; color: var(--text); font-size: 1rem; }
+  .step-content p { color: var(--text-muted); font-size: 0.95rem; }
+
+  .footer { border-top: 1px solid var(--border); padding: 3rem 2rem; text-align: center; color: var(--text-muted); font-size: 0.82rem; }
+  .divider { height: 1px; background: var(--border); margin: 3rem 0; }
+  .tag { display: inline-block; padding: 0.2rem 0.6rem; background: rgba(229,52,43,0.12); color: var(--accent); border-radius: 4px; font-size: 0.78rem; font-weight: 600; margin-right: 0.4rem; }
+  .tag.orange { background: rgba(255,138,61,0.12); color: var(--accent-orange); }
+  .tag.green { background: rgba(52,211,153,0.12); color: var(--accent-green); }
+  .tag.blue { background: rgba(96,165,250,0.12); color: var(--accent-blue); }
+
+  @media (max-width: 768px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-meta { flex-direction: column; gap: 0.5rem; }
+    .toc-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">ChatGPT Space, Pages e Dots · Guia</div>
+    <div class="nav-links">
+      <a href="#c1">Lançamento</a>
+      <a href="#c4">Space</a>
+      <a href="#c5">Pages</a>
+      <a href="#c9">Dots</a>
+      <a href="#c14">Prompts</a>
+      <a href="#c3">Planos</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">Lançamento DevDay 2026 · 29/09</div>
+  <h1>O novo <span>Docs</span> do ChatGPT: <span>Space, Pages e Dots</span></h1>
+  <p>A OpenAI transformou o ChatGPT num escritório: documentos vivos que você edita com o time e com a IA, uma pasta compartilhada no lugar da antiga Biblioteca e agentes que trabalham 24 horas por você. Este guia mostra o que foi lançado, quem tem acesso e como usar cada peça no dia a dia.</p>
+  <div class="hero-meta">
+    <span>Atualizado <strong>29 de setembro de 2026</strong></span>
+    <span>Fonte: <strong>anúncios oficiais da OpenAI</strong></span>
+  </div>
+</header>
+
+<!-- TOC -->
+<section class="toc">
+  <h2>Índice de capítulos</h2>
+  <div class="toc-grid">
+    <a href="#c1" class="toc-item"><span class="toc-num">01</span> O que foi lançado no DevDay</a>
+    <a href="#c2" class="toc-item"><span class="toc-num">02</span> Os nomes certos de cada coisa</a>
+    <a href="#c3" class="toc-item"><span class="toc-num">03</span> Quem tem acesso (planos)</a>
+    <a href="#c4" class="toc-item"><span class="toc-num">04</span> Space: a nova casa dos arquivos</a>
+    <a href="#c5" class="toc-item"><span class="toc-num">05</span> Pages: sua primeira página</a>
+    <a href="#c6" class="toc-item"><span class="toc-num">06</span> O que cabe numa página</a>
+    <a href="#c7" class="toc-item"><span class="toc-num">07</span> Colaboração em tempo real</a>
+    <a href="#c8" class="toc-item"><span class="toc-num">08</span> Páginas que se atualizam sozinhas</a>
+    <a href="#c9" class="toc-item"><span class="toc-num">09</span> Dots: agentes que não desligam</a>
+    <a href="#c10" class="toc-item"><span class="toc-num">10</span> Criando e treinando seu dot</a>
+    <a href="#c11" class="toc-item"><span class="toc-num">11</span> Controle, segurança e aprovações</a>
+    <a href="#c12" class="toc-item"><span class="toc-num">12</span> Privacidade e seus dados</a>
+    <a href="#c13" class="toc-item"><span class="toc-num">13</span> Limites de uso e custo</a>
+    <a href="#c14" class="toc-item"><span class="toc-num">14</span> 8 usos prontos com prompt</a>
+    <a href="#c15" class="toc-item"><span class="toc-num">15</span> Space vs Google Docs e Notion</a>
+    <a href="#c16" class="toc-item"><span class="toc-num">16</span> O que ainda vem por aí</a>
+    <a href="#c17" class="toc-item"><span class="toc-num">17</span> Erros comuns</a>
+    <a href="#c18" class="toc-item"><span class="toc-num">18</span> Próximos passos</a>
+  </div>
+</section>
+
+<!-- CAP 1 -->
+<section class="section" id="c1">
+  <div class="section-label">Capítulo 01</div>
+  <h2>O que foi lançado no DevDay</h2>
+
+  <p>No dia 29 de setembro de 2026 a OpenAI fez o maior DevDay da sua história, com mais de 20 anúncios. O recado central: o ChatGPT vira um lugar de trabalho, onde pessoas e agentes de IA editam os mesmos arquivos ao mesmo tempo.</p>
+
+  <p>Para quem usa o ChatGPT no trabalho, três lançamentos mudam a rotina:</p>
+
+  <div class="grid-3">
+    <div class="card accent">
+      <div class="card-title">Space</div>
+      <p>A pasta compartilhada do ChatGPT. Guarda páginas, arquivos, planilhas e apresentações, sozinho ou com o time. Substitui a antiga Biblioteca (Library).</p>
+    </div>
+    <div class="card orange">
+      <div class="card-title">Pages</div>
+      <p>O novo tipo de documento, feito para ser editado por humanos e pela IA juntos. Texto, gráficos, imagens, checklists e painéis na mesma página.</p>
+    </div>
+    <div class="card green">
+      <div class="card-title">Dots</div>
+      <p>Agentes sempre ligados, com computador próprio na nuvem. Aprendem seu jeito de trabalhar e continuam tocando tarefas enquanto você faz outra coisa.</p>
+    </div>
+  </div>
+
+  <p>Junto com eles vieram outras peças que se conectam ao mesmo fluxo: apresentações colaborativas (chegando nas próximas semanas), o plugin Meetings que faz anotações de reunião, o @ChatGPT dentro do Slack e do Microsoft Teams, e os modelos GPT-6 Astra (que roda os dots) e GPT-6.1 Sol.</p>
+
+  <div class="card blue">
+    <div class="card-title">Como ler este guia</div>
+    <p>Tudo aqui foi tirado dos anúncios e páginas oficiais da OpenAI publicados no dia do lançamento. Onde a informação ainda não existe ou não foi confirmada (por exemplo, disponibilidade no Brasil), o guia avisa. Recursos novos mudam rápido nas primeiras semanas, então confira os links oficiais antes de decisões importantes.</p>
+  </div>
+</section>
+
+<!-- CAP 2 -->
+<section class="section" id="c2">
+  <div class="section-label">Capítulo 02</div>
+  <h2>Os nomes certos de cada coisa</h2>
+
+  <p>Muita gente está chamando o lançamento de "Docs do ChatGPT". O nome oficial do documento é <strong>Pages</strong> (páginas), e ele vive dentro do <strong>Space</strong>. Saber o nome certo ajuda a achar o recurso no app e na central de ajuda.</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Nome oficial</th><th>O que é</th><th>Equivale a</th></tr>
+      <tr><td><strong>ChatGPT Space</strong></td><td>Área onde ficam suas páginas, arquivos, planilhas e apresentações, pessoais ou do time</td><td>Google Drive ou uma área de trabalho do Notion</td></tr>
+      <tr><td><strong>Page (página)</strong></td><td>Documento editável por você, pelo time e pelo ChatGPT</td><td>Google Docs ou uma página do Notion</td></tr>
+      <tr><td><strong>Dot</strong></td><td>Agente pessoal sempre ativo, com nome que você escolhe</td><td>Um assistente que trabalha em segundo plano</td></tr>
+      <tr><td><strong>Collaborative slides</strong></td><td>Apresentações editáveis em grupo (em breve)</td><td>Google Slides</td></tr>
+      <tr><td><strong>Team space</strong></td><td>Um Space compartilhado com um time específico</td><td>Um drive compartilhado</td></tr>
+    </table>
+  </div>
+
+  <div class="card orange">
+    <div class="card-title">Atenção à troca de nome</div>
+    <p>A Library (Biblioteca) virou Space. Se você usava a Biblioteca para achar arquivos e imagens geradas, agora procura tudo no Space.</p>
+  </div>
+</section>
+
+<!-- CAP 3 -->
+<section class="section" id="c3">
+  <div class="section-label">Capítulo 03</div>
+  <h2>Quem tem acesso (planos)</h2>
+
+  <p>Este é o ponto que mais gera frustração: <strong>Space e Pages não saíram para o plano Plus nem para o gratuito</strong>. E os dots estão ainda mais restritos.</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Recurso</th><th>Planos</th><th>Onde funciona</th></tr>
+      <tr><td>Space</td><td>Pro, Business, Enterprise</td><td>Web e desktop completos. No celular, só achar, ler e compartilhar</td></tr>
+      <tr><td>Pages</td><td>Pro, Business, Enterprise</td><td>Criar e editar na web e no desktop. Edição no celular "em breve"</td></tr>
+      <tr><td>Dots</td><td>Pro e Business Premium, em mercados elegíveis</td><td>Criação no desktop ou navegador do computador. Depois conversa pelo celular, Slack e Teams</td></tr>
+      <tr><td>Dots no Enterprise, Edu e Healthcare</td><td>Beta, desligado por padrão</td><td>O administrador precisa ativar</td></tr>
+      <tr><td>Apresentações colaborativas</td><td>Pro, Business, Enterprise</td><td>Nas próximas semanas</td></tr>
+      <tr><td>Times e tarefas de time</td><td>Business e Enterprise</td><td>Web e desktop</td></tr>
+      <tr><td>@ChatGPT no Slack e Teams</td><td>Business e Enterprise</td><td>Colegas participam sem licença própria</td></tr>
+      <tr><td>Plugin Meetings</td><td>Pro e Business (beta)</td><td>Só no app desktop do Mac por enquanto</td></tr>
+    </table>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Dots no Brasil: ainda não confirmado</div>
+    <p>A OpenAI fala em "mercados elegíveis" e mantém a lista numa página de ajuda própria. No dia do lançamento, este guia não conseguiu confirmar se o Brasil está incluído. Antes de assinar um plano mais caro só por causa dos dots, confira a lista em help.openai.com (artigo sobre países elegíveis para dots) ou teste direto no app.</p>
+  </div>
+
+  <p>A OpenAI também lançou o plano <strong>Pro 500</strong>, com 25 vezes o limite do Plus e acesso ao modo Ultrafast. Para usar Space, Pages e dots ele não é necessário: o Pro comum já dá acesso.</p>
+</section>
+
+<!-- CAP 4 -->
+<section class="section" id="c4">
+  <div class="section-label">Capítulo 04</div>
+  <h2>Space: a nova casa dos arquivos</h2>
+
+  <p>O Space é onde ficam todas as páginas e arquivos que você cria, envia ou recebe no ChatGPT, incluindo planilhas e apresentações. Ele tem duas camadas: o seu Space pessoal e os Spaces de time.</p>
+
+  <h3>Primeiros passos</h3>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Abra o Space</h4>
+      <p>Na barra lateral redesenhada do ChatGPT (web ou desktop), entre em Space, ou acesse direto chatgpt.com/space.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Explore os modelos iniciais</h4>
+      <p>A OpenAI deixa modelos prontos, como "Welcome to Space", lista de tarefas diária e painel de projeto. Comece por um deles para entender a lógica antes de criar do zero.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h4>Organize com favoritos e busca</h4>
+      <p>Busque por páginas, planilhas, apresentações e arquivos. Marque como favorito o que você abre todo dia.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      <h4>Crie um Space de time (Business e Enterprise)</h4>
+      <p>Dê um nome, adicione pessoas ou o time inteiro e conte ao ChatGPT quais são os projetos e prioridades. Esse contexto passa a valer para tudo que for criado ali.</p>
+    </div>
+  </div>
+
+  <div class="card green">
+    <div class="card-title">O ChatGPT arruma o Space pra você</div>
+    <p>Você pode dar instruções de organização ("separe por cliente", "arquive o que não foi mexido em 30 dias") e o ChatGPT mantém o Space organizado seguindo essas regras.</p>
+  </div>
+</section>
+
+<!-- CAP 5 -->
+<section class="section" id="c5">
+  <div class="section-label">Capítulo 05</div>
+  <h2>Pages: sua primeira página</h2>
+
+  <p>Uma página é um documento editável onde você trabalha junto com o ChatGPT e com outras pessoas. A diferença para um documento comum: tudo que o ChatGPT faz numa conversa ele também faz dentro da página.</p>
+
+  <h3>Três formas de criar</h3>
+
+  <div class="grid-3">
+    <div class="card accent">
+      <div class="card-title">A partir de uma conversa</div>
+      <p>Terminou uma conversa boa? Peça para transformar em página. O conteúdo vira um documento que você continua editando.</p>
+    </div>
+    <div class="card orange">
+      <div class="card-title">A partir de um modelo</div>
+      <p>Use os modelos do Space (to-do diário, painel de projeto) como ponto de partida.</p>
+    </div>
+    <div class="card blue">
+      <div class="card-title">Pedindo do zero</div>
+      <p>Descreva o que precisa e o ChatGPT monta a página com a estrutura certa.</p>
+    </div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Prompt: transformar conversa em página</div>
+    <p>Transforme esta conversa numa página do Space. Organize em seções com títulos, coloque as decisões num checklist no topo e as ideias descartadas numa seção separada no final.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Prompt: página do zero</div>
+    <p>Crie uma página de planejamento para o lançamento do meu curso online em 30 dias. Quero: cronograma semana a semana em tabela, checklist de tarefas com responsável, um gráfico de metas de vendas por semana e uma seção de riscos.</p>
+  </div>
+
+  <h3>Refinando a página</h3>
+  <p>Depois de criada, continue pedindo ajustes direto na página: "adicione uma tabela comparando os três fornecedores", "gere uma imagem de capa", "resuma a seção 2 em cinco tópicos". Trate a página como o lugar de trabalho e use a conversa para dar ordens.</p>
+</section>
+
+<!-- CAP 6 -->
+<section class="section" id="c6">
+  <div class="section-label">Capítulo 06</div>
+  <h2>O que cabe numa página</h2>
+
+  <p>Segundo a OpenAI, qualquer coisa que o ChatGPT faz numa conversa pode ir para uma página. Na prática, os blocos mais úteis são:</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Bloco</th><th>Uso típico</th></tr>
+      <tr><td>Texto e títulos</td><td>Relatórios, propostas, briefings, atas</td></tr>
+      <tr><td>Checklists</td><td>Listas de tarefas, etapas de onboarding, pendências</td></tr>
+      <tr><td>Tabelas</td><td>Comparativos, cronogramas, controle de entregas</td></tr>
+      <tr><td>Gráficos</td><td>Metas, resultados de campanha, evolução de números</td></tr>
+      <tr><td>Imagens geradas</td><td>Capas, mockups, referências visuais</td></tr>
+      <tr><td>Painéis (dashboards)</td><td>Visão geral de projeto com status atualizado</td></tr>
+      <tr><td>Pesquisa com fontes</td><td>Estudos de mercado, análise de concorrentes</td></tr>
+      <tr><td>Protótipos e ferramentas interativas</td><td>Telas de app, fluxos, calculadoras simples</td></tr>
+    </table>
+  </div>
+
+  <p>Você também pode arrastar arquivos para dentro da página ou pedir para o ChatGPT puxar informação de ferramentas conectadas, como Google Drive e Slack.</p>
+
+  <div class="card blue">
+    <div class="card-title">Codex dentro da página</div>
+    <p>Além do ChatGPT e do seu dot, dá para marcar o Codex numa página. Útil quando a página descreve uma funcionalidade e você quer que o código seja escrito a partir dela.</p>
+  </div>
+</section>
+
+<!-- CAP 7 -->
+<section class="section" id="c7">
+  <div class="section-label">Capítulo 07</div>
+  <h2>Colaboração em tempo real</h2>
+
+  <p>Quem tem permissão de edição trabalha na mesma página ao mesmo tempo, com os cursores aparecendo como no Google Docs. Cada pessoa usa o próprio ChatGPT para fazer perguntas ou mudanças na página compartilhada.</p>
+
+  <h3>Comentários e marcações</h3>
+  <p>Deixe comentários em qualquer trecho e marque colegas para pedir revisão. Você também pode marcar <code>@ChatGPT</code> ou o nome do seu dot num comentário para ele fazer a alteração ou assumir o próximo passo.</p>
+
+  <div class="prompt-box">
+    <div class="label">Exemplo de comentário para a IA</div>
+    <p>@ChatGPT reescreva este parágrafo em tom mais direto, corte pela metade e mantenha os números.</p>
+  </div>
+
+  <h3>Como compartilhar</h3>
+
+  <div class="grid-2">
+    <div class="card accent">
+      <div class="card-title">Plano de empresa (Business e Enterprise)</div>
+      <p>Pelo botão Share, convide pessoas ou times do seu workspace com acesso de leitura ou edição. Dá para mudar ou remover o acesso depois. As regras do administrador continuam valendo.</p>
+    </div>
+    <div class="card orange">
+      <div class="card-title">Plano pessoal (Pro)</div>
+      <p>Pelo menu Share da página, convide por e-mail escolhendo leitura ou edição. Onde disponível, também dá para compartilhar por link.</p>
+    </div>
+  </div>
+
+  <div class="card green">
+    <div class="card-title">Compartilhar com o time inteiro de uma vez</div>
+    <p>Se o seu workspace tiver times ativados, escolha o time na hora de compartilhar. Crie o time uma vez e reutilize em todas as páginas e apresentações.</p>
+  </div>
+</section>
+
+<!-- CAP 8 -->
+<section class="section" id="c8">
+  <div class="section-label">Capítulo 08</div>
+  <h2>Páginas que se atualizam sozinhas</h2>
+
+  <p>Aqui está o recurso que mais diferencia as Pages de um documento comum. Você dá instruções à página dizendo o que atualizar, de quais fontes puxar e com que frequência. Depois volta, revisa o que mudou e decide o próximo passo.</p>
+
+  <h3>Dois jeitos de atualizar</h3>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Sob demanda</h4>
+      <p>Peça a atualização quando precisar: "atualize os números desta semana usando a planilha do Drive".</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Automação recorrente</h4>
+      <p>Configure uma automação com três informações: o que atualizar, quais fontes usar e de quanto em quanto tempo rodar.</p>
+    </div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Prompt: to-do que se atualiza sozinho</div>
+    <p>Crie uma página de tarefas da semana. Todo dia às 8h, puxe pendências novas do meu e-mail, do Slack e do calendário, atualize prazos, marque o que venceu em vermelho e coloque no topo as três prioridades do dia.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Prompt: painel de projeto vivo</div>
+    <p>Mantenha esta página como painel do projeto X. Toda segunda-feira, leia as mensagens do canal do projeto no Slack e os arquivos da pasta do Drive, atualize o status de cada entrega, liste os bloqueios e sugira o que precisa de decisão minha.</p>
+  </div>
+
+  <div class="card orange">
+    <div class="card-title">Revise antes de confiar</div>
+    <p>A automação escreve na página sem você olhar na hora. Nas primeiras semanas, confira as atualizações contra a fonte original até ter certeza de que as instruções estão bem escritas.</p>
+  </div>
+</section>
+
+<!-- CAP 9 -->
+<section class="section" id="c9">
+  <div class="section-label">Capítulo 09</div>
+  <h2>Dots: agentes que não desligam</h2>
+
+  <p>Dots são agentes sempre ativos dentro do ChatGPT, movidos pelo GPT-6 Astra. Cada dot tem o próprio computador na nuvem e o próprio navegador, se conecta a mais de 4.000 aplicativos pelos plugins e aprende com o seu feedback ao longo do tempo.</p>
+
+  <p>A lógica muda em relação ao chat: o dot pega um projeto e toca sozinho, inclusive vários ao mesmo tempo, e te chama quando precisa de uma decisão.</p>
+
+  <div class="grid-2">
+    <div class="card accent">
+      <div class="card-title">O que um dot faz</div>
+      <p>Pesquisa, escreve, monta páginas, usa o navegador, entra em sites com senhas salvas (sem expor a senha ao modelo), trabalha nos arquivos do Space e manda mensagem com progresso ou dúvidas.</p>
+    </div>
+    <div class="card green">
+      <div class="card-title">Onde você fala com ele</div>
+      <p>No ChatGPT (desktop, web e celular), por mensagem ou chamada de voz, no Slack e no Teams. Mensagem por SMS está "em breve". O contexto acompanha o dot em todos os canais.</p>
+    </div>
+  </div>
+
+  <h3>Exemplos que a própria OpenAI deu</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Perfil</th><th>O que o dot faz</th></tr>
+      <tr><td>Criador de conteúdo</td><td>Recebe a transcrição de uma entrevista, separa os trechos para cortes, prepara as notas do episódio e rascunha os posts para sua aprovação</td></tr>
+      <tr><td>Vendas</td><td>Cruza requisitos do cliente com a documentação do produto, monta prova de conceito e atualiza a proposta quando os requisitos mudam</td></tr>
+      <tr><td>Lançamento de produto</td><td>Quando o escopo muda, revisa a narrativa e prepara rascunhos das peças e documentos afetados</td></tr>
+      <tr><td>Desenvolvedor</td><td>Lê feedback de clientes, corrige bugs pequenos, testa e entrega o pedido de alteração pronto para revisão</td></tr>
+      <tr><td>Freelancer</td><td>Um testador teve o dot percebendo que ele esqueceu de emitir uma cobrança; o dot preparou e enviou depois da aprovação</td></tr>
+    </table>
+  </div>
+
+  <div class="card blue">
+    <div class="card-title">Dots especialistas (para empresas)</div>
+    <p>Além do dot pessoal, a OpenAI começou pilotos de "dots especialistas": agentes com identidade e credenciais próprias para funções fixas na empresa, como compras, contas a pagar e atendimento. Por enquanto é só em pilotos fechados com grandes empresas.</p>
+  </div>
+</section>
+
+<!-- CAP 10 -->
+<section class="section" id="c10">
+  <div class="section-label">Capítulo 10</div>
+  <h2>Criando e treinando seu dot</h2>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Crie no computador</h4>
+      <p>A criação do primeiro dot é feita no app desktop do ChatGPT ou no navegador do computador. O dot aparece na barra lateral, logo abaixo de "New chat".</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Dê um nome</h4>
+      <p>O dot é seu e você escolhe o nome. Um nome curto facilita marcar ele em páginas e comentários.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h4>Conecte seus aplicativos</h4>
+      <p>Escolha quais apps ele pode acessar (e-mail, calendário, Drive, Slack etc.). As permissões ficam nos mesmos controles de apps que você já usa no ChatGPT.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      <h4>Deixe ele se apresentar e conte seus objetivos</h4>
+      <p>O dot se apresenta e começa a aprender. Quanto mais cedo ele souber suas metas e seu padrão de qualidade, menos você precisa corrigir depois.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">5</div>
+    <div class="step-content">
+      <h4>Depois da configuração, use pelo celular</h4>
+      <p>Com o setup feito, você manda mensagem para o dot pelo app do ChatGPT no celular.</p>
+    </div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Prompt de apresentação para o seu dot</div>
+    <p>Quero que você me conheça antes de começar. Eu trabalho com [sua área]. Meus três objetivos nos próximos 90 dias são [1], [2] e [3]. Meu padrão de qualidade: [ex.: textos curtos, linguagem simples, sempre com números]. Nunca envie nada para cliente sem minha aprovação. Me mande um resumo do dia às 18h com o que você fez, o que está parado e o que precisa de decisão minha.</p>
+  </div>
+
+  <div class="card green">
+    <div class="card-title">Como ele melhora</div>
+    <p>O dot aprende pelas suas correções. Em vez de refazer o trabalho você mesmo, diga o que estava errado e por quê. Esse feedback vira referência para as próximas tarefas.</p>
+  </div>
+</section>
+
+<!-- CAP 11 -->
+<section class="section" id="c11">
+  <div class="section-label">Capítulo 11</div>
+  <h2>Controle, segurança e aprovações</h2>
+
+  <p>Um agente que age sozinho exige regras claras. A OpenAI montou os dots com várias camadas de controle, e vale entender cada uma antes de conectar suas contas.</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Controle</th><th>Como funciona</th></tr>
+      <tr><td>Computador separado</td><td>O dot trabalha num computador próprio na nuvem. O seu computador só entra na jogada se você der permissão</td></tr>
+      <tr><td>Pesquisa proativa só leitura</td><td>Quando está trabalhando em segundo plano sem você, ele usa os apps conectados em modo somente leitura: não manda mensagem, não altera conteúdo, não controla navegador</td></tr>
+      <tr><td>Custom Rules</td><td>Você define ações permitidas, ações que exigem aprovação e ações bloqueadas</td></tr>
+      <tr><td>Auto-review</td><td>Antes de qualquer ação que mexa nas suas contas ou compartilhe informação, o sistema confere contra suas instruções e regras</td></tr>
+      <tr><td>Activity View</td><td>Painel onde você acompanha tudo o que o dot fez, inclusive em segundo plano, e redireciona quando precisar</td></tr>
+      <tr><td>Ações que ficam com você</td><td>Tarefas sensíveis, como trocar senha, sempre ficam com a pessoa</td></tr>
+      <tr><td>Monitoramento</td><td>Se detectar comportamento de risco ou instrução maliciosa, o sistema pausa ou interrompe o dot</td></tr>
+    </table>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">Sugestão de Custom Rules para começar</div>
+    <p>Permitido sem perguntar: pesquisar, ler e-mails, criar e editar páginas no meu Space, rascunhar mensagens.</p>
+    <p>Exige minha aprovação: enviar qualquer e-mail ou mensagem, compartilhar arquivos, marcar reuniões, qualquer coisa envolvendo cliente.</p>
+    <p>Bloqueado: pagamentos, compras, exclusão de arquivos, alterações de configuração de conta.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">A própria OpenAI avisa</div>
+    <p>Dots ainda erram. Revise sempre qualquer trabalho com consequência real (dinheiro, cliente, contrato, publicação). Comece com permissões apertadas e vá liberando conforme ganha confiança.</p>
+  </div>
+</section>
+
+<!-- CAP 12 -->
+<section class="section" id="c12">
+  <div class="section-label">Capítulo 12</div>
+  <h2>Privacidade e seus dados</h2>
+
+  <h3>Compartilhar uma página expõe o quê?</h3>
+  <p>Compartilhar uma página <strong>não</strong> dá acesso às suas conversas privadas nem à sua memória pessoal. Porém, tudo que estiver escrito na página fica visível para quem tem acesso, inclusive dados pessoais que o ChatGPT tenha trazido da memória ao escrever. Leia a página antes de compartilhar.</p>
+
+  <h3>Arquivos dentro da página</h3>
+  <p>Arquivos enviados para dentro de uma página seguem as permissões da página. Um link para um arquivo externo não dá acesso a ele (as permissões do arquivo continuam valendo), mas qualquer conteúdo copiado ou resumido na página fica visível para os colaboradores.</p>
+
+  <h3>Treinamento de modelo</h3>
+  <div class="grid-2">
+    <div class="card green">
+      <div class="card-title">Business, Enterprise e Edu</div>
+      <p>A OpenAI não treina modelos com o conteúdo desses workspaces por padrão, incluindo o trabalho dos dots.</p>
+    </div>
+    <div class="card orange">
+      <div class="card-title">Planos pessoais</div>
+      <p>Valem suas configurações de controle de dados. Detalhe importante: quando o ChatGPT de um colaborador usa conteúdo que você compartilhou, valem as configurações <em>dele</em>. Seu conteúdo pode ser usado em treino mesmo com a sua opção desligada.</p>
+    </div>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Regra prática</div>
+    <p>Dados sensíveis de cliente (contratos, valores, dados pessoais) só em workspace Business ou Enterprise, ou fora do Space. Em plano pessoal, compartilhe apenas o que você aceitaria ver em treino de modelo.</p>
+  </div>
+</section>
+
+<!-- CAP 13 -->
+<section class="section" id="c13">
+  <div class="section-label">Capítulo 13</div>
+  <h2>Limites de uso e custo</h2>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Item</th><th>O que a OpenAI informou</th></tr>
+      <tr><td>Primeiro dot</td><td>Incluído no Pro e no Business Premium sem custo extra</td></tr>
+      <tr><td>Conversas com o dot</td><td>Não contam no limite de uso do ChatGPT</td></tr>
+      <tr><td>Tarefas que o dot abre no Codex ou no ChatGPT Work</td><td>Contam no limite normal do plano</td></tr>
+      <tr><td>Trabalho mais pesado</td><td>O plano inclui uma cota, com limite ampliado no primeiro mês após o lançamento</td></tr>
+      <tr><td>Mais dots</td><td>No futuro será possível adicionar outros e aumentar velocidade ou volume de cada um (preço não divulgado)</td></tr>
+    </table>
+  </div>
+
+  <div class="card orange">
+    <div class="card-title">Cuidado com o primeiro mês</div>
+    <p>O limite ampliado do primeiro mês pode dar uma impressão errada do que o plano entrega no uso normal. Anote quanto você usou nesse período e compare depois que o limite voltar ao padrão.</p>
+  </div>
+</section>
+
+<!-- CAP 14 -->
+<section class="section" id="c14">
+  <div class="section-label">Capítulo 14</div>
+  <h2>8 usos prontos com prompt</h2>
+
+  <p>Copie, troque o que está entre colchetes e cole no ChatGPT ou num comentário da página.</p>
+
+  <div class="prompt-box">
+    <div class="label">1. Pauta de conteúdo da semana</div>
+    <p>Crie uma página com a pauta de conteúdo da semana para o meu Instagram sobre [tema]. Tabela com dia, formato (carrossel, reels, story), gancho, ideia central e CTA. Toda sexta às 17h, atualize com sugestões novas baseadas no que mais funcionou na semana.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">2. Relatório semanal de cliente</div>
+    <p>Monte uma página de relatório semanal para o cliente [nome]: entregas feitas, números da semana em gráfico, próximos passos e pontos que dependem dele. Deixe pronta para eu revisar toda segunda às 9h, puxando dados da pasta [pasta] no Drive.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">3. Onboarding de cliente ou aluno</div>
+    <p>Crie uma página de onboarding com checklist de primeiros passos, links de acesso, cronograma das 4 primeiras semanas e uma seção de perguntas frequentes. Deixe editável para o cliente marcar o que já fez.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">4. Ata de reunião que vira plano</div>
+    <p>Com base nas anotações desta reunião, crie uma página com decisões tomadas, tarefas com responsável e prazo, e dúvidas em aberto. Rascunhe também o e-mail de follow-up, mas não envie.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">5. Análise de concorrentes viva</div>
+    <p>Pesquise os 5 principais concorrentes de [negócio] e monte uma tabela comparando preço, oferta, público e diferencial. Toda quinzena, verifique se algum mudou preço ou lançou produto e destaque a mudança no topo.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">6. Tarefa para o dot: follow-up de leads</div>
+    <p>[Nome do dot], todo dia às 17h verifique os leads que responderam no meu e-mail e ainda não receberam retorno. Prepare um rascunho de resposta para cada um, junte tudo numa página "Follow-ups do dia" e me avise. Não envie nada sem minha aprovação.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">7. Tarefa para o dot: cobranças esquecidas</div>
+    <p>[Nome do dot], compare os serviços que aparecem como entregues na página [página] com as cobranças enviadas no meu e-mail. Liste o que ainda não foi cobrado, com valor e cliente, e prepare o rascunho da cobrança para eu aprovar.</p>
+  </div>
+
+  <div class="prompt-box">
+    <div class="label">8. Revisão pedida por comentário</div>
+    <p>@ChatGPT revise esta página inteira: corrija erros de português, aponte frases confusas, verifique se os números batem entre as seções e liste o que ficou sem fonte.</p>
+  </div>
+</section>
+
+<!-- CAP 15 -->
+<section class="section" id="c15">
+  <div class="section-label">Capítulo 15</div>
+  <h2>Space vs Google Docs e Notion</h2>
+
+  <p>A comparação é inevitável, e a resposta honesta depende de onde o seu trabalho já está.</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Critério</th><th>ChatGPT Space + Pages</th><th>Google Docs / Notion</th></tr>
+      <tr><td>IA editando junto</td><td>Nativa, o agente edita a página na hora</td><td>Existe, mas agentes externos editam devagar e com atrito</td></tr>
+      <tr><td>Página que se atualiza sozinha</td><td>Sim, com instruções e automações</td><td>Depende de integrações e automações externas</td></tr>
+      <tr><td>Quem precisa ter conta</td><td>Edição exige plano Pro, Business ou Enterprise</td><td>Qualquer pessoa com conta gratuita</td></tr>
+      <tr><td>Maturidade</td><td>Recém-lançado, recursos ainda chegando</td><td>Anos de uso, estável</td></tr>
+      <tr><td>Celular</td><td>Só leitura e compartilhamento no lançamento</td><td>Edição completa</td></tr>
+      <tr><td>Exportação</td><td>Apresentações exportam para PowerPoint e Google Slides (quando lançar)</td><td>Formatos abertos consolidados</td></tr>
+    </table>
+  </div>
+
+  <div class="card blue">
+    <div class="card-title">Recomendação</div>
+    <p>Use o Space para o trabalho em que a IA faz a maior parte (painéis, relatórios recorrentes, pesquisa, planos que mudam toda semana). Mantenha no Google Docs ou Notion o que precisa ser editado por clientes e parceiros sem plano pago do ChatGPT. Migrar tudo de uma vez agora é arriscado: o produto tem dias de vida.</p>
+  </div>
+</section>
+
+<!-- CAP 16 -->
+<section class="section" id="c16">
+  <div class="section-label">Capítulo 16</div>
+  <h2>O que ainda vem por aí</h2>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Recurso</th><th>Status informado</th></tr>
+      <tr><td>Apresentações colaborativas</td><td>Próximas semanas. Várias pessoas e agentes editando o mesmo deck, com modelo da sua empresa, apresentação dentro do ChatGPT e exportação para PowerPoint ou Google Slides mantendo a formatação</td></tr>
+      <tr><td>Planilhas colaborativas</td><td>"Em breve", sem data</td></tr>
+      <tr><td>Criar e editar páginas no celular</td><td>"Em breve", sem data</td></tr>
+      <tr><td>Falar com o dot por SMS</td><td>"Em breve", sem data</td></tr>
+      <tr><td>Mais de um dot por pessoa</td><td>"No futuro", sem data nem preço</td></tr>
+      <tr><td>Plugin Meetings no Enterprise e fora do Mac</td><td>Enterprise "em breve"; outras plataformas não mencionadas</td></tr>
+    </table>
+  </div>
+
+  <h3>Recursos que já funcionam junto</h3>
+  <div class="grid-2">
+    <div class="card accent">
+      <div class="card-title">Plugin Meetings (beta)</div>
+      <p>Faz anotações da reunião e salva resumos personalizados com ações no Space. O áudio é apagado assim que as notas ficam prontas. Só no app desktop do Mac, planos Pro e Business.</p>
+    </div>
+    <div class="card orange">
+      <div class="card-title">Tarefas de time (Business e Enterprise)</div>
+      <p>Delegue trabalho recorrente, como a atualização semanal de projeto, para o time. O ChatGPT roda por agenda ou quando chega um e-mail ou mensagem no Slack.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CAP 17 -->
+<section class="section" id="c17">
+  <div class="section-label">Capítulo 17</div>
+  <h2>Erros comuns</h2>
+
+  <div class="card accent">
+    <div class="card-title">Assinar achando que o Plus dá acesso</div>
+    <p>Space e Pages começam no Pro. Dots exigem Pro ou Business Premium e país elegível. Confira antes de pagar.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Compartilhar página sem ler</div>
+    <p>O ChatGPT pode ter puxado da memória algum dado pessoal ao escrever. Tudo que está na página fica visível para quem recebe o link.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Dar liberdade total ao dot no primeiro dia</div>
+    <p>Comece com aprovação obrigatória para qualquer envio. Libere ação por ação conforme o dot acerta.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Automação sem fonte definida</div>
+    <p>"Atualize esta página toda semana" é vago. Diga o que atualizar, de onde puxar e em que horário. Instrução vaga gera atualização inventada.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Migrar o time inteiro na primeira semana</div>
+    <p>Produto recém-lançado muda de comportamento. Teste com um projeto piloto por duas ou três semanas antes de mover o resto.</p>
+  </div>
+</section>
+
+<!-- CAP 18 -->
+<section class="section" id="c18">
+  <div class="section-label">Capítulo 18</div>
+  <h2>Próximos passos</h2>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Confirme seu acesso</h4>
+      <p>Abra chatgpt.com/space. Se aparecer, você tem Space e Pages. Para dots, procure o item abaixo de "New chat" na barra lateral.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Crie uma página a partir de uma conversa que você já tem</h4>
+      <p>É o jeito mais rápido de sentir a diferença. Pegue um planejamento ou relatório recente e peça para virar página.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h4>Monte uma página que se atualiza</h4>
+      <p>Comece pelo to-do diário do capítulo 8. Em uma semana você sabe se as automações funcionam no seu fluxo.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      <h4>Se tiver dot, dê a ele uma única tarefa recorrente</h4>
+      <p>Use os prompts 6 ou 7 do capítulo 14 com aprovação obrigatória. Avalie depois de 7 dias antes de ampliar.</p>
+    </div>
+  </div>
+
+  <div class="card green">
+    <div class="card-title">Fontes oficiais</div>
+    <p>openai.com/index/devday-2026-recap · openai.com/index/introducing-dots · chatgpt.com/features/space · help.openai.com (disponibilidade de dots por país)</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>Guia completo · Setembro 2026</p>
+  <p style="margin-top:0.5rem">Material de estudo e referência</p>
+</footer>
+
+</body>
+</html>

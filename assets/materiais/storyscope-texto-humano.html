@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O que entrega uma história de IA (+ skill HumanScope)</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.code.tall pre{max-height:520px;overflow-y:auto}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.75rem 1.2rem;font-weight:700;font-size:.9rem;cursor:pointer;font-family:var(--font);margin:.2rem 0 1.2rem}
+.btn:hover{opacity:.9}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+td.n{font-family:var(--mono);white-space:nowrap}
+td.ia{color:var(--accent);font-weight:700}
+td.hu{color:var(--green);font-weight:700}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Material gratuito · Claude</div>
+<h1>O que entrega uma <span>história de IA</span></h1>
+<p class="sub">Pesquisadores compararam 61.608 histórias escritas por pessoas e por 5 IAs e acharam os padrões de enredo que denunciam a máquina. Aqui você vê o que o estudo mediu, o que fazer diferente e baixa a skill HumanScope pra usar no Claude.</p>
+<div class="meta"><span><strong>61.608</strong> histórias analisadas</span><span><strong>304</strong> traços narrativos</span><span>Skill <strong>pronta</strong> pra instalar</span></div>
+</header>
+<main class="wrap">
+
+<section class="section">
+<div class="label">O estudo</div>
+<h2>StoryScope: o que os pesquisadores fizeram</h2>
+<p>O estudo se chama <strong>"StoryScope: Investigating idiosyncrasies in AI fiction"</strong>, de Jenna Russell, Rishanth Rajendhran, Chau Minh Pham, Mohit Iyyer e John Wieting, da <strong>University of Maryland</strong> e do <strong>Google DeepMind</strong>. Saiu no arXiv em abril de 2026: <a href="https://arxiv.org/abs/2604.03136" target="_blank" rel="noopener">arxiv.org/abs/2604.03136</a>.</p>
+<p>A pergunta deles: dá pra reconhecer uma história de IA só pelas escolhas de enredo, sem olhar palavra, ritmo de frase ou estilo? Pra testar, montaram assim:</p>
+<ul>
+<li><strong>10.272 histórias escritas por pessoas.</strong> Pra cada uma, o mesmo pedido foi enviado pra 5 IAs: <strong>Claude Sonnet 4.6, DeepSeek V3.2, Gemini 3 Flash, GPT-5.4 e Kimi K2.5</strong>. Total: 61.608 histórias.</li>
+<li><strong>304 traços narrativos</strong> em 10 dimensões medidos em cada história: quem resolve o conflito, se a moral é dita, se tem subtrama, como o tempo anda, como o personagem é apresentado, como termina.</li>
+<li>Com esses traços, e <strong>nenhuma pista de estilo</strong>, um classificador separou humano de IA com <strong>93,2% de macro-F1</strong> (uma medida de acerto que equilibra os dois lados) e acertou qual das 6 fontes escreveu cada história com 68,4%.</li>
+</ul>
+<div class="warn"><strong>É preprint:</strong> o artigo está no arXiv e ainda não passou por revisão por pares. Os números podem mudar em versões futuras (o próprio artigo já teve várias revisões). Trata como pista forte e acompanha as próximas versões.</div>
+</section>
+
+<section class="section">
+<div class="label">Os sinais</div>
+<h2>6 escolhas de enredo que entregam a IA</h2>
+<p>A conclusão geral: histórias de IA <strong>explicam demais o tema</strong> e preferem <strong>enredo arrumadinho, de uma linha só</strong>. As humanas têm mais ambiguidade moral e brincam mais com o tempo. E tem um detalhe: as histórias de IA ficam parecidas entre si, enquanto as humanas variam muito mais.</p>
+<table>
+<tr><th>O que foi medido</th><th>IA</th><th>Humano</th></tr>
+<tr><td>Narrador diz o tema ou a moral com todas as letras</td><td class="n ia">77%</td><td class="n hu">52%</td></tr>
+<tr><td>História sem nenhuma subtrama</td><td class="n ia">79%</td><td class="n hu">57%</td></tr>
+<tr><td>Subtrama amarrada ao tema principal</td><td class="n ia">21%</td><td class="n hu">42%</td></tr>
+<tr><td>Conflito resolvido pelo próprio protagonista</td><td class="n ia">69%</td><td class="n hu">46%</td></tr>
+<tr><td>Protagonista moralmente ambíguo</td><td class="n ia">38%</td><td class="n hu">59%</td></tr>
+<tr><td>Saltos no tempo, flashback, estrutura não linear</td><td class="n ia">menos</td><td class="n hu">mais</td></tr>
+</table>
+<p style="font-size:.85rem;color:var(--muted)">Na estrutura de tempo, o estudo descreve a diferença sem dar um número único, por isso aparece como "menos" e "mais".</p>
+</section>
+
+<section class="section">
+<div class="label">Vícios por modelo</div>
+<h2>Cada IA tem a sua digital</h2>
+<p>Além dos padrões gerais, cada modelo tem marcas próprias. Foi isso que permitiu adivinhar qual IA escreveu cada história.</p>
+<div class="grid">
+<div class="card"><h4>Claude</h4><p>O perfil mais marcado dos cinco. A tensão quase não sobe ao longo da história, a voz do narrador é sempre parecida, trata a tradição literária com reverência (62% das histórias, contra 39% a 56% das outras fontes), gosta de epílogo e evita sequência de sonho.</p></div>
+<div class="card"><h4>GPT</h4><p>Histórias movidas por relação social: fofoca e boato como motor da trama em 64% (contra 44% a 55% das outras fontes). Subverte expectativa com mais frequência e costuma contar tudo como lembrança de anos ou décadas atrás.</p></div>
+<div class="card"><h4>Gemini</h4><p>Os finais mais arrumados, desfechos longos e os cenários mais sombrios: 88% das histórias marcadas como ambiente pesado e opressivo. Tende a apresentar o personagem por fora, pela aparência.</p></div>
+<div class="card"><h4>DeepSeek</h4><p>Joga logo no começo o contexto importante que os outros guardam pra depois.</p></div>
+<div class="card"><h4>Kimi</h4><p>O mais difícil de identificar: poucas marcas próprias, fica no meio de todas as IAs. O problema dele é ser genérico.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="label">Na prática</div>
+<h2>O que fazer diferente quando você escreve com IA</h2>
+<ol class="steps">
+<li><strong>Corta a moral.</strong> Procura frases como "ela entendeu que...", "no fim, o que importa é..." e apaga. Deixa quem lê chegar na conclusão.</li>
+<li><strong>Faz a tensão subir.</strong> Cada cena precisa custar mais que a anterior. O momento mais forte fica perto do fim.</li>
+<li><strong>Coloca uma subtrama.</strong> Outro personagem, outro problema, que cruze com a história principal e mostre o tema por outro ângulo.</li>
+<li><strong>Deixa o protagonista errar.</strong> Uma escolha discutível, com motivo e com preço. Sem absolver, sem condenar.</li>
+<li><strong>Nem tudo se resolve pelo herói.</strong> A saída pode vir de outra pessoa, do acaso, de uma perda, ou ficar em aberto.</li>
+<li><strong>Mexe no tempo quando ajudar.</strong> Começa no meio da ação, usa um flashback curto, adianta uma cena do futuro.</li>
+<li><strong>Solta o contexto aos poucos.</strong> Nada de despejar o passado do personagem no primeiro parágrafo.</li>
+<li><strong>Termina mais cedo.</strong> Corta logo depois do momento decisivo, sem epílogo amarrando tudo.</li>
+</ol>
+<div class="tip"><strong>Vale pra post e roteiro também:</strong> o estudo analisou contos, mas os passos 1, 2, 7 e 8 funcionam em qualquer texto com começo, meio e fim, como legenda de Instagram, newsletter e roteiro de vídeo.</div>
+</section>
+
+<section class="section" id="skill">
+<div class="label">Skill pronta</div>
+<h2>HumanScope: a skill pro Claude escrever com cara humana</h2>
+<p>Skill é um pacote de instruções que o Claude carrega sozinho quando o pedido combina com ela. A HumanScope transforma o estudo em regras: o Claude planeja a história evitando o caminho óbvio, escreve seguindo as regras e confere tudo num checklist antes de entregar. Também revisa texto pronto.</p>
+<button class="btn" id="baixar" type="button">Baixar humanscope.zip</button>
+<p style="font-size:.9rem;color:var(--muted)">O ZIP já sai no formato que o Claude aceita: uma pasta <strong>humanscope</strong> com o arquivo <strong>SKILL.md</strong> dentro. Se preferir montar na mão, copia o texto abaixo.</p>
+<div class="code tall"><button class="copy" type="button">Copiar</button><pre id="skilltxt">---
+name: humanscope
+description: Escreve e revisa contos e textos narrativos com escolhas de enredo de autor humano, evitando os padrões de IA medidos no estudo StoryScope (2026). Use ao escrever ou revisar ficção.
+---
+
+# HumanScope
+
+Skill pra escrever e revisar histórias com estrutura de autor humano. As regras vêm do estudo StoryScope (Russell e outros, University of Maryland e Google DeepMind, arXiv 2604.03136, preprint de 2026), que comparou 10.272 histórias humanas com versões do mesmo pedido escritas por Claude, DeepSeek, Gemini, GPT e Kimi e achou diferenças de enredo, além das de estilo.
+
+## Quando usar
+- Pedido pra escrever conto, crônica, cena, roteiro curto, história pra post ou qualquer texto com personagem e enredo.
+- Pedido pra revisar uma história e tirar a cara de IA.
+- Em texto que não é ficção (post, newsletter, roteiro de vídeo), aplique só as regras 1, 2, 7 e 8.
+
+## Antes de escrever (plano interno, só mostre se pedirem)
+1. Liste os 3 caminhos mais óbvios pra essa história. Descarte os três ou subverta pelo menos um.
+2. Defina o conflito central e o que o protagonista perde se errar.
+3. Defina uma subtrama que mostre o tema por outro ângulo.
+4. Escolha a ordem do tempo. Linear só se for a melhor opção pra tensão.
+5. Escreva o tema em uma frase. Essa frase não pode aparecer no texto.
+
+## Regras
+1. Não explique a moral. Nenhum narrador ou personagem diz a lição. Nada de "e ela entendeu que..." ou "no fim, o que importa é...". O leitor conclui pelos fatos. (No estudo, a IA diz o tema em 77% das histórias; humanos, em 52%.)
+2. Tensão que cresce. Cada cena aumenta o custo, o risco ou a pressão. O ponto mais intenso fica perto do fim. Evite tudo no mesmo volume.
+3. Pelo menos uma subtrama. Em textos acima de umas 800 palavras, inclua uma linha secundária que cruze com a principal e ilumine o tema. (79% das histórias de IA não têm subtrama; humanas, 57%.)
+4. Ambiguidade moral. O protagonista faz ao menos uma escolha discutível, com motivo compreensível e custo real. O texto não absolve nem condena. (Humanos: 59% de protagonistas ambíguos. IA: 38%.)
+5. Nem tudo se resolve pelo herói. A resolução pode vir de outro personagem, do acaso, de uma perda, ou ficar em aberto. (IA: 69% resolvidas pelo protagonista. Humanos: 46%.)
+6. Tempo não linear quando couber. Considere começar no meio da ação, flashback curto, salto no tempo ou cena adiantada do futuro. Use só quando servir à tensão.
+7. Contexto em doses. Não despeje passado e explicações no primeiro parágrafo. Revele a informação quando ela mudar o sentido da cena.
+8. Final enxuto. Corte logo depois do momento decisivo. Sem epílogo que amarra todas as pontas, sem desfecho longo contando o destino de cada um.
+9. Personagem por dentro. Mostre o que ele pensa, quer e esconde, por ação e fala. Aparência e roupa só quando importam pra história.
+10. Variedade. Histórias de IA ficam parecidas entre si. Varie cenário, tom e tipo de final. Não use ambiente sombrio e opressivo por padrão.
+
+## Vícios de cada modelo (evite todos)
+- Claude: tensão plana que quase não sobe, voz narrativa sempre igual, reverência à tradição literária, epílogo.
+- GPT: fofoca e boato como motor da trama, narrador relembrando o que aconteceu anos ou décadas atrás, reviravolta só pra surpreender.
+- Gemini: final arrumado demais, desfecho estendido, cenário sombrio e opressivo, personagem descrito só por fora.
+- DeepSeek: todo o contexto importante logo no começo.
+- Kimi: história genérica, sem nenhuma escolha marcante.
+
+## Checklist final (rode antes de entregar)
+- Alguma frase diz a moral ou o tema? Corte.
+- A cena mais intensa está perto do fim?
+- Existe subtrama ligada ao tema?
+- O protagonista fez uma escolha discutível?
+- A resolução depende só do protagonista? Considere mudar.
+- A ordem do tempo é a que dá mais tensão?
+- O começo despeja contexto demais?
+- O texto continua depois do momento decisivo?
+- Algum vício da lista apareceu?
+
+## Modo revisão
+Quando receber um texto pronto:
+1. Monte uma tabela com as 10 regras: ok, falha ou não se aplica, com o trecho que mostra isso.
+2. Aponte os 3 problemas que mais dão cara de IA.
+3. Entregue a versão reescrita mantendo enredo, personagens e tamanho parecidos, a menos que a pessoa peça mudança maior.
+4. Em texto que não é ficção, nunca acrescente fatos novos.
+
+## Limites
+O estudo mede escolhas de enredo em contos. Seguir estas regras aproxima a história do que autores humanos fazem, mas não garante resultado em detector de IA.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Instalação</div>
+<h2>Como instalar a HumanScope no Claude</h2>
+<p>Skills funcionam nos planos Free, Pro, Max, Team e Enterprise, desde que a execução de código esteja ligada.</p>
+<ol class="steps">
+<li><strong>Liga a execução de código.</strong> Em <strong>Configurações → Capacidades</strong>, ativa <strong>Execução de código e criação de arquivos</strong>. No Team e no Enterprise quem libera é o administrador da organização.</li>
+<li><strong>Baixa o ZIP.</strong> Clica em <strong>Baixar humanscope.zip</strong> ali em cima. Se for montar na mão: cria uma pasta chamada <strong>humanscope</strong>, salva o texto copiado dentro dela como <strong>SKILL.md</strong> e compacta a pasta em ZIP (a pasta precisa ficar na raiz do ZIP).</li>
+<li><strong>Abre as skills.</strong> No Claude, vai em <strong>Personalizar → Skills</strong>.</li>
+<li><strong>Carrega a skill.</strong> Clica no <strong>+</strong>, depois em <strong>Criar skill</strong> e em <strong>Carregar uma skill</strong>. Escolhe o arquivo humanscope.zip.</li>
+<li><strong>Confere se está ligada.</strong> Ela aparece na tua lista com uma chave do lado. Deixa ativada.</li>
+</ol>
+<div class="tip"><strong>Se der erro no envio:</strong> os motivos mais comuns, segundo a ajuda do Claude, são ZIP grande demais, nome da pasta diferente do nome da skill e arquivo de instruções faltando. Com o ZIP desta página, a pasta e o nome já batem.</div>
+</section>
+
+<section class="section">
+<div class="label">Como chamar</div>
+<h2>Prompts prontos pra usar a skill</h2>
+<p>O Claude ativa a skill sozinho quando o pedido combina com a descrição dela. Citar o nome no pedido ajuda a garantir.</p>
+<h3>Escrever uma história do zero</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Usa a skill HumanScope. Escreve um conto de [tamanho, ex.: 1.200 palavras] sobre [tema ou situação], com [personagem principal]. Tom: [ex.: seco, irônico, melancólico]. Me mostra antes o plano interno em 5 linhas e depois o conto.</pre></div>
+<h3>Revisar um texto que ficou com cara de IA</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Usa a skill HumanScope no modo revisão. Analisa a história abaixo com a tabela das 10 regras, aponta os 3 pontos que mais entregam IA e reescreve mantendo enredo e tamanho.
+
+[cola a história aqui]</pre></div>
+<h3>Roteiro ou legenda com começo, meio e fim</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Usa a skill HumanScope, só com as regras 1, 2, 7 e 8. Escreve uma legenda de Instagram contando [história real, com os fatos que eu passar aqui: ...]. Não inventa nenhum fato, não fecha com lição de moral e corta logo depois do ponto alto.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de sair usando</h2>
+<ul>
+<li><strong>Preprint:</strong> o StoryScope não foi revisado por pares. Os percentuais são do artigo no arXiv e podem mudar.</li>
+<li><strong>Modelos testados:</strong> o estudo usou versões específicas (Claude Sonnet 4.6, DeepSeek V3.2, Gemini 3 Flash, GPT-5.4 e Kimi K2.5). Versões novas podem ter outros vícios.</li>
+<li><strong>Detector de IA:</strong> o estudo mede enredo. A skill aproxima a tua história do que autores humanos fazem, mas não promete passar em ferramenta que diz se o texto é de IA.</li>
+<li><strong>Revisa sempre:</strong> regra nenhuma substitui a tua leitura. Lê em voz alta, corta o que soar falso e coloca coisa que só você sabe.</li>
+</ul>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://arxiv.org/abs/2604.03136" target="_blank" rel="noopener">Russell e outros, "StoryScope: Investigating idiosyncrasies in AI fiction", arXiv 2604.03136</a>, <a href="https://support.claude.com/pt-BR/articles/12512180-using-skills-in-claude" target="_blank" rel="noopener">Ajuda do Claude, "Usar skills no Claude"</a> e <a href="https://support.claude.com/en/articles/12512198-creating-custom-skills" target="_blank" rel="noopener">Ajuda do Claude, "How to create custom skills"</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+<script>
+(function(){
+var T=null;
+function crc32(b){if(!T){T=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}}var c=0xFFFFFFFF;for(var i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zip(files){var enc=new TextEncoder(),parts=[],cen=[],off=0;
+ files.forEach(function(f){var nm=enc.encode(f.name),d=f.data,crc=crc32(d);
+  var h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+  parts.push(new Uint8Array(h.buffer),nm,d);
+  var c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,nm.length,true);c.setUint32(38,f.dir?0x10:0,true);c.setUint32(42,off,true);
+  cen.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+d.length});
+ var cs=0;cen.forEach(function(p){cs+=p.length});
+ var e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob(parts.concat(cen,[new Uint8Array(e.buffer)]),{type:'application/zip'})}
+var btn=document.getElementById('baixar');if(!btn)return;
+btn.addEventListener('click',function(){
+ var txt=document.getElementById('skilltxt').textContent;
+ var blob=zip([{name:'humanscope/',data:new Uint8Array(0),dir:true},{name:'humanscope/SKILL.md',data:new TextEncoder().encode(txt)}]);
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='humanscope.zip';document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)})})();
+</script>
+
+</body>
+</html>

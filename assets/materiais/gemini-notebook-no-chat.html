@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gemini Notebook dentro do chat do Gemini · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Gemini Notebook</div>
+<h1>Teu caderno de pesquisa <span>dentro do chat do Gemini</span></h1>
+<p class="sub">O antigo NotebookLM virou Gemini Notebook e agora responde direto na conversa do Gemini. Aqui tá o passo a passo pra ligar, os comandos prontos e as ideias pra usar no trabalho.</p>
+<div class="meta"><span><strong>5</strong> etapas</span><span><strong>8</strong> comandos prontos</span><span>Funciona com <strong>conta pessoal do Google</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>O caderno foi pra conversa</h2>
+<p>Em julho de 2026 o Google trocou o nome do NotebookLM pra <strong>Gemini Notebook</strong>. É a ferramenta em que você junta PDFs, sites, vídeos e anotações num caderno e faz perguntas que são respondidas com base nesse material.</p>
+<p>No dia 23 de outubro de 2026 o Google colocou o Gemini Notebook como <strong>app conectado</strong> dentro do Gemini. Na prática, dá pra criar caderno, adicionar fonte, salvar anotação e perguntar sobre o conteúdo dos teus cadernos sem sair do chat.</p>
+<div class="tip"><strong>Quem tem acesso:</strong> segundo o Google, o recurso vale pra contas pessoais do Google, assinantes do Workspace Individual e clientes do Google Workspace. Ele vem ligado por padrão no mundo todo, menos no Espaço Econômico Europeu. Em conta de empresa, quem libera é o administrador.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Do zero ao primeiro caderno pelo chat</h2>
+<ol class="steps">
+<li><strong>Confere se o app tá ligado.</strong> No Gemini, abre Configurações e depois Apps conectados. O Gemini Notebook precisa aparecer ativado. Se estiver desligado, é só ligar ali.</li>
+<li><strong>Chama o caderno na conversa.</strong> Digita <strong>@Gemini Notebook</strong> no começo da mensagem. O Gemini também pode perceber sozinho quando o pedido tem a ver com teus cadernos.</li>
+<li><strong>Cria o caderno do assunto.</strong> Usa o Comando 1 com o tema. Um caderno por assunto deixa as respostas mais certeiras.</li>
+<li><strong>Coloca as fontes.</strong> Manda links, arquivos ou a própria conversa pro caderno com os Comandos 2 e 3. A resposta fica tão boa quanto o material que você colocou lá.</li>
+<li><strong>Pergunta e salva o que importa.</strong> Faz as perguntas com o Comando 4 e guarda as melhores respostas como anotação com o Comando 5.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Comandos prontos</div>
+<h2>Copia, troca os colchetes e manda</h2>
+<p>Começa a mensagem com @Gemini Notebook pra garantir que o Gemini use o teu caderno.</p>
+<h3>Comando 1 · Criar caderno</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>@Gemini Notebook cria um caderno chamado [nome do assunto] pra eu guardar o material sobre [tema].</pre></div>
+<h3>Comando 2 · Adicionar fonte</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>@Gemini Notebook adiciona esse link como fonte no meu caderno [nome]: [cola o link aqui]</pre></div>
+<h3>Comando 3 · Guardar a conversa</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>@Gemini Notebook salva uma cópia dessa conversa no meu caderno [nome].</pre></div>
+<h3>Comando 4 · Perguntar ao caderno</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>@Gemini Notebook o que o meu caderno [nome] diz sobre [pergunta]? Responde em tópicos curtos e me diz de qual fonte saiu cada ponto.</pre></div>
+<h3>Comando 5 · Salvar anotação</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>@Gemini Notebook salva essa resposta como anotação no caderno [nome] com o título [título].</pre></div>
+<h3>Comando 6 · Ver o que tem lá</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>@Gemini Notebook lista todos os meus cadernos e as fontes de cada um.</pre></div>
+<h3>Comando 7 · Resumo pra reunião</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>@Gemini Notebook com base no caderno [nome], monta um resumo de uma página pra eu levar na reunião de [assunto], com os 3 pontos que mais pedem decisão.</pre></div>
+<h3>Comando 8 · Arrumar a casa</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>@Gemini Notebook remove a fonte [nome da fonte] do caderno [nome] porque ela ficou desatualizada.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Ideias de uso</div>
+<h2>Cadernos que valem a pena montar</h2>
+<div class="grid">
+<div class="card"><h4>Manual da empresa</h4><p>Política de troca, tabela de serviços e perguntas frequentes num caderno só. A equipe pergunta no chat e acha a resposta rápido.</p></div>
+<div class="card"><h4>Estudo de concorrente</h4><p>Site, Instagram e notícias dos concorrentes como fonte. Depois pergunta o que cada um destaca na oferta.</p></div>
+<div class="card"><h4>Curso ou faculdade</h4><p>PDFs e aulas no caderno da matéria, com resumo e perguntas de revisão saindo da conversa.</p></div>
+<div class="card"><h4>Projeto de cliente</h4><p>Briefing, atas e propostas juntas. Antes da reunião, pede o resumo do que ficou combinado.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de colocar material no caderno</h2>
+<ul>
+<li><strong>Dado de cliente:</strong> evita subir contrato, CPF, telefone ou dado de saúde. Se precisar, tira as informações pessoais antes.</li>
+<li><strong>Confere a resposta:</strong> o caderno responde com base nas fontes, e mesmo assim pode errar. Abre a fonte citada quando a decisão for importante.</li>
+<li><strong>Recurso novo muda:</strong> nome de menu e lugar de configuração podem mudar nas próximas semanas. O caminho de criar caderno, colocar fonte e perguntar continua o mesmo.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> material com dado pessoal de cliente segue a política da tua empresa. Na dúvida, usa uma versão sem nome e sem contato.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://workspaceupdates.googleblog.com/2026/10/take-actions-on-your-notebooks-from-Gemini-Notebook-directly-in-the-Gemini-app.html" target="_blank" rel="noopener noreferrer">Google Workspace Updates, 23/10/2026</a>, <a href="https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/" target="_blank" rel="noopener noreferrer">Google, "NotebookLM is now Gemini Notebook"</a> e <a href="https://9to5google.com/2026/10/23/gemini-notebook-connected-app/" target="_blank" rel="noopener noreferrer">9to5Google, 23/10/2026</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: edição de vídeo com IA</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Edição de vídeo</div>
+<h1>Edita teus vídeos com IA <span>sem saber editar</span></h1>
+<p class="sub">O fluxo completo pra sair da gravação crua até o vídeo legendado e cortado pro Reels, usando ferramentas de IA que fazem a parte chata por você.</p>
+<div class="meta"><span><strong>4</strong> etapas</span><span><strong>6</strong> ferramentas</span><span><strong>5</strong> prompts prontos</span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>Editar virou editar texto</h2>
+<p>A parte que mais trava quem grava vídeo é a edição: cortar respiro, silêncio, "é..." e frase errada numa linha do tempo cheia de trilhas. As ferramentas de IA transformaram esse trabalho num texto. O vídeo vira transcrição, você apaga a frase e ela some do vídeo.</p>
+<p>Junto com isso vieram limpeza de áudio, legenda automática e corte de vídeo longo em vários curtos. Dá pra montar um fluxo inteiro sem abrir uma linha do tempo profissional.</p>
+<div class="tip"><strong>Pra quem é:</strong> quem grava no celular ou no computador e quer postar com frequência sem passar horas editando.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Da gravação ao Reels</h2>
+<ol class="steps">
+<li><strong>Grava em blocos.</strong> Fala um tópico por vez e, se errar, pausa e repete a frase inteira. Fica muito mais fácil de cortar pelo texto depois.</li>
+<li><strong>Corta pelo texto no Descript.</strong> Sobe o vídeo, espera a transcrição e apaga no texto o que não presta. Usa a função de remover palavras de preenchimento pra tirar os "é", "tipo" e "né" do vídeo inteiro.</li>
+<li><strong>Limpa o som.</strong> O Studio Sound do Descript ou o Enhance Speech do Adobe Premiere tiram ruído e eco e deixam a voz mais limpa.</li>
+<li><strong>Legenda automática.</strong> No CapCut, gera a legenda, ajusta fonte, cor e destaque da palavra falada. Revisa nome próprio e termo técnico, que costumam sair errados.</li>
+<li><strong>Corta os curtos.</strong> Se o vídeo é longo (live, podcast, aula), sobe no OpusClip pra ele sugerir os melhores trechos já no formato vertical. Escolhe e ajusta os que fazem sentido.</li>
+<li><strong>Revisa no celular.</strong> Assiste uma vez no celular, com som e sem som, antes de postar.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Ferramentas</div>
+<h2>O que cada uma faz</h2>
+<ul>
+<li><strong>Descript:</strong> edita o vídeo editando a transcrição, remove palavras de preenchimento, tem o Studio Sound e o Underlord, um coeditor de IA que faz edições em lote e acha trechos. Tem plano gratuito com limite de horas, marca d'água e 720p.</li>
+<li><strong>CapCut:</strong> legenda automática com tradução, melhoria de voz, remoção de ruído e texto em fala. Confere no app quais recursos estão no plano gratuito na tua conta.</li>
+<li><strong>OpusClip:</strong> transforma vídeo longo em cortes curtos, com legenda e enquadramento vertical. O plano gratuito tem créditos mensais e marca d'água.</li>
+<li><strong>Adobe Premiere:</strong> edição por texto, legendas automáticas, Generative Extend pra esticar um clipe e, desde setembro de 2026, geração de som e música na linha do tempo em beta. É pago.</li>
+<li><strong>DaVinci Resolve:</strong> editor profissional com versão gratuita. A maior parte das funções de IA fica na versão Studio, que é paga.</li>
+<li><strong>ChatGPT, Claude ou Gemini:</strong> pra roteiro, gancho, título e legenda do post.</li>
+</ul>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>Roteiro, gancho e legenda</h2>
+<p>Usa no ChatGPT, no Claude ou no Gemini. Troca os colchetes.</p>
+<h3>Prompt 1 · Roteiro em blocos</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Escreve um roteiro de vídeo curto de [duração] sobre [tema] pra [público]. Divide em blocos de uma ideia cada, com frases curtas pra falar olhando pra câmera. Começa com um gancho nos primeiros 3 segundos e termina com uma chamada pra [ação].</pre></div>
+<h3>Prompt 2 · Ganchos</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Me dá 10 ganchos diferentes pra abrir um vídeo sobre [tema]. Cada um com no máximo 12 palavras. Mistura pergunta, número, contradição e promessa concreta. Marca os 3 mais fortes e explica por quê.</pre></div>
+<h3>Prompt 3 · Achar os melhores cortes</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Vou colar a transcrição de um vídeo longo. Encontra os [número] trechos que funcionam sozinhos como vídeo curto de até 60 segundos. Pra cada um, me dá o início e o fim (frase de abertura e frase final), um título e o motivo de ele prender a atenção.
+
+[cola a transcrição]</pre></div>
+<h3>Prompt 4 · Revisão da legenda</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Revisa essa legenda gerada automaticamente. Corrige erros de escrita, nomes próprios e termos técnicos, sem mudar o que foi falado. Me devolve o texto corrigido e uma lista do que você mudou.
+
+[cola a legenda]</pre></div>
+<h3>Prompt 5 · Legenda do post</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Escreve a legenda do post desse vídeo pro Instagram: primeira linha com chamada pra comentar [palavra], depois 2 frases sobre o vídeo e uma pergunta pro público comentar. Tom: [direto / leve]. Sem hashtags.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de postar</h2>
+<ul>
+<li><strong>Plano gratuito muda:</strong> limite de exportação, marca d'água e recursos liberados mudam com frequência. Confere no site de cada ferramenta.</li>
+<li><strong>Imagem de terceiros:</strong> só usa vídeo de outra pessoa com autorização dela, e música com licença pra uso comercial quando for post de empresa.</li>
+<li><strong>Revisão é tua:</strong> corte automático e legenda automática erram. Assiste o vídeo inteiro antes de publicar.</li>
+</ul>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://www.descript.com/underlord" target="_blank" rel="noopener noreferrer">Descript</a>, <a href="https://www.capcut.com/tools/auto-caption-generator" target="_blank" rel="noopener noreferrer">CapCut</a>, <a href="https://www.opus.pro/pricing" target="_blank" rel="noopener noreferrer">OpusClip</a>, <a href="https://helpx.adobe.com/premiere/desktop/whats-new.html" target="_blank" rel="noopener noreferrer">Adobe Premiere</a>, <a href="https://blog.adobe.com/en/publish/2026/09/08/generate-create-directly-in-your-timeline-with-new-ai-powered-innovations-in-premiere-after-effects" target="_blank" rel="noopener noreferrer">Adobe Blog, 08/09/2026</a> e <a href="https://www.blackmagicdesign.com/products/davinciresolve/studio" target="_blank" rel="noopener noreferrer">Blackmagic Design</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

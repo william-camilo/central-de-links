@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curso grátis de agentes de IA · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Curso em vídeo · YouTube</div>
+  <h1>Curso grátis de <span>agentes de IA</span></h1>
+  <p class="sub">2 horas com o Nick Saraev mostrando como criar agentes que automatizam trabalho de verdade com Claude Code, Codex e Google Antigravity. Dá pra começar sem saber programar.</p>
+  <div class="meta"><span>Duração <strong>2h13</strong></span><span>Áudio em <strong>português</strong></span><span>Custo <strong>zero</strong></span></div>
+  <a class="btn" href="https://www.youtube.com/watch?v=EsTrWCV0Ph4" target="_blank" rel="noopener noreferrer">Assistir o curso no YouTube ↗</a>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">O que é</div>
+    <h2>Um curso completo de agentes, do zero</h2>
+    <p>O <strong>Nick Saraev</strong> é empreendedor de automação com IA e publicou no YouTube o vídeo <strong>AI Agents Full Course 2026: Master Agentic AI</strong>. Em pouco mais de 2 horas ele passa pelas três ferramentas de agentes mais usadas hoje e mostra como montar agentes que executam tarefas, automatizam fluxos e trabalham juntos com pouca supervisão.</p>
+    <p>O vídeo tem <strong>faixa de áudio dublada em português</strong>, então dá pra assistir inteiro sem depender de legenda.</p>
+  </section>
+  <section class="section">
+    <div class="label">O que você aprende</div>
+    <h2>As três plataformas num curso só</h2>
+    <div class="grid">
+      <div class="card"><h4>Claude Code</h4><p>O agente de código da Anthropic rodando no terminal, criando arquivos e executando tarefas por você.</p></div>
+      <div class="card"><h4>OpenAI Codex</h4><p>O agente da OpenAI pra programar e automatizar, com o mesmo raciocínio de pedir, revisar e aprovar.</p></div>
+      <div class="card"><h4>Google Antigravity</h4><p>A plataforma de agentes do Google, com vários agentes trabalhando em paralelo no mesmo projeto.</p></div>
+      <div class="card"><h4>Skills reutilizáveis</h4><p>Como transformar um processo que você repete em uma skill que o agente usa sempre.</p></div>
+      <div class="card"><h4>Automação de navegador</h4><p>Agentes que abrem sites, clicam e preenchem por você.</p></div>
+      <div class="card"><h4>Vários agentes juntos</h4><p>Como dividir um trabalho grande entre agentes e acompanhar o resultado.</p></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="label">Como assistir</div>
+    <h2>Passo a passo pra aproveitar as 2 horas</h2>
+    <ol class="steps">
+      <li><strong>Abra o vídeo</strong><br>Use o botão no topo desta página.</li>
+      <li><strong>Troque o áudio pra português</strong><br>Clique na engrenagem do player, depois em <strong>Faixa de áudio</strong> e escolha <strong>Português (BR)</strong>. No celular, a opção fica nos três pontinhos do vídeo.</li>
+      <li><strong>Deixe a ferramenta aberta do lado</strong><br>Instale o Claude Code, o Codex ou o Antigravity antes de começar e repita cada exemplo pausando o vídeo.</li>
+      <li><strong>Transforme a aula em plano</strong><br>No fim, cole o prompt abaixo no Claude ou no ChatGPT pra sair com os primeiros agentes do seu negócio definidos.</li>
+    </ol>
+  </section>
+  <section class="section">
+    <div class="label">Prompt bônus</div>
+    <h2>Do curso pro seu negócio</h2>
+    <p>Depois de assistir, cole este prompt e responda as perguntas:</p>
+    <div class="code"><button class="copy" type="button">Copiar</button><pre>Acabei de assistir um curso sobre agentes de IA com Claude Code, Codex e Google Antigravity. Quero aplicar no meu negócio.
+Antes de sugerir qualquer coisa, me faça 5 perguntas sobre o que eu vendo, as tarefas que mais tomam meu tempo e as ferramentas que eu já uso.
+Depois, me entregue os 3 primeiros agentes que eu devo montar, em ordem de impacto. Para cada um: o que ele faz, qual das três ferramentas usar, as skills que ele precisa e o primeiro teste que eu faço em menos de 1 hora.</pre></div>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

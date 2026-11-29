@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poste em 9 redes de uma vez com o Claude e o Blotato · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Claude</div>
+<h1>Poste em 9 redes de uma vez <span>com o Claude e o Blotato</span></h1>
+<p class="sub">Como ligar o Blotato no Claude (ou no Claude Code) como conector MCP, mandar um prompt só e sair com posts nativos agendados no Instagram, TikTok, YouTube, LinkedIn, X, Facebook, Threads, Bluesky e Pinterest.</p>
+<div class="meta"><span><strong>9</strong> redes</span><span><strong>6</strong> passos</span><span><strong>3</strong> prompts prontos</span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">Como funciona</div>
+<h2>O Claude escreve, o Blotato publica</h2>
+<p>O <strong>Blotato</strong> é uma ferramenta de agendamento de posts que tem um servidor MCP. Quando você liga esse servidor no Claude, ele ganha ferramentas pra listar tuas contas, criar posts e agendar.</p>
+<p>Você manda o conteúdo (um carrossel, um reels, um texto) e pede as versões de cada rede. O Claude adapta o formato de cada uma: thread no X, Short no YouTube, pin com link no Pinterest, carrossel em PDF no LinkedIn. Depois você aprova e ele agenda.</p>
+<div class="tip"><strong>Antes de começar:</strong> o MCP do Blotato só funciona em plano pago. O teste grátis de 7 dias não libera API nem MCP, e gerar uma chave de API durante o teste encerra o teste e começa a cobrança.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo no Claude</div>
+<h2>Do zero ao primeiro agendamento</h2>
+<ol class="steps">
+<li><strong>Crie a conta e assine um plano no Blotato.</strong> Entre em blotato.com e escolha um plano pago.</li>
+<li><strong>Conecte as tuas redes no Blotato.</strong> Na área de contas, ligue cada rede em que você posta. Isso é feito uma vez só.</li>
+<li><strong>Adicione o conector no Claude.</strong> No Claude (site ou app), vá em Personalizar, depois Conectores, clique no + e em Adicionar conector personalizado. Nome: Blotato. URL: https://mcp.blotato.com/mcp</li>
+<li><strong>Aprove o login.</strong> Clique em Conectar, entre na tua conta do Blotato e aprove o acesso. É login por OAuth, sem chave de API e sem código.</li>
+<li><strong>Teste a conexão.</strong> Pergunte pro Claude: "Quais contas de redes sociais eu tenho conectadas?". Ele deve listar as tuas contas.</li>
+<li><strong>Peça os rascunhos.</strong> Use o prompt 1 abaixo. Confira cada versão antes de mandar agendar.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">No Claude Code</div>
+<h2>O mesmo setup no terminal</h2>
+<p>Rode o comando abaixo uma vez. Depois abra o Claude Code, digite <strong>/mcp</strong>, escolha o blotato e autentique no navegador.</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>claude mcp add --transport http blotato https://mcp.blotato.com/mcp</pre></div>
+<p>Se preferir chave de API (fica em Settings, API, no Blotato), adicione no fim do comando: <strong>--header "blotato-api-key: SUA_CHAVE"</strong>. Lembrando que gerar a chave no teste grátis já começa a cobrança.</p>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>Copie, ajuste e mande</h2>
+<h3>1. Um conteúdo pras 9 redes</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Aqui estão o carrossel e o reels de hoje: [COLE OS LINKS PÚBLICOS DAS MÍDIAS]. Transforma em posts pras minhas redes conectadas, cada um no formato nativo da rede. Agenda pra amanhã às 19h no horário de Brasília. Me mostra todos os rascunhos antes de agendar.</pre></div>
+<h3>2. Conferir as regras de cada conta</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Lista as minhas contas conectadas no Blotato e, pra cada uma, me diz quais campos são obrigatórios pra publicar (por exemplo: título no YouTube, pasta no Pinterest, página no Facebook). Avisa se faltar alguma informação minha.</pre></div>
+<h3>3. Lote da semana</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Tenho estes 5 conteúdos pra semana: [LISTA COM TEXTO E LINK DE CADA UM]. Distribui um por dia, de segunda a sexta, às 19h, em todas as redes conectadas, cada um no formato nativo. Monta uma tabela com rede, formato e horário e só agenda depois que eu aprovar.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Limites de verdade</div>
+<h2>Leia antes de assinar</h2>
+<div class="grid">
+<div class="card"><h4>Plano pago</h4><p>O MCP não está no teste grátis. Sem plano pago, o conector não funciona.</p></div>
+<div class="card"><h4>Mídia com link público</h4><p>O Blotato não aceita arquivo do teu computador direto. Hospede a imagem ou o vídeo antes, ou peça pro Claude usar o upload do próprio Blotato, que gera o link.</p></div>
+<div class="card"><h4>Métricas</h4><p>Pelo MCP saem métricas de X, Instagram, Facebook, Threads e Bluesky. TikTok, YouTube e Pinterest só no app ou na API do Blotato. O LinkedIn publica e ainda não devolve métricas.</p></div>
+<div class="card"><h4>Posta de verdade</h4><p>Ele publica nas tuas contas reais, pro teu público real. Peça sempre o rascunho e só aprove depois de ler.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="label">Fontes</div>
+<h2>Onde conferir</h2>
+<p>Documentação oficial do MCP do Blotato: <a href="https://help.blotato.com/start-with-an-ai-agent/mcp/setup" target="_blank" rel="noopener noreferrer">help.blotato.com</a> e página do Blotato com o Claude: <a href="https://www.blotato.com/ai-agent/claude" target="_blank" rel="noopener noreferrer">blotato.com/ai-agent/claude</a>. Conferido em 29/10/2026.</p>
+</section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

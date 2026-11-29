@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9 skills do Claude pra animação · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Skills do Claude · GitHub</div>
+  <h1>9 skills pra criar <span>animações com o Claude</span></h1>
+  <p class="sub">Vídeo explicativo desenhado à mão, personagem animado, ilustração em dezenas de estilos, colagem retrô, animação matemática e pintura em movimento. Tudo pelo Claude Code.</p>
+  <div class="meta"><span><strong>9</strong> skills</span><span><strong>8</strong> no GitHub e <strong>1</strong> no ClawHub</span><span>Feito pro <strong>Claude Code</strong></span></div>
+  <a class="btn" href="#skills">Ver as 9 skills ↓</a>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">O que é</div>
+    <h2>O Claude escreve o código da animação e renderiza o vídeo</h2>
+    <p>Skill é um pacote de instruções que ensina o Claude Code a fazer uma tarefa específica. Com estas 9, ele aprende estilos de desenho, timing de animação e como renderizar em MP4. Você descreve a cena em português e ele cuida do resto.</p>
+    <p>Todas são abertas. Só a Motion Skill depende de ferramentas pagas por crédito (Nano Banana e Kling).</p>
+    <div class="grid"><div class="card"><h4>Precisa de</h4><p>Claude Code (app desktop na aba Code, ou terminal), Node.js e ffmpeg. Algumas pedem Python.</p></div><div class="card"><h4>Onde ficam as skills</h4><p>Na pasta ~/.claude/skills/ do seu computador. O npx skills add já coloca no lugar certo.</p></div></div>
+  </section>
+  <section class="section" id="skills">
+    <div class="label">As 9 skills</div>
+    <h2>O que cada uma faz e como instalar</h2>
+    <h3>1. <a href="https://clawhub.ai/tobewin/handdraw-skill" target="_blank" rel="noopener noreferrer">Handdraw Skill ↗</a></h3>
+    <p>Vídeo explicativo desenhado à mão: desenha as formas na tela, escreve o texto e pode narrar com Edge TTS, sem chave de API. Licença MIT-0.</p>
+    <p style="color:var(--muted);font-size:.92rem">Baixe pela página do ClawHub e coloque a pasta em ~/.claude/skills/. Precisa de rede pra narração.</p>
+    <h3>2. <a href="https://github.com/JohnHeibel/ClaudeAnimationBase" target="_blank" rel="noopener noreferrer">Claude Animation Base ↗</a></h3>
+    <p>Kit pra animar desenhos pintados à mão com o Clawd, o personagem do Claude, com 31 emoções atuadas. Feito em p5.js e p5.brush, renderiza em MP4.</p>
+    <p style="color:var(--muted);font-size:.92rem">Precisa de Node.js, Google Chrome e ffmpeg. Peça pro Claude ler o ANIMATION_GUIDE.md antes de criar a cena.</p><div class="code"><button class="copy" type="button">Copiar</button><pre>git clone https://github.com/JohnHeibel/ClaudeAnimationBase</pre></div>
+    <h3>3. <a href="https://github.com/cloveric/claude-drawing-skill" target="_blank" rel="noopener noreferrer">Claude Drawing Skill ↗</a></h3>
+    <p>O Claude pinta com código, sem modelo de imagem. São 74 estilos, de aquarela a nanquim, com efeito de desenho sendo feito.</p>
+    <p style="color:var(--muted);font-size:.92rem">Roda com Python, numpy e Pillow.</p><div class="code"><button class="copy" type="button">Copiar</button><pre>git clone https://github.com/cloveric/claude-drawing-skill ~/.claude/skills/claude-drawing-skill</pre></div>
+    <h3>4. <a href="https://github.com/alexgreensh/anidoodle" target="_blank" rel="noopener noreferrer">Anidoodle ↗</a></h3>
+    <p>Ilustração e animação escritas como código: GIF, MP4 com trilha, WebM com fundo transparente e HTML. São 32 estilos desenhados à mão.</p>
+    <p style="color:var(--muted);font-size:.92rem">Licença Apache 2.0.</p><div class="code"><button class="copy" type="button">Copiar</button><pre>git clone https://github.com/alexgreensh/anidoodle ~/.claude/skills/anidoodle</pre></div>
+    <h3>5. <a href="https://github.com/LunaAI519/motion-skill" target="_blank" rel="noopener noreferrer">Motion Skill ↗</a></h3>
+    <p>Uma imagem de referência (ou uma frase) vira vídeo curto em colagem retrô: keyframes no Nano Banana e vídeo no Kling.</p>
+    <p style="color:var(--muted);font-size:.92rem">Atenção: precisa da sua chave da Gemini API e de créditos no Higgsfield pro Kling. A skill pede confirmação antes de gastar crédito. Depois de instalar, reinicie o Claude Code e digite /motion.</p><div class="code"><button class="copy" type="button">Copiar</button><pre>git clone https://github.com/LunaAI519/motion-skill.git ~/.claude/skills/motion</pre></div>
+    <h3>6. <a href="https://github.com/LottieFiles/motion-design-skill" target="_blank" rel="noopener noreferrer">Motion Design Skill ↗</a></h3>
+    <p>Da LottieFiles. Ensina o agente a animar interface com timing, easing, coreografia e os princípios de animação da Disney.</p>
+    <p style="color:var(--muted);font-size:.92rem">Funciona com qualquer agente que aceite skills.</p><div class="code"><button class="copy" type="button">Copiar</button><pre>npx skills add LottieFiles/motion-design-skill</pre></div>
+    <h3>7. <a href="https://github.com/adithya-s-k/manim_skill" target="_blank" rel="noopener noreferrer">Manim Skill ↗</a></h3>
+    <p>Animações matemáticas no estilo 3Blue1Brown com a biblioteca Manim (Community Edition e ManimGL).</p>
+    <p style="color:var(--muted);font-size:.92rem">Precisa do Manim instalado (o Claude instala se você pedir). Alternativa em plugin: github.com/Yusuke710/manim-skill.</p><div class="code"><button class="copy" type="button">Copiar</button><pre>npx skills add adithya-s-k/manim_skill</pre></div>
+    <h3>8. <a href="https://github.com/buildwithhanif/claude-animation-skill" target="_blank" rel="noopener noreferrer">JavaScript Animation Skills (claude-animation) ↗</a></h3>
+    <p>Animação 2D desenhada à mão escrita em JavaScript, com textura de papel, pincel e aquarela, e som sintetizado no mesmo código. Sem API e sem GPU.</p>
+    <p style="color:var(--muted);font-size:.92rem">Precisa de Node 20+ e ffmpeg. Licença MIT.</p><div class="code"><button class="copy" type="button">Copiar</button><pre>claude plugin marketplace add buildwithhanif/claude-animation-skill
+claude plugin install claude-animation@claude-animation-skill</pre></div>
+    <h3>9. <a href="https://github.com/alchaincyf/huashu-art-motion" target="_blank" rel="noopener noreferrer">Huashu Art Motion ↗</a></h3>
+    <p>Faz pinturas ganharem movimento com transições de cinema, em mais de 30 estilos (Van Gogh, Bauhaus, 8-bit) e formatos de vídeo explicativo.</p>
+    <p style="color:var(--muted);font-size:.92rem">Precisa de uv, ffmpeg e Playwright Chromium. Licença MIT.</p><div class="code"><button class="copy" type="button">Copiar</button><pre>npx skills add alchaincyf/huashu-art-motion</pre></div>
+  </section>
+  <section class="section">
+    <div class="label">Passo a passo</div>
+    <h2>Sua primeira animação</h2>
+    <ol class="steps"><li><strong>Instale o Claude Code</strong><br>Pelo app desktop (aba Code) ou pelo terminal. Precisa de plano pago do Claude.</li><li><strong>Instale o ffmpeg e o Node.js</strong><br>Se não souber, peça pro próprio Claude Code instalar pra você.</li><li><strong>Escolha uma skill e instale</strong><br>Copie o comando da skill acima e rode no terminal, ou cole o link do repositório no Claude Code e peça pra ele instalar.</li><li><strong>Descreva a cena</strong><br>Diga o estilo, a duração e o formato (9:16 pra reels).</li><li><strong>Revise e ajuste</strong><br>Peça mudanças em português até ficar do jeito que você quer.</li></ol>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Use a skill anidoodle pra criar uma animação de 10 segundos em 9:16,
+estilo aquarela, de uma xícara de café soltando vapor numa mesa de madeira.
+Renderize em MP4 e me mostre um frame antes de finalizar.</pre></div>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

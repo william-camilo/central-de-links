@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 certificações de IA grátis</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+
+.curso{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem 1.4rem;margin-bottom:1.1rem}
+.curso-top{display:flex;align-items:center;gap:.8rem;margin-bottom:.5rem}
+.num{width:2.2rem;height:2.2rem;border-radius:8px;background:var(--accent);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.uni{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.curso h3{font-size:1.25rem;font-weight:800;margin:.2rem 0 .7rem;line-height:1.3}
+.curso p{color:#CFCFCF;font-size:.97rem;margin-bottom:1rem}
+.info{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.5rem 1rem;font-size:.85rem;margin-bottom:.9rem}
+.info div span{display:block;color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.cert{font-size:.85rem;color:var(--green);margin-bottom:1rem}
+.links{display:flex;flex-wrap:wrap;gap:.6rem}
+.links a{text-decoration:none;font-weight:800;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;padding:.75rem 1.1rem;border-radius:9px;border:1px solid var(--accent);color:var(--accent)}
+.links a:first-child{background:var(--accent);color:#fff}
+.trilha{display:grid;gap:.6rem;margin-top:1rem}
+.trilha div{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;font-size:.95rem}
+.trilha strong{color:var(--orange)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Material gratuito · Certificações</div>
+  <h1>5 certificações de IA que você tira <span>de graça</span></h1>
+  <p class="sub">Oracle, AWS, IBM e Microsoft. Os links oficiais das 5 do vídeo, com o que é grátis, o que é pago e como colocar no LinkedIn e no currículo.</p>
+  <div class="meta"><span><strong>5</strong> certificações</span><span><strong>4</strong> empresas</span><span>Links <strong>oficiais</strong></span></div>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">As certificações</div>
+    <h2>Links e detalhes</h2>
+    <div class="warn"><strong>Antes de começar:</strong> condições de gratuidade mudam. Tudo que está aqui foi conferido nas páginas oficiais, mas confira o preço na página antes de se inscrever. Onde a página não informa, está escrito "confira na página".</div>
+
+<div class="curso"><div class="curso-top"><div class="num">1</div><div class="uni">Oracle</div></div>
+<h3>Oracle Cloud Infrastructure AI Foundations Associate</h3><p>A certificação de entrada em IA da Oracle. Cobre os fundamentos de IA, machine learning, deep learning e IA generativa, aplicados aos serviços da Oracle Cloud. Não exige saber programar.</p><div class="info"><div><span>Plataforma</span>Oracle MyLearn (Oracle University)</div><div><span>Formato</span>Trilha de estudo + prova online</div><div><span>Nível</span>Iniciante</div><div><span>Idioma e duração</span>Confira na página</div></div><div class="cert">✓ A Oracle oferece de graça o treinamento e a certificação de nível Foundations, e essa é uma delas. Treinamentos e provas de nível profissional da Oracle são pagos.</div><div class="links"><a href="https://mylearn.oracle.com/ou/story/163512" target="_blank" rel="noopener noreferrer">Treinamentos e certificações grátis ↗</a><a href="https://www.oracle.com/education/training/ai/" target="_blank" rel="noopener noreferrer">Página de IA da Oracle ↗</a></div></div>
+
+<div class="curso"><div class="curso-top"><div class="num">2</div><div class="uni">AWS</div></div>
+<h3>AWS Educate: Introduction to Generative AI</h3><p>O curso de introdução à IA generativa do AWS Educate, o programa de ensino gratuito da Amazon. Você faz o curso, passa na avaliação final e ganha o selo digital (badge) oficial da AWS, emitido pela Credly.</p><div class="info"><div><span>Plataforma</span>AWS Educate</div><div><span>Cadastro</span>Só com e-mail, sem cartão de crédito</div><div><span>Selo</span>AWS Educate Introduction to Generative AI, Training Badge</div><div><span>Idioma e duração</span>Confira na página</div></div><div class="cert">✓ AWS Educate é gratuito. O selo sai quando você passa na avaliação do curso.</div><div class="tip"><strong>O que é pago:</strong> a prova oficial AWS Certified AI Practitioner é paga. Se quiser outro selo grátis da AWS, o AWS SimuLearn: AI Practitioner, no AWS Skill Builder, também é gratuito e dá selo ao concluir todas as atividades práticas.</div><div class="links"><a href="https://aws.amazon.com/education/awseducate/" target="_blank" rel="noopener noreferrer">Entrar no AWS Educate ↗</a><a href="https://www.credly.com/org/amazon-web-services/badge/aws-educate-introduction-to-generative-ai" target="_blank" rel="noopener noreferrer">Ver o selo ↗</a><a href="https://skillbuilder.aws/learning-plan/3HCD821CNZ/aws-simulearn-ai-practitioner/BFKGA5VM8H" target="_blank" rel="noopener noreferrer">SimuLearn AI Practitioner ↗</a></div></div>
+
+<div class="curso"><div class="curso-top"><div class="num">3</div><div class="uni">IBM</div></div>
+<h3>IBM SkillsBuild: Artificial Intelligence Fundamentals</h3><p>Um conjunto de cursos montado pela IBM sobre os fundamentos de inteligência artificial. Para ganhar o selo você passa nos quizzes e na avaliação final e faz as simulações práticas.</p><div class="info"><div><span>Plataforma</span>IBM SkillsBuild</div><div><span>Selo</span>Artificial Intelligence Fundamentals, emitido pela Credly</div><div><span>Nível</span>Iniciante</div><div><span>Idioma e duração</span>Confira na página</div></div><div class="cert">✓ Gratuito para quem se cadastra no IBM SkillsBuild, incluindo o selo.</div><div class="links"><a href="https://skills.yourlearning.ibm.com/activity/PLAN-7913EE1DB030" target="_blank" rel="noopener noreferrer">Acessar o curso ↗</a><a href="https://www.credly.com/org/ibm-skillsbuild/badge/artificial-intelligence-fundamentals" target="_blank" rel="noopener noreferrer">Ver o selo ↗</a></div></div>
+
+<div class="curso"><div class="curso-top"><div class="num">4</div><div class="uni">Microsoft + LinkedIn</div></div>
+<h3>Career Essentials in Generative AI by Microsoft and LinkedIn</h3><p>A trilha de IA generativa da Microsoft com o LinkedIn Learning. São 5 cursos que passam pelo que é IA generativa, como usar no trabalho e ética. No fim você recebe o certificado de conclusão e o selo, que vão direto pro seu perfil do LinkedIn.</p><div class="info"><div><span>Plataforma</span>LinkedIn Learning</div><div><span>Duração</span>5 cursos, cerca de 4 horas no total</div><div><span>Você recebe</span>Certificado de conclusão + selo</div><div><span>Idioma</span>Confira na página</div></div><div class="cert">✓ A trilha foi lançada de graça. Hoje o acesso pode depender de campanha ou da assinatura do LinkedIn Learning: confira na página antes de começar.</div><div class="tip"><strong>Atenção:</strong> a página da trilha avisa que ela será atualizada em 16 de novembro de 2026. Se começar agora, termine antes dessa data.</div><div class="links"><a href="https://www.linkedin.com/learning/paths/career-essentials-in-generative-ai-by-microsoft-and-linkedin" target="_blank" rel="noopener noreferrer">Acessar a trilha ↗</a></div></div>
+
+<div class="curso"><div class="curso-top"><div class="num">5</div><div class="uni">Oracle</div></div>
+<h3>Oracle Agentic AI Foundations Associate</h3><p>A certificação nova da Oracle sobre agentes de IA: o que são, como funcionam e os padrões de agentes. É de nível Foundations, então é a porta de entrada pra quem quer entender IA agêntica.</p><div class="info"><div><span>Plataforma</span>Oracle MyLearn (Oracle University)</div><div><span>Formato</span>Trilha de estudo + simulado + prova</div><div><span>Nível</span>Iniciante</div><div><span>Idioma e duração</span>Confira na página</div></div><div class="cert">✓ Segundo a Oracle, a trilha inclui a prova de certificação grátis e um simulado grátis pra treinar antes.</div><div class="links"><a href="https://mylearn.oracle.com/ou/story/163512" target="_blank" rel="noopener noreferrer">Treinamentos e certificações grátis ↗</a><a href="https://blogs.oracle.com/oracleuniversity/oracle-agentic-ai-foundations-training-certification-now-available" target="_blank" rel="noopener noreferrer">Anúncio oficial ↗</a></div></div>
+
+    <div class="tip"><strong>Como achar as da Oracle:</strong> entre no Oracle MyLearn com uma conta Oracle gratuita, procure pelo nome da certificação na busca e entre na trilha "Become a..." correspondente. A prova fica dentro da própria trilha.</div>
+  </section>
+
+  <section class="section">
+    <div class="label">Depois de tirar</div>
+    <h2>Como colocar no LinkedIn e no currículo</h2>
+    <ol class="steps">
+      <li><strong>Aceite o selo digital.</strong> AWS e IBM mandam o selo pela Credly no seu e-mail. Aceite e deixe o perfil público, assim qualquer recrutador consegue verificar.</li>
+      <li><strong>Adicione em "Licenças e certificados" no LinkedIn.</strong> No perfil, clique em Adicionar seção, depois Licenças e certificados. Preencha o nome exato da certificação, a empresa emissora, a data e cole o link de verificação. O certificado da trilha da Microsoft com o LinkedIn pode ser adicionado direto ao perfil quando você conclui.</li>
+      <li><strong>Faça um post contando o que aprendeu.</strong> Poste a imagem do certificado com 2 ou 3 frases sobre o que você aprendeu e como vai usar no trabalho. Isso mostra que você estudou de verdade.</li>
+      <li><strong>No currículo, crie a seção "Certificações".</strong> Coloque nome exato, empresa e ano. Exemplo: Oracle Cloud Infrastructure AI Foundations Associate, Oracle, 2026.</li>
+      <li><strong>Junte com prática.</strong> Certificado abre a porta, mas o que conta é mostrar que você usa IA no dia a dia. Cite um projeto ou uma tarefa que você automatizou com IA.</li>
+    </ol>
+    <div class="tip"><strong>Dica:</strong> quase todas são em inglês. Se o idioma travar, peça pra uma IA explicar cada módulo em português enquanto você estuda, mas faça a prova com as suas palavras.</div>
+  </section>
+</main>
+
+
+</body>
+</html>

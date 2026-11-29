@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 comandos pro ChatGPT não mudar o seu rosto · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Guia · ChatGPT imagens</div>
+  <h1>5 comandos pro ChatGPT <span>não mudar o seu rosto</span></h1>
+  <p class="sub">O ChatGPT costuma mexer nos seus traços quando edita uma foto, mesmo se você só pediu pra melhorar a luz. Com o pedido certo, o seu rosto fica igual.</p>
+  <div class="meta"><span><strong>5</strong> comandos</span><span>Prompt <strong>completo</strong> de cada um</span><span>Funciona no <strong>ChatGPT</strong></span></div>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">Antes de tudo</div>
+    <h2>Esses comandos não são oficiais</h2>
+    <p>Os nomes com barra (/identitylock, /poseonly...) são só apelidos. O ChatGPT obedece ao texto do pedido. Por isso, abaixo está o prompt completo de cada comando, pronto pra copiar.</p>
+    <div class="grid"><div class="card"><h4>Diga o que muda</h4><p>Luz, pose, fundo ou resolução.</p></div><div class="card"><h4>Diga o que fica</h4><p>Rosto, expressão, tom de pele, cabelo e roupa.</p></div><div class="card"><h4>Uma mudança por vez</h4><p>Pedir tudo junto aumenta a chance de o rosto mudar.</p></div></div>
+  </section>
+  <section class="section">
+    <div class="label">Os 5 prompts</div>
+    <h2>Copie e cole junto com a foto</h2>
+    <ol class="steps"><li><strong>/identitylock · Mantém o seu rosto</strong><br>Cole junto com a foto:<div class="code"><button class="copy" type="button">Copiar</button><pre>Edite esta foto mantendo meu rosto exatamente igual: mesmos traços, formato do rosto, olhos, nariz, boca, expressão e tom de pele. Mude somente: [O QUE VOCÊ QUER MUDAR].</pre></div></li><li><strong>/poseonly · Muda só a pose</strong><br>Cole junto com a foto:<div class="code"><button class="copy" type="button">Copiar</button><pre>Mude somente a pose da pessoa para [NOVA POSE]. Mantenha idênticos o rosto, o cabelo, a roupa, o fundo e a iluminação.</pre></div></li><li><strong>/studioquality · Luz e nitidez de estúdio</strong><br>Cole junto com a foto:<div class="code"><button class="copy" type="button">Copiar</button><pre>Melhore a iluminação, a nitidez e o acabamento desta foto como se tivesse sido feita em estúdio profissional. Mantenha o rosto, a expressão, o tom de pele e a composição iguais ao original.</pre></div></li><li><strong>/upscale · Mais resolução</strong><br>Cole junto com a foto:<div class="code"><button class="copy" type="button">Copiar</button><pre>Aumente a resolução e a definição desta imagem. Recupere detalhes sem inventar elementos novos e sem alterar o rosto, as cores ou o enquadramento.</pre></div></li><li><strong>/cleanup · Fundo limpo</strong><br>Cole junto com a foto:<div class="code"><button class="copy" type="button">Copiar</button><pre>Remova [O QUE VOCÊ QUER TIRAR] do fundo e deixe a imagem mais limpa. Preencha o espaço de forma natural e mantenha a pessoa, o rosto e a roupa exatamente iguais.</pre></div></li></ol>
+  </section>
+  <section class="section">
+    <div class="label">Se o rosto mudar</div>
+    <h2>Como corrigir</h2>
+    <p>Peça de novo citando o detalhe que mudou, por exemplo: "o nariz ficou diferente, deixe igual ao da foto original". Se mesmo assim mudar, comece uma conversa nova e mande a foto original de novo.</p>
+    <p>Use só fotos suas ou de quem te deu permissão.</p>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Descubra e apague teus dados da internet com o Claude</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Claude</div>
+<h1>Descubra e apague <span>teus dados da internet</span> com o Claude</h1>
+<p class="sub">O Claude procura onde teu nome, e-mail e telefone aparecem, monta a lista do que remover, escreve o pedido de exclusão com base na LGPD e te ajuda a preencher os formulários. Tu confere e envia.</p>
+<div class="meta"><span><strong>5</strong> prompts prontos</span><span><strong>1</strong> modelo de pedido pela LGPD</span><span>Checagem <strong>toda semana</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">Antes de tudo</div>
+<h2>O que dá pra fazer e o que fica de fora</h2>
+<p>Teu telefone, endereço e e-mail circulam em site de consulta, cadastro vazado, lista de empresa, fórum antigo e perfil esquecido. O Claude não apaga nada sozinho. Ele faz o trabalho chato: procura, organiza, escreve o pedido e preenche o formulário. Quem decide e envia é tu.</p>
+<div class="warn"><strong>Apagar tudo é impossível.</strong> Registro oficial, notícia, cópia guardada em arquivo da internet e dado que já vazou podem continuar por aí. A lei também deixa a empresa guardar alguns dados, por exemplo pra cumprir obrigação legal. A meta é diminuir o que está exposto, principalmente telefone e endereço.</div>
+<div class="warn"><strong>O que tu cola no chat fica no histórico.</strong> Usa o mínimo: nome, cidade, e-mail e telefone que tu quer achar. Não cola CPF, RG, foto de documento, senha nem dado de outra pessoa. Quando terminar, apaga a conversa se não quiser que ela fique guardada.</div>
+</section>
+
+<section class="section">
+<div class="label">Prompt 1</div>
+<h2>A busca: onde teus dados aparecem</h2>
+<p>Usa no Claude com a busca na web ligada.</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Pesquisa na internet onde aparecem estes dados meus:
+Nome completo: [NOME]
+Cidade: [CIDADE]
+E-mail: [E-MAIL]
+Telefone: [TELEFONE]
+
+Procura em sites de busca de pessoas e de consulta de telefone, listas e cadastros de empresas, redes sociais, fóruns, sites de notícia e páginas antigas.
+Para cada resultado, me traz o link e qual dado meu aparece ali.
+Não inventa resultado. Se não achar nada numa categoria, escreve "nada encontrado".
+Se tiver dúvida se é eu ou alguém com o mesmo nome, marca como "confirmar".</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Prompt 2</div>
+<h2>A tabela: site, dado e como remover</h2>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Com o que tu achou, monta uma tabela com estas colunas:
+Site | Link | Dado exposto | Como remover | Onde pedir | Prioridade
+
+Regras:
+- "Como remover": apagar pela minha conta, formulário de remoção, e-mail do encarregado de dados (DPO) ou pedido pela LGPD.
+- "Onde pedir": só coloca link ou e-mail que tu encontrou na página do próprio site (política de privacidade, central de ajuda). Se não achou, escreve "procurar na política de privacidade".
+- "Prioridade": alta quando aparece telefone, endereço, documento ou dado de família. Média para e-mail. Baixa para o resto.
+- Ordena da prioridade alta pra baixa.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Prompt 3</div>
+<h2>O pedido de exclusão pela LGPD</h2>
+<p>O art. 18 da Lei 13.709/2018 (LGPD) dá ao titular, entre outros, o direito de pedir à empresa: confirmação de que ela trata seus dados (inciso I), acesso a eles (II), eliminação de dados desnecessários, excessivos ou tratados em desconformidade com a lei (IV), eliminação dos dados tratados com consentimento (VI), a lista de com quem eles foram compartilhados (VII) e a revogação do consentimento (IX). O pedido é atendido sem custo pra ti (§ 5º).</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Usa o modelo abaixo pra escrever o pedido pro site [NOME DO SITE].
+Preenche com: meu nome [NOME], o link onde meus dados aparecem [LINK] e os dados que aparecem ali [DADOS].
+Coloca no assunto o nome do site. Não acrescenta nenhum artigo de lei além dos que já estão no modelo.
+
+Assunto: Requerimento de titular de dados pessoais (art. 18 da Lei 13.709/2018)
+
+Ao encarregado pelo tratamento de dados pessoais de [EMPRESA OU SITE],
+
+Eu, [NOME COMPLETO], titular dos dados pessoais indicados abaixo, com base no art. 18 da Lei nº 13.709/2018 (LGPD), requeiro:
+
+1. a confirmação da existência de tratamento dos meus dados pessoais (art. 18, I);
+2. o acesso aos dados que vocês mantêm sobre mim (art. 18, II), por declaração clara e completa que indique a origem dos dados (art. 19, II);
+3. a eliminação dos meus dados pessoais publicados em [LINK], que são [DADOS], por serem desnecessários, excessivos ou tratados em desconformidade com a LGPD (art. 18, IV), e a eliminação dos dados tratados com o meu consentimento (art. 18, VI);
+4. a revogação de qualquer consentimento que eu tenha dado (art. 18, IX);
+5. a informação das entidades públicas e privadas com as quais meus dados foram compartilhados (art. 18, VII), e que essas entidades sejam comunicadas da eliminação (art. 18, § 6º).
+
+Para localizar o registro: [LINK DA PÁGINA E O DADO QUE APARECE NELA].
+
+O requerimento deve ser atendido sem custos para o titular (art. 18, § 5º). Se não for possível atender de imediato, peço que me informem as razões de fato ou de direito (art. 18, § 4º, II).
+
+Sem resposta, vou peticionar à Autoridade Nacional de Proteção de Dados (art. 18, § 1º) e aos organismos de defesa do consumidor (art. 18, § 8º).
+
+[CIDADE], [DATA].
+[NOME COMPLETO]
+[E-MAIL PARA RESPOSTA]</pre></div>
+<div class="tip"><strong>Prazos:</strong> pro acesso aos dados por declaração completa, a lei fala em até 15 dias contados do pedido (art. 19, II). Pros outros pedidos, a lei remete a prazos de regulamento. Anota a data de envio de cada pedido na tua tabela.</div>
+<div class="tip"><strong>Se pedirem documento:</strong> a empresa pode querer confirmar que tu é tu. Manda só o necessário e pelo canal oficial do site. Este modelo ajuda a organizar o pedido e não substitui orientação de advogado.</div>
+</section>
+
+<section class="section">
+<div class="label">Prompt 4</div>
+<h2>O Claude no Chrome preenche o formulário</h2>
+<p>O <a href="https://claude.com/chrome" target="_blank" rel="noopener noreferrer">Claude no Chrome</a> é uma extensão que clica, digita e preenche formulário no teu navegador. Está nos planos pagos do Claude. Tu libera site por site, e ele não acessa o que tu não aprovou.</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Abre a página de remoção de dados deste site: [LINK].
+Preenche o formulário com: nome [NOME], e-mail [E-MAIL] e o link da página onde meus dados aparecem [LINK].
+No campo de mensagem, cola o pedido que a gente escreveu.
+Não clica em enviar. Para antes e me mostra a tela preenchida pra eu conferir.</pre></div>
+<p>Confere cada campo e clica em enviar tu mesmo. Se o site pedir login, captcha ou documento, quem faz é tu.</p>
+</section>
+
+<section class="section">
+<div class="label">Prompt 5</div>
+<h2>Checagem toda semana</h2>
+<p>No Claude Cowork dá pra agendar tarefa. Clica em <strong>Scheduled</strong> na barra lateral, depois <strong>New task</strong>, e escolhe criar com o Claude ou configurar na mão. Na frequência, escolhe <strong>weekly</strong> (semanal). Tarefa agendada está nos planos pagos e, segundo a Anthropic, roda mesmo com o computador dormindo, desde que não dependa de arquivo local.</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Toda semana, pesquisa de novo onde aparecem estes dados meus: nome [NOME], cidade [CIDADE], e-mail [E-MAIL] e telefone [TELEFONE].
+Compara com esta lista de sites que eu já conheço e dos pedidos que já mandei: [COLA AQUI A TABELA DO PROMPT 2 COM A DATA DE CADA PEDIDO].
+Me mostra só:
+1. Sites novos onde meus dados apareceram.
+2. Sites onde eu pedi remoção e o dado ainda está lá.
+3. Sites onde o dado sumiu.
+Não envia nada pra ninguém. Só me entrega o relatório.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Resumo do que levar daqui</h2>
+<ul>
+<li><strong>Tu envia:</strong> o Claude escreve e preenche, tu confere e manda.</li>
+<li><strong>Dado mínimo:</strong> só cola no chat o que tu quer encontrar. Nada de CPF, documento ou senha.</li>
+<li><strong>Link conferido:</strong> abre cada link que o Claude trouxer antes de mandar pedido. Se for de outra pessoa com o mesmo nome, ignora.</li>
+<li><strong>Sem resposta:</strong> a própria lei aponta a Autoridade Nacional de Proteção de Dados e os órgãos de defesa do consumidor como caminhos.</li>
+</ul>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD), arts. 16, 18 e 19</a>, <a href="https://claude.com/chrome" target="_blank" rel="noopener noreferrer">Claude no Chrome</a> e <a href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork" target="_blank" rel="noopener noreferrer">Central de ajuda do Claude, "Schedule recurring tasks in Claude Cowork"</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REA: engenharia reversa com IA no teu agente</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Repositório gratuito · MCP + CLI</div>
+<h1>REA: <span>engenharia reversa com IA</span> no teu agente</h1>
+<p class="sub">O REA liga o Claude Code (e outros agentes) a ferramentas que abrem programas, apps Electron, sites, arquivos .NET, apps Android e firmware pra entender como eles funcionam por dentro. Aqui tá o que ele faz, como instalar, os comandos e 5 prompts prontos pra usar do jeito certo.</p>
+<div class="meta"><span>Roda <strong>no teu computador</strong></span><span><strong>Node.js 22</strong> ou mais novo</span><span>Licença <strong>MIT</strong></span></div>
+<a class="btn" href="https://github.com/morluto/rea" target="_blank" rel="noopener noreferrer">Abrir o repositório no GitHub</a>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que é</div>
+<h2>Teu agente olhando um app por dentro</h2>
+<p>REA vem de <strong>Reverse Engineer Anything</strong>, engenharia reversa de qualquer coisa. Ele funciona de dois jeitos: como servidor MCP, que o teu agente chama sozinho no meio da conversa, e como CLI, que tu roda direto no terminal. Os dois usam as mesmas ferramentas.</p>
+<p>Tu pede ao agente pra investigar uma funcionalidade. O REA inspeciona o alvo, segue as chamadas e devolve os achados. Cada conclusão vem com a <strong>prova</strong> (o trecho, a referência, o arquivo) e com os <strong>limites</strong>, ou seja, o que ficou sem confirmar. Com isso o agente explica o comportamento ou escreve e testa uma versão no teu projeto.</p>
+<h3>A analogia do bolo</h3>
+<p>Pensa num bolo bonito na vitrine de uma confeitaria. Tu vê o bolo pronto, mas não tem a receita. O REA te ajuda a entender essa receita: que ingredientes entraram, em que ordem, como cada camada foi montada.</p>
+<p>O caderno original da confeiteira, que no software é o código-fonte, continua com ela. O REA não recupera esse caderno. Ele te entrega pseudocódigo, assembly, módulos e referências, que são as pistas com prova. Com essas pistas tu faz o teu próprio bolo, com a tua receita.</p>
+<div class="tip"><strong>Roda local:</strong> a análise acontece no teu computador. O que vai pra fora é o resultado que o teu agente recebe, e aí vale a política de dados do modelo que tu usa.</div>
+</section>
+
+<section class="section">
+<div class="label">O que dá pra analisar</div>
+<h2>Os alvos mais comuns</h2>
+<p>O README lista mais de 20 tipos de alvo. Estes são os que mais aparecem no dia a dia:</p>
+<table>
+<tr><th>Alvo</th><th>O que o REA devolve</th><th>O que precisa</th></tr>
+<tr><td>Programas nativos (.exe, apps de Mac)</td><td>Pseudocódigo, assembly, textos, símbolos, chamadas e referências</td><td>Hopper, Ghidra ou IDA</td></tr>
+<tr><td>Apps JavaScript e Electron</td><td>Módulos, imports, source maps, rotas, IPC e add-ons nativos</td><td>Só Node.js e npm</td></tr>
+<tr><td>Sites</td><td>Estrutura da página, scripts, rede e capturas de tela</td><td>Um navegador da família Chrome</td></tr>
+<tr><td>.NET (DLL e EXE)</td><td>Metadados, instruções CIL e dependências</td><td>Nada a mais (só leitura estática)</td></tr>
+<tr><td>Apps Android (APK)</td><td>Manifest, classes, métodos decompilados e referências</td><td>JADX e um JDK completo</td></tr>
+<tr><td>Firmware</td><td>Regiões, extração e passagem pra análise nativa</td><td>Binwalk ou Unblob no Linux</td></tr>
+<tr><td>Bancos SQLite</td><td>Tabelas, colunas, índices, views e linhas</td><td>Node.js 24.15 ou mais novo</td></tr>
+</table>
+<p>A análise estática de JavaScript e de .NET só lê os arquivos, sem abrir o app. As capturas em tempo de execução rodam o alvo com as tuas permissões de usuário, então lê o guia de cada uma antes.</p>
+</section>
+
+<section class="section">
+<div class="label">Antes de instalar</div>
+<h2>Requisitos</h2>
+<ul>
+<li><strong>Node.js:</strong> versão 22 (a partir da 22.19), 24 (a partir da 24.11) ou 26 em diante, junto com o npm.</li>
+<li><strong>Um agente com MCP local:</strong> Claude Code, Codex, Cursor, Gemini CLI e outros (lista completa mais abaixo).</li>
+<li><strong>Ferramenta de análise nativa:</strong> só se tu for abrir programas compilados. Pra JavaScript, Electron e .NET não precisa.</li>
+</ul>
+<p>Pra conferir tua versão do Node:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>node --version</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Instalando o REA</h2>
+<h3>Jeito 1 · No teu agente (recomendado)</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>npx rea-agents setup</pre></div>
+<ol class="steps">
+<li><strong>Escolhe os agentes.</strong> O setup pergunta em quais agentes tu quer o REA.</li>
+<li><strong>Revisa as mudanças.</strong> Ele mostra o que vai alterar e faz backup das configurações que já existem.</li>
+<li><strong>Aprova.</strong> Ele registra o servidor MCP e instala as instruções de investigação no agente.</li>
+<li><strong>Reinicia o agente.</strong> Fecha e abre o Claude Code de novo pra ele enxergar o REA.</li>
+</ol>
+<h3>Jeito 2 · Comando rea no terminal</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>npm install --global rea-agents
+rea --help</pre></div>
+<p>Teste rápido sem instalar nada, analisando uma pasta de app Electron já extraída ou um arquivo .asar:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>npx -y rea-agents@latest analyze-javascript-application "C:/caminho/do/app" --json</pre></div>
+<h3>Mantendo atualizado</h3>
+<p>O REA muda rápido e cada versão traz correção. Se tu instalou com npm global:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>rea update</pre></div>
+<p>Se tu usa pelo npx, roda o setup de novo com a versão mais nova e reinicia o agente:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>npx rea-agents@latest setup</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Compatibilidade</div>
+<h2>Agentes e ferramentas extras</h2>
+<h3>Agentes que o setup configura</h3>
+<p>Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, Windsurf, Devin, OpenCode, Antigravity, GitHub Copilot CLI, Command Code, Qwen Code, Kimi Code, VS Code, Grok Build, OMP, Pi, Hermes, Qoder, Factory Droid, Trae, ZCode e DeepSeek Harness.</p>
+<p>Qualquer outro agente que aceite servidor MCP local também funciona, com o registro manual que está no guia de instalação do repositório.</p>
+<h3>Ferramentas de análise nativa</h3>
+<div class="grid">
+<div class="card"><h4>Ghidra</h4><p>Gratuito e de código aberto. No Windows o suporte ainda é experimental.</p></div>
+<div class="card"><h4>Hopper</h4><p>Pago, com modo demo limitado. O setup pode instalar com tua aprovação (Mac e algumas versões de Linux).</p></div>
+<div class="card"><h4>IDA</h4><p>Pago. O REA usa uma instalação que tu já tenha.</p></div>
+</div>
+<div class="warn"><strong>Licença é contigo:</strong> o REA não te dá licença, chave nem ativação de Hopper, IDA ou JEB. Cópia crackeada, chave roubada, chave compartilhada sem autorização e burlar limite de licença estão fora do permitido. Se não tem licença, vai de Ghidra.</div>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>5 prompts pra usar no Claude Code com o REA</h2>
+<p>Troca o que está entre colchetes. Em todos eles o pedido de prova e de limites fica no texto, assim o Claude separa o que viu do que está supondo.</p>
+
+<h3>1 · Entender uma funcionalidade pra criar a tua versão</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Usa o REA pra entender como funciona a funcionalidade [nome da funcionalidade] do app [nome do app], que está instalado em [caminho do app]. Quero entender a lógica e o fluxo, sem copiar o código deles. Me mostra a prova de cada conclusão e o que ficou sem confirmar. Depois escreve uma versão própria dessa ideia no meu projeto em [pasta do projeto], com código novo, do meu jeito, e com testes.</pre></div>
+
+<h3>2 · Analisar o teu próprio app</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Usa o REA pra analisar o build do meu próprio app em [caminho da pasta de build, do .exe ou do .asar]. Quero saber: quais módulos e dependências entraram no pacote final, se tem algum arquivo, chave ou texto que não deveria estar ali, e o que está pesando mais. Lista cada achado com a prova e me diz o que eu corrijo primeiro.</pre></div>
+
+<h3>3 · Estudar um site público</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Usa o REA pra estudar como o site [URL] monta a página [nome da página]: estrutura, scripts que carregam e requisições de rede que aparecem quando ela abre. Só observa: não faz login, não envia formulário e não tenta acessar área fechada. Me explica em português simples como funciona e o que eu posso aplicar no meu site, que é [descrição do teu site].</pre></div>
+
+<h3>4 · Auditar um app Electron instalado no teu computador</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Tenho o app [nome do app] instalado em [caminho, ex.: C:/Users/[teu usuário]/AppData/Local/Programs/[app]/resources/app.asar]. Usa o REA pra analisar esse app Electron sem executar: módulos, canais de IPC entre a janela e o processo principal, add-ons nativos e o que ele acessa no meu computador (arquivos, rede, área de transferência). Separa o que tem prova do que é suposição e me diz se tem algo que merece atenção.</pre></div>
+
+<h3>5 · Documentar um sistema legado da tua empresa</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Temos um sistema antigo na empresa em [caminho do .exe ou da DLL .NET] e ninguém tem mais o código-fonte. Eu tenho autorização da empresa pra analisar. Usa o REA pra mapear as funções principais, os arquivos e bancos de dados que ele lê e grava e as dependências. Monta uma documentação em Markdown com uma seção por módulo, a prova de cada ponto e uma lista do que ainda está desconhecido, pra gente decidir se mantém ou reescreve.</pre></div>
+<div class="tip"><strong>Programa compilado:</strong> nos prompts 1 e 5, se o alvo for um .exe ou app nativo, o REA precisa do Ghidra, Hopper ou IDA instalado. Se for app Electron ou .NET, roda sem nada a mais.</div>
+</section>
+
+<section class="section">
+<div class="label">Uso legal</div>
+<h2>Pra que o REA serve (e pra que não serve)</h2>
+<p>O próprio projeto diz que o REA é pra pesquisa legal, educação, interoperabilidade, preservação de software e análise de software que tu tem direito de analisar ou autorização pra examinar.</p>
+<div class="grid">
+<div class="card"><h4>Pode</h4><p>Estudar como algo funciona, auditar o teu app, pesquisa de segurança autorizada, documentar sistema da tua empresa, fazer programas conversarem entre si.</p></div>
+<div class="card"><h4>Não pode</h4><p>Crack, chave roubada, burlar licença, DRM ou anti-cheat, copiar código protegido de outro programa, invadir sistema que tu não tem autorização pra testar.</p></div>
+</div>
+<ul>
+<li><strong>A responsabilidade é tua:</strong> engenharia reversa pode ser limitada pela lei do teu país ou pela licença do software. Ter o arquivo no computador não dá permissão pra tudo.</li>
+<li><strong>Relatório não dá direito:</strong> ter um relatório ou pseudocódigo de um programa não te dá direito sobre ele. A tua versão tem que ser código teu.</li>
+<li><strong>Confere antes de confiar:</strong> decompilação e análise com IA podem vir incompletas ou erradas. Olha a prova antes de tomar decisão importante.</li>
+<li><strong>Cuidado com o que roda:</strong> as análises em tempo de execução abrem o programa de verdade. Alvo desconhecido, analisa num ambiente separado.</li>
+</ul>
+<p style="font-size:.85rem;color:var(--muted)">Fonte: <a href="https://github.com/morluto/rea" target="_blank" rel="noopener noreferrer">GitHub, morluto/rea</a> (README, DISCLAIMER.md e docs/installation.md) e <a href="https://rea.tools/" target="_blank" rel="noopener noreferrer">rea.tools</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

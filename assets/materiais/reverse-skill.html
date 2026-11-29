@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>reverse-skill · Material</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Repositório open source · GitHub</div>
+  <h1>Engenharia reversa com IA: <span>reverse-skill</span></h1>
+  <p class="sub">Entenda em poucos minutos o que é engenharia reversa e como a reverse-skill ensina o Claude Code a desmontar apps, programas e sites pra descobrir como eles funcionam por dentro.</p>
+  <div class="meta"><span><strong>+39 mil</strong> estrelas</span><span>Licença <strong>MIT</strong></span><span>Claude Code, <strong>Codex</strong>, Cursor e outros</span></div>
+  <a class="btn" href="https://github.com/zhaoxuya520/reverse-skill" target="_blank" rel="noopener noreferrer">Abrir o repositório no GitHub ↗</a>
+</header>
+<main class="wrap">
+  <section class="section">
+    <div class="label">O conceito</div>
+    <h2>O que é engenharia reversa</h2>
+    <p>Engenharia reversa é pegar algo pronto e desmontar pra entender como foi feito. Pense num mecânico que abre um motor peça por peça pra descobrir como ele funciona, sem ter o manual de fábrica.</p>
+    <p>No mundo digital, o "motor" pode ser um aplicativo de celular, um programa de computador ou o código de um site. Você não tem o projeto original, então analisa o produto final pra entender a lógica, as conexões e os pontos fracos.</p>
+    <div class="grid"><div class="card"><h4>Construir</h4><p>Você parte da ideia e chega no produto.</p></div><div class="card"><h4>Engenharia reversa</h4><p>Você parte do produto e volta até a ideia.</p></div></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Pra que serve</div>
+    <h2>Onde isso é usado no dia a dia</h2>
+    <div class="grid"><div class="card"><h4>Segurança</h4><p>Empresas contratam especialistas pra achar falhas nos próprios sistemas antes que alguém mal-intencionado ache.</p></div><div class="card"><h4>Entender um vírus</h4><p>Analistas desmontam programas maliciosos pra saber o que eles fazem e como se proteger.</p></div><div class="card"><h4>Recuperar o próprio sistema</h4><p>Quando a empresa perdeu o código ou o fornecedor sumiu, dá pra entender o que o sistema faz a partir do que sobrou.</p></div><div class="card"><h4>Competições de segurança</h4><p>Os famosos CTFs, desafios em que você precisa desmontar um programa pra achar uma "bandeira" escondida.</p></div></div>
+  </section>
+
+  <section class="section">
+    <div class="label">A ferramenta</div>
+    <h2>O que é a reverse-skill</h2>
+    <p>É um pacote de skills open source que transforma o seu agente de IA (Claude Code, Codex, Cursor e outros) num assistente de engenharia reversa e pesquisa de segurança.</p>
+    <p>O problema que ela resolve é simples: sozinha, a IA não sabe qual ferramenta usar pra cada tipo de arquivo e acaba chutando comandos. A reverse-skill funciona como um roteador. Você descreve a tarefa, ela identifica o tipo de alvo e encaminha a IA pro método certo, checando antes quais ferramentas você tem instaladas.</p>
+    <div class="grid"><div class="card"><h4>Roteamento automático</h4><p>Mais de 40 regras que decidem qual caminho seguir pra cada tipo de tarefa.</p></div><div class="card"><h4>Ferramentas sob demanda</h4><p>Verifica o que está instalado no seu computador e organiza o fluxo a partir disso.</p></div><div class="card"><h4>Memória de experiência</h4><p>Registra o que funcionou em cada caso pra não repetir os mesmos erros.</p></div><div class="card"><h4>Relatório no final</h4><p>Organiza evidências e achados num relatório que dá pra entregar.</p></div></div>
+  </section>
+
+  <section class="section">
+    <div class="label">O que ela cobre</div>
+    <h2>Tipos de análise</h2>
+    <table>
+      <tr><th>Alvo</th><th>Em palavras simples</th></tr>
+      <tr><td>Apps Android e iOS</td><td>Abrir um aplicativo e ver como ele se comunica com o servidor</td></tr>
+      <tr><td>Programas de computador</td><td>Entender o que um .exe ou outro executável faz por dentro</td></tr>
+      <tr><td>JavaScript de sites</td><td>Descobrir como um site monta e protege os dados que envia</td></tr>
+      <tr><td>Malware</td><td>Analisar um arquivo suspeito com segurança</td></tr>
+      <tr><td>Testes de invasão</td><td>Testar a segurança de um sistema com autorização</td></tr>
+      <tr><td>CTF</td><td>Resolver desafios de competições de segurança</td></tr>
+    </table>
+  </section>
+
+  <section class="section">
+    <div class="label">Antes de instalar</div>
+    <h2>O que você precisa ter</h2>
+    <div class="grid"><div class="card"><h4>Um agente de IA de código</h4><p>Claude Code, Codex, Cursor, OpenCode ou outro compatível.</p></div><div class="card"><h4>Node.js 22.12 ou mais novo</h4><p>Confira com <strong>node -v</strong> no terminal.</p></div><div class="card"><h4>Python 3</h4><p>Usado nos scripts de apoio. Confira com <strong>python --version</strong>.</p></div><div class="card"><h4>Java (JDK)</h4><p>Só precisa se for analisar apps Android.</p></div></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Passo a passo</div>
+    <h2>Como instalar e usar</h2>
+    <ol class="steps"><li><strong>Baixe o repositório</strong><br>No terminal, na pasta onde você quer guardar:<div class="code"><button class="copy" type="button">Copiar</button><pre>git clone https://github.com/zhaoxuya520/reverse-skill.git</pre></div></li><li><strong>Entre na pasta</strong><div class="code"><button class="copy" type="button">Copiar</button><pre>cd reverse-skill</pre></div></li><li><strong>Deixe a skill descobrir suas ferramentas</strong><br>No Windows:<div class="code"><button class="copy" type="button">Copiar</button><pre>powershell -File skills/scripts/refresh-tool-index.ps1</pre></div>No Mac ou Linux:<div class="code"><button class="copy" type="button">Copiar</button><pre>bash skills/scripts/refresh-tool-index.sh</pre></div>O resultado fica no arquivo <strong>skills/tool-index.md</strong>, com a lista do que já está instalado.</li><li><strong>Abra o Claude Code dentro da pasta</strong><br>A pasta já vem com as instruções pro agente (CLAUDE.md e AGENTS.md), então é só abrir o agente ali:<div class="code"><button class="copy" type="button">Copiar</button><pre>claude</pre></div></li><li><strong>Descreva o que você quer em português</strong><br>Você não precisa saber o nome das ferramentas. Exemplo:<div class="code"><button class="copy" type="button">Copiar</button><pre>Tenho o APK do aplicativo da minha empresa nesta pasta. Quero entender com quais servidores ele se comunica e se existe alguma informação sensível exposta no código. O app é nosso e eu tenho autorização pra analisar.</pre></div></li><li><strong>Leia o relatório</strong><br>A skill define o escopo, segue o método certo e entrega os achados organizados no final.</li></ol>
+    <div class="tip"><strong>Dica:</strong> sempre diga na mensagem que o alvo é seu ou que você tem autorização. A própria skill pede a definição de escopo e autorização antes de agir em qualquer alvo.</div>
+  </section>
+
+  <section class="section">
+    <div class="label">Pra quem é</div>
+    <h2>Vale a pena pra você?</h2>
+    <div class="grid"><div class="card"><h4>Faz sentido se</h4><p>Você trabalha com desenvolvimento, segurança, tem um app próprio pra auditar ou quer aprender como sistemas funcionam por dentro.</p></div><div class="card"><h4>Talvez não seja agora se</h4><p>Você está começando com IA e o foco é conteúdo, vendas ou atendimento. A ferramenta é técnica e pede terminal e algumas instalações.</p></div></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Cuidados</div>
+    <h2>Use com responsabilidade</h2>
+    <div class="warn"><strong>Importante:</strong> o próprio repositório deixa claro que ele serve só pra pesquisa legal, estudo, competições e sistemas que são seus ou que você tem autorização por escrito pra testar. Analisar ou invadir sistemas de terceiros sem permissão é crime, e a responsabilidade é de quem usa.</div>
+    <div class="grid"><div class="card"><h4>Arquivos suspeitos</h4><p>Se for analisar algo que pode ser vírus, faça numa máquina virtual separada, nunca no computador principal.</p></div><div class="card"><h4>Dados de clientes</h4><p>Não rode em sistemas de cliente sem autorização formal do dono.</p></div><div class="card"><h4>Confira os comandos</h4><p>A IA executa comandos no seu computador. Leia o que ela vai rodar antes de aprovar.</p></div><div class="card"><h4>Projeto muda rápido</h4><p>O repositório é atualizado com frequência. Confira o README antes de instalar.</p></div></div>
+  </section>
+
+  <section class="section">
+    <div class="label">Link oficial</div>
+    <h2>Repositório</h2>
+    <p>Tudo que está aqui vem do README oficial. Comandos e versões mudam com o tempo, então confira sempre o repositório antes de instalar:</p>
+    <p><a href="https://github.com/zhaoxuya520/reverse-skill" target="_blank" rel="noopener noreferrer">https://github.com/zhaoxuya520/reverse-skill</a></p>
+  </section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

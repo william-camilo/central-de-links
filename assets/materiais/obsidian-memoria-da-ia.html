@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: Obsidian como a memória da tua IA</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Obsidian + IA</div>
+<h1>Obsidian como <span>a memória da tua IA</span></h1>
+<p class="sub">Uma pasta no teu computador com 4 arquivos por projeto, que qualquer IA lê e atualiza. Você troca de modelo sem perder o contexto. Com os 3 prompts prontos.</p>
+<div class="meta"><span>Obsidian <strong>grátis</strong></span><span>Arquivos <strong>no teu computador</strong></span><span><strong>3</strong> prompts</span></div>
+<a class="btn" href="#passos">Montar agora</a>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">A ideia</div>
+<h2>A memória fica com você, a IA só se conecta nela</h2>
+<p>Em vez de deixar o contexto dos teus projetos preso num chat ou numa empresa, ele fica em arquivos Markdown numa pasta tua. O Obsidian organiza e mostra essa pasta. Qualquer ferramenta de IA que leia e escreva arquivos locais (Claude Cowork, Claude Code e outras) usa essa memória.</p>
+<div class="grid">
+<div class="card"><h4>README.md</h4><p>O que é o projeto, pra quem é, por que importa e como a IA ajuda.</p></div>
+<div class="card"><h4>STATUS.md</h4><p>A foto de onde o projeto está agora.</p></div>
+<div class="card"><h4>PROGRESS.md</h4><p>O que aconteceu, o que mudou e o que vem depois.</p></div>
+<div class="card"><h4>DECISIONS.md</h4><p>As decisões já tomadas, com o motivo.</p></div>
+</div>
+</section>
+<section class="section" id="passos">
+<div class="label">Passo a passo</div>
+<h2>Do zero ao primeiro projeto com memória</h2>
+<ol class="steps">
+<li><strong>Baixa o Obsidian</strong> pro computador em <a href="https://obsidian.md/download" target="_blank" rel="noopener noreferrer">obsidian.md/download</a> (grátis).</li>
+<li><strong>Cria um cofre novo</strong> (Create new vault). Cofre é só uma pasta no teu computador; escolhe um lugar fácil, ex.: <code>Documentos/Memoria-IA</code>.</li>
+<li><strong>Cria uma pasta pro primeiro projeto</strong> dentro do cofre, ex.: <code>Memoria-IA/Lancamento-Curso</code>.</li>
+<li><strong>Conecta essa pasta na tua IA.</strong> No app desktop do Claude, abre o Cowork e escolhe a pasta do projeto. A ferramenta precisa poder ler e escrever arquivos nela.</li>
+<li><strong>Roda o prompt inicial</strong> (abaixo). Ele cria os 4 arquivos.</li>
+<li><strong>No fim de cada sessão,</strong> roda o prompt de atualização.</li>
+</ol>
+</section>
+<section class="section">
+<div class="label">Prompt 1</div>
+<h2>Prompt inicial: criar a memória do projeto</h2>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Você tem acesso à pasta deste projeto. Quero que ela vire a memória do projeto, pra qualquer IA entender tudo lendo só esses arquivos.
+
+Leia os arquivos que já existem na pasta e o que eu te contar abaixo. Depois crie 4 arquivos Markdown:
+
+1. README.md: o que é o projeto, pra quem é, por que importa e como a IA vai ajudar.
+2. STATUS.md: onde o projeto está hoje, o que está pronto, o que está em andamento e o que está travado.
+3. PROGRESS.md: um registro com data do que já aconteceu, o que mudou e os próximos passos.
+4. DECISIONS.md: as decisões já tomadas, cada uma com data, o que foi decidido e o motivo.
+
+Regras: texto curto e direto, em tópicos; não invente nada; o que você não souber, marque como "a confirmar" e me pergunte no fim.
+
+Contexto do projeto: [ESCREVA AQUI EM 3 A 5 LINHAS]</pre></div>
+</section>
+<section class="section">
+<div class="label">Prompt 2</div>
+<h2>Se o contexto está num chat ou projeto do Claude</h2>
+<p>Abre a conversa ou o projeto onde está o histórico e manda:</p>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Com base em tudo desta conversa (e dos arquivos deste projeto), escreva o conteúdo de 4 arquivos Markdown pra eu salvar na minha pasta de memória:
+
+README.md, STATUS.md, PROGRESS.md e DECISIONS.md, seguindo esta função:
+- README: o que é, pra quem, por que importa, como a IA ajuda.
+- STATUS: onde o projeto está agora.
+- PROGRESS: o que aconteceu, o que mudou, próximos passos (com data quando houver).
+- DECISIONS: decisões tomadas, com data e motivo.
+
+Entregue cada arquivo num bloco separado, com o nome em cima, pra eu copiar e colar. Não invente; marque "a confirmar" no que faltar.</pre></div>
+<p>Depois cria os 4 arquivos na pasta do projeto, no Obsidian, e cola o conteúdo de cada um.</p>
+</section>
+<section class="section">
+<div class="label">Prompt 3</div>
+<h2>Atualizar a memória no fim de cada sessão</h2>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Antes de terminar, atualize a memória do projeto nesta pasta:
+- STATUS.md: reescreva com a situação atual.
+- PROGRESS.md: acrescente no fim uma entrada com a data de hoje, o que fizemos, o que mudou e os próximos passos.
+- DECISIONS.md: acrescente as decisões novas desta sessão, com data e motivo.
+- README.md: só mude se o objetivo ou o público do projeto mudou.
+Não apague histórico. Me mostre um resumo do que você alterou.</pre></div>
+<div class="tip"><strong>Regra de ouro:</strong> o sistema só funciona se a memória for atualizada. Faz do prompt 3 o último passo de toda sessão produtiva.</div>
+</section>
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Segurança e dados</h2>
+<ul>
+<li><strong>Dá acesso só à pasta do projeto,</strong> não ao computador inteiro.</li>
+<li><strong>Não guarda senha, token ou chave de API</strong> nos arquivos de memória.</li>
+<li><strong>Dado de cliente (LGPD):</strong> o arquivo fica no teu computador, mas o conteúdo vai pra IA quando ela lê. Evita CPF, dados de saúde e informação pessoal de terceiros, ou usa só iniciais.</li>
+<li><strong>Faz backup da pasta</strong> (OneDrive, Google Drive ou Git). Se a IA sobrescrever algo, você recupera.</li>
+</ul>
+</section>
+<section class="section"><p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://obsidian.md" target="_blank" rel="noopener noreferrer">obsidian.md</a> e <a href="https://claude.com/product/cowork" target="_blank" rel="noopener noreferrer">página do Claude Cowork</a>, conferidos em 26/10/2026. Os prompts foram escritos pra este guia.</p></section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

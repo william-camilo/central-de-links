@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatGPT Plus de graça pra pesquisadores · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · ChatGPT</div>
+<h1>ChatGPT Plus <span>de graça por 12 meses</span> pra pesquisadores</h1>
+<p class="sub">A OpenAI abre na segunda, 23 de novembro, uma nova rodada do programa ChatGPT para Pesquisadores Acadêmicos. As vagas vão por ordem de inscrição. Aqui tá quem pode entrar, o que separar até lá e pedidos prontos pra usar na pesquisa desde o primeiro dia.</p>
+<div class="meta"><span>Inscrições em <strong>23/11</strong></span><span><strong>6</strong> pedidos prontos</span><span>Caminho pra quem <strong>não se encaixa</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que saiu</div>
+<h2>A rodada nova do programa</h2>
+<p>No dia 16 de novembro de 2026 a OpenAI anunciou a ampliação do <strong>ChatGPT para Pesquisadores Acadêmicos</strong>. O programa começou como piloto em julho e agora quer chegar a 200 mil pesquisadores no mundo.</p>
+<p>A próxima rodada abre na <strong>segunda-feira, 23 de novembro</strong>, com 50 mil bolsas entregues por ordem de inscrição pra quem cumprir os requisitos. Cada bolsa dá acesso gratuito ao <strong>ChatGPT Plus</strong> pro beneficiário e pra até dois colaboradores. Na página de planos pra pesquisadores, a OpenAI informa duração de 12 meses.</p>
+<div class="tip"><strong>Privacidade:</strong> segundo a OpenAI, por padrão os dados compartilhados dentro do programa não são usados pra treinar os modelos.</div>
+</section>
+
+<section class="section">
+<div class="label">Quem pode</div>
+<h2>Confere antes de segunda</h2>
+<ul>
+<li><strong>Perfil:</strong> professores pesquisadores (research faculty) e pós-doutorandos.</li>
+<li><strong>Onde:</strong> todas as regiões, menos China e Hong Kong. O Brasil entra.</li>
+<li><strong>Publicação:</strong> a OpenAI cita como publicações válidas artigos no arXiv, bioRxiv ou ChemRxiv dos últimos três anos.</li>
+<li><strong>Verificação:</strong> identidade e vínculo acadêmico passam por verificação.</li>
+<li><strong>Colaboradores:</strong> até dois por bolsa. As regras finais de elegibilidade e de colaboradores desta rodada ainda vão ser confirmadas pela OpenAI.</li>
+</ul>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>O que fazer até segunda</h2>
+<ol class="steps">
+<li><strong>Entra na lista de espera hoje.</strong> Acessa chatgpt.com/academic-researchers/apply e preenche nome, e-mail institucional, área de pesquisa e o que tu quer explorar com IA. Quem já tá na lista e cumpre os requisitos recebe um e-mail antes da abertura.</li>
+<li><strong>Usa o e-mail da instituição.</strong> O formulário pede o e-mail ligado à tua universidade ou instituto de pesquisa.</li>
+<li><strong>Separa o link da tua publicação.</strong> Deixa à mão o link do teu artigo no arXiv, bioRxiv ou ChemRxiv.</li>
+<li><strong>Escolhe os dois colaboradores.</strong> Pensa em quem do teu grupo vai junto: orientando, colega de laboratório, coautor.</li>
+<li><strong>Inscreve cedo no dia 23.</strong> As bolsas vão pros primeiros inscritos que cumprirem os requisitos.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Pedidos prontos</div>
+<h2>Pra usar na pesquisa</h2>
+<p>Funcionam no ChatGPT Plus e em qualquer IA de chat. Troca o que está entre colchetes.</p>
+<h3>Pedido 1 · Mapa da literatura</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Quero mapear a literatura sobre [tema]. Organiza os principais grupos de estudo, as perguntas em aberto e as divergências entre autores. Usa a busca na web, cita a fonte de cada afirmação com link e marca o que tu não conseguiu confirmar.</pre></div>
+<h3>Pedido 2 · Plano de análise</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Tenho estes dados: [descrição das variáveis e do tamanho da amostra]. Minha pergunta é [pergunta]. Sugere um plano de análise estatística, explica por que cada teste faz sentido e lista as premissas que eu preciso checar antes.</pre></div>
+<h3>Pedido 3 · Revisão do texto</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Revisa este trecho do meu artigo pensando num revisor exigente de [revista ou área]. Aponta argumento fraco, afirmação sem evidência e frase confusa. Não reescreve tudo: me mostra onde mexer e por quê.</pre></div>
+<h3>Pedido 4 · Explicar um método</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Explica o método [nome do método] como se eu fosse de outra área, com um exemplo simples, quando ele funciona bem e quando ele costuma dar resultado enganoso.</pre></div>
+<h3>Pedido 5 · Resposta aos revisores</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Recebi estes comentários dos revisores: [cola os comentários]. Organiza numa tabela com comentário, o que eu vou mudar e onde no texto. Escreve uma resposta educada e objetiva pra cada um, deixando espaço pra eu completar com os dados.</pre></div>
+<h3>Pedido 6 · Roteiro de experimento</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Quero testar a hipótese [hipótese]. Monta um roteiro de experimento com grupos, variáveis, controles, riscos de viés e o que eu preciso registrar em cada etapa.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Se tu não se encaixa</div>
+<h2>Outros caminhos da própria OpenAI</h2>
+<ul>
+<li><strong>Mostra pro teu grupo:</strong> se teu orientador ou professor se encaixa, tu pode entrar como um dos dois colaboradores da bolsa dele.</li>
+<li><strong>ChatGPT Edu:</strong> algumas universidades oferecem acesso pela instituição. Pergunta na tua.</li>
+<li><strong>Researcher Access Program:</strong> créditos de API pra pesquisas sobre uso responsável, riscos e impacto social da IA, com proposta enviada a qualquer momento.</li>
+<li><strong>Plano gratuito:</strong> os pedidos deste guia funcionam também na versão grátis do ChatGPT, com limites menores.</li>
+</ul>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de usar na pesquisa</h2>
+<ul>
+<li><strong>Referência conferida:</strong> toda citação sugerida por IA precisa ser checada na fonte original antes de entrar no texto.</li>
+<li><strong>Dado sensível:</strong> dado de paciente, de participante ou sob sigilo segue as regras do teu comitê de ética e da LGPD. Na dúvida, anonimiza antes de colar.</li>
+<li><strong>Uso declarado:</strong> confere a política da revista e da tua instituição sobre uso de IA e declara quando for exigido.</li>
+</ul>
+<div class="warn"><strong>Regras podem mudar:</strong> a OpenAI avisa que elegibilidade e regras de colaboradores desta rodada ainda serão confirmadas. Confere a página oficial no dia 23.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://openai.com/pt-BR/index/expanding-chatgpt-for-academic-researchers/" target="_blank" rel="noopener noreferrer">OpenAI, "Ampliando o acesso de cientistas à IA", 16/11/2026</a>, <a href="https://openai.com/science/researcher-access/" target="_blank" rel="noopener noreferrer">OpenAI, planos e programas para pesquisadores</a> e <a href="https://itbrief.asia/story/openai-expands-free-chatgpt-access-for-researchers" target="_blank" rel="noopener noreferrer">IT Brief</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

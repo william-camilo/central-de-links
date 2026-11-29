@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tua primeira automação com IA no Manus 2.0 · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">Guia gratuito · Manus</div>
+<h1>Tua primeira <span>automação com IA</span> no Manus 2.0</h1>
+<p class="sub">Como deixar o Manus trabalhando sozinho no horário que você marcar ou quando algo acontecer no teu e-mail, na agenda ou na loja. Com passo a passo e prompts prontos pra copiar.</p>
+<div class="meta"><span><strong>3</strong> tipos de automação</span><span><strong>6</strong> prompts prontos</span><span>Web, <strong>desktop e celular</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>Manus 2.0 chegou com automações</h2>
+<p>No dia 28 de setembro de 2026 a Manus lançou o <strong>Manus 2.0</strong>. A novidade que mais interessa pra quem quer ganhar tempo são as <strong>Automations</strong>: você diz o que deve acontecer e quando, e o agente começa a tarefa sozinho.</p>
+<p>O motor por trás também mudou. A empresa chama de <strong>Cascade</strong> e, nos testes publicados por ela, o novo sistema gastou 32% menos por sessão e terminou as tarefas 28,2% mais rápido que a versão anterior.</p>
+<div class="tip"><strong>Onde usar:</strong> o Manus 2.0 funciona no navegador, no app de desktop (macOS e Windows) e no celular (iOS e Android). Existe plano gratuito com créditos mensais limitados. Cada execução de automação consome crédito, então começa com uma só.</div>
+</section>
+
+<section class="section">
+<div class="label">Os 3 tipos</div>
+<h2>Escolhe como a automação começa</h2>
+<div class="grid">
+<div class="card"><h4>Agendada (Schedule)</h4><p>Roda em dia e horário fixos. Serve pra resumo diário, relatório semanal e lembrete de rotina.</p></div>
+<div class="card"><h4>Por evento (Triggered task)</h4><p>Começa quando algo acontece num app conectado: chegou um e-mail com anexo, entrou um pedido, apareceu um reembolso.</p></div>
+<div class="card"><h4>Avançada (beta)</h4><p>Você descreve o fluxo inteiro em português, com horário, fonte, condição e destino, e o Manus monta o passo a passo.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Da ideia à automação rodando</h2>
+<ol class="steps">
+<li><strong>Abre o Automations.</strong> Na barra lateral esquerda clica em Automations e depois em Create. Também dá pra chegar pelo menu Build, em Other.</li>
+<li><strong>Escolhe o tipo.</strong> Schedule pra horário fixo, Triggered task pra evento de app, Advanced automation pra fluxo completo descrito em texto.</li>
+<li><strong>Conecta o app.</strong> Se a automação depende de e-mail, agenda, Slack, Notion ou loja, autoriza a conexão antes. Sem autorização ativa a automação para.</li>
+<li><strong>Define o gatilho com precisão.</strong> Troca "fim do dia" por "dias úteis às 18h, horário de Brasília". Troca "pedidos" por "pedido acima de 500 reais".</li>
+<li><strong>Descreve o resultado que você quer.</strong> Usa um dos prompts abaixo. Diz o que o Manus faz, onde entrega e o que fazer quando faltar informação.</li>
+<li><strong>Testa antes de ligar.</strong> Roda o teste com um caso que deve disparar e outro que deve ser ignorado. Só depois ativa.</li>
+<li><strong>Acompanha em Updates.</strong> Ali aparecem as execuções por data, com status e resumo. Se algo sair torto, pausa, edita e testa de novo.</li>
+</ol>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>Copia, troca os colchetes e usa</h2>
+<p>Cola no campo de instrução da automação. Funcionam melhor quando você completa todos os colchetes.</p>
+<h3>Prompt 1 · Resumo do dia (agendada)</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Todo dia útil às [horário], horário de Brasília, lê os e-mails que chegaram desde ontem nesse mesmo horário. Separa em três blocos: precisa da minha resposta hoje, pode esperar, só informativo. Pra cada item do primeiro bloco escreve um rascunho de resposta curto no meu tom [descreve o tom]. Me entrega tudo em um único resumo e nunca envia nada sem a minha aprovação.</pre></div>
+<h3>Prompt 2 · Relatório semanal (agendada)</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Toda [dia da semana] às [horário], horário de Brasília, junta os dados de [fonte: planilha, pasta, ferramenta] da semana anterior e monta um relatório de uma página com: o que subiu, o que caiu, o maior destaque e dois pontos de atenção. Compara com a semana anterior e salva em [destino]. Se algum dado estiver faltando, avisa no topo do relatório e segue com o que tiver.</pre></div>
+<h3>Prompt 3 · Nota fiscal que chega por e-mail (por evento)</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Quando chegar um e-mail com anexo em PDF e a palavra [nota fiscal / NF / boleto] no assunto, extrai fornecedor, valor, data de vencimento e número do documento. Adiciona uma linha na planilha [nome da planilha] e salva o anexo na pasta [nome da pasta]. Se algum campo não estiver legível, marca a linha como "conferir" e me avisa.</pre></div>
+<h3>Prompt 4 · Monitor de concorrente (avançada)</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Toda segunda às 8h, horário de Brasília, visita as páginas de preço de [concorrente 1] e [concorrente 2]. Compara com os meus preços em [link ou planilha]. Se algum preço mudou desde a última execução, me manda um resumo com o que mudou, a diferença em reais e uma sugestão de ação. Se nada mudou, registra só "sem alteração".</pre></div>
+<h3>Prompt 5 · Preparação de reunião (por evento de agenda)</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Uma hora antes de cada evento da minha agenda com a palavra [cliente / reunião] no título, busca no meu e-mail as últimas conversas com os participantes e monta um resumo de preparação: quem é a pessoa, o que foi combinado da última vez, pendências abertas e as perguntas que eu devo fazer. Entrega no [destino].</pre></div>
+<h3>Prompt 6 · Pedido que precisa de atenção (por evento de loja)</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Quando entrar um pedido acima de [valor] reais ou de um cliente com mais de [número] compras, revisa o histórico desse cliente e escreve um rascunho de mensagem de agradecimento personalizada. Manda o rascunho pro canal [destino] pra alguém do time revisar antes de enviar.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de ligar a primeira</h2>
+<ul>
+<li><strong>Crédito acaba:</strong> automação que roda toda hora consome crédito toda hora. Começa com frequência diária ou semanal e acompanha o gasto em Updates.</li>
+<li><strong>Aprovação humana:</strong> pede rascunho em tudo que sai pra cliente, fornecedor ou banco. Enviar, pagar e publicar ficam com você.</li>
+<li><strong>Permissão mínima:</strong> conecta só os apps que a automação precisa. Se parar de usar, desconecta.</li>
+<li><strong>Recurso novo muda:</strong> a automação avançada ainda está em beta e alguns apps são checados em intervalos. Nome de menu e limite podem mudar com atualização.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> e-mail, pedido e nota fiscal têm dado pessoal de cliente. Usa só o necessário pra tarefa, guarda o resultado em lugar com acesso restrito e segue a política de dados da tua empresa.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://manus.im/blog/introducing-manus-2-0" target="_blank" rel="noopener noreferrer">Manus, "Introducing Manus 2.0", 28/09/2026</a>, <a href="https://manus.im/docs/automations" target="_blank" rel="noopener noreferrer">documentação oficial de Automations</a> e <a href="https://www.bloomberg.com/news/articles/2026-09-28/manus-expands-ai-tools-in-renewed-push-into-agent-market" target="_blank" rel="noopener noreferrer">Bloomberg, 28/09/2026</a>.</p>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

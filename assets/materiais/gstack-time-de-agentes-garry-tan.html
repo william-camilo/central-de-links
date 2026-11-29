@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: o time de agentes do presidente da Y Combinator</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="badge">Guia gratuito · Claude Code</div>
+<h1>O time de agentes do <span>presidente da Y Combinator</span>, de graça no GitHub</h1>
+<p class="sub">O que é o gstack, o pacote de skills que o Garry Tan usa no Claude Code, como instalar e quais comandos fazem sentido pra quem tem negócio e ainda não programa todo dia.</p>
+<div class="meta"><span><strong>Gratuito</strong> e código aberto</span><span>Licença <strong>MIT</strong></span><span>Roda no <strong>Claude Code</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que aconteceu</div>
+<h2>Quem é o Garry Tan e por que isso virou notícia</h2>
+<p>O Garry Tan é o presidente e CEO da <strong>Y Combinator</strong>, a aceleradora que investiu no começo de empresas como Airbnb, Stripe e Dropbox. No dia 2 de novembro de 2026 o TechCrunch publicou uma entrevista dele ao podcast do Walter Isaacson contando quanto ele usa agentes de IA no trabalho e na vida pessoal.</p>
+<p>Na mesma conversa ele lembrou que deixou aberto no GitHub o próprio conjunto de skills que usa no Claude Code. O nome é <strong>gstack</strong>. Qualquer pessoa pode baixar, usar e adaptar.</p>
+<div class="tip"><strong>Em uma frase:</strong> o gstack transforma o Claude Code num time virtual com papéis definidos: um CEO que questiona a ideia, um designer, um gerente de engenharia, um revisor, um responsável por testes, um de segurança e um que coloca no ar.</div>
+</section>
+
+<section class="section">
+<div class="label">Como funciona</div>
+<h2>Cada comando é um especialista</h2>
+<p>Skill é um arquivo de instruções que o Claude Code lê quando você chama um comando com barra, tipo <strong>/office-hours</strong>. O gstack junta dezenas dessas skills e faz uma conversar com a outra: o documento que o /office-hours escreve é lido pelo /plan-ceo-review, o plano de testes vai pro /qa, e assim por diante.</p>
+<p>Os comandos que mais servem pra quem tem negócio e tá começando:</p>
+<ul>
+<li><strong>/office-hours:</strong> o ponto de partida. Faz perguntas duras sobre a tua ideia (produto, cliente, problema) e escreve um documento de projeto. É o jeito Y Combinator de questionar uma ideia antes de gastar dinheiro com ela.</li>
+<li><strong>/plan-ceo-review:</strong> revisa o escopo como um fundador faria. Tem modos pra ampliar, manter ou cortar o que você pediu.</li>
+<li><strong>/design-shotgun:</strong> gera várias opções de tela, abre um quadro de comparação no navegador e ajusta conforme o teu feedback.</li>
+<li><strong>/make-pdf:</strong> transforma texto em Markdown num PDF caprichado. Também exporta em HTML ou Word.</li>
+<li><strong>/diagram:</strong> você descreve em português e ele devolve um diagrama editável (fluxo de atendimento, processo de venda, organograma).</li>
+<li><strong>/retro:</strong> retrospectiva semanal do que o time entregou.</li>
+</ul>
+<p>Pra quem já desenvolve, ainda tem /review, /qa, /cso (auditoria de segurança), /ship e /land-and-deploy.</p>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Instalando em uns minutos</h2>
+<ol class="steps">
+<li><strong>Instala o que ele pede.</strong> Claude Code (precisa de plano pago da Anthropic ou conta na API), Git e Bun. No Windows também precisa do Node.js, e o projeto roda pelo Git Bash ou WSL.</li>
+<li><strong>Abre o terminal e cola o comando de instalação.</strong> Ele baixa o repositório na pasta de skills do Claude Code e roda o setup.</li>
+<li><strong>Abre o Claude Code numa pasta de projeto.</strong> Pode ser uma pasta vazia com o nome da tua ideia.</li>
+<li><strong>Roda /office-hours e descreve o que você quer construir.</strong> Responde as perguntas com calma. É aqui que o resto ganha qualidade.</li>
+<li><strong>Segue a trilha.</strong> /plan-ceo-review pra apertar o escopo, /design-shotgun pra ver telas e depois os comandos de construção, se for o teu caso.</li>
+</ol>
+<h3>Comando de instalação (Mac, Linux, Git Bash ou WSL)</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup</pre></div>
+<h3>Usa outro agente? (Codex, Cursor, Gemini CLI)</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>cd ~/.claude/skills/gstack && ./setup --host auto</pre></div>
+<div class="tip"><strong>Link do repositório:</strong> <a href="https://github.com/garrytan/gstack" target="_blank" rel="noopener noreferrer">github.com/garrytan/gstack</a>. O README tem a tabela completa de comandos e as instruções atualizadas. Se algo daqui mudar, vale o que está lá.</div>
+</section>
+
+<section class="section">
+<div class="label">Prompts prontos</div>
+<h2>Pra começar o /office-hours com o pé direito</h2>
+<p>Cola depois de rodar o comando e troca os colchetes.</p>
+<h3>Prompt 1 · Ideia nova</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Quero criar [o que é: um app, um sistema interno, uma página de vendas] para [quem vai usar]. O problema que isso resolve hoje é [problema], e hoje a gente resolve assim: [como é feito hoje]. Me faz as perguntas que um sócio da Y Combinator faria antes de eu investir tempo nisso e depois escreve o documento de projeto.</pre></div>
+<h3>Prompt 2 · Processo da empresa</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Tenho um negócio de [segmento] com [número] pessoas na equipe. O processo que mais trava hoje é [processo: atendimento, orçamento, agenda, estoque]. Me ajuda a desenhar uma ferramenta simples pra resolver isso, começando pelo menor passo que já dá resultado.</pre></div>
+<h3>Prompt 3 · Diagrama do processo</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>/diagram Fluxo do atendimento da minha empresa: o cliente chama no WhatsApp, a equipe responde, manda o orçamento, faz o follow-up e fecha a venda. Marca em vermelho onde o cliente costuma esperar mais.</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de sair usando</h2>
+<ul>
+<li><strong>Custo de uso:</strong> agente que trabalha bastante gasta bastante. O próprio Garry Tan disse ao podcast que o gasto dele é alto e que isso ainda é um privilégio. Começa com tarefas pequenas e acompanha o consumo do teu plano.</li>
+<li><strong>Feito pra quem programa:</strong> parte dos comandos mexe em código, abre pull request e coloca coisa no ar. Se você não domina essa parte, fica nos comandos de planejamento, design e documento.</li>
+<li><strong>Navegador e login:</strong> o /setup-browser-cookies copia cookies do teu navegador pro navegador do gstack. Só usa se entender o que tá liberando, e nunca em computador compartilhado.</li>
+<li><strong>Revisão é tua:</strong> o agente sugere e executa rápido. Quem responde pelo resultado é você.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> evita jogar dado pessoal de cliente (nome, telefone, CPF, conversas) em projeto de teste. Usa dados fictícios até ter certeza de onde a informação fica guardada.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://github.com/garrytan/gstack" target="_blank" rel="noopener noreferrer">GitHub, garrytan/gstack (README, licença MIT)</a> e <a href="https://techcrunch.com/2026/11/02/y-combinators-garry-tan-uses-ai-agents-so-much-he-spends-up-to-200k-a-year-on-tokens/" target="_blank" rel="noopener noreferrer">TechCrunch, 02/11/2026</a>.</p>
+</section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>

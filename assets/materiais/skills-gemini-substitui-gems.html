@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills no Gemini: o que substitui os Gems · Guia</title>
+<style>
+:root{--bg:#0A0A0A;--card:#111;--card2:#161616;--border:#1E1E1E;--text:#E8E8E8;--muted:#8E8E8E;--accent:#E5342B;--orange:#FF8A3D;--green:#34D399;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.hero{text-align:center;padding:5rem 1.25rem 3.5rem;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:760px;height:760px;background:radial-gradient(circle,rgba(229,52,43,.09) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto}
+.meta{margin-top:2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--text)}
+.btn{display:inline-block;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px}
+.btn:hover{opacity:.9}
+.section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.6rem}
+.section h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:1.2rem}
+.section h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem}
+.section p{margin-bottom:1.1rem;color:#CFCFCF}
+.section ul,.section ol{margin:0 0 1.2rem 1.3rem;color:#CFCFCF}
+.section li{margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.25rem}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.code{position:relative;background:#0F0F0F;border:1px solid var(--border);border-radius:10px;margin:.6rem 0 1.4rem}
+.code pre{font-family:var(--mono);font-size:.84rem;padding:1rem 1.1rem;padding-right:5.5rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#F0F0F0;line-height:1.6}
+.copy{position:absolute;top:.55rem;right:.55rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.tip{background:rgba(255,138,61,.07);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#E9D9CC}
+.tip strong{color:var(--orange)}
+.warn{background:rgba(229,52,43,.08);border:1px solid rgba(229,52,43,.35);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;font-size:.95rem;color:#F2D3D1}
+.warn strong{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;margin-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.2rem}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:3rem 1.25rem 4rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:.6rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="badge">Guia gratuito · Gemini</div>
+<h1>Skills no Gemini: <span>o que substitui os Gems</span></h1>
+<p class="sub">O que muda com a chegada das Skills, como montar a tua primeira em poucos minutos e 6 modelos prontos pra copiar e adaptar.</p>
+<div class="meta"><span><strong>5</strong> etapas</span><span><strong>6</strong> skills prontas</span><span>Formato <strong>SKILL.md</strong></span></div>
+</header>
+<main class="wrap">
+<section class="section">
+<div class="label">O que mudou</div>
+<h2>Os Gems vão dar lugar às Skills</h2>
+<p>O Google anunciou que as <strong>Skills</strong> vão substituir os <strong>Gems</strong> no Gemini. Skill é um conjunto de instruções que você salva uma vez e reaproveita sempre que pedir aquele tipo de tarefa: o jeito de escrever da tua marca, o formato do teu relatório, o passo a passo de um processo.</p>
+<p>A diferença prática: dá pra usar mais de uma skill na mesma conversa, e elas seguem o padrão aberto <strong>SKILL.md</strong>, escrito em Markdown. Ou seja, a mesma instrução que você escreve aqui serve de base em outras ferramentas que usam esse formato.</p>
+<div class="tip"><strong>Calendário oficial:</strong> a liberação começou no Google Workspace em 5 de outubro de 2026 e chega ao app do Gemini a partir de 13 de outubro, aos poucos, até meados de novembro. Os Gems continuam funcionando até 17 de novembro e depois são migrados. Em contas empresariais, a criação e o uso de Gems acabam em 1º de março de 2027.</div>
+<div class="warn"><strong>Skills não sincronizam:</strong> uma skill criada no app do Gemini não aparece no Docs ou no Gmail, e vice-versa. Se você quer usar nos dois, cria nos dois.</div>
+</section>
+
+<section class="section">
+<div class="label">Passo a passo</div>
+<h2>Tua primeira skill em 5 etapas</h2>
+<ol class="steps">
+<li><strong>Escolhe uma tarefa que você repete.</strong> Aquele prompt grande que você cola toda semana ou o ajuste de formato que você sempre pede. Tarefa de uma vez só não precisa de skill.</li>
+<li><strong>Dá um nome que comece com verbo.</strong> O Google recomenda minúsculas com hífen, tipo <code>escrever-post-da-marca</code> ou <code>resumir-reuniao</code>.</li>
+<li><strong>Escreve a descrição com "Use quando".</strong> É por ela que o Gemini decide quando aplicar a skill. Diz o que ela faz e em que situações deve entrar (até 1.024 caracteres).</li>
+<li><strong>Escreve as instruções.</strong> Formato da resposta, passos em ordem, erros comuns que ele deve evitar e o que fazer quando faltar informação. Use os modelos da próxima seção como base.</li>
+<li><strong>Testa e ajusta.</strong> Abre o construtor de skills quando ele aparecer na tua conta, salva e chama a skill numa conversa nova (digitando / na caixa de mensagem). Se a resposta vier fora do padrão, corrige a instrução e testa de novo.</li>
+</ol>
+<div class="tip"><strong>Já tem Gems?</strong> Abre cada Gem, copia as instruções e cola no Prompt de migração lá embaixo. Ele devolve a skill organizada no formato novo, pronta pra colar.</div>
+</section>
+
+<section class="section">
+<div class="label">Skills prontas</div>
+<h2>Copia, troca os colchetes e salva</h2>
+<p>Cada modelo já vem com nome, descrição e instruções. Cola no construtor de skills do Gemini ou em qualquer ferramenta que aceite SKILL.md.</p>
+<h3>Skill 1 · Escrever na voz da marca</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Nome: escrever-na-voz-da-marca
+Descrição: Escreve textos de marketing no tom da [nome da marca]. Use quando eu pedir post, legenda, e-mail ou anúncio.
+
+Instruções:
+- Público: [quem compra de você].
+- Tom: [direto / acolhedor / divertido]. Frases curtas, linguagem do dia a dia.
+- Palavras que a marca usa: [lista]. Palavras proibidas: [lista].
+- Sempre termina com uma chamada pra ação clara.
+- Se eu não disser o canal, pergunta antes de escrever.</pre></div>
+<h3>Skill 2 · Resumir reunião</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Nome: resumir-reuniao
+Descrição: Transforma anotações ou transcrição de reunião em resumo com decisões e tarefas. Use quando eu colar anotações, transcrição ou áudio transcrito de uma reunião.
+
+Instruções:
+1. Resumo em até 5 linhas.
+2. Decisões tomadas, em lista.
+3. Tarefas em tabela: tarefa, responsável, prazo.
+4. Pontos em aberto.
+Se faltar responsável ou prazo, escreve "a definir" e não inventa.</pre></div>
+<h3>Skill 3 · Responder cliente</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Nome: responder-cliente
+Descrição: Escreve respostas pra clientes por WhatsApp ou e-mail no padrão da [empresa]. Use quando eu colar a mensagem de um cliente e pedir uma resposta.
+
+Instruções:
+- Cumprimenta pelo nome, responde a dúvida em até 4 frases e fecha com o próximo passo.
+- Políticas que você deve seguir: [prazo de troca, horário, formas de pagamento].
+- Nunca promete desconto, prazo ou reembolso fora dessas políticas.
+- Se a reclamação for grave, sugere que eu ligue pro cliente.</pre></div>
+<h3>Skill 4 · Montar relatório</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Nome: montar-relatorio-semanal
+Descrição: Organiza números e anotações da semana num relatório padrão. Use quando eu mandar dados, planilha ou anotações e pedir o relatório da semana.
+
+Instruções:
+Sempre usa estas seções: Resumo, O que foi bem, O que precisa de atenção, Próximos passos.
+- Usa só os números que eu mandei. Se algum faltar, aponta no fim em "Dados que faltaram".
+- Linguagem simples, sem jargão.</pre></div>
+<h3>Skill 5 · Planejar conteúdo</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Nome: planejar-conteudo-da-semana
+Descrição: Cria calendário de conteúdo pra redes sociais. Use quando eu pedir ideias ou planejamento de posts.
+
+Instruções:
+- Nicho: [teu nicho]. Objetivo: [vender / atrair seguidores / educar].
+- Entrega uma tabela com dia, formato, tema, gancho e chamada pra ação.
+- Mistura formatos: carrossel, vídeo curto e story.
+- Antes de entregar, confere se nenhum tema se repete.</pre></div>
+<h3>Skill 6 · Revisar texto</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Nome: revisar-texto
+Descrição: Revisa português, clareza e tamanho de qualquer texto. Use quando eu pedir revisão, correção ou "deixa melhor".
+
+Instruções:
+1. Corrige gramática e pontuação.
+2. Corta repetição e frase longa demais.
+3. Mantém o sentido e o meu jeito de escrever.
+4. No fim, lista as mudanças mais importantes que você fez.</pre></div>
+<h3>Prompt de migração · Gem para Skill</h3>
+<div class="code"><button class="copy" type="button">Copiar</button><pre>Abaixo estão as instruções de um Gem que eu uso. Reescreve no formato de skill com: nome em minúsculas com hífen começando por verbo, descrição em terceira pessoa com "Use quando...", instruções em passos, uma seção de erros comuns e o que fazer quando faltar informação. Não muda o objetivo do Gem.
+
+[cola aqui as instruções do teu Gem]</pre></div>
+</section>
+
+<section class="section">
+<div class="label">Cuidados</div>
+<h2>Antes de colocar pra rodar</h2>
+<ul>
+<li><strong>Liberação aos poucos:</strong> se o construtor de skills ainda não apareceu pra você, deixa os modelos prontos e salva quando chegar. A liberação no app vai até meados de novembro.</li>
+<li><strong>Plano e conta:</strong> o acesso pode variar conforme o plano e o tipo de conta. Em conta de empresa, quem libera é o administrador do Workspace.</li>
+<li><strong>Dado sensível fora da skill:</strong> não coloca senha, CPF, dados bancários ou informação pessoal de cliente dentro das instruções. Skill é instrução, a informação entra na conversa e já anonimizada.</li>
+<li><strong>Revisão humana:</strong> a skill padroniza o jeito de fazer. Quem confere o resultado antes de mandar pro cliente é você.</li>
+</ul>
+<div class="warn"><strong>LGPD:</strong> se a skill vai lidar com dado de cliente, segue a política da tua empresa e evita subir lista com nome e telefone sem necessidade.</div>
+<p style="font-size:.85rem;color:var(--muted)">Fontes: <a href="https://workspaceupdates.googleblog.com/2026/09/skills-gemini-app-workspace.html" target="_blank" rel="noopener noreferrer">Google Workspace Updates, "Skills in the Gemini app and Workspace"</a>, <a href="https://support.google.com/gemini/answer/17102773?hl=en" target="_blank" rel="noopener noreferrer">Ajuda do Gemini, "Write effective skills for Gemini Apps"</a> e <a href="https://www.androidcentral.com/apps-software/ai/google-outlines-timeline-to-phase-out-gemini-gems-in-favor-of-skills" target="_blank" rel="noopener noreferrer">Android Central, 30/09/2026</a>.</p>
+</section>
+</main>
+
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.parentElement.querySelector('pre').innerText;
+ function done(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+})});
+</script>
+
+</body>
+</html>
