@@ -9,7 +9,7 @@ import { InputError, readBody, organizationAction } from "./organization.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const sb = createClient(SUPABASE_URL, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-const MAX_KEYS = 10;
+const MAX_KEYS = 30;
 
 const mask = (k: string) => (k.length > 10 ? `${k.slice(0, 4)}…${k.slice(-4)}` : "••••");
 
