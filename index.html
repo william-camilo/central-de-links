@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout: single-page app, hash-routed (home / tema detail / relatório).
-   Dark-first — this is the approved mockup's own palette, not the artifact
+/* Layout: single-page app, hash-routed (home / tema detail / relat�rio).
+   Dark-first - this is the approved mockup's own palette, not the artifact
    default dark: deep near-black ground, cool ink cards, periwinkle accent. */
 :root{
   --bg:#0B0E14; --card:#12161F; --card-border:#1E2430; --card-border-soft:#1B2029;
@@ -116,7 +116,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .vid-details>summary{cursor:pointer;list-style:none;padding:10px 12px;font-size:12px;font-weight:700;color:#C7CCDA;display:flex;justify-content:space-between;align-items:center}
 .vid-details>summary::-webkit-details-marker{display:none}
 .vid-details>summary::after{content:"+";font-size:16px;color:var(--ink-faint)}
-.vid-details[open]>summary::after{content:"–"}
+.vid-details[open]>summary::after{content:"-"}
 .vid-body{padding:0 12px 12px;font-size:12.5px;line-height:1.55;color:#D5D9E3;white-space:pre-wrap;max-height:340px;overflow:auto}
 .vid-body ul{margin:0;padding-left:18px;white-space:normal}
 .vid-body li{margin:3px 0}
@@ -128,7 +128,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .orig-link{font-size:11px;color:var(--ink-faint)}
 .orig-link a{color:var(--accent)}
 
-/* relatório (report) view — paper look, intentionally breaks from the dark shell */
+/* relat�rio (report) view - paper look, intentionally breaks from the dark shell */
 .report-wrap{background:#F2F3F6;border-radius:16px;padding:16px}
 .report-note{font-size:12px;color:var(--ink-mute);padding:2px 4px 14px;line-height:1.5}
 .paper{background:#FFFFFF;color:#1A1D24;border-radius:6px;padding:32px 26px;display:flex;flex-direction:column;gap:20px;font-family:var(--body)}
@@ -193,7 +193,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .btn-download-imgs:hover{border-color:var(--accent)}
 .btn-download-imgs[disabled]{opacity:0.55;pointer-events:none}
 
-/* revisão de categorias */
+/* revis�o de categorias */
 .review-cta{display:flex;align-items:center;gap:10px;background:var(--warn-wash);border:1px solid rgba(251,191,36,0.35);border-radius:14px;padding:12px 14px;color:var(--warn);font-size:12.5px;font-weight:700}
 .review-cta span{flex-grow:1}
 .review-chip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--warn);background:var(--warn-wash);border-radius:999px;padding:3px 8px}
@@ -206,7 +206,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .btn-soft.danger{color:#EF4444}
 .btn-soft[disabled]{opacity:0.5;pointer-events:none}
 .sel{height:38px;border-radius:10px;background:#161B26;border:1px solid var(--card-border);color:var(--ink);font-size:12px;padding:0 8px;font-family:inherit;max-width:100%}
-/* configurações / chaves */
+/* configura��es / chaves */
 .key-card{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--card-border-soft);border-radius:14px;padding:13px}
 .key-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .key-top b{font-size:13.5px;color:var(--ink-strong)}
@@ -224,18 +224,23 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .msg{font-size:12px;line-height:1.45;border-radius:10px;padding:9px 11px}
 .msg.ok{background:rgba(52,211,153,0.1);color:var(--good)}
 .msg.err{background:rgba(239,68,68,0.1);color:#F87171}
+.bulk-toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0;padding:10px;background:var(--card);border:1px solid var(--card-border);border-radius:12px;font-size:11px;color:var(--ink-mute)}
+.bulk-toolbar label,.bulk-check{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.bulk-check input,.bulk-toolbar input{accent-color:var(--accent)}
+.bulk-toolbar .btn-soft{min-height:32px;padding-inline:9px}
+.theme-children{margin:8px 0 12px 14px;padding-left:12px;border-left:1px solid var(--line)}
 </style>
 <link rel="stylesheet" href="/layout.css">
 <meta name="theme-color" content="#080a16">
 </head>
 <body>
 
-<a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+<a class="skip-link" href="#main-content">Pular para o conte�do</a>
 <div class="workspace">
 <aside class="sidebar" id="sidebar" aria-label="Menu principal"></aside>
 <div class="main-column">
-<header class="workspace-top"><div class="breadcrumbs">Meu espaço <span>/</span><b id="breadcrumb">Biblioteca</b></div><div class="top-actions"><button class="btn-soft desktop-action" id="refresh-library" type="button">Atualizar links</button><a class="icon-btn" href="#/config" aria-label="Configurações">⚙</a></div></header>
-<form class="global-search" id="global-search-form" role="search"><label for="global-search-input">Pesquisar em toda a biblioteca</label><div class="global-search-control"><input id="global-search-input" type="search" placeholder="Digite qualquer palavra ou trecho…" autocomplete="off" aria-describedby="global-search-hint"><button type="submit">Pesquisar</button></div><small id="global-search-hint">Títulos, resumos, transcrições, textos da tela e referências. Maiúsculas e acentos não fazem diferença.</small></form>
+<header class="workspace-top"><div class="breadcrumbs">Meu espa�o <span>/</span><b id="breadcrumb">Biblioteca</b></div><div class="top-actions"><button class="btn-soft desktop-action" id="refresh-library" type="button">Atualizar links</button><a class="icon-btn" href="#/config" aria-label="Configura��es">?</a></div></header>
+<form class="global-search" id="global-search-form" role="search"><label for="global-search-input">Pesquisar em toda a biblioteca</label><div class="global-search-control"><input id="global-search-input" type="search" placeholder="Digite qualquer palavra ou trecho." autocomplete="off" aria-describedby="global-search-hint"><button type="submit">Pesquisar</button></div><small id="global-search-hint">T�tulos, resumos, transcri��es, textos da tela e refer�ncias. Mai�sculas e acentos n�o fazem diferen�a.</small></form>
 <div class="mobile-brand"><span class="brand-mark" aria-hidden="true">CL</span>Central de Links</div>
 <nav class="mobile-nav" id="mobile-nav" aria-label="Menu principal no celular"></nav>
 <main class="app" id="main-content" tabindex="-1">
@@ -308,13 +313,13 @@ function timeAgo(iso){
   if(days === 1) return '1 d';
   if(days < 30) return days + ' d';
   var months = Math.floor(days/30);
-  return months + (months===1 ? ' mês' : ' meses');
+  return months + (months===1 ? ' m�s' : ' meses');
 }
 function domainOf(url){
   try{ return new URL(url).hostname.replace(/^www\./,''); }catch(e){ return url; }
 }
 function isVideo(mt){ return /video|reel/i.test(mt||''); }
-var ACCENT_MAP = {'á':'a','à':'a','â':'a','ã':'a','ä':'a','é':'e','è':'e','ê':'e','ë':'e','í':'i','ì':'i','î':'i','ï':'i','ó':'o','ò':'o','ô':'o','õ':'o','ö':'o','ú':'u','ù':'u','û':'u','ü':'u','ç':'c','ñ':'n'};
+var ACCENT_MAP = {'�':'a','�':'a','�':'a','�':'a','�':'a','�':'e','�':'e','�':'e','�':'e','�':'i','�':'i','�':'i','�':'i','�':'o','�':'o','�':'o','�':'o','�':'o','�':'u','�':'u','�':'u','�':'u','�':'c','�':'n'};
 function slugify(s){
   var str = String(s||'').toLowerCase().split('').map(function(ch){ return ACCENT_MAP[ch] || ch; }).join('');
   return str.replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'') || 'item';
@@ -394,17 +399,17 @@ function openTemaPdfPicker(catId){
   var cat = themeCategories().find(function(c){ return c.id === catId; });
   if(!cat) return;
   var items = linksByCategory(catId);
-  var options = [{ all:true, label:'Tema inteiro — '+cat.name, sub: items.length+' link'+(items.length===1?'':'s'), onSelect:function(){ generatePdf({type:'category', catId:catId}); } }];
+  var options = [{ all:true, label:'Tema inteiro - '+cat.name, sub: items.length+' link'+(items.length===1?'':'s'), onSelect:function(){ generatePdf({type:'category', catId:catId}); } }];
   items.forEach(function(l){
-    options.push({ label: l.title || '(sem título)', sub: domainOf(l.raw_url), onSelect:function(){ generatePdf({type:'link', linkId:l.id}); } });
+    options.push({ label: l.title || '(sem t�tulo)', sub: domainOf(l.raw_url), onSelect:function(){ generatePdf({type:'link', linkId:l.id}); } });
   });
-  openPdfPicker('Gerar PDF', 'Tema inteiro ou um assunto específico', options);
+  openPdfPicker('Gerar PDF', 'Tema inteiro ou um assunto espec�fico', options);
 }
 
 // ---------- PDF generation (real downloadable file, via jsPDF) ----------
 function buildReportScope(scope){
   if(scope.type === 'selection'){
-    return { title: scope.title || 'Seleção de links', cats: themeCategories(), itemsOf: function(c){ return linksByCategory(c.id).filter(function(l){ return scope.ids.indexOf(l.id) !== -1; }); }, filename: 'central-de-links-selecao' };
+    return { title: scope.title || 'Sele��o de links', cats: themeCategories(), itemsOf: function(c){ return linksByCategory(c.id).filter(function(l){ return scope.ids.indexOf(l.id) !== -1; }); }, filename: 'central-de-links-selecao' };
   }
   if(scope.type === 'category'){
     var cat = themeCategories().find(function(c){ return c.id === scope.catId; });
@@ -413,14 +418,14 @@ function buildReportScope(scope){
   if(scope.type === 'link'){
     var link = state.links.find(function(l){ return l.id === scope.linkId; });
     var cat2 = link ? themeCategories().find(function(c){ return c.id === link.category_id; }) || {id:'__uncategorized',name:'Sem categoria'} : null;
-    return { title: (link?(link.title||'Link'):'Link')+(cat2?' — '+cat2.name:''), cats: cat2 ? [cat2] : [], itemsOf: function(){ return link ? [link] : []; }, filename: 'central-de-links-'+slugify(link?link.title:'item') };
+    return { title: (link?(link.title||'Link'):'Link')+(cat2?' - '+cat2.name:''), cats: cat2 ? [cat2] : [], itemsOf: function(){ return link ? [link] : []; }, filename: 'central-de-links-'+slugify(link?link.title:'item') };
   }
   // 'all'
-  return { title: 'Relatório completo', cats: themeCategories(), itemsOf: function(c){ return linksByCategory(c.id); }, filename: 'central-de-links-completo' };
+  return { title: 'Relat�rio completo', cats: themeCategories(), itemsOf: function(c){ return linksByCategory(c.id); }, filename: 'central-de-links-completo' };
 }
 
 function generatePdf(scope){
-  if(!window.jspdf){ alert('Não consegui carregar o gerador de PDF. Recarregue a página e tente de novo.'); return; }
+  if(!window.jspdf){ alert('N�o consegui carregar o gerador de PDF. Recarregue a p�gina e tente de novo.'); return; }
   var rep = buildReportScope(scope);
   var doc = new window.jspdf.jsPDF({ unit:'pt', format:'a4' });
   var pageW = doc.internal.pageSize.getWidth();
@@ -458,7 +463,7 @@ function generatePdf(scope){
 
   var catsWithItems = rep.cats.filter(function(c){ return rep.itemsOf(c).length > 0; });
   if(catsWithItems.length === 0){
-    text('Sem conteúdo processado ainda pra este recorte.', 11, { color:'#5A6072' });
+    text('Sem conte�do processado ainda pra este recorte.', 11, { color:'#5A6072' });
   }
 
   catsWithItems.forEach(function(c, idx){
@@ -468,15 +473,15 @@ function generatePdf(scope){
     spacer(6);
     items.forEach(function(l, i){
       ensure(18);
-      text((idx+1)+'.'+(i+1)+' '+(l.title||'(sem título)'), 11.5, { bold:true });
-      text((l.media_type||'link')+' · '+domainOf(l.raw_url)+' · '+todayFromIso(l.processed_at), 9, { color:'#5A6072' });
+      text((idx+1)+'.'+(i+1)+' '+(l.title||'(sem t�tulo)'), 11.5, { bold:true });
+      text((l.media_type||'link')+' � '+domainOf(l.raw_url)+' � '+todayFromIso(l.processed_at), 9, { color:'#5A6072' });
       if(l.caption){ text('"'+l.caption+'"', 9.5, { italic:true, color:'#3A3F4B', indent:8 }); }
-      if(l.summary){ text((l.summary_inferred ? 'Resumo estimado (conteúdo não lido): ' : 'Resumo: ')+l.summary, 10, { color:'#1A1D24' }); }
-      if(!l.caption && !l.summary){ text('O conteúdo não pôde ser lido automaticamente.', 9, { italic:true, color:'#A5760B' }); }
+      if(l.summary){ text((l.summary_inferred ? 'Resumo estimado (conte�do n�o lido): ' : 'Resumo: ')+l.summary, 10, { color:'#1A1D24' }); }
+      if(!l.caption && !l.summary){ text('O conte�do n�o p�de ser lido automaticamente.', 9, { italic:true, color:'#A5760B' }); }
       if(l.cited_links && l.cited_links.length){
         text('Links mencionados:', 9.5, { bold:true, color:'#5A6072' });
         l.cited_links.forEach(function(cl){
-          text('→ '+(cl.label||domainOf(cl.url))+' — '+cl.url, 9, { color:'#3355CC', indent:8 });
+          text(' '+(cl.label||domainOf(cl.url))+' - '+cl.url, 9, { color:'#3355CC', indent:8 });
         });
       }
       text('Original: '+l.raw_url, 8.5, { color:'#7A8194' });
@@ -494,7 +499,7 @@ function todayFromIso(iso){
   return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
 }
 
-// ---------- exclusão (via Edge Function protegida por PIN) ----------
+// ---------- exclus�o (via Edge Function protegida por PIN) ----------
 function getPin(){
   var pin = sessionStorage.getItem('cdl_pin');
   if(pin) return pin;
@@ -503,7 +508,7 @@ function getPin(){
   return pin;
 }
 
-// Trata 401 (PIN errado) e 429 (bloqueado por tentativas) do mesmo jeito nas duas funções.
+// Trata 401 (PIN errado) e 429 (bloqueado por tentativas) do mesmo jeito nas duas fun��es.
 function pinError(res){
   return res.json().catch(function(){ return {}; }).then(function(j){
     sessionStorage.removeItem('cdl_pin');
@@ -511,10 +516,10 @@ function pinError(res){
   });
 }
 
-// Painel do app (chaves de API e revisão), protegido pelo mesmo PIN.
+// Painel do app (chaves de API e revis�o), protegido pelo mesmo PIN.
 function callAdmin(action, payload){
   var pin = getPin();
-  if(!pin) return Promise.reject(new Error('Cancelado — PIN não informado.'));
+  if(!pin) return Promise.reject(new Error('Cancelado - PIN n�o informado.'));
   var body = Object.assign({ action: action }, payload || {});
   return fetch(ADMIN_FN_URL, {
     method: 'POST',
@@ -531,7 +536,7 @@ function callAdmin(action, payload){
 
 function callDelete(type, id){
   var pin = getPin();
-  if(!pin) return Promise.reject(new Error('Exclusão cancelada — PIN não informado.'));
+  if(!pin) return Promise.reject(new Error('Exclus�o cancelada - PIN n�o informado.'));
   return fetch(DELETE_FN_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-pin': pin },
@@ -552,13 +557,14 @@ function afterDelete(){
 }
 
 function deleteLinkFlow(linkId, title){
-  var ok = window.confirm('Excluir o link "'+(title||'(sem título)')+'"?\n\nEssa ação não pode ser desfeita.');
+  var ok = window.confirm('Excluir o link "'+(title||'(sem t�tulo)')+'"?\n\nEssa a��o n�o pode ser desfeita.');
   if(!ok) return;
   callDelete('link', linkId).then(afterDelete).catch(function(err){ alert(err.message || 'Erro ao excluir.'); });
 }
 
 function deleteCategoryFlow(catId, catName, n){
-  var ok = window.confirm('Excluir o tema "'+catName+'" e '+(n===1?'o link':'todos os '+n+' links')+' dentro dele?\n\nEssa ação não pode ser desfeita.');
+  if(state.categories.some(function(c){return c.parent_id===catId;})){alert('Mova ou exclua as subcategorias antes de excluir esta categoria.');return;}
+  var ok = window.confirm('Excluir o tema "'+catName+'" e '+(n===1?'o link':'todos os '+n+' links')+' dentro dele?\n\nEssa a��o n�o pode ser desfeita.');
   if(!ok) return;
   callDelete('category', catId).then(function(){
     if(location.hash.indexOf('/tema/'+catId) !== -1) location.hash = '#/';
@@ -567,9 +573,9 @@ function deleteCategoryFlow(catId, catName, n){
 }
 
 function deleteAllFlow(){
-  var ok1 = window.confirm('Excluir TODOS os temas e TODOS os '+state.links.length+' links salvos?\n\nEssa ação não pode ser desfeita.');
+  var ok1 = window.confirm('Excluir TODOS os temas e TODOS os '+state.links.length+' links salvos?\n\nEssa a��o n�o pode ser desfeita.');
   if(!ok1) return;
-  var ok2 = window.confirm('Tem certeza mesmo? Não tem como voltar atrás depois disso.');
+  var ok2 = window.confirm('Tem certeza mesmo? N�o tem como voltar atr�s depois disso.');
   if(!ok2) return;
   callDelete('all', null).then(afterDelete).catch(function(err){ alert(err.message || 'Erro ao excluir.'); });
 }
@@ -659,9 +665,9 @@ function loadLinksPage(offset,acc){
   });
 }
 function loadData(){
-  if(!sb){ state.error = new Error('Não foi possível carregar a conexão.'); return Promise.resolve(); }
+  if(!sb){ state.error = new Error('N�o foi poss�vel carregar a conex�o.'); return Promise.resolve(); }
   return Promise.all([
-    sb.from('categories').select('id,name,color,created_at').order('created_at'),
+    sb.from('categories').select('id,name,color,parent_id,created_at').order('created_at'),
     loadLinksPage(0,[])
   ]).then(function(results){
     var catRes = results[0], linkRes = results[1];
@@ -682,8 +688,31 @@ function linksByCategory(catId){
   return state.links.filter(function(l){ return l.category_id === catId; });
 }
 function themeCategories(){
-  return state.categories.concat(linksByCategory('__uncategorized').length ? [{id:'__uncategorized',name:'Sem categoria',color:'#FBBF24'}] : []);
+  return state.categories.concat(linksByCategory('__uncategorized').length ? [{id:'__uncategorized',name:'Sem categoria',color:'#FBBF24',parent_id:null}] : []);
 }
+function categoryDescendants(id){var ids=new Set(),again=true;while(again){again=false;state.categories.forEach(function(c){if(c.parent_id&&(c.parent_id===id||ids.has(c.parent_id))&&!ids.has(c.id)){ids.add(c.id);again=true;}});}return Array.from(ids);}
+function categoryLabel(category){var parts=[category.name],parent=category.parent_id;while(parent){var p=state.categories.find(function(c){return c.id===parent;});if(!p)break;parts.unshift(p.name);parent=p.parent_id;}return parts.join(' / ');}
+
+function categoryOptions(selected,blank){return (blank?'<option value="">'+esc(blank)+'</option>':'')+state.categories.map(function(c){return '<option value="'+esc(c.id)+'"'+(selected===c.id?' selected':'')+'>'+esc(categoryLabel(c))+'</option>';}).join('');}
+function openCategoryDialog(parentId){
+  if(!personalReady){ensurePersonal().then(function(){navigation();openCategoryDialog(parentId);}).catch(function(err){notify(err.message,true);});return;}
+  var dialog=document.getElementById('library-dialog');dialogReturnFocus=document.activeElement;
+  dialog.innerHTML='<form id="category-form"><div class="dialog-head"><h2>Nova '+(parentId?'subcategoria':'categoria')+'</h2><button type="button" class="icon-plain" data-close-dialog aria-label="Fechar">'+ICO.close+'</button></div><label class="field">Nome<input id="category-name" required maxlength="60" autofocus></label><label class="field">Categoria superior<select id="category-parent"><option value="">Nenhuma (principal)</option>'+categoryOptions(parentId)+'</select></label><p class="hint">A estrutura fica vis�vel na biblioteca e nos filtros de links.</p><p id="category-error" role="alert"></p><button class="btn-soft primary" type="submit">Criar categoria</button></form>';dialog.showModal();
+  document.getElementById('category-form').addEventListener('submit',function(e){e.preventDefault();var button=e.target.querySelector('[type=submit]'),error=document.getElementById('category-error');button.disabled=true;callAdmin('category_create',{name:document.getElementById('category-name').value.trim(),parent_id:document.getElementById('category-parent').value}).then(function(){return loadData();}).then(function(){dialog.close();navigation();renderHome();notify('Categoria criada.');}).catch(function(err){error.textContent=err.message;button.disabled=false;});});
+}
+function bulkMoveCategory(ids,target,restore){var chunks=[];for(var i=0;i<ids.length;i+=500)chunks.push(ids.slice(i,i+500));return chunks.reduce(function(p,chunk){return p.then(function(){var body=target==='__none'?{ids:chunk,clear_category:true}:{ids:chunk,category_id:target};if(restore)body=Object.assign(body,restore);return callAdmin('review_move_batch',body);});},Promise.resolve());}
+function restoreCategorySnapshot(ids,snapshot){var groups=Object.create(null);ids.forEach(function(id){var value=snapshot[id]||{category_id:''},cat=value.category_id||'__none',rest={category_locked:!!value.category_locked,needs_review:!!value.needs_review,pending_category:value.pending_category||null,review_reason:value.review_reason||null},key=cat+'|'+JSON.stringify(rest);(groups[key]||(groups[key]={ids:[],cat:cat,restore:rest})).ids.push(id);});return Object.keys(groups).reduce(function(p,key){var group=groups[key];return p.then(function(){return bulkMoveCategory(group.ids,group.cat,group.restore);});},Promise.resolve());}
+function openBulkDialog(){
+  var ids=Array.from(selectedLinks).filter(function(id){return state.links.some(function(l){return l.id===id;});});if(!ids.length)return;
+  var dialog=document.getElementById('library-dialog');dialogReturnFocus=document.activeElement;
+  dialog.innerHTML='<form id="bulk-form"><div class="dialog-head"><h2>Organizar '+ids.length+' links</h2><button type="button" class="icon-plain" data-close-dialog aria-label="Fechar">'+ICO.close+'</button></div><label class="field">Pasta pessoal<select id="bulk-folder"><option value="__keep">Manter pasta atual</option><option value="">Caixa de entrada</option>'+personal.folders.map(function(f){return '<option value="'+esc(f.id)+'">'+esc(folderLabel(f))+'</option>';}).join('')+'</select></label><label class="field">Categoria tem�tica<select id="bulk-category"><option value="__keep">Manter categoria atual</option><option value="__none">Sem categoria</option>'+categoryOptions('','')+'</select></label><label class="field">Adicionar tags<input id="bulk-tags" maxlength="250" placeholder="Ex.: projeto, revis�o"></label><label class="field">Favoritos<select id="bulk-favorite"><option value="keep">Manter como est�</option><option value="yes">Marcar como favorito</option><option value="no">Remover dos favoritos</option></select></label><p id="bulk-error" role="alert"></p><button class="btn-soft primary" type="submit">Aplicar �s '+ids.length+' sele��es</button></form>';dialog.showModal();
+  document.getElementById('bulk-form').addEventListener('submit',function(e){e.preventDefault();var button=e.target.querySelector('[type=submit]'),error=document.getElementById('bulk-error'),folder=document.getElementById('bulk-folder').value,category=document.getElementById('bulk-category').value,tags=Array.from(new Set(document.getElementById('bulk-tags').value.split(',').map(function(t){return t.trim().replace(/^#+/,'');}).filter(Boolean))),favorite=document.getElementById('bulk-favorite').value;
+    if(tags.some(function(t){return t.length>40;})){error.textContent='Cada tag pode ter at� 40 caracteres.';return;}var oldPersonal=structuredClone(personal),oldCategories=Object.create(null),next=structuredClone(personal);ids.forEach(function(id){var l=state.links.find(function(item){return item.id===id;});oldCategories[id]={category_id:l.category_id||'',category_locked:!!l.category_locked,needs_review:!!l.needs_review,pending_category:l.pending_category||null,review_reason:l.review_reason||null};var m=metadata(id),updated=Object.assign({},m);if(folder!=='__keep')updated.folder=folder;if(favorite!=='keep')updated.favorite=favorite==='yes';if(tags.length)updated.tags=Array.from(new Set(updated.tags.concat(tags)));if(updated.tags.length>12){error.textContent='Um ou mais links excederiam 12 tags.';return;}next.links[id]=updated;});if(error.textContent)return;
+    button.disabled=true;error.textContent='Aplicando movimenta��o.';var move=category!=='__keep'?bulkMoveCategory(ids,category):Promise.resolve();
+    move.then(function(){return folder!=='__keep'||favorite!=='keep'||tags.length?savePersonal(next):null;}).then(function(){return category!=='__keep'?loadData():null;}).then(function(){bulkUndo={links:oldPersonal.links,categories:oldCategories,ids:ids,categoryChanged:category!=='__keep'};selectedLinks.clear();dialog.close();navigation();renderHome();notify('Altera��es em lote aplicadas.');}).catch(function(err){if(category!=='__keep')return restoreCategorySnapshot(ids,oldCategories).catch(function(){}).then(function(){throw err;});throw err;}).catch(function(err){error.textContent=err.message;button.disabled=false;});
+  });
+}
+function undoBulk(){if(!bulkUndo)return;var undo=bulkUndo,button=document.querySelector('[data-bulk-undo]');if(button)button.disabled=true;var work=undo.categoryChanged?restoreCategorySnapshot(undo.ids,undo.categories):Promise.resolve();work.then(function(){var next=structuredClone(personal);undo.ids.forEach(function(id){if(undo.links[id])next.links[id]=undo.links[id];else delete next.links[id];});return savePersonal(next);}).then(function(){return undo.categoryChanged?loadData():null;}).then(function(){bulkUndo=null;navigation();renderHome();notify('�ltima movimenta��o desfeita.');}).catch(function(err){if(button)button.disabled=false;notify('N�o foi poss�vel desfazer: '+err.message,true);});}
 
 // ---------- home ----------
 // ---------- library navigation and personal organization ----------
@@ -692,21 +721,23 @@ var personalReady = false;
 var activeTopic = '', topicView = false, filterAnalysis = 'all';
 var searchQuery = '', filterCategory = '', filterType = 'all', sortOrder = 'recent', visibleLimit = 12;
 var libraryView = 'all', activeFolder = '';
+var selectedLinks=new Set(),bulkUndo=null;
 var dialogReturnFocus = null;
 var personalRevision = null;
 
 // A revision prevents an older device from overwriting a newer organization snapshot.
 function validatePersonal(value){
-  if(!value || value.version!==1 || !Array.isArray(value.folders) || !value.links || typeof value.links!=='object' || Array.isArray(value.links))throw new Error('O arquivo de organização não é válido.');
-  if(value.folders.length>200 || Object.keys(value.links).length>20000)throw new Error('O arquivo de organização excede o limite.');
+  if(!value || value.version!==1 || !Array.isArray(value.folders) || !value.links || typeof value.links!=='object' || Array.isArray(value.links))throw new Error('O arquivo de organiza��o n�o � v�lido.');
+  if(value.folders.length>200 || Object.keys(value.links).length>20000)throw new Error('O arquivo de organiza��o excede o limite.');
   var ids=new Set(),clean={folders:[],links:Object.create(null)};
   value.folders.forEach(function(f){
-    if(!f || typeof f.id!=='string' || !/^[a-zA-Z0-9-]{1,80}$/.test(f.id) || ids.has(f.id) || typeof f.name!=='string' || !f.name.trim() || f.name.length>60)throw new Error('Há uma pasta inválida no arquivo.');
-    ids.add(f.id);clean.folders.push({id:f.id,name:f.name.trim()});
+    if(!f || typeof f.id!=='string' || !/^[a-zA-Z0-9-]{1,80}$/.test(f.id) || ids.has(f.id) || typeof f.name!=='string' || !f.name.trim() || f.name.length>60)throw new Error('H� uma pasta inv�lida no arquivo.');
+     ids.add(f.id);clean.folders.push({id:f.id,name:f.name.trim(),parent:typeof f.parent==='string'?f.parent:''});
   });
+   var folderNames=new Set();clean.folders.forEach(function(f){if(f.parent&&(!ids.has(f.parent)||f.parent===f.id))throw new Error('A hierarquia de pastas � inv�lida.');var key=f.parent+'\0'+normalizeSearch(f.name);if(folderNames.has(key))throw new Error('J� existe uma pasta com esse nome neste n�vel.');folderNames.add(key);var parent=f.parent,seen=new Set([f.id]);while(parent){if(seen.has(parent))throw new Error('A hierarquia de pastas tem um ciclo.');seen.add(parent);var p=clean.folders.find(function(item){return item.id===parent;});parent=p?p.parent:'';}});
   Object.keys(value.links).forEach(function(id){
     var m=value.links[id];
-    if(!/^[a-zA-Z0-9-]{1,80}$/.test(id) || !m || typeof m.favorite!=='boolean' || typeof m.folder!=='string' || !Array.isArray(m.tags) || m.tags.length>12 || m.tags.some(function(t){return typeof t!=='string'||t.length>40;}))throw new Error('Há um link inválido no arquivo.');
+    if(!/^[a-zA-Z0-9-]{1,80}$/.test(id) || !m || typeof m.favorite!=='boolean' || typeof m.folder!=='string' || !Array.isArray(m.tags) || m.tags.length>12 || m.tags.some(function(t){return typeof t!=='string'||t.length>40;}))throw new Error('H� um link inv�lido no arquivo.');
     clean.links[id]={favorite:m.favorite,folder:ids.has(m.folder)?m.folder:'',tags:Array.from(new Set(m.tags.map(function(t){return t.trim();}).filter(Boolean)))};
   });
   return clean;
@@ -716,7 +747,7 @@ function loadPersonal(unlock){
   return callAdmin('organization_get').then(function(response){
     personal=validatePersonal(response.data);personalRevision=response.revision;personalReady=true;
   }).catch(function(err){
-    personalReady=false;notify('Não foi possível sincronizar a organização: '+err.message,true);
+    personalReady=false;notify('N�o foi poss�vel sincronizar a organiza��o: '+err.message,true);
     if(unlock)throw err;
   });
 }
@@ -725,12 +756,12 @@ function ensurePersonal(){
 }
 function savePersonal(next){
   return Promise.resolve().then(function(){
-    if(!personalReady)throw new Error('Desbloqueie a organização com seu PIN antes de salvar.');
+    if(!personalReady)throw new Error('Desbloqueie a organiza��o com seu PIN antes de salvar.');
     var clean=validatePersonal(Object.assign({version:1},next));
     return callAdmin('organization_save',{data:Object.assign({version:1},clean),expected_revision:personalRevision}).then(function(response){
       personal=validatePersonal(response.data);personalRevision=response.revision;
     }).catch(function(err){
-      if(err.status===409)return loadPersonal().then(function(){throw new Error('A organização mudou em outro dispositivo. Atualize esta tela e repita a alteração.');});
+      if(err.status===409)return loadPersonal().then(function(){throw new Error('A organiza��o mudou em outro dispositivo. Atualize esta tela e repita a altera��o.');});
       if(!sessionStorage.getItem('cdl_pin'))personalReady=false;
       throw err;
     });
@@ -772,9 +803,9 @@ function matchesAnalysis(l,status){
   return l.video_status==='done';
 }
 function analysisBadge(l){
-  var names={pending:'Aguardando envio',downloading:'Baixando / enviando',analyzing:'Análise em andamento',done:'Vídeo analisado',failed:'Análise falhou',no_video:'Acesso indisponível'};
+  var names={pending:'Aguardando envio',downloading:'Baixando / enviando',analyzing:'An�lise em andamento',done:'V�deo analisado',failed:'An�lise falhou',no_video:'Acesso indispon�vel'};
   var name=names[l.video_status];
-  return (name?'<span class="analysis-badge">'+name+'</span>':'')+(guideFor(l)&&!guideFor(l).complete?'<span class="analysis-badge review">Roteiro parcial · precisa de revisão</span>':'');
+  return (name?'<span class="analysis-badge">'+name+'</span>':'')+(guideFor(l)&&!guideFor(l).complete?'<span class="analysis-badge review">Roteiro parcial � precisa de revis�o</span>':'');
 }
 var SEARCH_ALIASES = {
   faceless:['sem aparecer','sem mostrar','sem rosto','canal dark','faceless'],
@@ -793,21 +824,21 @@ function searchTerms(query){
 function matchesQuery(text,terms){return terms.every(function(t){return (SEARCH_ALIASES[t]||[t]).some(function(word){return text.indexOf(word)!==-1;});});}
 function searchSnippet(l){
   if(!searchQuery.trim())return '';
-  var terms=searchTerms(searchQuery),fields=[['Transcrição',l.transcript],['Texto da tela',(l.screen_text||[]).join(' · ')],['Referências',(l.cited_links||[]).map(function(c){return (c.label||'')+' '+c.url;}).join(' · ')]];
+  var terms=searchTerms(searchQuery),fields=[['Transcri��o',l.transcript],['Texto da tela',(l.screen_text||[]).join(' � ')],['Refer�ncias',(l.cited_links||[]).map(function(c){return (c.label||'')+' '+c.url;}).join(' � ')]];
   for(var i=0;i<fields.length;i++){
     var text=String(fields[i][1]||''),normalized=normalizeSearch(text),pos=-1;
     terms.some(function(t){return (SEARCH_ALIASES[t]||[t]).some(function(w){pos=normalized.indexOf(w);return pos!==-1;});});
-    if(pos!==-1)return '<p class="search-match"><b>'+fields[i][0]+':</b> '+(pos>50?'…':'')+esc(text.slice(Math.max(0,pos-50),pos+140))+(text.length>pos+140?'…':'')+'</p>';
+    if(pos!==-1)return '<p class="search-match"><b>'+fields[i][0]+':</b> '+(pos>50?'.':'')+esc(text.slice(Math.max(0,pos-50),pos+140))+(text.length>pos+140?'.':'')+'</p>';
   }
   return '';
 }
 var TOPICS = [
-  {id:'prompts',name:'Prompts',description:'Comandos, instruções e formas de conversar com IA.',examples:'Ex.: resumir um livro e preparar uma instrução reutilizável.',pattern:/prompt|comando|markdown|mapa mental|resumir livro/},
-  {id:'imagens',name:'Imagens',description:'Fotografia, ilustração, capas e edição visual.',examples:'Ex.: capa de catálogo, foto de produto e iluminação.',pattern:/imagem|imagens|foto|ilustra|capa de revista|design|infogra/},
-  {id:'videos',name:'Vídeos',description:'Criação, edição, legendas, tradução e dublagem.',examples:'Ex.: traduzir uma apresentação de produto.',pattern:/dublagem|legenda|tradutor de video|criar video|gerar video|animacao|animacoes|thumbnail/},
+  {id:'prompts',name:'Prompts',description:'Comandos, instru��es e formas de conversar com IA.',examples:'Ex.: resumir um livro e preparar uma instru��o reutiliz�vel.',pattern:/prompt|comando|markdown|mapa mental|resumir livro/},
+  {id:'imagens',name:'Imagens',description:'Fotografia, ilustra��o, capas e edi��o visual.',examples:'Ex.: capa de cat�logo, foto de produto e ilumina��o.',pattern:/imagem|imagens|foto|ilustra|capa de revista|design|infogra/},
+  {id:'videos',name:'V�deos',description:'Cria��o, edi��o, legendas, tradu��o e dublagem.',examples:'Ex.: traduzir uma apresenta��o de produto.',pattern:/dublagem|legenda|tradutor de video|criar video|gerar video|animacao|animacoes|thumbnail/},
   {id:'agentes',name:'Agentes',description:'Assistentes personalizados, Gems e equipes de IA.',examples:'Ex.: assistente para atendimento e vendas.',pattern:/agente|assistente|\bgems?\b|clone.*ia|claude code/},
-  {id:'automacao',name:'Automação',description:'Integrações, tarefas repetitivas e fluxos de trabalho.',examples:'Ex.: organizar demandas e acompanhar tarefas.',pattern:/automa|workflow|fluxo de trabalho|\bn8n\b|webhook|integrac|plugins|mcp/},
-  {id:'sites',name:'Sites',description:'Criação de páginas, interfaces, aplicativos e testes.',examples:'Ex.: página de produto e teste no celular.',pattern:/site|interface|responsiv|webgpu|replit|aplicativo|web design/}
+  {id:'automacao',name:'Automa��o',description:'Integra��es, tarefas repetitivas e fluxos de trabalho.',examples:'Ex.: organizar demandas e acompanhar tarefas.',pattern:/automa|workflow|fluxo de trabalho|\bn8n\b|webhook|integrac|plugins|mcp/},
+  {id:'sites',name:'Sites',description:'Cria��o de p�ginas, interfaces, aplicativos e testes.',examples:'Ex.: p�gina de produto e teste no celular.',pattern:/site|interface|responsiv|webgpu|replit|aplicativo|web design/}
 ];
 function guideFor(l){return (window.CENTRAL_GUIDES||{})[l.id]||null;}
 function searchableText(l,m,c){
@@ -824,13 +855,13 @@ function linkTopics(l){
 }
 function renderGuides(){
   searchQuery='';document.getElementById('global-search-input').value='';
-  if(!state.loaded){homeEl.innerHTML=stateBlock('Carregando seus guias…');return;}
+  if(!state.loaded){homeEl.innerHTML=stateBlock('Carregando seus guias.');return;}
   var pilot=state.links.filter(function(l){return guideFor(l);});
-  homeEl.innerHTML='<section class="guide-head"><span class="eyebrow">SUA BIBLIOTECA EM AÇÃO</span><h1>Aprenda. Teste. Aplique.</h1><p>Encontre um assunto e transforme suas referências em um próximo passo.</p></section>'
+  homeEl.innerHTML='<section class="guide-head"><span class="eyebrow">SUA BIBLIOTECA EM A��O</span><h1>Aprenda. Teste. Aplique.</h1><p>Encontre um assunto e transforme suas refer�ncias em um pr�ximo passo.</p></section>'
     +'<div class="folder-grid topic-grid">'+TOPICS.map(function(t){var n=state.links.filter(function(l){return linkTopics(l).indexOf(t.id)!==-1;}).length;return '<a class="folder-card" href="#/assunto/'+t.id+'"><span class="folder-top">'+uiIcon('folder')+'<small>'+n+' links</small></span><b>'+t.name+'</b><span>'+t.description+'</span><small>'+t.examples+'</small></a>';}).join('')+'</div>'
-    +'<p class="theme-description">Novos links enviados pelo <a href="https://t.me/WillexLinkBot" target="_blank" rel="noopener">Telegram</a> continuam no fluxo de análise existente. As fichas detalhadas abaixo são o piloto editorial; os demais links mantêm seus resumos e fontes.</p>'
-    +'<p class="theme-description">Assuntos sugeridos pelo conteúdo, sem mover as categorias existentes. Um link pode aparecer em várias pastas.</p>'
-    +'<section><div class="section-heading"><h2>10 fichas para começar</h2><span class="count-chip">'+pilot.length+' disponíveis</span></div><p class="theme-description">Roteiros preparados a partir das transcrições e textos já extraídos. Exemplos sugeridos estão identificados; nem todo vídeo fornece um tutorial completo.</p><div class="library-grid">'+pilot.map(recentCard).join('')+'</div></section>';
+    +'<p class="theme-description">Novos links enviados pelo <a href="https://t.me/WillexLinkBot" target="_blank" rel="noopener">Telegram</a> continuam no fluxo de an�lise existente. As fichas detalhadas abaixo s�o o piloto editorial; os demais links mant�m seus resumos e fontes.</p>'
+    +'<p class="theme-description">Assuntos sugeridos pelo conte�do, sem mover as categorias existentes. Um link pode aparecer em v�rias pastas.</p>'
+    +'<section><div class="section-heading"><h2>10 fichas para come�ar</h2><span class="count-chip">'+pilot.length+' dispon�veis</span></div><p class="theme-description">Roteiros preparados a partir das transcri��es e textos j� extra�dos. Exemplos sugeridos est�o identificados; nem todo v�deo fornece um tutorial completo.</p><div class="library-grid">'+pilot.map(recentCard).join('')+'</div></section>';
 }
 function exampleImageUrl(path){return /^assets\/prompt-examples\/[a-z0-9-]+\.webp$/.test(path||'')?path:'#';}
 function promptExample(visuals,command){
@@ -838,29 +869,32 @@ function promptExample(visuals,command){
   var example=visuals.examples.find(function(e){return e.command===command;});
   if(!example)return '';
   var before=exampleImageUrl(visuals.base),after=exampleImageUrl(example.image);
-  return '<section class="prompt-example" aria-label="'+esc(example.title)+' — antes e depois"><h4>'+esc(example.title)+'</h4><p>'+esc(example.change)+'</p>'
-    +'<div class="example-comparison"><figure><figcaption><b>Antes</b><span>Pessoa fictícia gerada por IA</span></figcaption><a href="'+esc(before)+'" target="_blank" rel="noopener" aria-label="Ampliar foto-base"><img src="'+esc(before)+'" loading="lazy" alt="Foto-base: homem fictício de camiseta cinza em fundo neutro"></a></figure>'
+  return '<section class="prompt-example" aria-label="'+esc(example.title)+' - antes e depois"><h4>'+esc(example.title)+'</h4><p>'+esc(example.change)+'</p>'
+    +'<div class="example-comparison"><figure><figcaption><b>Antes</b><span>Pessoa fict�cia gerada por IA</span></figcaption><a href="'+esc(before)+'" target="_blank" rel="noopener" aria-label="Ampliar foto-base"><img src="'+esc(before)+'" loading="lazy" alt="Foto-base: homem fict�cio de camiseta cinza em fundo neutro"></a></figure>'
     +'<figure><figcaption><b>Depois</b><span>'+esc(example.title)+'</span></figcaption><a href="'+esc(after)+'" target="_blank" rel="noopener" aria-label="Ampliar resultado: '+esc(example.title)+'"><img src="'+esc(after)+'" loading="lazy" alt="Resultado gerado: '+esc(example.title)+'"></a></figure></div>'
-    +'<p class="guide-source">Exemplo criado com '+esc(visuals.generator)+'. A mesma foto-base foi usada nas três demonstrações. O prompt completo abaixo é uma adaptação; o comando curto da fonte não foi testado isoladamente.</p>'
+    +'<p class="guide-source">Exemplo criado com '+esc(visuals.generator)+'. A mesma foto-base foi usada nas tr�s demonstra��es. O prompt completo abaixo � uma adapta��o; o comando curto da fonte n�o foi testado isoladamente.</p>'
     +'<details class="example-prompt"><summary>Ver o prompt completo usado neste resultado</summary><pre>'+esc(example.prompt)+'</pre></details>'
     +'<div class="example-actions"><button class="vid-copy" type="button" data-copy-excerpt="'+esc(example.prompt)+'">Copiar prompt do exemplo</button><a href="'+esc(before)+'" download="pessoa-base.webp">Baixar foto-base</a><a href="'+esc(after)+'" download>Baixar resultado</a></div>'
-    +'<p class="guide-source">Para testar: baixe a foto-base, anexe na ferramenta e cole o prompt. Novas gerações podem variar.</p></section>';
+    +'<p class="guide-source">Para testar: baixe a foto-base, anexe na ferramenta e cole o prompt. Novas gera��es podem variar.</p></section>';
 }
 function guideSection(l){
   var g=guideFor(l);if(!g)return '';
-  return '<section class="application-guide" aria-label="Ficha de aplicação"><div class="guide-heading"><span class="eyebrow">FICHA DE APLICAÇÃO · PILOTO</span><h2>Como aproveitar este conteúdo</h2></div>'
-    +'<div class="guide-source">Roteiro editorial baseado no conteúdo extraído em 20/10/2026. '+(g.visualExamples?'Veja os exemplos gerados e as instruções usadas abaixo.':'Não foi testado na ferramenta citada.')+'</div>'
+  return '<section class="application-guide" aria-label="Ficha de aplica��o"><div class="guide-heading"><span class="eyebrow">FICHA DE APLICA��O � PILOTO</span><h2>Como aproveitar este conte�do</h2></div>'
+    +'<div class="guide-source">Roteiro editorial baseado no conte�do extra�do em 20/10/2026. '+(g.visualExamples?'Veja os exemplos gerados e as instru��es usadas abaixo.':'N�o foi testado na ferramenta citada.')+'</div>'
     +'<h3>Resultado esperado</h3><p>'+esc(g.goal)+'</p><h3>Ferramentas</h3><div class="tool-chips">'+g.tools.map(function(t){return '<span class="tool-chip">'+esc(t)+'</span>';}).join('')+'</div>'
-    +'<h3>'+ (g.complete?'Passo a passo descrito no conteúdo':'O que o conteúdo permite preparar')+'</h3><ol>'+g.steps.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ol>'
+    +'<h3>'+ (g.complete?'Passo a passo descrito no conte�do':'O que o conte�do permite preparar')+'</h3><ol>'+g.steps.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ol>'
     +(g.gap?'<p class="guide-gap"><strong>Falta na fonte:</strong> '+esc(g.gap)+'</p>':'')
-    +(g.extracted.length?'<h3>Comandos citados na fonte</h3><p class="guide-source">Trechos da transcrição ou da tela. A citação não garante que sejam comandos oficiais da ferramenta.</p>'+g.extracted.map(function(t){return '<div class="prompt-box"><pre>'+esc(t)+'</pre><button class="vid-copy" type="button" data-copy-excerpt="'+esc(t)+'">Copiar comando citado</button>'+promptExample(g.visualExamples,t)+'</div>';}).join(''):'<p class="guide-source">O conteúdo extraído não contém um prompt completo para copiar.</p>')
-    +'<h3>Exemplo de aplicação</h3><p>'+esc(g.example)+'</p><div class="suggested-prompt"><span class="guide-source">Sugestão criada para este guia · não é uma transcrição</span><div class="prompt-box"><pre>'+esc(g.prompt)+'</pre><button class="vid-copy" type="button" data-copy-excerpt="'+esc(g.prompt)+'">Copiar sugestão</button></div></div>'
-    +(g.visualExamples?'':'<figure class="guide-visual">'+((l.link_images||[]).length?'<img src="'+esc(safeUrl(l.link_images[0].url))+'" loading="lazy" alt="Prévia do conteúdo original"><figcaption>Referência visual do conteúdo original. O exemplo sugerido acima ainda não foi executado.</figcaption>':'<div class="guide-visual-flow"><span>01 · Escolher objetivo</span><span>02 · Preparar instrução</span><span>03 · Testar e revisar</span></div><figcaption>Esquema ilustrativo para aplicar esta ficha; a fonte não tem uma imagem salva.</figcaption>')+'</figure>')
-    +'<a class="text-action" target="_blank" rel="noopener" href="'+esc(safeUrl(l.raw_url))+'">Conferir conteúdo original ↗</a></section>';
+    +(g.extracted.length?'<h3>Comandos citados na fonte</h3><p class="guide-source">Trechos da transcri��o ou da tela. A cita��o n�o garante que sejam comandos oficiais da ferramenta.</p>'+g.extracted.map(function(t){return '<div class="prompt-box"><pre>'+esc(t)+'</pre><button class="vid-copy" type="button" data-copy-excerpt="'+esc(t)+'">Copiar comando citado</button>'+promptExample(g.visualExamples,t)+'</div>';}).join(''):'<p class="guide-source">O conte�do extra�do n�o cont�m um prompt completo para copiar.</p>')
+    +'<h3>Exemplo de aplica��o</h3><p>'+esc(g.example)+'</p><div class="suggested-prompt"><span class="guide-source">Sugest�o criada para este guia � n�o � uma transcri��o</span><div class="prompt-box"><pre>'+esc(g.prompt)+'</pre><button class="vid-copy" type="button" data-copy-excerpt="'+esc(g.prompt)+'">Copiar sugest�o</button></div></div>'
+    +(g.visualExamples?'':'<figure class="guide-visual">'+((l.link_images||[]).length?'<img src="'+esc(safeUrl(l.link_images[0].url))+'" loading="lazy" alt="Pr�via do conte�do original"><figcaption>Refer�ncia visual do conte�do original. O exemplo sugerido acima ainda n�o foi executado.</figcaption>':'<div class="guide-visual-flow"><span>01 � Escolher objetivo</span><span>02 � Preparar instru��o</span><span>03 � Testar e revisar</span></div><figcaption>Esquema ilustrativo para aplicar esta ficha; a fonte n�o tem uma imagem salva.</figcaption>')+'</figure>')
+    +'<a class="text-action" target="_blank" rel="noopener" href="'+esc(safeUrl(l.raw_url))+'">Conferir conte�do original ?</a></section>';
 }
 
-function personalOptions(selected){ return '<option value="">Sem pasta</option>'+personal.folders.map(function(f){ return '<option value="'+esc(f.id)+'"'+(selected===f.id?' selected':'')+'>'+esc(f.name)+'</option>'; }).join(''); }
-function storageNote(){ return '<div class="storage-note">'+uiIcon('device')+(personalReady?'<span>Pastas, favoritos e tags sincronizados entre dispositivos</span>':'<button class="text-action" type="button" data-unlock>Desbloquear organização com PIN</button>')+'</div>'; }
+function folderChildren(parent){return personal.folders.filter(function(f){return (f.parent||'')===parent;});}
+function folderLabel(folder){var parts=[folder.name],parent=folder.parent;while(parent){var p=personal.folders.find(function(f){return f.id===parent;});if(!p)break;parts.unshift(p.name);parent=p.parent;}return parts.join(' / ');}
+function folderDescendants(id){var ids=new Set([id]),again=true;while(again){again=false;personal.folders.forEach(function(f){if(f.parent&&ids.has(f.parent)&&!ids.has(f.id)){ids.add(f.id);again=true;}});}return ids;}
+function personalOptions(selected){ return '<option value="">Caixa de entrada</option>'+personal.folders.map(function(f){ return '<option value="'+esc(f.id)+'"'+(selected===f.id?' selected':'')+'>'+esc(folderLabel(f))+'</option>'; }).join(''); }
+function storageNote(){ return '<div class="storage-note">'+uiIcon('device')+(personalReady?'<span>Pastas, favoritos e tags sincronizados entre dispositivos</span>':'<button class="text-action" type="button" data-unlock>Desbloquear organiza��o com PIN</button>')+'</div>'; }
 
 function navigation(){
   var hash = location.hash || '#/';
@@ -870,43 +904,44 @@ function navigation(){
     ['#/github','folder','GITHUB',window.GithubLibrary.collect(state.links).length],
     ['#/guias','folder','Guias de IA',10],
     ['#/materiais','folder','Materiais de IA',window.CENTRAL_MATERIALS?.items.length],
-    ['#/favoritos','star','Favoritos',personalReady?state.links.filter(function(l){return metadata(l.id).favorite;}).length:'—'],
+    ['#/favoritos','star','Favoritos',personalReady?state.links.filter(function(l){return metadata(l.id).favorite;}).length:'-'],
+    ['#/entrada','folder','Caixa de entrada',personalReady?state.links.filter(function(l){return !metadata(l.id).folder;}).length:'-'],
     ['#/pastas','folder','Temas e pastas',themeCategories().length],
     ['#/revisar','review','Para revisar',state.links.filter(function(l){return l.needs_review;}).length],
-    ['#/relatorio','report','Relatório',null]
+    ['#/relatorio','report','Relat�rio',null]
   ];
   function navIcon(name){ return name==='report'?ICO.report:uiIcon(name); }
   function navActive(url){ return hash===url || (url==='#/materiais' && materialsActive); }
   var html = '<a href="#/" class="brand"><span class="brand-mark">'+ICO.logo+'</span><span>Central<small>DE LINKS</small></span></a>'
-    + '<div class="workspace-label"><span class="avatar">W</span><div>Meu espaço<small>Biblioteca pessoal</small></div></div>'
+    + '<div class="workspace-label"><span class="avatar">W</span><div>Meu espa�o<small>Biblioteca pessoal</small></div></div>'
     + '<div><div class="nav-label">BIBLIOTECA</div><nav class="side-nav">';
   nav.forEach(function(n){ html += '<a class="nav-item" href="'+n[0]+'"'+(navActive(n[0])?' aria-current="page"':'')+'>'+navIcon(n[1])+'<span>'+n[2]+'</span>'+(n[3]!=null?'<span class="nav-count'+(n[1]==='review'&&n[3]?' warn':'')+'">'+n[3]+'</span>':'')+'</a>'; });
   html += '</nav></div><div><div class="nav-label">TEMAS</div><nav class="side-nav">';
-  themeCategories().forEach(function(c){html += '<a class="nav-item" href="#/tema/'+encodeURIComponent(c.id)+'"'+(hash==='#/tema/'+encodeURIComponent(c.id)?' aria-current="page"':'')+'>'+uiIcon('folder')+'<span>'+esc(c.name)+'</span><span class="nav-count">'+linksByCategory(c.id).length+'</span></a>';});
+  themeCategories().forEach(function(c){html += '<a class="nav-item" href="#/tema/'+encodeURIComponent(c.id)+'"'+(hash==='#/tema/'+encodeURIComponent(c.id)?' aria-current="page"':'')+'>'+uiIcon('folder')+'<span>'+esc(categoryLabel(c))+'</span><span class="nav-count">'+linksByCategory(c.id).length+'</span></a>';});
   html += '</nav></div><div><div class="nav-label">PASTAS PESSOAIS<button class="icon-plain" type="button" data-new-folder aria-label="Criar pasta">'+uiIcon('plus')+'</button></div><nav class="side-nav">';
-  personal.folders.forEach(function(f){html += '<a class="nav-item" href="#/pasta/'+encodeURIComponent(f.id)+'"'+(hash==='#/pasta/'+encodeURIComponent(f.id)?' aria-current="page"':'')+'>'+uiIcon('folder')+'<span>'+esc(f.name)+'</span><span class="nav-count">'+state.links.filter(function(l){return metadata(l.id).folder===f.id;}).length+'</span></a>';});
-  if(!personal.folders.length)html += '<span class="nav-empty">Crie pastas para reunir suas referências por projeto ou interesse.</span>';
-  html += '</nav></div><div class="sidebar-bottom"><a href="https://t.me/WillexLinkBot" target="_blank" rel="noopener">'+uiIcon('send')+'<span>Telegram<small>Envie novos links para o bot</small></span></a><a class="nav-item" href="#/config"'+(hash==='#/config'?' aria-current="page"':'')+'>'+ICO.gear+'Configurações</a></div>';
+   function addPersonalNav(parent,depth){folderChildren(parent).forEach(function(f){html += '<a class="nav-item" style="padding-left:'+(12+depth*12)+'px" href="#/pasta/'+encodeURIComponent(f.id)+'"'+(hash==='#/pasta/'+encodeURIComponent(f.id)?' aria-current="page"':'')+'>'+uiIcon('folder')+'<span>'+esc(f.name)+'</span><span class="nav-count">'+state.links.filter(function(l){return metadata(l.id).folder===f.id;}).length+'</span></a>';addPersonalNav(f.id,depth+1);});} addPersonalNav('',0);
+  if(!personal.folders.length)html += '<span class="nav-empty">Crie pastas para reunir suas refer�ncias por projeto ou interesse.</span>';
+  html += '</nav></div><div class="sidebar-bottom"><a href="https://t.me/WillexLinkBot" target="_blank" rel="noopener">'+uiIcon('send')+'<span>Telegram<small>Envie novos links para o bot</small></span></a><a class="nav-item" href="#/config"'+(hash==='#/config'?' aria-current="page"':'')+'>'+ICO.gear+'Configura��es</a></div>';
   document.getElementById('sidebar').innerHTML = html;
-  var mobileLabels = ['Links','GITHUB','Guias IA','Materiais','Favoritos','Pastas','Revisar','Relatório'];
+  var mobileLabels = ['Links','GITHUB','Guias IA','Materiais','Favoritos','Entrada','Pastas','Revisar','Relat�rio'];
   document.getElementById('mobile-nav').innerHTML = nav.map(function(n,i){return '<a href="'+n[0]+'"'+(navActive(n[0])?' aria-current="page"':'')+'>'+navIcon(n[1])+'<span>'+mobileLabels[i]+'</span></a>';}).join('');
   var title = nav.find(function(n){return navActive(n[0]) || n[0]==='#/github' && hash.indexOf('#/github/')===0;});
   var folder = personal.folders.find(function(f){return '#/pasta/'+encodeURIComponent(f.id)===hash;});
-  document.getElementById('breadcrumb').textContent = title?title[2]:folder?folder.name:hash.indexOf('/config')>=0?'Configurações':hash.indexOf('/link/')>=0?'Leitura':'Categoria';
+  document.getElementById('breadcrumb').textContent = title?title[2]:folder?folder.name:hash.indexOf('/config')>=0?'Configura��es':hash.indexOf('/link/')>=0?'Leitura':'Categoria';
 }
 
 function renderMaterials(categoryId, slug){
   var catalog = window.CENTRAL_MATERIALS;
-  if(!catalog){homeEl.innerHTML=stateBlock('Não foi possível carregar os materiais. Recarregue a página para tentar novamente.');return;}
+  if(!catalog){homeEl.innerHTML=stateBlock('N�o foi poss�vel carregar os materiais. Recarregue a p�gina para tentar novamente.');return;}
   if(homeEl.firstElementChild?.dataset.materialRoute===location.hash)return;
   var names = new Map(catalog.categories);
   var categoryPath = '#/materiais'+(categoryId==='todos'?'':'/'+encodeURIComponent(categoryId));
   var materialRoute = ' data-material-route="'+esc(location.hash)+'"';
   if(slug){
     var item = catalog.items.find(function(item){return item[2]===slug;});
-    if(!item){homeEl.innerHTML=stateBlock('Material não encontrado. <a href="#/materiais">Ver todos os materiais</a>');return;}
+    if(!item){homeEl.innerHTML=stateBlock('Material n�o encontrado. <a href="#/materiais">Ver todos os materiais</a>');return;}
     var title = item[1], url = '/assets/materiais/'+encodeURIComponent(item[2])+'.html', reference = item[3];
-    var referenceLabel = reference && new URL(reference).hostname==='github.com'?'GitHub':'Abrir referência';
+    var referenceLabel = reference && new URL(reference).hostname==='github.com'?'GitHub':'Abrir refer�ncia';
     homeEl.innerHTML='<article class="materials"'+materialRoute+'>'
       +'<a class="text-action" href="'+categoryPath+'">Voltar para '+esc(names.get(categoryId)||'Todos')+'</a>'
       +'<div class="section-heading"><div class="section-title"><h1>'+esc(title)+'</h1><a class="count-chip" href="#/materiais/'+encodeURIComponent(item[0])+'">'+esc(names.get(item[0]))+'</a></div></div>'
@@ -925,8 +960,8 @@ function renderMaterials(categoryId, slug){
       var id = category[0];
       return '<a class="btn-soft" href="#/materiais'+(id==='todos'?'':'/'+encodeURIComponent(id))+'"'+(id===categoryId?' aria-current="page"':'')+'>'+esc(category[1])+' <span>'+counts.get(id)+'</span></a>';
     }).join('')+'</nav>'
-    +'<label class="search github-search">'+ICO.search+'<input id="material-search" type="search" placeholder="Buscar materiais…" aria-label="Buscar materiais"></label>'
-    +'<div class="section-heading"><h2>'+esc(categoryId==='todos'?'Todos':names.get(categoryId)||'Categoria não encontrada')+'</h2><span id="material-count" class="hint" role="status"></span></div>'
+    +'<label class="search github-search">'+ICO.search+'<input id="material-search" type="search" placeholder="Buscar materiais." aria-label="Buscar materiais"></label>'
+    +'<div class="section-heading"><h2>'+esc(categoryId==='todos'?'Todos':names.get(categoryId)||'Categoria n�o encontrada')+'</h2><span id="material-count" class="hint" role="status"></span></div>'
     +'<div class="library-grid" id="material-results"></div></section>';
   var input = document.getElementById('material-search');
   var results = document.getElementById('material-results');
@@ -946,7 +981,7 @@ function renderMaterials(categoryId, slug){
 var githubDescriptions = new Map();
 function renderGithub(categoryId){
   searchQuery='';document.getElementById('global-search-input').value='';
-  if(!state.loaded){homeEl.innerHTML=stateBlock('Carregando repositórios…');return;}
+  if(!state.loaded){homeEl.innerHTML=stateBlock('Carregando reposit�rios.');return;}
   var repos=window.GithubLibrary.collect(state.links);
   var groups=new Map();
   repos.forEach(function(repo){
@@ -957,13 +992,13 @@ function renderGithub(categoryId){
   });
   var categories=Array.from(groups.values()).sort(function(a,b){return a.name.localeCompare(b.name,'pt-BR');});
   var selected=groups.get(categoryId);
-  homeEl.innerHTML='<section class="github-library"><div class="section-heading"><div class="section-title"><h1>GITHUB</h1><span class="count-chip">'+repos.length+' repositórios</span></div><button type="button" class="btn-soft" data-refresh-library>Atualizar</button></div>'
-    +'<p class="theme-description">Repositórios enviados pelo Telegram ou citados nos conteúdos salvos. Novos links aparecem aqui após o processamento e a atualização da biblioteca.</p>'
-    +'<div class="folder-grid github-categories"><a class="folder-card" href="#/github"'+(!categoryId?' aria-current="page"':'')+'><span class="folder-top">'+uiIcon('folder')+'</span><b>Todos os repositórios</b><small>'+repos.length+' repositórios</small></a>'
-    +categories.map(function(c){return '<a class="folder-card" href="#/github/'+encodeURIComponent(c.id)+'"'+(c.id===categoryId?' aria-current="page"':'')+'><span class="folder-top">'+uiIcon('folder')+'</span><b>'+esc(c.name)+'</b><small>'+c.count+' repositórios</small></a>';}).join('')+'</div>'
-    +'<div class="section-heading"><h2>'+esc(selected?selected.name:categoryId?'Categoria não encontrada':'Todos os repositórios')+'</h2><span id="github-count" class="hint" role="status"></span></div>'
-    +'<label class="search github-search">'+ICO.search+'<input id="github-search" type="search" placeholder="Buscar repositório ou função…" aria-label="Buscar repositórios"></label>'
-    +'<div id="github-results" class="github-grid"></div><p class="hint">A URL .git permite clonar o código. Consulte o README do repositório para instalar e executar.</p></section>';
+  homeEl.innerHTML='<section class="github-library"><div class="section-heading"><div class="section-title"><h1>GITHUB</h1><span class="count-chip">'+repos.length+' reposit�rios</span></div><button type="button" class="btn-soft" data-refresh-library>Atualizar</button></div>'
+    +'<p class="theme-description">Reposit�rios enviados pelo Telegram ou citados nos conte�dos salvos. Novos links aparecem aqui ap�s o processamento e a atualiza��o da biblioteca.</p>'
+    +'<div class="folder-grid github-categories"><a class="folder-card" href="#/github"'+(!categoryId?' aria-current="page"':'')+'><span class="folder-top">'+uiIcon('folder')+'</span><b>Todos os reposit�rios</b><small>'+repos.length+' reposit�rios</small></a>'
+    +categories.map(function(c){return '<a class="folder-card" href="#/github/'+encodeURIComponent(c.id)+'"'+(c.id===categoryId?' aria-current="page"':'')+'><span class="folder-top">'+uiIcon('folder')+'</span><b>'+esc(c.name)+'</b><small>'+c.count+' reposit�rios</small></a>';}).join('')+'</div>'
+    +'<div class="section-heading"><h2>'+esc(selected?selected.name:categoryId?'Categoria n�o encontrada':'Todos os reposit�rios')+'</h2><span id="github-count" class="hint" role="status"></span></div>'
+    +'<label class="search github-search">'+ICO.search+'<input id="github-search" type="search" placeholder="Buscar reposit�rio ou fun��o." aria-label="Buscar reposit�rios"></label>'
+    +'<div id="github-results" class="github-grid"></div><p class="hint">A URL .git permite clonar o c�digo. Consulte o README do reposit�rio para instalar e executar.</p></section>';
   function show(){
     var query=normalizeSearch(document.getElementById('github-search').value);
     var visible=repos.filter(function(repo){return (!categoryId||repo.categoryId===categoryId)&&normalizeSearch(repo.name+' '+repo.summary+' '+(repo.officialDescription||'')).includes(query);});
@@ -973,11 +1008,11 @@ function renderGithub(categoryId){
       var category=groups.get(repo.categoryId);
       return '<article class="library-card repo-card" data-repo-key="'+esc(repo.key)+'"><span class="analysis-badge">'+esc(category.name)+'</span>'
         +'<h3><a href="'+esc(repo.url)+'" target="_blank" rel="noopener noreferrer">'+esc(repo.name)+' '+uiIcon('arrow')+'</a></h3>'
-        +'<div><h4>Função e aplicação</h4><p class="repo-description">'+esc(repo.summary||'Consultando a descrição pública do repositório…')+'</p><small class="repo-description-source">'+(repo.summary?(repo.inferred?'Resumo estimado do conteúdo salvo.':'Resumo do conteúdo salvo no Telegram.'):'')+'</small></div>'
+        +'<div><h4>Fun��o e aplica��o</h4><p class="repo-description">'+esc(repo.summary||'Consultando a descri��o p�blica do reposit�rio.')+'</p><small class="repo-description-source">'+(repo.summary?(repo.inferred?'Resumo estimado do conte�do salvo.':'Resumo do conte�do salvo no Telegram.'):'')+'</small></div>'
         +'<a class="repo-url" href="'+esc(repo.url)+'" target="_blank" rel="noopener noreferrer">'+esc(repo.url)+'</a>'
         +'<label class="repo-clone"><span>URL .git para clonar</span><input readonly aria-label="URL .git de '+esc(repo.name)+'" value="'+esc(repo.cloneUrl)+'"></label>'
-        +'<div class="repo-actions"><button class="btn-soft primary" type="button" data-copy-repo>Copiar URL .git</button><a class="text-action" href="#/link/'+encodeURIComponent(repo.sourceId)+'">Ver conteúdo de origem</a></div></article>';
-    }).join(''):stateBlock(repos.length?'Nenhum repositório encontrado para este filtro.':'Envie um link como github.com/autor/projeto pelo Telegram. Perfis e organizações sem um projeto não entram nesta pasta.');
+        +'<div class="repo-actions"><button class="btn-soft primary" type="button" data-copy-repo>Copiar URL .git</button><a class="text-action" href="#/link/'+encodeURIComponent(repo.sourceId)+'">Ver conte�do de origem</a></div></article>';
+    }).join(''):stateBlock(repos.length?'Nenhum reposit�rio encontrado para este filtro.':'Envie um link como github.com/autor/projeto pelo Telegram. Perfis e organiza��es sem um projeto n�o entram nesta pasta.');
     var pending=visible.filter(function(repo){return !repo.summary;});
     async function describe(){
       while(pending.length){
@@ -987,8 +1022,8 @@ function renderGithub(categoryId){
         repo.officialDescription=typeof data.description==='string'?data.description:'';
         var card=Array.from(results.querySelectorAll('[data-repo-key]')).find(function(el){return el.dataset.repoKey===repo.key;});
         if(!card)continue;
-        card.querySelector('.repo-description').textContent=typeof data.description==='string'&&data.description?data.description:'Não há resumo específico disponível. Abra o repositório ou o conteúdo de origem para consultar sua função.';
-        card.querySelector('.repo-description-source').textContent=data.description?'Descrição pública do GitHub, no idioma original.':data.unavailable?'Não foi possível consultar a descrição pública agora.':'O repositório não informou uma descrição pública.';
+        card.querySelector('.repo-description').textContent=typeof data.description==='string'&&data.description?data.description:'N�o h� resumo espec�fico dispon�vel. Abra o reposit�rio ou o conte�do de origem para consultar sua fun��o.';
+        card.querySelector('.repo-description-source').textContent=data.description?'Descri��o p�blica do GitHub, no idioma original.':data.unavailable?'N�o foi poss�vel consultar a descri��o p�blica agora.':'O reposit�rio n�o informou uma descri��o p�blica.';
       }
     }
     for(var i=0;i<Math.min(3,pending.length);i++)describe();
@@ -997,54 +1032,56 @@ function renderGithub(categoryId){
   show();
 }
 function folderCard(f){
-  var count = state.links.filter(function(l){return metadata(l.id).folder===f.id;}).length;
+  var children=folderDescendants(f.id),count = state.links.filter(function(l){return children.has(metadata(l.id).folder);}).length;
   return '<a class="folder-card" href="#/pasta/'+encodeURIComponent(f.id)+'"><span class="folder-top">'+uiIcon('folder')+'</span><b>'+esc(f.name)+'</b><small>'+count+' link'+(count===1?'':'s')+'</small></a>';
 }
 function themeFolderCard(category){
   var links=linksByCategory(category.id),review=links.filter(function(l){return l.needs_review;}).length;
-  return '<a class="folder-card theme-folder" data-theme-id="'+esc(category.id)+'" href="#/tema/'+encodeURIComponent(category.id)+'"><span class="folder-top">'+uiIcon('folder')+uiIcon('arrow')+'</span><b>'+esc(category.name)+'</b><small><span class="theme-link-count">'+links.length+'</span> link'+(links.length===1?'':'s')+'</small>'+(review?'<span class="theme-review-count">'+review+' para revisar</span>':'<span class="theme-reviewed">Classificação atual</span>')+'</a>';
+  var children=state.categories.filter(function(c){return c.parent_id===category.id;});
+  return '<div class="folder-box"><a class="folder-card theme-folder" data-theme-id="'+esc(category.id)+'" href="#/tema/'+encodeURIComponent(category.id)+'"><span class="folder-top">'+uiIcon('folder')+uiIcon('arrow')+'</span><b>'+esc(category.name)+'</b><small><span class="theme-link-count">'+links.length+'</span> link'+(links.length===1?'':'s')+'</small>'+(review?'<span class="theme-review-count">'+review+' para revisar</span>':'<span class="theme-reviewed">Classifica��o atual</span>')+'</a>'+(category.id==='__uncategorized'?'':'<div class="folder-actions"><button class="text-action" type="button" data-new-category="'+esc(category.id)+'">'+uiIcon('plus')+'Subcategoria</button></div>')+(children.length?'<div class="folder-grid theme-folder-grid theme-children">'+children.map(themeFolderCard).join('')+'</div>':'')+'</div>';
 }
 function thematicFolders(){
-  var categories=themeCategories();
-  return categories.length?'<div class="folder-grid theme-folder-grid">'+categories.map(themeFolderCard).join('')+'</div>':stateBlock('Os temas aparecerão aqui quando os primeiros links forem processados.');
+  var categories=themeCategories().filter(function(c){return !c.parent_id;});
+  return categories.length?'<div class="folder-grid theme-folder-grid">'+categories.map(themeFolderCard).join('')+'</div>':stateBlock('Os temas aparecer�o aqui quando os primeiros links forem processados.');
 }
 function emptyFolders(){return '<div class="folder-empty"><div><b>Um lugar para cada projeto.</b>Crie uma pasta e adicione links pela tela de leitura.</div><button class="btn-soft primary" data-new-folder type="button">'+uiIcon('plus')+'Criar pasta</button></div>';}
 function renderHome(){
   document.getElementById('global-search-input').value=searchQuery;
-  if(!state.loaded && !state.error){homeEl.innerHTML=stateBlock('Carregando sua biblioteca…');return;}
-  if(state.error){homeEl.innerHTML=stateBlock('Não foi possível atualizar seus links.<div class="empty-actions"><button class="btn-soft primary" type="button" data-retry>Tentar novamente</button></div>');return;}
+  if(!state.loaded && !state.error){homeEl.innerHTML=stateBlock('Carregando sua biblioteca.');return;}
+  if(state.error){homeEl.innerHTML=stateBlock('N�o foi poss�vel atualizar seus links.<div class="empty-actions"><button class="btn-soft primary" type="button" data-retry>Tentar novamente</button></div>');return;}
   if(!personalReady && libraryView!=='all' && libraryView!=='folders'){
-    homeEl.innerHTML='<div class="tema-head"><h1>Sua organização pessoal</h1><p class="hint">Use o PIN da aplicação para acessar pastas, favoritos e tags em qualquer dispositivo.</p></div>'+storageNote();return;
+    homeEl.innerHTML='<div class="tema-head"><h1>Sua organiza��o pessoal</h1><p class="hint">Use o PIN da aplica��o para acessar pastas, favoritos e tags em qualquer dispositivo.</p></div>'+storageNote();return;
   }
   var currentFolder = personal.folders.find(function(f){return f.id===activeFolder;});
-  if(libraryView==='folder'&&!currentFolder){homeEl.innerHTML=stateBlock('Pasta não encontrada. <a href="#/pastas">Ver minhas pastas</a>');return;}
+  if(libraryView==='folder'&&!currentFolder){homeEl.innerHTML=stateBlock('Pasta n�o encontrada. <a href="#/pastas">Ver minhas pastas</a>');return;}
   var html = '';
   if(libraryView==='folders'){
     var reviewTotal=state.links.filter(function(l){return l.needs_review;}).length;
-    html = '<section><div class="section-heading"><div class="section-title"><h1>Pastas por tema</h1><span class="count-chip">'+state.links.length+' links</span></div></div><p class="theme-description">Cada link aparece na pasta correspondente à sua categoria atual.</p>'+thematicFolders()+'</section>';
-    if(reviewTotal)html += '<a class="review-cta" href="#/revisar">'+uiIcon('review')+'<span class="review-message">'+reviewTotal+' classificações para revisar<small>Esses links continuam em suas pastas atuais até a revisão.</small></span>'+uiIcon('arrow')+'</a>';
-    html += '<section class="personal-folder-section"><div class="section-heading"><h2>Pastas pessoais</h2>'+(personalReady?'<button class="btn-soft primary" data-new-folder type="button">'+uiIcon('plus')+'Nova pasta</button>':'')+'</div><p class="theme-description">Coleções adicionais por projeto ou interesse, além dos temas.</p>'+storageNote();
-    if(personalReady)html += personal.folders.length?'<div class="folder-grid folder-management">'+personal.folders.map(function(f){return '<div class="folder-box">'+folderCard(f)+'<div class="folder-actions"><button class="text-action" data-edit-folder="'+esc(f.id)+'" type="button">'+uiIcon('edit')+'Renomear</button><button class="icon-plain" data-remove-folder="'+esc(f.id)+'" type="button" aria-label="Remover pasta '+esc(f.name)+'">'+ICO.trash+'</button></div></div>';}).join('')+'</div>':emptyFolders();
+     html = '<section><div class="section-heading"><div class="section-title"><h1>Pastas por tema</h1><span class="count-chip">'+state.links.length+' links</span></div><button class="btn-soft primary" type="button" data-new-category="">'+uiIcon('plus')+'Nova categoria</button></div><p class="theme-description">Cada link aparece na pasta correspondente � sua categoria atual.</p>'+thematicFolders()+'</section>';
+    if(reviewTotal)html += '<a class="review-cta" href="#/revisar">'+uiIcon('review')+'<span class="review-message">'+reviewTotal+' classifica��es para revisar<small>Esses links continuam em suas pastas atuais at� a revis�o.</small></span>'+uiIcon('arrow')+'</a>';
+    html += '<section class="personal-folder-section"><div class="section-heading"><h2>Pastas pessoais</h2>'+(personalReady?'<button class="btn-soft primary" data-new-folder type="button">'+uiIcon('plus')+'Nova pasta</button>':'')+'</div><p class="theme-description">Cole��es adicionais por projeto ou interesse, al�m dos temas.</p>'+storageNote();
+     if(personalReady)html += personal.folders.length?'<div class="folder-grid folder-management">'+personal.folders.map(function(f){return '<div class="folder-box" style="margin-left:'+(f.parent?16:0)+'px">'+folderCard(f)+'<div class="folder-actions"><button class="text-action" data-edit-folder="'+esc(f.id)+'" type="button">'+uiIcon('edit')+'Editar</button><button class="icon-plain" data-remove-folder="'+esc(f.id)+'" type="button" aria-label="Remover pasta '+esc(f.name)+'">'+ICO.trash+'</button></div></div>';}).join('')+'</div>':emptyFolders();
     html += '</section>';
     homeEl.innerHTML=html;return;
   }
   if(libraryView==='all'&&!activeTopic&&!searchQuery&&!filterCategory&&filterType==='all'){
-    html += '<section class="hero"><div class="landscape" aria-hidden="true"><div class="sun"></div><div class="mountains"></div><div class="grid-floor"></div></div><div class="hero-copy"><div class="eyebrow">SEU UNIVERSO DE CONTEÚDO</div><h1>Boas ideias.<br><em>Sempre à mão.</em></h1><p>Salve, organize e reencontre o que importa.</p><a class="primary-link" href="https://t.me/WillexLinkBot" target="_blank" rel="noopener">'+uiIcon('plus')+'Adicionar pelo Telegram</a></div><div class="hero-monogram" aria-hidden="true"><span>CL</span></div></section>';
-    html += '<section class="guide-teaser"><div><span class="eyebrow">DO LINK À PRÁTICA</span><h2>Explore seus guias de IA</h2><p>Prompts, imagens, vídeos, agentes, automação e sites. Comece pelas 10 fichas do piloto.</p></div><a class="primary-link" href="#/guias">Abrir pastas e exemplos →</a></section>';
+    html += '<section class="hero"><div class="landscape" aria-hidden="true"><div class="sun"></div><div class="mountains"></div><div class="grid-floor"></div></div><div class="hero-copy"><div class="eyebrow">SEU UNIVERSO DE CONTE�DO</div><h1>Boas ideias.<br><em>Sempre � m�o.</em></h1><p>Salve, organize e reencontre o que importa.</p><a class="primary-link" href="https://t.me/WillexLinkBot" target="_blank" rel="noopener">'+uiIcon('plus')+'Adicionar pelo Telegram</a></div><div class="hero-monogram" aria-hidden="true"><span>CL</span></div></section>';
+    html += '<section class="guide-teaser"><div><span class="eyebrow">DO LINK � PR�TICA</span><h2>Explore seus guias de IA</h2><p>Prompts, imagens, v�deos, agentes, automa��o e sites. Comece pelas 10 fichas do piloto.</p></div><a class="primary-link" href="#/guias">Abrir pastas e exemplos </a></section>';
     html += '<section><div class="section-heading"><h2>Seus links por tema</h2><a class="text-action" href="#/pastas">Temas e pastas '+uiIcon('arrow')+'</a></div>'+thematicFolders()+'</section>';
   }
   var reviewCount=state.links.filter(function(l){return l.needs_review;}).length;
-  if(reviewCount&&libraryView==='all'&&!searchQuery) html += '<a href="#/revisar" class="review-cta">'+uiIcon('review')+'<span class="review-message">'+reviewCount+' links para revisar<small>A IA sugere a categoria. Você confirma.</small></span>'+uiIcon('arrow')+'</a>';
+  if(reviewCount&&libraryView==='all'&&!searchQuery) html += '<a href="#/revisar" class="review-cta">'+uiIcon('review')+'<span class="review-message">'+reviewCount+' links para revisar<small>A IA sugere a categoria. Voc� confirma.</small></span>'+uiIcon('arrow')+'</a>';
   var filtered=filteredLibrary();
   var topic=TOPICS.find(function(t){return t.id===activeTopic;});
-  var heading=topic?topic.name:libraryView==='favorites'?'Favoritos':libraryView==='folder'?currentFolder.name:searchQuery?'Resultados da pesquisa':'Sua biblioteca';
-  if(topic)html+='<a class="text-action" href="#/guias">← Todos os assuntos de IA</a><p class="theme-description">'+esc(topic.description)+' Um link pode aparecer em mais de um assunto. A categoria original é preservada.</p>';
+  var heading=topic?topic.name:libraryView==='favorites'?'Favoritos':libraryView==='inbox'?'Caixa de entrada':libraryView==='folder'?currentFolder.name:searchQuery?'Resultados da pesquisa':'Sua biblioteca';
+  if(topic)html+='<a class="text-action" href="#/guias"> Todos os assuntos de IA</a><p class="theme-description">'+esc(topic.description)+' Um link pode aparecer em mais de um assunto. A categoria original � preservada.</p>';
   html += '<section><div class="section-heading"><div class="section-title"><h1>'+esc(heading)+'</h1><span class="count-chip">'+filtered.length+' links</span></div><button type="button" class="text-action" id="btn-pdf-home">'+ICO.report+'Gerar PDF</button></div>';
-  html += '<div class="library-toolbar"><label class="search">'+ICO.search+'<input id="search-input" type="search" aria-label="Buscar links, categorias e tags" placeholder="O que você quer fazer? Ex.: animar foto" value="'+esc(searchQuery)+'"></label><select class="filter-select" id="category-filter" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option>'+state.categories.map(function(c){return '<option value="'+esc(c.id)+'"'+(filterCategory===c.id?' selected':'')+'>'+esc(c.name)+'</option>';}).join('')+'</select><select class="filter-select" id="sort-order" aria-label="Ordenar links"><option value="recent"'+(sortOrder==='recent'?' selected':'')+'>Mais recentes</option><option value="title"'+(sortOrder==='title'?' selected':'')+'>Título A–Z</option></select></div>';
-  html += '<label class="analysis-filter-label">Estado do conteúdo <select class="filter-select" id="analysis-filter">'+[['all','Todos os estados'],['pending','Aguardando / em andamento'],['done','Analisado'],['unavailable','Acesso indisponível / falhou'],['review','Precisa de revisão']].map(function(o){return '<option value="'+o[0]+'"'+(filterAnalysis===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></label>';
-  html += '<div class="filter-row"><div class="type-filters" aria-label="Filtrar por formato">'+[['all','Todos'],['video','Vídeos'],['image','Imagens'],['link','Outros links']].map(function(t){return '<button type="button" data-filter-type="'+t[0]+'" aria-pressed="'+(filterType===t[0])+'">'+t[1]+'</button>';}).join('')+'</div>'+storageNote()+'</div>';
-  html += '<div class="library-grid" id="library-results">'+(filtered.length?filtered.slice(0,visibleLimit).map(recentCard).join(''):stateBlock(libraryView==='favorites'&&!searchQuery?'Marque a estrela de um link para encontrá-lo aqui.':'Nenhum link encontrado para este filtro.'))+'</div><div class="more-row">'+(filtered.length>visibleLimit?'<button class="btn-soft" type="button" id="show-more">Mostrar mais links ('+(filtered.length-visibleLimit)+')</button>':'')+'</div></section>';
-  html += '<div class="library-bottom"><span>'+state.links.length+' links · '+state.categories.length+' categorias</span><a href="#/relatorio">Abrir relatório completo '+uiIcon('arrow')+'</a></div>';
+  html += '<div class="library-toolbar"><label class="search">'+ICO.search+'<input id="search-input" type="search" aria-label="Buscar links, categorias e tags" placeholder="O que voc� quer fazer? Ex.: animar foto" value="'+esc(searchQuery)+'"></label><select class="filter-select" id="category-filter" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option>'+state.categories.map(function(c){return '<option value="'+esc(c.id)+'"'+(filterCategory===c.id?' selected':'')+'>'+esc(categoryLabel(c))+'</option>';}).join('')+'</select><select class="filter-select" id="sort-order" aria-label="Ordenar links"><option value="recent"'+(sortOrder==='recent'?' selected':'')+'>Mais recentes</option><option value="title"'+(sortOrder==='title'?' selected':'')+'>T�tulo A-Z</option></select></div>';
+  html += '<label class="analysis-filter-label">Estado do conte�do <select class="filter-select" id="analysis-filter">'+[['all','Todos os estados'],['pending','Aguardando / em andamento'],['done','Analisado'],['unavailable','Acesso indispon�vel / falhou'],['review','Precisa de revis�o']].map(function(o){return '<option value="'+o[0]+'"'+(filterAnalysis===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></label>';
+  html += '<div class="filter-row"><div class="type-filters" aria-label="Filtrar por formato">'+[['all','Todos'],['video','V�deos'],['image','Imagens'],['link','Outros links']].map(function(t){return '<button type="button" data-filter-type="'+t[0]+'" aria-pressed="'+(filterType===t[0])+'">'+t[1]+'</button>';}).join('')+'</div>'+storageNote()+'</div>';
+  html += '<div class="bulk-toolbar"><label><input type="checkbox" id="select-filtered"> Selecionar '+filtered.length+' resultados</label><span id="selection-count">'+selectedLinks.size+' selecionados</span><button class="btn-soft" type="button" data-bulk-open'+(selectedLinks.size?'':' disabled')+'>A��es em lote</button>'+(bulkUndo?'<button class="btn-soft" type="button" data-bulk-undo>Desfazer �ltima movimenta��o</button>':'')+'</div>';
+  html += '<div class="library-grid" id="library-results">'+(filtered.length?filtered.slice(0,visibleLimit).map(recentCard).join(''):stateBlock(libraryView==='favorites'&&!searchQuery?'Marque a estrela de um link para encontr�-lo aqui.':'Nenhum link encontrado para este filtro.'))+'</div><div class="more-row">'+(filtered.length>visibleLimit?'<button class="btn-soft" type="button" id="show-more">Mostrar mais links ('+(filtered.length-visibleLimit)+')</button>':'')+'</div></section>';
+  html += '<div class="library-bottom"><span>'+state.links.length+' links � '+state.categories.length+' categorias</span><a href="#/relatorio">Abrir relat�rio completo '+uiIcon('arrow')+'</a></div>';
   homeEl.innerHTML=html;
   var input=document.getElementById('search-input');
   input.addEventListener('input',function(){searchQuery=input.value;document.getElementById('global-search-input').value=searchQuery;visibleLimit=12;updateResults();});
@@ -1058,10 +1095,11 @@ function renderHome(){
 }
 function filteredLibrary(){
   var terms=searchTerms(searchQuery);
+  var folderIds=libraryView==='folder'?folderDescendants(activeFolder):null,categoryIds=filterCategory?new Set([filterCategory].concat(categoryDescendants(filterCategory))):null;
   var items=state.links.filter(function(l){
     var m=metadata(l.id),c=catById(l.category_id);
     var format=isVideo(l.media_type)?'video':/image|photo|carousel|carrossel/i.test(l.media_type||'')?'image':'link';
-    return matchesAnalysis(l,filterAnalysis)&&(!activeTopic||linkTopics(l).indexOf(activeTopic)!==-1)&&(libraryView!=='favorites'||m.favorite)&&(libraryView!=='folder'||m.folder===activeFolder)&&(!filterCategory||l.category_id===filterCategory)&&(filterType==='all'||filterType===format)&&matchesQuery(searchableText(l,m,c),terms);
+     return matchesAnalysis(l,filterAnalysis)&&(!activeTopic||linkTopics(l).indexOf(activeTopic)!==-1)&&(libraryView!=='favorites'||m.favorite)&&(libraryView!=='folder'||folderIds.has(m.folder))&&(libraryView!=='inbox'||!m.folder)&&( !categoryIds||categoryIds.has(l.category_id))&&(filterType==='all'||filterType===format)&&matchesQuery(searchableText(l,m,c),terms);
   });
   return sortOrder==='title'?items.slice().sort(function(a,b){return (a.title||'').localeCompare(b.title||'','pt-BR');}):items;
 }
@@ -1073,36 +1111,37 @@ function updateResults(){
   homeEl.querySelector('.more-row').innerHTML=items.length>visibleLimit?'<button class="btn-soft" type="button" id="show-more">Mostrar mais links ('+(items.length-visibleLimit)+')</button>':'';
   homeEl.querySelectorAll('[data-filter-type]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.filterType===filterType);});
   homeEl.querySelectorAll('.storage-note').forEach(function(note){note.outerHTML=storageNote();});
+  var count=document.getElementById('selection-count'),bulk=document.querySelector('[data-bulk-open]');if(count)count.textContent=selectedLinks.size+' selecionados';if(bulk)bulk.disabled=!selectedLinks.size;
 }
 function recentCard(l){
   var cat=catById(l.category_id),m=metadata(l.id),cited=(l.cited_links||[]).length;
   var images=(l.link_images||[]).slice().sort(function(a,b){return a.position-b.position;});
-  return '<article class="library-card"><div class="library-card-top"><span class="source-icon">'+(images.length?'<img src="'+esc(safeUrl(images[0].url))+'" loading="lazy" alt="">':uiIcon(isVideo(l.media_type)?'video':'tag'))+'</span><span class="source-domain">'+esc(domainOf(l.raw_url))+'</span><button class="icon-plain favorite-btn" type="button" data-favorite="'+esc(l.id)+'" aria-label="'+(m.favorite?'Remover dos favoritos: ':'Favoritar: ')+esc(l.title||'Link')+'" aria-pressed="'+!!m.favorite+'">'+uiIcon('star')+'</button></div><a class="library-title" href="#/link/'+encodeURIComponent(l.id)+'">'+esc(l.title||'Conteúdo sem título')+'</a><p class="library-summary">'+esc(l.summary||l.caption||'Abra o conteúdo para consultar os links e referências disponíveis.')+'</p>'+searchSnippet(l)+(m.tags.length?'<div class="library-tags">'+m.tags.slice(0,4).map(function(t){return '<span class="library-tag">#'+esc(t)+'</span>';}).join('')+'</div>':'')+(guideFor(l)?'<a class="guide-card-badge" href="#/link/'+encodeURIComponent(l.id)+'">Ficha com passos e exemplo →</a>':'')+analysisBadge(l)+'<div class="library-card-bottom">'+(cat?'<a href="#/tema/'+encodeURIComponent(cat.id)+'">'+esc(cat.name)+'</a>':'<span>Sem categoria</span>')+(l.needs_review?'<a class="review-chip" href="#/revisar">Revisar tema</a>':'<span>'+cited+' referências · '+esc(timeAgo(l.processed_at))+'</span>')+'</div></article>';
+  return '<article class="library-card"><div class="library-card-top"><label class="bulk-check"><input type="checkbox" data-select-link="'+esc(l.id)+'"'+(selectedLinks.has(l.id)?' checked':'')+' aria-label="Selecionar '+esc(l.title||'link')+'"></label><span class="source-icon">'+(images.length?'<img src="'+esc(safeUrl(images[0].url))+'" loading="lazy" alt="">':uiIcon(isVideo(l.media_type)?'video':'tag'))+'</span><span class="source-domain">'+esc(domainOf(l.raw_url))+'</span><button class="icon-plain favorite-btn" type="button" data-favorite="'+esc(l.id)+'" aria-label="'+(m.favorite?'Remover dos favoritos: ':'Favoritar: ')+esc(l.title||'Link')+'" aria-pressed="'+!!m.favorite+'">'+uiIcon('star')+'</button></div><a class="library-title" href="#/link/'+encodeURIComponent(l.id)+'">'+esc(l.title||'Conte�do sem t�tulo')+'</a><p class="library-summary">'+esc(l.summary||l.caption||'Abra o conte�do para consultar os links e refer�ncias dispon�veis.')+'</p>'+searchSnippet(l)+(m.tags.length?'<div class="library-tags">'+m.tags.slice(0,4).map(function(t){return '<span class="library-tag">#'+esc(t)+'</span>';}).join('')+'</div>':'')+(guideFor(l)?'<a class="guide-card-badge" href="#/link/'+encodeURIComponent(l.id)+'">Ficha com passos e exemplo </a>':'')+analysisBadge(l)+'<div class="library-card-bottom">'+(cat?'<a href="#/tema/'+encodeURIComponent(cat.id)+'">'+esc(categoryLabel(cat))+'</a>':'<span>Sem categoria</span>')+(l.needs_review?'<a class="review-chip" href="#/revisar">Revisar tema</a>':'<span>'+cited+' refer�ncias � '+esc(timeAgo(l.processed_at))+'</span>')+'</div></article>';
 }
 function openFolderDialog(id){
   if(!personalReady){ensurePersonal().then(function(){navigation();openFolderDialog(id);}).catch(function(err){notify(err.message,true);});return;}
   var existing=personal.folders.find(function(f){return f.id===id;});
   var dialog=document.getElementById('library-dialog');dialogReturnFocus=document.activeElement;
-  dialog.innerHTML='<form id="folder-form"><div class="dialog-head"><h2 id="dialog-title">'+(existing?'Renomear pasta':'Nova pasta')+'</h2><button type="button" class="icon-plain" data-close-dialog aria-label="Fechar">'+ICO.close+'</button></div><label class="field">Nome da pasta<input id="folder-name" required maxlength="60" value="'+esc(existing?existing.name:'')+'" placeholder="Ex.: Meu próximo projeto" autofocus></label>'+storageNote()+'<p id="folder-error" role="alert"></p><button class="btn-soft primary" type="submit">Salvar pasta</button></form>';
+  dialog.innerHTML='<form id="folder-form"><div class="dialog-head"><h2 id="dialog-title">'+(existing?'Editar pasta':'Nova pasta')+'</h2><button type="button" class="icon-plain" data-close-dialog aria-label="Fechar">'+ICO.close+'</button></div><label class="field">Nome da pasta<input id="folder-name" required maxlength="60" value="'+esc(existing?existing.name:'')+'" placeholder="Ex.: Meu pr�ximo projeto" autofocus></label><label class="field">Subpasta de<select id="folder-parent"><option value="">Nenhuma (pasta principal)</option>'+personal.folders.filter(function(f){return f.id!==id&&!folderDescendants(id||'').has(f.id);}).map(function(f){return '<option value="'+esc(f.id)+'"'+((existing&&existing.parent===f.id)?' selected':'')+'>'+esc(folderLabel(f))+'</option>';}).join('')+'</select></label>'+storageNote()+'<p id="folder-error" role="alert"></p><button class="btn-soft primary" type="submit">Salvar pasta</button></form>';
   dialog.showModal();
   document.getElementById('folder-form').addEventListener('submit',function(e){
     e.preventDefault();var name=document.getElementById('folder-name').value.trim(),error=document.getElementById('folder-error');
     if(!name){error.textContent='Digite um nome para a pasta.';return;}
-    if(personal.folders.some(function(f){return f.id!==id&&normalizeSearch(f.name)===normalizeSearch(name);})){error.textContent='Já existe uma pasta com esse nome.';return;}
+     var parent=document.getElementById('folder-parent').value;if(personal.folders.some(function(f){return f.id!==id&&(f.parent||'')===parent&&normalizeSearch(f.name)===normalizeSearch(name);})){error.textContent='J� existe uma pasta com esse nome neste n�vel.';return;}
     var next=structuredClone(personal);
-    if(existing)next.folders.find(function(f){return f.id===id;}).name=name;
-    else next.folders.push({id:crypto.randomUUID(),name:name});
+     if(existing){var edited=next.folders.find(function(f){return f.id===id;});edited.name=name;edited.parent=parent;}
+     else next.folders.push({id:crypto.randomUUID(),name:name,parent:parent});
     var button=e.target.querySelector('[type=submit]');button.disabled=true;
     savePersonal(next).then(function(){dialog.close();navigation();if(!homeEl.classList.contains('hidden'))renderHome();notify('Pasta salva.');}).catch(function(err){error.textContent=err.message;button.disabled=false;});
   });
 }
 function renderLink(id){
   var link=state.links.find(function(l){return l.id===id;});
-  if(!state.loaded){temaEl.innerHTML=stateBlock('Carregando…');return;}
-  if(!link){temaEl.innerHTML=stateBlock('Link não encontrado. <a href="#/">Voltar à biblioteca</a>');return;}
+  if(!state.loaded){temaEl.innerHTML=stateBlock('Carregando.');return;}
+  if(!link){temaEl.innerHTML=stateBlock('Link n�o encontrado. <a href="#/">Voltar � biblioteca</a>');return;}
   var m=metadata(id);
-  temaEl.innerHTML='<div class="topbar"><a href="#/" class="text-action">'+ICO.back+'Voltar à biblioteca</a><button class="btn-soft" type="button" id="single-pdf">'+ICO.report+'Gerar PDF</button></div>'+itemCard(link)
-    +'<form class="organization" id="organization-form"><h2>Organizar conteúdo</h2><div class="form-grid"><label class="field">Pasta pessoal<select id="link-folder">'+personalOptions(m.folder)+'</select></label><label class="field">Categoria do conteúdo<select id="link-category"><option value="">Sem categoria</option>'+state.categories.map(function(c){return '<option value="'+esc(c.id)+'"'+(c.id===link.category_id?' selected':'')+'>'+esc(c.name)+'</option>';}).join('')+'<option value="__new">Criar nova categoria…</option></select></label></div><label class="field hidden" id="new-category-field">Nome da nova categoria<input id="new-category-name" maxlength="80"></label><label class="field">Tags (separadas por vírgula)<input id="link-tags" maxlength="250" value="'+esc(m.tags.join(', '))+'" placeholder="Ex.: pesquisa, projeto, referência"></label>'+storageNote()+'<p class="hint">Alterar a categoria exige o PIN e impede que a IA mude sua escolha.</p><div class="actions"><button type="submit" class="btn-soft primary">'+uiIcon('check')+'Salvar organização</button><button type="button" class="btn-soft" data-new-folder>'+uiIcon('plus')+'Nova pasta</button></div><div id="organization-result" role="status" aria-live="polite"></div></form>';
+  temaEl.innerHTML='<div class="topbar"><a href="#/" class="text-action">'+ICO.back+'Voltar � biblioteca</a><button class="btn-soft" type="button" id="single-pdf">'+ICO.report+'Gerar PDF</button></div>'+itemCard(link)
+    +'<form class="organization" id="organization-form"><h2>Organizar conte�do</h2><div class="form-grid"><label class="field">Pasta pessoal<select id="link-folder">'+personalOptions(m.folder)+'</select></label><label class="field">Categoria do conte�do<select id="link-category"><option value="">Sem categoria</option>'+state.categories.map(function(c){return '<option value="'+esc(c.id)+'"'+(c.id===link.category_id?' selected':'')+'>'+esc(categoryLabel(c))+'</option>';}).join('')+'<option value="__new">Criar nova categoria.</option></select></label></div><label class="field hidden" id="new-category-field">Nome da nova categoria<input id="new-category-name" maxlength="80"></label><label class="field">Tags (separadas por v�rgula)<input id="link-tags" maxlength="250" value="'+esc(m.tags.join(', '))+'" placeholder="Ex.: pesquisa, projeto, refer�ncia"></label>'+storageNote()+'<p class="hint">Alterar a categoria exige o PIN e impede que a IA mude sua escolha.</p><div class="actions"><button type="submit" class="btn-soft primary">'+uiIcon('check')+'Salvar organiza��o</button><button type="button" class="btn-soft" data-new-folder>'+uiIcon('plus')+'Nova pasta</button></div><div id="organization-result" role="status" aria-live="polite"></div></form>';
   document.getElementById('single-pdf').addEventListener('click',function(){generatePdf({type:'link',linkId:id});});
   if(!personalReady){
     document.getElementById('organization-form').querySelectorAll('input,select,button:not([data-unlock])').forEach(function(control){control.disabled=true;});
@@ -1112,16 +1151,16 @@ function renderLink(id){
     e.preventDefault();var form=e.target,button=form.querySelector('[type=submit]'),result=document.getElementById('organization-result');
     var category=document.getElementById('link-category').value,name=document.getElementById('new-category-name').value.trim();
     var tags=Array.from(new Set(document.getElementById('link-tags').value.split(',').map(function(t){return t.trim().replace(/^#+/,'');}).filter(Boolean)));
-    if(tags.length>12||tags.some(function(t){return t.length>40;})){result.textContent='Use até 12 tags com no máximo 40 caracteres cada.';return;}
+    if(tags.length>12||tags.some(function(t){return t.length>40;})){result.textContent='Use at� 12 tags com no m�ximo 40 caracteres cada.';return;}
     if(!category&&link.category_id){result.textContent='Escolha uma categoria existente ou crie uma nova.';return;}
     if(category==='__new'&&!name){result.textContent='Digite o nome da nova categoria.';return;}
     var next=structuredClone(personal);next.links[id]=Object.assign({},m,{folder:document.getElementById('link-folder').value,tags:tags});
-    button.disabled=true;result.textContent='Salvando…';
+    button.disabled=true;result.textContent='Salvando.';
     var changed=category!==String(link.category_id||'');
     var update=changed?callAdmin('review_move',Object.assign({id:id},category==='__new'?{new_category:name}:{category_id:category})):Promise.resolve();
     update.then(function(){return savePersonal(next);}).then(function(){return changed?loadData():null;}).then(function(){
-      if(state.error)throw new Error('A alteração foi enviada, mas não foi possível atualizar a leitura. Atualize os links.');
-      navigation();renderLink(id);notify('Organização salva.');
+      if(state.error)throw new Error('A altera��o foi enviada, mas n�o foi poss�vel atualizar a leitura. Atualize os links.');
+      navigation();renderLink(id);notify('Organiza��o salva.');
     }).catch(function(err){result.textContent=err.message;button.disabled=false;});
   });
   temaEl.querySelectorAll('.item-del').forEach(function(button){button.addEventListener('click',function(){deleteLinkFlow(id,link.title);});});
@@ -1132,17 +1171,20 @@ document.addEventListener('click',function(e){
   var button=e.target.closest('button');if(!button)return;
   if(button.hasAttribute('data-copy-excerpt')){
     var excerpt=button.getAttribute('data-copy-excerpt');
-    (navigator.clipboard?navigator.clipboard.writeText(excerpt):Promise.reject()).then(function(){button.textContent='Copiado ✓';},function(){button.textContent='Não foi possível copiar';});
+    (navigator.clipboard?navigator.clipboard.writeText(excerpt):Promise.reject()).then(function(){button.textContent='Copiado V';},function(){button.textContent='N�o foi poss�vel copiar';});
   }
   if(button.hasAttribute('data-copy-repo')){
     var input=button.closest('.repo-card').querySelector('.repo-clone input');
-    (navigator.clipboard?navigator.clipboard.writeText(input.value):Promise.reject()).then(function(){button.textContent='URL copiada';notify('URL .git copiada.');},function(){input.focus();input.select();notify('Selecionei a URL. Use Ctrl+C ou a opção Copiar do celular.',true);});
+    (navigator.clipboard?navigator.clipboard.writeText(input.value):Promise.reject()).then(function(){button.textContent='URL copiada';notify('URL .git copiada.');},function(){input.focus();input.select();notify('Selecionei a URL. Use Ctrl+C ou a op��o Copiar do celular.',true);});
   }
   if(button.hasAttribute('data-refresh-library'))refreshLibrary(button);
   if(button.hasAttribute('data-new-folder'))openFolderDialog();
+  if(button.hasAttribute('data-new-category'))openCategoryDialog(button.dataset.newCategory);
+  if(button.hasAttribute('data-bulk-open'))openBulkDialog();
+  if(button.hasAttribute('data-bulk-undo'))undoBulk();
   if(button.hasAttribute('data-edit-folder'))openFolderDialog(button.dataset.editFolder);
   if(button.hasAttribute('data-close-dialog'))document.getElementById('library-dialog').close();
-  if(button.hasAttribute('data-unlock')){button.disabled=true;loadPersonal(true).then(function(){route();notify('Organização sincronizada.');}).catch(function(err){button.disabled=false;notify(err.message,true);});}
+  if(button.hasAttribute('data-unlock')){button.disabled=true;loadPersonal(true).then(function(){route();notify('Organiza��o sincronizada.');}).catch(function(err){button.disabled=false;notify(err.message,true);});}
   if(button.hasAttribute('data-retry'))loadData().then(route);
   if(button.id==='show-more'){visibleLimit+=12;updateResults();}
   if(button.hasAttribute('data-filter-type')){filterType=button.dataset.filterType;visibleLimit=12;updateResults();}
@@ -1152,11 +1194,16 @@ document.addEventListener('click',function(e){
   }
   if(button.hasAttribute('data-remove-folder')){
     var folderId=button.dataset.removeFolder,f=personal.folders.find(function(item){return item.id===folderId;});
-    if(!f||!confirm('Remover a pasta "'+f.name+'"? Os links continuarão na biblioteca.'))return;
+    if(!f||!confirm('Remover a pasta "'+f.name+'"? Os links continuar�o na biblioteca.'))return;
     var nextState=structuredClone(personal);nextState.folders=nextState.folders.filter(function(item){return item.id!==folderId;});
-    Object.keys(nextState.links).forEach(function(key){if(nextState.links[key].folder===folderId)nextState.links[key].folder='';});
+     nextState.folders.forEach(function(folder){if(folder.parent===folderId)folder.parent=f.parent||'';});
+     Object.keys(nextState.links).forEach(function(key){if(nextState.links[key].folder===folderId)nextState.links[key].folder='';});
     savePersonal(nextState).then(function(){navigation();renderHome();notify('Pasta removida. Seus links foram preservados.');}).catch(function(err){notify(err.message,true);});
   }
+});
+document.addEventListener('change',function(e){
+  if(e.target.matches('[data-select-link]')){var id=e.target.dataset.selectLink;if(e.target.checked)selectedLinks.add(id);else selectedLinks.delete(id);var count=document.getElementById('selection-count'),bulk=document.querySelector('[data-bulk-open]');if(count)count.textContent=selectedLinks.size+' selecionados';if(bulk)bulk.disabled=!selectedLinks.size;return;}
+  if(e.target.id==='select-filtered'){var visible=filteredLibrary().map(function(l){return l.id;});visible.forEach(function(id){if(e.target.checked)selectedLinks.add(id);else selectedLinks.delete(id);});homeEl.querySelectorAll('[data-select-link]').forEach(function(box){box.checked=e.target.checked;});var count=document.getElementById('selection-count'),bulk=document.querySelector('[data-bulk-open]');if(count)count.textContent=selectedLinks.size+' selecionados';if(bulk)bulk.disabled=!selectedLinks.size;}
 });
 function globalSearch(){
   searchQuery=document.getElementById('global-search-input').value;
@@ -1182,8 +1229,8 @@ function stateBlock(msg){
 // ---------- tema ----------
 function renderTema(catId){
   var cat = themeCategories().find(function(c){ return c.id === catId; });
-  if(!state.loaded){ temaEl.innerHTML = stateBlock('Carregando…'); return; }
-  if(!cat){ temaEl.innerHTML = stateBlock('Tema não encontrado.'); return; }
+  if(!state.loaded){ temaEl.innerHTML = stateBlock('Carregando.'); return; }
+  if(!cat){ temaEl.innerHTML = stateBlock('Tema n�o encontrado.'); return; }
 
   var items = linksByCategory(catId);
   var videoN = items.filter(function(l){return isVideo(l.media_type);}).length;
@@ -1197,11 +1244,11 @@ function renderTema(catId){
 
   html += '<div class="tema-head">'
     + '<div class="title-row"><span class="swatch" style="background:'+esc(cat.color)+'"></span><h1>'+esc(cat.name)+'</h1></div>'
-    + '<div class="meta">'+items.length+' link'+(items.length===1?'':'s')+' · '+videoN+' vídeo'+(videoN===1?'':'s')+' · '+citedTotal+' link'+(citedTotal===1?'':'s')+' citado'+(citedTotal===1?'':'s')+' no total</div>'
+    + '<div class="meta">'+items.length+' link'+(items.length===1?'':'s')+' � '+videoN+' v�deo'+(videoN===1?'':'s')+' � '+citedTotal+' link'+(citedTotal===1?'':'s')+' citado'+(citedTotal===1?'':'s')+' no total</div>'
     + '</div>';
 
-  html += '<button class="btn-pdf" id="btn-pdf-tema" type="button" data-cat="'+esc(catId)+'">'+ICO.pdfsm+'Gerar PDF</button>';
-  html += '<a href="#/relatorio/'+catId+'" style="font-size:11.5px;color:var(--ink-mute);text-align:center;margin-top:-8px">Ver prévia deste tema</a>';
+  html += '<div class="folder-actions"><button class="btn-soft" type="button" data-new-category="'+esc(catId)+'">'+uiIcon('plus')+'Subcategoria</button><button class="btn-pdf" id="btn-pdf-tema" type="button" data-cat="'+esc(catId)+'">'+ICO.pdfsm+'Gerar PDF</button></div>';
+  html += '<a href="#/relatorio/'+catId+'" style="font-size:11.5px;color:var(--ink-mute);text-align:center;margin-top:-8px">Ver pr�via deste tema</a>';
 
   if(items.length === 0){
     html += stateBlock('Nenhum link neste tema ainda.');
@@ -1228,18 +1275,18 @@ function renderTema(catId){
   wireTranscripts(temaEl);
 }
 
-// Análise do vídeo: status, ferramentas citadas, textos da tela e transcrição (carregada sob demanda).
+// An�lise do v�deo: status, ferramentas citadas, textos da tela e transcri��o (carregada sob demanda).
 function videoSection(l){
   var st = l.video_status;
   if(!st){ return ''; }
   var html = '';
   if(st === 'pending' || st === 'downloading' || st === 'analyzing'){
-    html += '<div class="vid-status"><span>🎬</span><span>'+(st==='pending' ? 'Na fila — aguardando o ajudante do Termux enviar o vídeo.' : st==='downloading' ? 'Baixando e enviando o vídeo pelo ajudante…' : 'Analisando fala e textos da tela…')+'</span></div>';
+    html += '<div class="vid-status"><span>??</span><span>'+(st==='pending' ? 'Na fila - aguardando o ajudante do Termux enviar o v�deo.' : st==='downloading' ? 'Baixando e enviando o v�deo pelo ajudante.' : 'Analisando fala e textos da tela.')+'</span></div>';
   } else if(st === 'failed' || st === 'no_video'){
-    html += '<div class="vid-status warn"><span>⚠️</span><span>'+(st==='failed'?'A análise falhou após as tentativas disponíveis.':'Vídeo indisponível para análise.')+' A fala e os textos da tela ainda não foram confirmados.</span></div>';
+    html += '<div class="vid-status warn"><span>??</span><span>'+(st==='failed'?'A an�lise falhou ap�s as tentativas dispon�veis.':'V�deo indispon�vel para an�lise.')+' A fala e os textos da tela ainda n�o foram confirmados.</span></div>';
   }
   if(st !== 'done'){ return html; }
-  html += '<div class="vid-status"><span>✓</span><span>Vídeo analisado — resumo gerado por IA a partir do vídeo. Confira comandos e detalhes no original.</span></div>';
+  html += '<div class="vid-status"><span>V</span><span>V�deo analisado - resumo gerado por IA a partir do v�deo. Confira comandos e detalhes no original.</span></div>';
   var tools = Array.isArray(l.tools_cited) ? l.tools_cited : [];
   var screen = Array.isArray(l.screen_text) ? l.screen_text : [];
   if(tools.length){
@@ -1249,10 +1296,10 @@ function videoSection(l){
   }
   if(screen.length){
     html += '<details class="vid-details"><summary>Textos que aparecem na tela ('+screen.length+')</summary>'
-      + '<div class="vid-body"><p>Trechos extraídos da tela, na ordem capturada. Podem conter erros de leitura ou comandos incompletos.</p><ul>'+screen.map(function(t){ return '<li><span>'+esc(t)+'</span> <button type="button" class="vid-copy" data-copy-excerpt="'+esc(t)+'">Copiar trecho</button></li>'; }).join('')+'</ul></div></details>';
+      + '<div class="vid-body"><p>Trechos extra�dos da tela, na ordem capturada. Podem conter erros de leitura ou comandos incompletos.</p><ul>'+screen.map(function(t){ return '<li><span>'+esc(t)+'</span> <button type="button" class="vid-copy" data-copy-excerpt="'+esc(t)+'">Copiar trecho</button></li>'; }).join('')+'</ul></div></details>';
   }
-  html += '<details class="vid-details" data-transcript-id="'+esc(l.id)+'"><summary>Transcrição da fala</summary>'
-    + '<div class="vid-body">Abrindo…</div></details>';
+  html += '<details class="vid-details" data-transcript-id="'+esc(l.id)+'"><summary>Transcri��o da fala</summary>'
+    + '<div class="vid-body">Abrindo.</div></details>';
   return html;
 }
 
@@ -1261,17 +1308,17 @@ function wireTranscripts(root){
     d.addEventListener('toggle', function(){
       if(!d.open || d.getAttribute('data-loaded')){ return; }
       var body = d.querySelector('.vid-body');
-      body.textContent = 'Carregando transcrição…';
+      body.textContent = 'Carregando transcri��o.';
       sb.from('links').select('transcript').eq('id', d.getAttribute('data-transcript-id')).maybeSingle()
         .then(function(res){
           var t = res && res.data && res.data.transcript;
-          if(res.error || !t){ body.textContent = res.error ? 'Não consegui carregar agora.' : 'Sem fala neste vídeo.'; return; }
+          if(res.error || !t){ body.textContent = res.error ? 'N�o consegui carregar agora.' : 'Sem fala neste v�deo.'; return; }
           d.setAttribute('data-loaded','1');
           body.textContent = t;
           var btn = document.createElement('button');
-          btn.type = 'button'; btn.className = 'vid-copy'; btn.textContent = 'Copiar transcrição';
+          btn.type = 'button'; btn.className = 'vid-copy'; btn.textContent = 'Copiar transcri��o';
           btn.addEventListener('click', function(){
-            (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ btn.textContent = 'Copiado ✓'; }, function(){ btn.textContent = 'Não foi possível copiar'; });
+            (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ btn.textContent = 'Copiado V'; }, function(){ btn.textContent = 'N�o foi poss�vel copiar'; });
           });
           d.appendChild(btn);
         });
@@ -1281,13 +1328,13 @@ function wireTranscripts(root){
 
 function itemCard(l){
   var typeBadge = isVideo(l.media_type)
-    ? '<div class="badge-video">'+ICO.playsm+esc((l.media_type||'vídeo').toUpperCase())+'</div>'
+    ? '<div class="badge-video">'+ICO.playsm+esc((l.media_type||'v�deo').toUpperCase())+'</div>'
     : '<div class="badge-type">'+esc((l.media_type||'link').toUpperCase())+'</div>';
 
   var images = (l.link_images || []).slice().sort(function(a,b){ return a.position-b.position; });
 
   var html = '<article class="item-card">';
-  html += '<div class="item-top">'+typeBadge+'<span class="item-author">'+esc(domainOf(l.raw_url))+' · '+esc(timeAgo(l.processed_at))+'</span>'
+  html += '<div class="item-top">'+typeBadge+'<span class="item-author">'+esc(domainOf(l.raw_url))+' � '+esc(timeAgo(l.processed_at))+'</span>'
     + '<button class="item-del" type="button" data-link-id="'+esc(l.id)+'" data-title="'+esc(l.title||'')+'" aria-label="Excluir link">'+ICO.trash+'</button>'
     + '</div>';
 
@@ -1310,21 +1357,21 @@ function itemCard(l){
       + '</button>';
   }
   if(l.title){
-    html += '<div><div class="item-label">TÍTULO</div><div class="item-title">'+esc(l.title)+'</div></div>';
+    html += '<div><div class="item-label">T�TULO</div><div class="item-title">'+esc(l.title)+'</div></div>';
   }
   if(l.caption){
-    html += '<div><div class="item-label">DESCRIÇÃO DO POST</div><div class="item-caption">"'+esc(l.caption)+'"</div></div>';
+    html += '<div><div class="item-label">DESCRI��O DO POST</div><div class="item-caption">"'+esc(l.caption)+'"</div></div>';
   }
   if(l.needs_review){
-    html += '<a href="#/revisar" class="review-chip">🟡 Revisar categoria'+(l.review_reason ? ' — '+esc(l.review_reason) : '')+'</a>';
+    html += '<a href="#/revisar" class="review-chip">?? Revisar categoria'+(l.review_reason ? ' - '+esc(l.review_reason) : '')+'</a>';
   }
   if(l.summary){
     html += '<div><div class="item-label">'+(l.summary_inferred ? 'RESUMO ESTIMADO' : 'RESUMO')+'</div><div class="item-summary">'+esc(l.summary)+'</div></div>';
   }
   if(l.summary_inferred){
-    html += '<div class="item-note">'+ICO.warn+'<span>O site não deixou ler o conteúdo; esse resumo foi deduzido pelo endereço e pelo título.</span></div>';
+    html += '<div class="item-note">'+ICO.warn+'<span>O site n�o deixou ler o conte�do; esse resumo foi deduzido pelo endere�o e pelo t�tulo.</span></div>';
   } else if(!l.caption && !l.summary){
-    html += '<div class="item-note">'+ICO.warn+'<span>O conteúdo não pôde ser lido automaticamente.</span></div>';
+    html += '<div class="item-note">'+ICO.warn+'<span>O conte�do n�o p�de ser lido automaticamente.</span></div>';
   }
   html += guideSection(l);
   html += videoSection(l);
@@ -1335,16 +1382,16 @@ function itemCard(l){
     });
     html += '</div>';
   } else {
-    html += '<div class="no-cited">Nenhum link citado neste conteúdo.</div>';
+    html += '<div class="no-cited">Nenhum link citado neste conte�do.</div>';
   }
   html += '<div class="orig-link">Original: <a href="'+esc(safeUrl(l.raw_url))+'" target="_blank" rel="noopener">'+esc(l.raw_url)+'</a></div>';
   html += '</article>';
   return html;
 }
 
-// ---------- relatório ----------
+// ---------- relat�rio ----------
 function renderRelatorio(onlyCatId){
-  if(!state.loaded){ relatorioEl.innerHTML = stateBlock('Carregando…'); return; }
+  if(!state.loaded){ relatorioEl.innerHTML = stateBlock('Carregando.'); return; }
 
   var cats = onlyCatId ? themeCategories().filter(function(c){return c.id===onlyCatId;}) : themeCategories();
   var allItems = onlyCatId ? linksByCategory(onlyCatId) : state.links;
@@ -1355,16 +1402,16 @@ function renderRelatorio(onlyCatId){
   var html = '';
   html += '<div class="topbar"><a href="#/" class="backbtn" aria-label="Voltar">'+ICO.back+'</a>'
     + '<button class="btn-accent" id="btn-pdf-relatorio" type="button" style="height:40px">'+ICO.pdfsm+'Baixar PDF</button></div>';
-  html += '<div class="report-note">Esta é uma prévia de leitura, gerada ao vivo com seus dados atuais. Toque em <b>Baixar PDF</b> acima pra gerar o arquivo de verdade.</div>';
+  html += '<div class="report-note">Esta � uma pr�via de leitura, gerada ao vivo com seus dados atuais. Toque em <b>Baixar PDF</b> acima pra gerar o arquivo de verdade.</div>';
 
   html += '<div class="report-wrap"><div class="paper">';
   html += '<div class="paper-head">'
-    + '<div><div class="eyebrow">CENTRAL DE LINKS</div><h2>Relatório'+(onlyCatId?' — '+esc(cats[0]?cats[0].name:''):' completo')+'</h2></div>'
-    + '<div class="gen">Gerado em '+dateStr+'<br>'+cats.length+' tema'+(cats.length===1?'':'s')+' · '+allItems.length+' links · '+videoN+' vídeos</div>'
+    + '<div><div class="eyebrow">CENTRAL DE LINKS</div><h2>Relat�rio'+(onlyCatId?' - '+esc(cats[0]?cats[0].name:''):' completo')+'</h2></div>'
+    + '<div class="gen">Gerado em '+dateStr+'<br>'+cats.length+' tema'+(cats.length===1?'':'s')+' � '+allItems.length+' links � '+videoN+' v�deos</div>'
     + '</div>';
 
   if(cats.length === 0 || allItems.length === 0){
-    html += '<div style="padding:20px 4px;color:#5A6072;font-size:12px">Sem conteúdo processado ainda pra este relatório.</div>';
+    html += '<div style="padding:20px 4px;color:#5A6072;font-size:12px">Sem conte�do processado ainda pra este relat�rio.</div>';
   }
 
   cats.forEach(function(c, idx){
@@ -1374,17 +1421,17 @@ function renderRelatorio(onlyCatId){
     html += '<div class="paper-section-head">'
       + '<span class="swatch" style="background:'+esc(c.color)+'"></span>'
       + '<span class="name">'+(idx+1)+'. '+esc(c.name)+'</span>'
-      + '<span class="count">'+items.length+' links · '+vN+' vídeos</span>'
+      + '<span class="count">'+items.length+' links � '+vN+' v�deos</span>'
       + '</div>';
 
     items.forEach(function(l, i){
       html += '<div class="paper-item">';
-      html += '<div class="t">'+(idx+1)+'.'+(i+1)+' '+esc(l.title||'(sem título)')+'</div>';
-      html += '<div class="meta">'+esc((l.media_type||'link'))+' · '+esc(domainOf(l.raw_url))+'</div>';
-      if(l.summary){ html += '<div class="sum"><b>'+(l.summary_inferred?'Resumo estimado (conteúdo não lido): ':'Resumo: ')+'</b>'+esc(l.summary)+'</div>'; }
+      html += '<div class="t">'+(idx+1)+'.'+(i+1)+' '+esc(l.title||'(sem t�tulo)')+'</div>';
+      html += '<div class="meta">'+esc((l.media_type||'link'))+' � '+esc(domainOf(l.raw_url))+'</div>';
+      if(l.summary){ html += '<div class="sum"><b>'+(l.summary_inferred?'Resumo estimado (conte�do n�o lido): ':'Resumo: ')+'</b>'+esc(l.summary)+'</div>'; }
       if(l.cited_links && l.cited_links.length){
         html += '<div class="links"><b>Links mencionados:</b><br>' + l.cited_links.map(function(c){
-          return '→ <a href="'+esc(safeUrl(c.url))+'" target="_blank" rel="noopener" style="color:#3355CC">'+esc(c.label||domainOf(c.url))+'</a>';
+          return ' <a href="'+esc(safeUrl(c.url))+'" target="_blank" rel="noopener" style="color:#3355CC">'+esc(c.label||domainOf(c.url))+'</a>';
         }).join('<br>') + '</div>';
       }
       html += '</div>';
@@ -1407,13 +1454,13 @@ function renderRelatorio(onlyCatId){
 function catById(id){ return state.categories.find(function(c){ return c.id === id; }); }
 
 function renderRevisar(){
-  if(!state.loaded){ revisarEl.innerHTML = stateBlock('Carregando…'); return; }
+  if(!state.loaded){ revisarEl.innerHTML = stateBlock('Carregando.'); return; }
   var items = state.links.filter(function(l){ return l.needs_review; });
   var html = '<div class="topbar"><a href="#/" class="backbtn" aria-label="Voltar">'+ICO.back+'</a></div>';
   html += '<div class="tema-head"><div class="title-row"><h1>Revisar</h1></div>'
-    + '<div class="meta">A IA ficou em dúvida ou sugeriu outra categoria. Nada muda sem você decidir aqui.</div></div>';
+    + '<div class="meta">A IA ficou em d�vida ou sugeriu outra categoria. Nada muda sem voc� decidir aqui.</div></div>';
   if(!items.length){
-    revisarEl.innerHTML = html + stateBlock('Tudo revisado. 🎉');
+    revisarEl.innerHTML = html + stateBlock('Tudo revisado. ??');
     return;
   }
   var opts = state.categories.map(function(c){ return '<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>'; }).join('');
@@ -1422,17 +1469,17 @@ function renderRevisar(){
     var pend = l.pending_category;
     var pendIsNew = pend && !state.categories.some(function(c){ return c.name.toLowerCase() === pend.toLowerCase(); });
     html += '<div class="review-card" data-id="'+esc(l.id)+'">'
-      + '<div class="t">'+esc(l.title||'(sem título)')+'</div>'
+      + '<div class="t">'+esc(l.title||'(sem t�tulo)')+'</div>'
       + '<div class="row"><span class="badge" style="background:'+esc(cat?cat.color:'#7C9CFF')+'1F;color:'+esc(cat?cat.color:'#7C9CFF')+'">Agora: '+esc(cat?cat.name:'Sem tema')+'</span>'
-      + (l.category_confidence!=null ? '<span class="recent-when">confiança '+Math.round(Number(l.category_confidence)*100)+'%</span>' : '')
+      + (l.category_confidence!=null ? '<span class="recent-when">confian�a '+Math.round(Number(l.category_confidence)*100)+'%</span>' : '')
       + '</div>'
       + (l.review_reason ? '<div class="why">'+esc(l.review_reason)+'</div>' : '')
-      + (l.summary ? '<div class="item-summary" style="font-size:12px">'+esc(l.summary.length>220 ? l.summary.slice(0,220)+'…' : l.summary)+'</div>' : '')
+      + (l.summary ? '<div class="item-summary" style="font-size:12px">'+esc(l.summary.length>220 ? l.summary.slice(0,220)+'.' : l.summary)+'</div>' : '')
       + '<div class="row">'
       + (pend ? '<button class="btn-soft primary" data-act="accept" type="button">'+(pendIsNew?'Criar tema "'+esc(pend)+'" e mover':'Mover para "'+esc(pend)+'"')+'</button>' : '')
       + '<button class="btn-soft" data-act="keep" type="button">Manter em '+esc(cat?cat.name:'Sem tema')+'</button>'
       + '</div>'
-      + '<div class="row"><select class="sel" data-act="pick" aria-label="Escolher categoria para '+esc(l.title||'o link')+'"><option value="">Mover para outro tema…</option>'+opts+'<option value="__new">+ Novo tema…</option></select></div>'
+      + '<div class="row"><select class="sel" data-act="pick" aria-label="Escolher categoria para '+esc(l.title||'o link')+'"><option value="">Mover para outro tema.</option>'+opts+'<option value="__new">+ Novo tema.</option></select></div>'
       + '<div class="msg-slot"></div>'
       + '</div>';
   });
@@ -1467,7 +1514,7 @@ function renderRevisar(){
   });
 }
 
-// ---------- configurações: chaves de API ----------
+// ---------- configura��es: chaves de API ----------
 var keysState = { list: null, error: null, busy: false, msg: null, provider: 'gemini', other: '' };
 var keyProviders = [
   ['gemini','Gemini (Google)'], ['grok','Grok (xAI)'], ['groq','Groq'],
@@ -1483,9 +1530,9 @@ function fmtWhen(iso){
 
 function keyPill(k){
   if(!k.enabled) return '<span class="pill off">Desligada</span>';
-  if(k.can_test === false) return '<span class="pill off">Cadastrada • sem integração</span>';
+  if(k.can_test === false) return '<span class="pill off">Cadastrada  sem integra��o</span>';
   if(k.status === 'invalid') return '<span class="pill bad">Recusada pelo provedor</span>';
-  if(k.status === 'exhausted') return '<span class="pill warn">Esgotada até '+esc(fmtWhen(k.exhausted_until))+'</span>';
+  if(k.status === 'exhausted') return '<span class="pill warn">Esgotada at� '+esc(fmtWhen(k.exhausted_until))+'</span>';
   if(k.status !== 'exhausted' && k.last_error) return '<span class="pill warn">Falha recente</span>';
   return '<span class="pill ok">Ativa</span>';
 }
@@ -1500,15 +1547,15 @@ function loadKeys(){
 
 function renderConfig(){
   var html = '<div class="topbar"><a href="#/" class="backbtn" aria-label="Voltar">'+ICO.back+'</a></div>';
-  html += '<div class="tema-head"><div class="title-row"><h1>Configurações</h1></div>'
-    + '<div class="meta">Gerencie até 30 chaves por provedor. O Gemini tem prioridade; se falhar, outros provedores ativos podem analisar o texto e classificar os links. A análise completa de vídeos usa Gemini. OpenRouter usa modelos gratuitos.</div></div>';
+  html += '<div class="tema-head"><div class="title-row"><h1>Configura��es</h1></div>'
+    + '<div class="meta">Gerencie at� 30 chaves por provedor. O Gemini tem prioridade; se falhar, outros provedores ativos podem analisar o texto e classificar os links. A an�lise completa de v�deos usa Gemini. OpenRouter usa modelos gratuitos.</div></div>';
 
   if(keysState.msg){ html += '<div class="msg '+(keysState.msg.ok?'ok':'err')+'">'+esc(keysState.msg.text)+'</div>'; }
 
   if(keysState.list === null){
     html += keysState.error
       ? '<div class="msg err">'+esc(keysState.error)+'</div><button class="btn-soft" id="btn-keys-retry" type="button">Tentar de novo</button>'
-      : stateBlock(keysState.busy ? 'Carregando chaves…' : 'As chaves ficam protegidas pelo PIN do app.<br><button class="btn-soft primary" id="btn-keys-open" type="button" style="margin-top:10px">Ver chaves</button>');
+      : stateBlock(keysState.busy ? 'Carregando chaves.' : 'As chaves ficam protegidas pelo PIN do app.<br><button class="btn-soft primary" id="btn-keys-open" type="button" style="margin-top:10px">Ver chaves</button>');
   } else {
     var other = keysState.provider === 'other';
     html += '<div class="form-card">'
@@ -1519,8 +1566,8 @@ function renderConfig(){
       + '<label class="field" id="key-other-field"'+(other?'':' hidden')+'>Nome do provedor<input class="inp" id="key-other" type="text" maxlength="60" placeholder="Ex.: Hugging Face" value="'+esc(keysState.other)+'"></label>'
       + '<label class="field">Nome da chave<input class="inp" id="key-label" type="text" maxlength="40" placeholder="Nome (ex.: Conta 2)"></label>'
       + '<label class="field">Chave de API<input class="inp" id="key-value" type="password" autocomplete="off" placeholder="Cole sua chave de API" maxlength="4096"></label>'
-      + '<button class="btn-soft primary" id="btn-key-add" type="button"'+(keysState.busy?' disabled':'')+'>'+(keysState.busy?'Aguarde…':other?'Salvar chave':'Testar e salvar')+'</button>'
-      + '<div class="hint" id="key-provider-hint">'+(other?'Provedor personalizado: cadastro disponível, sem teste automático ou uso na análise.':'A chave é validada no provedor escolhido e nunca volta inteira para o navegador. Seu plano de API determina eventuais cobranças.')+'</div>'
+      + '<button class="btn-soft primary" id="btn-key-add" type="button"'+(keysState.busy?' disabled':'')+'>'+(keysState.busy?'Aguarde.':other?'Salvar chave':'Testar e salvar')+'</button>'
+      + '<div class="hint" id="key-provider-hint">'+(other?'Provedor personalizado: cadastro dispon�vel, sem teste autom�tico ou uso na an�lise.':'A chave � validada no provedor escolhido e nunca volta inteira para o navegador. Seu plano de API determina eventuais cobran�as.')+'</div>'
       + '</div>';
 
     html += '<div class="section-label">Chaves cadastradas ('+keysState.list.length+')</div>';
@@ -1542,8 +1589,8 @@ function renderConfig(){
         html += '<div class="key-card" data-id="'+esc(k.id)+'">'
           + '<div class="key-top"><b>'+(i+1)+'. '+esc(k.label)+'</b>'+keyPill(k)+'<span class="key-mask">'+esc(k.masked)+'</span></div>'
           + '<div class="key-meta">'+Number(k.uses||0)+' uso'+(Number(k.uses)===1?'':'s')
-          + (k.last_used_at ? ' · último em '+esc(fmtWhen(k.last_used_at)) : '')
-          + (k.last_error ? '<br>Último erro ('+esc(fmtWhen(k.last_error_at))+'): '+esc(String(k.last_error).slice(0,160)) : '')
+          + (k.last_used_at ? ' � �ltimo em '+esc(fmtWhen(k.last_used_at)) : '')
+          + (k.last_error ? '<br>�ltimo erro ('+esc(fmtWhen(k.last_error_at))+'): '+esc(String(k.last_error).slice(0,160)) : '')
           + '</div>'
           + '<div class="row" style="display:flex;flex-wrap:wrap;gap:6px">'
           + (k.can_test!==false ? '<button class="btn-soft" data-act="test" type="button"'+disabled+'>Testar</button>' : '')
@@ -1554,7 +1601,7 @@ function renderConfig(){
       });
     });
   }
-  html += '<details class="danger-details"><summary>Zona de risco</summary><div class="danger-zone"><div class="txt"><b>Excluir toda a biblioteca</b>Apaga todos os temas e links. Exige confirmação e PIN.</div><button class="danger-btn" id="btn-delete-all" type="button">'+ICO.trash+'Excluir tudo</button></div></details>';
+  html += '<details class="danger-details"><summary>Zona de risco</summary><div class="danger-zone"><div class="txt"><b>Excluir toda a biblioteca</b>Apaga todos os temas e links. Exige confirma��o e PIN.</div><button class="danger-btn" id="btn-delete-all" type="button">'+ICO.trash+'Excluir tudo</button></div></details>';
   configEl.innerHTML = html;
   document.getElementById('btn-delete-all').addEventListener('click',deleteAllFlow);
 
@@ -1577,7 +1624,7 @@ function renderConfig(){
       btn.addEventListener('click', function(){
         var a = btn.getAttribute('data-act');
         if(a === 'test') act('keys_test', { id: id }, 'Teste ok.');
-        else if(a === 'first') act('keys_first', { id: id }, 'Essa chave agora é a primeira da fila.');
+        else if(a === 'first') act('keys_first', { id: id }, 'Essa chave agora � a primeira da fila.');
         else if(a === 'toggle') act('keys_toggle', { id: id, enabled: btn.getAttribute('data-enabled') === '1' }, 'Atualizado.');
         else if(a === 'remove'){
           if(window.confirm('Remover esta chave do app? (Ela continua existindo na sua conta do provedor.)')) act('keys_remove', { id: id }, 'Chave removida.');
@@ -1596,8 +1643,8 @@ function renderConfig(){
       document.getElementById('key-other-field').hidden = !other;
       add.textContent = other?'Salvar chave':'Testar e salvar';
       document.getElementById('key-provider-hint').textContent = other
-        ? 'Provedor personalizado: cadastro disponível, sem teste automático ou uso na análise.'
-        : 'A chave é validada no provedor escolhido e nunca volta inteira para o navegador. Seu plano de API determina eventuais cobranças.';
+        ? 'Provedor personalizado: cadastro dispon�vel, sem teste autom�tico ou uso na an�lise.'
+        : 'A chave � validada no provedor escolhido e nunca volta inteira para o navegador. Seu plano de API determina eventuais cobran�as.';
     });
     otherInput.addEventListener('input', function(){ keysState.other = otherInput.value; });
     add.addEventListener('click', function(){
@@ -1669,7 +1716,7 @@ function route(){
     renderRelatorio(relMatch[1]||null);
   } else {
     var folderMatch = hash.match(/^#\/pasta\/([^/]+)$/);
-    var nextView = hash === '#/favoritos' ? 'favorites' : hash === '#/pastas' ? 'folders' : folderMatch ? 'folder' : 'all';
+    var nextView = hash === '#/favoritos' ? 'favorites' : hash === '#/entrada' ? 'inbox' : hash === '#/pastas' ? 'folders' : folderMatch ? 'folder' : 'all';
     var nextFolder = folderMatch ? decodeRoute(folderMatch[1]) : '';
     if(libraryView !== nextView || activeFolder !== nextFolder){ searchQuery='';filterCategory='';filterType='all';filterAnalysis='all';visibleLimit=12; }
     libraryView = nextView;activeFolder = nextFolder;
@@ -1682,7 +1729,7 @@ function route(){
 window.addEventListener('hashchange', route);
 
 Promise.all([loadData(), loadPersonal()]).then(route);
-route(); // primeira pintura já com o estado de "carregando"
+route(); // primeira pintura j� com o estado de "carregando"
 
 })();
 </script>
