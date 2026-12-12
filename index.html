@@ -514,22 +514,49 @@ function pinError(res){
   });
 }
 
-// Painel do app (chaves de API e revisão), protegido pelo mesmo PIN.
-function callAdmin(action, payload){
-  var pin = getPin();
-  if(!pin) return Promise.reject(new Error('Cancelado - PIN não informado.'));
-  var body = Object.assign({ action: action }, payload || {});
-  return fetch(ADMIN_FN_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-pin': pin },
-    body: JSON.stringify(body)
-  }).then(function(res){
-    if(res.status === 401 || res.status === 429){ return pinError(res); }
-    return res.json().catch(function(){ return {}; }).then(function(j){
-      if(!res.ok){ var err = new Error(j.error || ('Falha (HTTP '+res.status+').')); err.status = res.status; throw err; }
-      return j;
-    });
+// As operações de organização usam uma sessão persistente e restrita ao navegador.
+var LIBRARY_ACTIONS=new Set(['organization_get','organization_save','category_create','review_move','review_move_batch','review_accept','review_keep']);
+var LIBRARY_TOKEN_KEY='cdl_library_session_v1', authorizationPromise=null;
+function libraryToken(){try{return localStorage.getItem(LIBRARY_TOKEN_KEY)||'';}catch(e){return '';}}
+function storeLibraryToken(token){localStorage.setItem(LIBRARY_TOKEN_KEY,token);}
+function clearLibraryToken(){try{localStorage.removeItem(LIBRARY_TOKEN_KEY);}catch(e){}personalReady=false;}
+function adminRequest(action,payload,headers){
+  return fetch(ADMIN_FN_URL,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},headers||{}),body:JSON.stringify(Object.assign({action:action},payload||{}))}).then(function(res){
+    return res.json().catch(function(){return {};}).then(function(j){if(!res.ok){var err=new Error(j.error||('Falha (HTTP '+res.status+').'));err.status=res.status;err.code=j.code;throw err;}return j;});
   });
+}
+function authorizeWithPin(pin){
+  return adminRequest('library_authorize',{}, {'x-pin':pin}).then(function(r){if(!r.token)throw new Error('O servidor não retornou a sessão de organização.');storeLibraryToken(r.token);return r;});
+}
+function ensureLibraryAccess(){
+  if(libraryToken())return Promise.resolve();
+  if(authorizationPromise)return authorizationPromise;
+  var dialog=document.getElementById('library-dialog');
+  var cached=sessionStorage.getItem('cdl_pin');
+  var attempt=cached?authorizeWithPin(cached).catch(function(){sessionStorage.removeItem('cdl_pin');}):Promise.resolve();
+  authorizationPromise=attempt.then(function(){
+    if(libraryToken())return;
+    return new Promise(function(resolve,reject){
+      dialogReturnFocus=document.activeElement;var completed=false;
+      dialog.innerHTML='<form id="library-auth-form"><div class="dialog-head"><h2>Autorize este navegador</h2><button type="button" class="icon-plain" data-close-dialog aria-label="Fechar">'+ICO.close+'</button></div><p>Digite seu PIN uma única vez para organizar pastas, favoritos, categorias e links neste navegador.</p><label class="field">PIN do aplicativo<input id="library-auth-pin" type="password" required autocomplete="current-password" autofocus></label><p id="library-auth-error" role="alert"></p><button class="btn-soft primary" type="submit">Autorizar navegador</button></form>';
+      dialog.addEventListener('close',function(){if(!completed)reject(new Error('Autorização cancelada.'));},{once:true});dialog.showModal();
+      document.getElementById('library-auth-form').addEventListener('submit',function(e){e.preventDefault();var input=document.getElementById('library-auth-pin'),error=document.getElementById('library-auth-error'),button=e.target.querySelector('[type=submit]'),pin=input.value;input.value='';error.textContent='';button.disabled=true;authorizeWithPin(pin).then(function(){completed=true;dialog.close();resolve();}).catch(function(err){error.textContent=err.message;button.disabled=false;input.focus();});});
+    });
+  }).finally(function(){authorizationPromise=null;});
+  return authorizationPromise;
+}
+function callAdmin(action,payload){
+  if(LIBRARY_ACTIONS.has(action)){
+    var token=libraryToken();
+    if(!token)return Promise.reject(new Error('Autorize este navegador uma única vez para organizar a biblioteca.'));
+    return adminRequest(action,payload,{'x-library-token':token}).catch(function(err){
+      if(err.status===401)clearLibraryToken();
+      throw err;
+    });
+  }
+  var pin=getPin();
+  if(!pin)return Promise.reject(new Error('Cancelado — PIN não informado.'));
+  return adminRequest(action,payload,{'x-pin':pin}).catch(function(err){if(err.status===401||err.status===429)sessionStorage.removeItem('cdl_pin');throw err;});
 }
 
 function callDelete(type, id){
@@ -689,28 +716,32 @@ function themeCategories(){
   return state.categories.concat(linksByCategory('__uncategorized').length ? [{id:'__uncategorized',name:'Sem categoria',color:'#FBBF24',parent_id:null}] : []);
 }
 function categoryDescendants(id){var ids=new Set(),again=true;while(again){again=false;state.categories.forEach(function(c){if(c.parent_id&&(c.parent_id===id||ids.has(c.parent_id))&&!ids.has(c.id)){ids.add(c.id);again=true;}});}return Array.from(ids);}
-function categoryLabel(category){var parts=[category.name],parent=category.parent_id;while(parent){var p=state.categories.find(function(c){return c.id===parent;});if(!p)break;parts.unshift(p.name);parent=p.parent_id;}return parts.join(' / ');}
+function categoryLabel(category){var parts=[category.name],parent=category.parent_id,seen=new Set([category.id]);while(parent&&!seen.has(parent)){seen.add(parent);var p=state.categories.find(function(c){return c.id===parent;});if(!p)break;parts.unshift(p.name);parent=p.parent_id;}return parts.join(' / ');}
 
 function categoryOptions(selected,blank){return (blank?'<option value="">'+esc(blank)+'</option>':'')+state.categories.map(function(c){return '<option value="'+esc(c.id)+'"'+(selected===c.id?' selected':'')+'>'+esc(categoryLabel(c))+'</option>';}).join('');}
 function openCategoryDialog(parentId){
-  if(!personalReady){ensurePersonal().then(function(){navigation();openCategoryDialog(parentId);}).catch(function(err){notify(err.message,true);});return;}
+  if(!libraryToken()){ensureLibraryAccess().then(function(){return loadPersonal(true);}).then(function(){navigation();openCategoryDialog(parentId);}).catch(function(err){notify(err.message,true);});return;}
   var dialog=document.getElementById('library-dialog');dialogReturnFocus=document.activeElement;
   dialog.innerHTML='<form id="category-form"><div class="dialog-head"><h2>Nova '+(parentId?'subcategoria':'categoria')+'</h2><button type="button" class="icon-plain" data-close-dialog aria-label="Fechar">'+ICO.close+'</button></div><label class="field">Nome<input id="category-name" required maxlength="60" autofocus></label><label class="field">Categoria superior<select id="category-parent"><option value="">Nenhuma (principal)</option>'+categoryOptions(parentId)+'</select></label><p class="hint">A estrutura fica visível na biblioteca e nos filtros de links.</p><p id="category-error" role="alert"></p><button class="btn-soft primary" type="submit">Criar categoria</button></form>';dialog.showModal();
-  document.getElementById('category-form').addEventListener('submit',function(e){e.preventDefault();var button=e.target.querySelector('[type=submit]'),error=document.getElementById('category-error');button.disabled=true;callAdmin('category_create',{name:document.getElementById('category-name').value.trim(),parent_id:document.getElementById('category-parent').value}).then(function(){return loadData();}).then(function(){dialog.close();navigation();renderHome();notify('Categoria criada.');}).catch(function(err){error.textContent=err.message;button.disabled=false;});});
+  document.getElementById('category-form').addEventListener('submit',function(e){e.preventDefault();var button=e.target.querySelector('[type=submit]'),error=document.getElementById('category-error');button.disabled=true;callAdmin('category_create',{name:document.getElementById('category-name').value.trim(),parent_id:document.getElementById('category-parent').value}).then(function(){return loadData();}).then(function(){dialog.close();route();notify(state.error?'Categoria criada. Atualize a biblioteca.':'Categoria criada.',!!state.error);}).catch(function(err){error.textContent=err.message;button.disabled=false;});});
 }
-function bulkMoveCategory(ids,target,restore){var chunks=[];for(var i=0;i<ids.length;i+=500)chunks.push(ids.slice(i,i+500));return chunks.reduce(function(p,chunk){return p.then(function(){var body=target==='__none'?{ids:chunk,clear_category:true}:{ids:chunk,category_id:target};if(restore)body=Object.assign(body,restore);return callAdmin('review_move_batch',body);});},Promise.resolve());}
+function bulkMoveCategory(ids,target,restore){var chunks=[],moved=[];for(var i=0;i<ids.length;i+=80)chunks.push(ids.slice(i,i+80));return chunks.reduce(function(p,chunk){return p.then(function(){var body=target==='__none'?{ids:chunk,clear_category:true}:{ids:chunk,category_id:target};if(restore)body=Object.assign(body,restore);return callAdmin('review_move_batch',body).then(function(r){moved=moved.concat(chunk);if(r.count!==chunk.length)throw new Error('O servidor atualizou '+(r.count||0)+' de '+chunk.length+' links.');return r;}).catch(function(err){err.movedIds=moved.concat(!err.status||err.status>=500?chunk:[]);throw err;});});},Promise.resolve()).then(function(){return moved;});}
 function restoreCategorySnapshot(ids,snapshot){var groups=Object.create(null);ids.forEach(function(id){var value=snapshot[id]||{category_id:''},cat=value.category_id||'__none',rest={category_locked:!!value.category_locked,needs_review:!!value.needs_review,pending_category:value.pending_category||null,review_reason:value.review_reason||null},key=cat+'|'+JSON.stringify(rest);(groups[key]||(groups[key]={ids:[],cat:cat,restore:rest})).ids.push(id);});return Object.keys(groups).reduce(function(p,key){var group=groups[key];return p.then(function(){return bulkMoveCategory(group.ids,group.cat,group.restore);});},Promise.resolve());}
 function openBulkDialog(){
+  if(!personalReady||!libraryToken()){ensurePersonal().then(function(){navigation();openBulkDialog();}).catch(function(err){notify(err.message,true);});return;}
   var ids=Array.from(selectedLinks).filter(function(id){return state.links.some(function(l){return l.id===id;});});if(!ids.length)return;
   var dialog=document.getElementById('library-dialog');dialogReturnFocus=document.activeElement;
-  dialog.innerHTML='<form id="bulk-form"><div class="dialog-head"><h2>Organizar '+ids.length+' links</h2><button type="button" class="icon-plain" data-close-dialog aria-label="Fechar">'+ICO.close+'</button></div><label class="field">Pasta pessoal<select id="bulk-folder"><option value="__keep">Manter pasta atual</option><option value="">Caixa de entrada</option>'+personal.folders.map(function(f){return '<option value="'+esc(f.id)+'">'+esc(folderLabel(f))+'</option>';}).join('')+'</select></label><label class="field">Categoria temática<select id="bulk-category"><option value="__keep">Manter categoria atual</option><option value="__none">Sem categoria</option>'+categoryOptions('','')+'</select></label><label class="field">Adicionar tags<input id="bulk-tags" maxlength="250" placeholder="Ex.: projeto, revisão"></label><label class="field">Favoritos<select id="bulk-favorite"><option value="keep">Manter como está</option><option value="yes">Marcar como favorito</option><option value="no">Remover dos favoritos</option></select></label><p id="bulk-error" role="alert"></p><button class="btn-soft primary" type="submit">Aplicar às '+ids.length+' seleções</button></form>';dialog.showModal();
+  dialog.innerHTML='<form id="bulk-form"><div class="dialog-head"><h2>Organizar '+ids.length+' links</h2><button type="button" class="icon-plain" data-close-dialog aria-label="Fechar">'+ICO.close+'</button></div><label class="field">Pasta pessoal<select id="bulk-folder"><option value="__keep">Manter pasta atual</option><option value="">Caixa de entrada</option>'+personal.folders.map(function(f){return '<option value="'+esc(f.id)+'">'+esc(folderLabel(f))+'</option>';}).join('')+'</select></label><label class="field">Categoria temática<select id="bulk-category"><option value="__keep">Manter categoria atual</option><option value="__none">Sem categoria</option>'+categoryOptions('','')+'</select></label><label class="field">Adicionar tags<input id="bulk-tags" maxlength="250" placeholder="Ex.: projeto, revisão"></label><label class="field">Favoritos<select id="bulk-favorite"><option value="keep">Manter como está</option><option value="yes">Marcar como favorito</option><option value="no">Remover dos favoritos</option></select></label><p id="bulk-error" role="alert"></p><button class="btn-soft primary" type="submit">Aplicar a '+ids.length+' '+(ids.length===1?'link':'links')+'</button></form>';dialog.showModal();
   document.getElementById('bulk-form').addEventListener('submit',function(e){e.preventDefault();var button=e.target.querySelector('[type=submit]'),error=document.getElementById('bulk-error'),folder=document.getElementById('bulk-folder').value,category=document.getElementById('bulk-category').value,tags=Array.from(new Set(document.getElementById('bulk-tags').value.split(',').map(function(t){return t.trim().replace(/^#+/,'');}).filter(Boolean))),favorite=document.getElementById('bulk-favorite').value;
+    error.textContent='';
+    if(folder==='__keep'&&category==='__keep'&&favorite==='keep'&&!tags.length){error.textContent='Escolha pelo menos uma alteração.';return;}
     if(tags.some(function(t){return t.length>40;})){error.textContent='Cada tag pode ter até 40 caracteres.';return;}var oldPersonal=structuredClone(personal),oldCategories=Object.create(null),next=structuredClone(personal);ids.forEach(function(id){var l=state.links.find(function(item){return item.id===id;});oldCategories[id]={category_id:l.category_id||'',category_locked:!!l.category_locked,needs_review:!!l.needs_review,pending_category:l.pending_category||null,review_reason:l.review_reason||null};var m=metadata(id),updated=Object.assign({},m);if(folder!=='__keep')updated.folder=folder;if(favorite!=='keep')updated.favorite=favorite==='yes';if(tags.length)updated.tags=Array.from(new Set(updated.tags.concat(tags)));if(updated.tags.length>12){error.textContent='Um ou mais links excederiam 12 tags.';return;}next.links[id]=updated;});if(error.textContent)return;
-    button.disabled=true;error.textContent='Aplicando movimentação.';var move=category!=='__keep'?bulkMoveCategory(ids,category):Promise.resolve();
-    move.then(function(){return folder!=='__keep'||favorite!=='keep'||tags.length?savePersonal(next):null;}).then(function(){return category!=='__keep'?loadData():null;}).then(function(){bulkUndo={links:oldPersonal.links,categories:oldCategories,ids:ids,categoryChanged:category!=='__keep'};selectedLinks.clear();dialog.close();navigation();renderHome();notify('Alterações em lote aplicadas.');}).catch(function(err){if(category!=='__keep')return restoreCategorySnapshot(ids,oldCategories).catch(function(){}).then(function(){throw err;});throw err;}).catch(function(err){error.textContent=err.message;button.disabled=false;});
+    button.disabled=true;error.textContent='Aplicando movimentação…';var move=category!=='__keep'?bulkMoveCategory(ids,category):Promise.resolve();
+    var changedPersonal=folder!=='__keep'||favorite!=='keep'||tags.length>0,movedIds=[];
+    move.then(function(moved){movedIds=moved||[];return changedPersonal?savePersonal(next):null;}).then(function(){bulkUndo={links:oldPersonal.links,categories:oldCategories,ids:ids,categoryChanged:category!=='__keep',personalChanged:changedPersonal};selectedLinks.clear();dialog.close();return category!=='__keep'?loadData():null;}).then(function(){route();notify(state.error?'Alterações aplicadas. Atualize a biblioteca para ver o resultado.':'Alterações em lote aplicadas.',!!state.error);}).catch(function(err){var rollback=Array.from(new Set(err.movedIds||movedIds));if(!rollback.length)throw err;return restoreCategorySnapshot(rollback,oldCategories).then(function(){throw err;},function(){throw new Error(err.message+' Alguns links podem ter sido movidos; atualize a biblioteca antes de repetir.');});}).catch(function(err){error.textContent=err.message;button.disabled=false;});
   });
 }
-function undoBulk(){if(!bulkUndo)return;var undo=bulkUndo,button=document.querySelector('[data-bulk-undo]');if(button)button.disabled=true;var work=undo.categoryChanged?restoreCategorySnapshot(undo.ids,undo.categories):Promise.resolve();work.then(function(){var next=structuredClone(personal);undo.ids.forEach(function(id){if(undo.links[id])next.links[id]=undo.links[id];else delete next.links[id];});return savePersonal(next);}).then(function(){return undo.categoryChanged?loadData():null;}).then(function(){bulkUndo=null;navigation();renderHome();notify('última movimentação desfeita.');}).catch(function(err){if(button)button.disabled=false;notify('Não foi possível desfazer: '+err.message,true);});}
+function undoBulk(){if(!bulkUndo)return;var undo=bulkUndo,button=document.querySelector('[data-bulk-undo]');if(button)button.disabled=true;var work=undo.categoryChanged?restoreCategorySnapshot(undo.ids,undo.categories):Promise.resolve();work.then(function(){if(!undo.personalChanged)return;var next=structuredClone(personal);undo.ids.forEach(function(id){if(undo.links[id])next.links[id]=undo.links[id];else delete next.links[id];});return savePersonal(next);}).then(function(){return undo.categoryChanged?loadData():null;}).then(function(){bulkUndo=null;navigation();renderHome();notify('Última movimentação desfeita.');}).catch(function(err){if(button)button.disabled=false;notify('Não foi possível desfazer: '+err.message,true);});}
 
 // ---------- home ----------
 // ---------- library navigation and personal organization ----------
@@ -741,26 +772,21 @@ function validatePersonal(value){
   return clean;
 }
 function loadPersonal(unlock){
-  if(!unlock && !sessionStorage.getItem('cdl_pin')) return Promise.resolve();
-  return callAdmin('organization_get').then(function(response){
-    personal=validatePersonal(response.data);personalRevision=response.revision;personalReady=true;
-  }).catch(function(err){
-    personalReady=false;notify('Não foi possível sincronizar a organização: '+err.message,true);
-    if(unlock)throw err;
-  });
+  var access=unlock?ensureLibraryAccess():libraryToken()?Promise.resolve():sessionStorage.getItem('cdl_pin')?authorizeWithPin(sessionStorage.getItem('cdl_pin')).catch(function(){sessionStorage.removeItem('cdl_pin');}):Promise.resolve();
+  return access.then(function(){if(!libraryToken())return;return callAdmin('organization_get').then(function(response){personal=validatePersonal(response.data);personalRevision=response.revision;personalReady=true;});}).catch(function(err){personalReady=false;if(unlock)throw err;notify('Não foi possível sincronizar a organização: '+err.message,true);});
 }
 function ensurePersonal(){
-  return personalReady?Promise.resolve():loadPersonal(true);
+  return personalReady&&libraryToken()?Promise.resolve():loadPersonal(true);
 }
 function savePersonal(next){
   return Promise.resolve().then(function(){
-    if(!personalReady)throw new Error('Desbloqueie a organização com seu PIN antes de salvar.');
+    if(!personalReady)throw new Error('Autorize este navegador antes de salvar.');
     var clean=validatePersonal(Object.assign({version:1},next));
     return callAdmin('organization_save',{data:Object.assign({version:1},clean),expected_revision:personalRevision}).then(function(response){
       personal=validatePersonal(response.data);personalRevision=response.revision;
     }).catch(function(err){
       if(err.status===409)return loadPersonal().then(function(){throw new Error('A organização mudou em outro dispositivo. Atualize esta tela e repita a alteração.');});
-      if(!sessionStorage.getItem('cdl_pin'))personalReady=false;
+      if(!libraryToken())personalReady=false;
       throw err;
     });
   });
@@ -892,7 +918,7 @@ function folderChildren(parent){return personal.folders.filter(function(f){retur
 function folderLabel(folder){var parts=[folder.name],parent=folder.parent;while(parent){var p=personal.folders.find(function(f){return f.id===parent;});if(!p)break;parts.unshift(p.name);parent=p.parent;}return parts.join(' / ');}
 function folderDescendants(id){var ids=new Set([id]),again=true;while(again){again=false;personal.folders.forEach(function(f){if(f.parent&&ids.has(f.parent)&&!ids.has(f.id)){ids.add(f.id);again=true;}});}return ids;}
 function personalOptions(selected){ return '<option value="">Caixa de entrada</option>'+personal.folders.map(function(f){ return '<option value="'+esc(f.id)+'"'+(selected===f.id?' selected':'')+'>'+esc(folderLabel(f))+'</option>'; }).join(''); }
-function storageNote(){ return '<div class="storage-note">'+uiIcon('device')+(personalReady?'<span>Pastas, favoritos e tags sincronizados entre dispositivos</span>':'<button class="text-action" type="button" data-unlock>Desbloquear organização com PIN</button>')+'</div>'; }
+function storageNote(){ return '<div class="storage-note">'+uiIcon('device')+(personalReady?'<span>Pastas, favoritos e tags sincronizados entre dispositivos</span>':'<button class="text-action" type="button" data-unlock>Autorizar este navegador</button>')+'</div>'; }
 
 function navigation(){
   var hash = location.hash || '#/';
@@ -1048,7 +1074,7 @@ function renderHome(){
   if(!state.loaded && !state.error){homeEl.innerHTML=stateBlock('Carregando sua biblioteca.');return;}
   if(state.error){homeEl.innerHTML=stateBlock('Não foi possível atualizar seus links.<div class="empty-actions"><button class="btn-soft primary" type="button" data-retry>Tentar novamente</button></div>');return;}
   if(!personalReady && libraryView!=='all' && libraryView!=='folders'){
-    homeEl.innerHTML='<div class="tema-head"><h1>Sua organização pessoal</h1><p class="hint">Use o PIN da aplicação para acessar pastas, favoritos e tags em qualquer dispositivo.</p></div>'+storageNote();return;
+    homeEl.innerHTML='<div class="tema-head"><h1>Sua organização pessoal</h1><p class="hint">Autorize este navegador uma única vez para acessar pastas, favoritos e tags sincronizados.</p></div>'+storageNote();return;
   }
   var currentFolder = personal.folders.find(function(f){return f.id===activeFolder;});
   if(libraryView==='folder'&&!currentFolder){homeEl.innerHTML=stateBlock('Pasta não encontrada. <a href="#/pastas">Ver minhas pastas</a>');return;}
@@ -1105,19 +1131,19 @@ function updateResults(){
   if(topicView){renderGuides();return;}
   var items=filteredLibrary();
   document.getElementById('library-results').innerHTML=items.length?items.slice(0,visibleLimit).map(recentCard).join(''):stateBlock('Nenhum link encontrado para este filtro.');
-  homeEl.querySelector('.count-chip').textContent=items.length+' links';
+  var sectionTitle=homeEl.querySelector('.library-toolbar')?.previousElementSibling?.querySelector('.count-chip');if(sectionTitle)sectionTitle.textContent=items.length+' '+(items.length===1?'link':'links');
   homeEl.querySelector('.more-row').innerHTML=items.length>visibleLimit?'<button class="btn-soft" type="button" id="show-more">Mostrar mais links ('+(items.length-visibleLimit)+')</button>':'';
   homeEl.querySelectorAll('[data-filter-type]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.filterType===filterType);});
   homeEl.querySelectorAll('.storage-note').forEach(function(note){note.outerHTML=storageNote();});
-  var count=document.getElementById('selection-count'),bulk=document.querySelector('[data-bulk-open]');if(count)count.textContent=selectedLinks.size+' selecionados';if(bulk)bulk.disabled=!selectedLinks.size;
+  var selectAll=document.getElementById('select-filtered');if(selectAll){var checked=items.filter(function(l){return selectedLinks.has(l.id);}).length;selectAll.checked=items.length>0&&checked===items.length;selectAll.indeterminate=checked>0&&checked<items.length;selectAll.parentElement.lastChild.textContent=' Selecionar '+items.length+' resultados';}var count=document.getElementById('selection-count'),bulk=document.querySelector('[data-bulk-open]');if(count)count.textContent=selectedLinks.size+' selecionados';if(bulk)bulk.disabled=!selectedLinks.size;
 }
 function recentCard(l){
   var cat=catById(l.category_id),m=metadata(l.id),cited=(l.cited_links||[]).length;
   var images=(l.link_images||[]).slice().sort(function(a,b){return a.position-b.position;});
-  return '<article class="library-card"><div class="library-card-top"><label class="bulk-check"><input type="checkbox" data-select-link="'+esc(l.id)+'"'+(selectedLinks.has(l.id)?' checked':'')+' aria-label="Selecionar '+esc(l.title||'link')+'"></label><span class="source-icon">'+(images.length?'<img src="'+esc(safeUrl(images[0].url))+'" loading="lazy" alt="">':uiIcon(isVideo(l.media_type)?'video':'tag'))+'</span><span class="source-domain">'+esc(domainOf(l.raw_url))+'</span><button class="icon-plain favorite-btn" type="button" data-favorite="'+esc(l.id)+'" aria-label="'+(m.favorite?'Remover dos favoritos: ':'Favoritar: ')+esc(l.title||'Link')+'" aria-pressed="'+!!m.favorite+'">'+uiIcon('star')+'</button></div><a class="library-title" href="#/link/'+encodeURIComponent(l.id)+'">'+esc(l.title||'Conteúdo sem título')+'</a><p class="library-summary">'+esc(l.summary||l.caption||'Abra o conteúdo para consultar os links e referências disponíveis.')+'</p>'+searchSnippet(l)+(m.tags.length?'<div class="library-tags">'+m.tags.slice(0,4).map(function(t){return '<span class="library-tag">#'+esc(t)+'</span>';}).join('')+'</div>':'')+(guideFor(l)?'<a class="guide-card-badge" href="#/link/'+encodeURIComponent(l.id)+'">Ficha com passos e exemplo →</a>':'')+analysisBadge(l)+'<div class="library-card-bottom">'+(cat?'<a href="#/tema/'+encodeURIComponent(cat.id)+'">'+esc(categoryLabel(cat))+'</a>':'<span>Sem categoria</span>')+(l.needs_review?'<a class="review-chip" href="#/revisar">Revisar tema</a>':'<span>'+cited+' referências · '+esc(timeAgo(l.processed_at))+'</span>')+'</div></article>';
+  return '<article class="library-card"><div class="library-card-top"><label class="bulk-check"><input type="checkbox" data-select-link="'+esc(l.id)+'"'+(selectedLinks.has(l.id)?' checked':'')+' aria-label="Selecionar '+esc(l.title||'link')+'"></label><span class="source-icon">'+(images.length?'<img src="'+esc(safeUrl(images[0].url))+'" loading="lazy" alt="">':uiIcon(isVideo(l.media_type)?'video':'tag'))+'</span><span class="source-domain">'+esc(domainOf(l.raw_url))+'</span><button class="icon-plain favorite-btn" type="button" data-favorite="'+esc(l.id)+'" aria-label="'+(m.favorite?'Remover dos favoritos: ':'Favoritar: ')+esc(l.title||'Link')+'" aria-pressed="'+!!m.favorite+'">'+uiIcon('star')+'</button></div><a class="library-title" href="#/link/'+encodeURIComponent(l.id)+'">'+esc(l.title||'Conteúdo sem título')+'</a><p class="library-summary">'+esc(l.summary||l.caption||'Abra o conteúdo para consultar os links e referências disponíveis.')+'</p>'+searchSnippet(l)+(m.tags.length?'<div class="library-tags">'+m.tags.slice(0,4).map(function(t){return '<span class="library-tag">#'+esc(t)+'</span>';}).join('')+'</div>':'')+(guideFor(l)?'<a class="guide-card-badge" href="#/link/'+encodeURIComponent(l.id)+'">Ficha com passos e exemplo →</a>':'')+analysisBadge(l)+'<div class="library-card-bottom">'+(cat?'<a href="#/tema/'+encodeURIComponent(cat.id)+'">'+esc(categoryLabel(cat))+'</a>':'<span>Sem categoria</span>')+(l.needs_review?'<a class="review-chip" href="#/revisar">Revisar tema</a>':'<span>'+cited+' '+(cited===1?'referência':'referências')+' · '+esc(timeAgo(l.processed_at))+'</span>')+'</div></article>';
 }
 function openFolderDialog(id){
-  if(!personalReady){ensurePersonal().then(function(){navigation();openFolderDialog(id);}).catch(function(err){notify(err.message,true);});return;}
+  if(!personalReady||!libraryToken()){ensurePersonal().then(function(){navigation();openFolderDialog(id);}).catch(function(err){notify(err.message,true);});return;}
   var existing=personal.folders.find(function(f){return f.id===id;});
   var dialog=document.getElementById('library-dialog');dialogReturnFocus=document.activeElement;
   dialog.innerHTML='<form id="folder-form"><div class="dialog-head"><h2 id="dialog-title">'+(existing?'Editar pasta':'Nova pasta')+'</h2><button type="button" class="icon-plain" data-close-dialog aria-label="Fechar">'+ICO.close+'</button></div><label class="field">Nome da pasta<input id="folder-name" required maxlength="60" value="'+esc(existing?existing.name:'')+'" placeholder="Ex.: Meu próximo projeto" autofocus></label><label class="field">Subpasta de<select id="folder-parent"><option value="">Nenhuma (pasta principal)</option>'+personal.folders.filter(function(f){return f.id!==id&&!folderDescendants(id||'').has(f.id);}).map(function(f){return '<option value="'+esc(f.id)+'"'+((existing&&existing.parent===f.id)?' selected':'')+'>'+esc(folderLabel(f))+'</option>';}).join('')+'</select></label>'+storageNote()+'<p id="folder-error" role="alert"></p><button class="btn-soft primary" type="submit">Salvar pasta</button></form>';
@@ -1139,7 +1165,7 @@ function renderLink(id){
   if(!link){temaEl.innerHTML=stateBlock('Link não encontrado. <a href="#/">Voltar à biblioteca</a>');return;}
   var m=metadata(id);
   temaEl.innerHTML='<div class="topbar"><a href="#/" class="text-action">'+ICO.back+'Voltar à biblioteca</a><button class="btn-soft" type="button" id="single-pdf">'+ICO.report+'Gerar PDF</button></div>'+itemCard(link)
-    +'<form class="organization" id="organization-form"><h2>Organizar conteúdo</h2><div class="form-grid"><label class="field">Pasta pessoal<select id="link-folder">'+personalOptions(m.folder)+'</select></label><label class="field">Categoria do conteúdo<select id="link-category"><option value="">Sem categoria</option>'+state.categories.map(function(c){return '<option value="'+esc(c.id)+'"'+(c.id===link.category_id?' selected':'')+'>'+esc(categoryLabel(c))+'</option>';}).join('')+'<option value="__new">Criar nova categoria.</option></select></label></div><label class="field hidden" id="new-category-field">Nome da nova categoria<input id="new-category-name" maxlength="80"></label><label class="field">Tags (separadas por vírgula)<input id="link-tags" maxlength="250" value="'+esc(m.tags.join(', '))+'" placeholder="Ex.: pesquisa, projeto, referência"></label>'+storageNote()+'<p class="hint">Alterar a categoria exige o PIN e impede que a IA mude sua escolha.</p><div class="actions"><button type="submit" class="btn-soft primary">'+uiIcon('check')+'Salvar organização</button><button type="button" class="btn-soft" data-new-folder>'+uiIcon('plus')+'Nova pasta</button></div><div id="organization-result" role="status" aria-live="polite"></div></form>';
+    +'<form class="organization" id="organization-form"><h2>Organizar conteúdo</h2><div class="form-grid"><label class="field">Pasta pessoal<select id="link-folder">'+personalOptions(m.folder)+'</select></label><label class="field">Categoria do conteúdo<select id="link-category"><option value="">Sem categoria</option>'+state.categories.map(function(c){return '<option value="'+esc(c.id)+'"'+(c.id===link.category_id?' selected':'')+'>'+esc(categoryLabel(c))+'</option>';}).join('')+'<option value="__new">Criar nova categoria.</option></select></label></div><label class="field hidden" id="new-category-field">Nome da nova categoria<input id="new-category-name" maxlength="60"></label><label class="field">Tags (separadas por vírgula)<input id="link-tags" maxlength="250" value="'+esc(m.tags.join(', '))+'" placeholder="Ex.: pesquisa, projeto, referência"></label>'+storageNote()+'<p class="hint">Alterar a categoria mantém sua escolha e impede que a IA a modifique.</p><div class="actions"><button type="submit" class="btn-soft primary">'+uiIcon('check')+'Salvar organização</button><button type="button" class="btn-soft" data-new-folder>'+uiIcon('plus')+'Nova pasta</button></div><div id="organization-result" role="status" aria-live="polite"></div></form>';
   document.getElementById('single-pdf').addEventListener('click',function(){generatePdf({type:'link',linkId:id});});
   if(!personalReady){
     document.getElementById('organization-form').querySelectorAll('input,select,button:not([data-unlock])').forEach(function(control){control.disabled=true;});
@@ -1150,12 +1176,12 @@ function renderLink(id){
     var category=document.getElementById('link-category').value,name=document.getElementById('new-category-name').value.trim();
     var tags=Array.from(new Set(document.getElementById('link-tags').value.split(',').map(function(t){return t.trim().replace(/^#+/,'');}).filter(Boolean)));
     if(tags.length>12||tags.some(function(t){return t.length>40;})){result.textContent='Use até 12 tags com no máximo 40 caracteres cada.';return;}
-    if(!category&&link.category_id){result.textContent='Escolha uma categoria existente ou crie uma nova.';return;}
+    
     if(category==='__new'&&!name){result.textContent='Digite o nome da nova categoria.';return;}
     var next=structuredClone(personal);next.links[id]=Object.assign({},m,{folder:document.getElementById('link-folder').value,tags:tags});
     button.disabled=true;result.textContent='Salvando.';
     var changed=category!==String(link.category_id||'');
-    var update=changed?callAdmin('review_move',Object.assign({id:id},category==='__new'?{new_category:name}:{category_id:category})):Promise.resolve();
+    var update=changed?callAdmin('review_move',Object.assign({id:id},category==='__new'?{new_category:name}:category?{category_id:category}:{clear_category:true})):Promise.resolve();
     update.then(function(){return savePersonal(next);}).then(function(){return changed?loadData():null;}).then(function(){
       if(state.error)throw new Error('A alteração foi enviada, mas não foi possível atualizar a leitura. Atualize os links.');
       navigation();renderLink(id);notify('Organização salva.');
@@ -1461,7 +1487,7 @@ function renderRevisar(){
     revisarEl.innerHTML = html + stateBlock('Tudo revisado.');
     return;
   }
-  var opts = state.categories.map(function(c){ return '<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>'; }).join('');
+  var opts = categoryOptions('','');
   items.forEach(function(l){
     var cat = catById(l.category_id);
     var pend = l.pending_category;
@@ -1488,7 +1514,7 @@ function renderRevisar(){
     var slot = card.querySelector('.msg-slot');
     function run(action, payload){
       card.querySelectorAll('button,select').forEach(function(b){ b.disabled = true; });
-      callAdmin(action, Object.assign({ id: id }, payload||{})).then(function(){
+      ensureLibraryAccess().then(function(){return callAdmin(action, Object.assign({ id: id }, payload||{}));}).then(function(){
         return loadData();
       }).then(function(){ renderRevisar(); }).catch(function(err){
         slot.innerHTML = '<div class="msg err">'+esc(err.message)+'</div>';
