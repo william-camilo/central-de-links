@@ -64,7 +64,119 @@ export async function tryModels<T>(fn: (model: string) => Promise<T>, models = M
   throw errs[errs.length - 1] ?? new GeminiError(0, "nenhum modelo disponível", "", "transient");
 }
 
-interface KeyRow { id: string; label: string; api_key: string }
+
+type TextProvider = { name: string; modelsUrl: string; chatUrl: string; model: string };
+
+export const TEXT_PROVIDERS: Record<string, TextProvider> = {
+  groq: { name: "Groq", modelsUrl: "https://api.groq.com/openai/v1/models", chatUrl: "https://api.groq.com/openai/v1/chat/completions", model: "openai/gpt-oss-120b" },
+  openrouter: { name: "OpenRouter", modelsUrl: "https://openrouter.ai/api/v1/key", chatUrl: "https://openrouter.ai/api/v1/chat/completions", model: "openrouter/free" },
+  cerebras: { name: "Cerebras", modelsUrl: "https://api.cerebras.ai/v1/models", chatUrl: "https://api.cerebras.ai/v1/chat/completions", model: "gpt-oss-120b" },
+  mistral: { name: "Mistral", modelsUrl: "https://api.mistral.ai/v1/models", chatUrl: "https://api.mistral.ai/v1/chat/completions", model: "mistral-small-latest" },
+  grok: { name: "Grok (xAI)", modelsUrl: "https://api.x.ai/v1/models", chatUrl: "https://api.x.ai/v1/chat/completions", model: "grok-4.20-non-reasoning" },
+  openai: { name: "OpenAI", modelsUrl: "https://api.openai.com/v1/models", chatUrl: "https://api.openai.com/v1/chat/completions", model: "gpt-4.1-mini" },
+  anthropic: { name: "Anthropic (Claude)", modelsUrl: "https://api.anthropic.com/v1/models", chatUrl: "https://api.anthropic.com/v1/messages", model: "claude-haiku-4-5" },
+};
+
+export function providerName(provider: string): string {
+  if (provider === "gemini") return "Gemini";
+  if (Object.hasOwn(TEXT_PROVIDERS, provider)) return TEXT_PROVIDERS[provider].name;
+  return provider.startsWith("other:") ? provider.slice(6) : provider;
+}
+export const canTestProvider = (provider: string) => provider === "gemini" || Object.hasOwn(TEXT_PROVIDERS, provider);
+
+function providerHeaders(provider: string, apiKey: string): Record<string, string> {
+  return provider === "anthropic"
+    ? { "x-api-key": apiKey, "anthropic-version": "2023-06-01", "Content-Type": "application/json" }
+    : { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" };
+}
+
+function providerError(provider: string, status: number, body = "") {
+  const kind: ErrKind = status === 401 ? "invalid"
+    : status === 402 ? "day"
+    : status === 429 ? (/daily|per day|requests per day/i.test(body) ? "day" : "minute")
+    : status === 404 ? "model" : "transient";
+  const detail = status === 401 ? "chave recusada"
+    : status === 402 ? "saldo ou cota indisponível"
+    : status === 403 ? "sem permissão para a operação"
+    : status === 429 ? "limite de requisições atingido"
+    : status === 404 ? "modelo ou recurso indisponível"
+    : "falha na API";
+  return new GeminiError(status, detail, providerName(provider), kind);
+}
+
+async function providerRequest(provider: string, apiKey: string, url: string, body?: unknown, timeoutMs = 15000) {
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      method: body === undefined ? "GET" : "POST",
+      headers: providerHeaders(provider, apiKey),
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(timeoutMs), redirect: "error",
+    });
+  } catch (_e) { throw new GeminiError(0, "conexão indisponível", providerName(provider), "transient"); }
+  if (!res.ok) {
+    const errorBody = res.status === 429 ? await res.text().catch(() => "") : "";
+    throw providerError(provider, res.status, errorBody);
+  }
+  return res;
+}
+
+export async function testProviderKey(provider: string, apiKey: string) {
+  if (provider === "gemini") {
+    const t = await testKey(apiKey);
+    return { ...t, detail: t.detail.replaceAll(apiKey, "[chave]") };
+  }
+  // Provedores personalizados são apenas cadastrados. Não enviamos um segredo a uma URL arbitrária.
+  if (!Object.hasOwn(TEXT_PROVIDERS, provider)) return null;
+  try {
+    await providerRequest(provider, apiKey, TEXT_PROVIDERS[provider].modelsUrl);
+    return { ok: true as const, detail: `validada em ${providerName(provider)}` };
+  } catch (e) {
+    const ge = e instanceof GeminiError ? e : new GeminiError(0, "falha no teste", providerName(provider), "transient");
+    return { ok: false as const, kind: ge.kind, detail: ge.message };
+  }
+}
+
+function schemaMatches(value: any, schema: any): boolean {
+  if (value === null) return schema.nullable === true;
+  if (schema.enum && !schema.enum.includes(value)) return false;
+  switch (schema.type) {
+    case "OBJECT":
+      return value !== null && typeof value === "object" && !Array.isArray(value)
+        && (schema.required ?? []).every((key: string) => Object.hasOwn(value, key))
+        && Object.entries(schema.properties ?? {}).every(([key, rule]) => !Object.hasOwn(value, key) || schemaMatches(value[key], rule));
+    case "ARRAY": return Array.isArray(value) && value.every((item) => schemaMatches(item, schema.items));
+    case "STRING": return typeof value === "string";
+    case "NUMBER": return typeof value === "number" && Number.isFinite(value);
+    case "BOOLEAN": return typeof value === "boolean";
+    default: return false;
+  }
+}
+
+async function generateAlternative(key: KeyRow, prompt: string, schema: unknown, timeoutMs: number) {
+  const provider = key.provider;
+  const config = TEXT_PROVIDERS[provider];
+  const content = prompt + "\nResponda exclusivamente com um objeto JSON válido, obedecendo ao seguinte esquema: " + JSON.stringify(schema);
+  const messages = [{ role: "user", content }];
+  const body = { model: config.model, messages, max_tokens: 4096 };
+  const res = await providerRequest(provider, key.api_key, config.chatUrl, body, timeoutMs);
+  try {
+    const data = await res.json();
+    const output = provider === "anthropic"
+      ? (data.content ?? []).filter((part: any) => part.type === "text").map((part: any) => part.text).join("")
+      : data.choices?.[0]?.message?.content;
+    if (typeof output !== "string") throw new Error("sem texto");
+    const clean = output.trim().replace(/^<think>[\s\S]*?<\/think>\s*/i, "").replace(/^```json\s*/i, "").replace(/^```\s*/, "").replace(/```\s*$/, "");
+    const json = JSON.parse(clean);
+    if (!schemaMatches(json, schema)) throw new Error("estrutura inválida");
+    const usage = data.usage ?? {};
+    return { json, tokens: usage.total_tokens ?? ((usage.input_tokens ?? 0) + (usage.output_tokens ?? 0)), model: data.model ?? config.model };
+  } catch (_e) {
+    throw new GeminiError(200, "resposta sem JSON válido para a análise", providerName(provider), "transient");
+  }
+}
+
+interface KeyRow { id: string; label: string; api_key: string; provider: string }
 
 function nextDailyReset(): string {
   // a cota diária gratuita do Gemini zera à meia-noite do horário do Pacífico (07h–08h UTC)
@@ -94,54 +206,83 @@ async function notify(sb: any, text: string) {
 export async function availableKeys(sb: any): Promise<KeyRow[]> {
   await sb.from("api_keys").update({ status: "active", exhausted_until: null })
     .eq("provider", "gemini").eq("status", "exhausted").lte("exhausted_until", new Date().toISOString());
-  const { data } = await sb.from("api_keys").select("id,label,api_key")
+  const { data } = await sb.from("api_keys").select("id,label,api_key,provider")
     .eq("provider", "gemini").eq("enabled", true).eq("status", "active")
     .order("priority", { ascending: true }).order("created_at", { ascending: true });
   if (data?.length) return data;
   const { count } = await sb.from("api_keys").select("id", { count: "exact", head: true }).eq("provider", "gemini");
   if (!count) {
     const legacy = await secretOf(sb, "gemini_api_key");
-    if (legacy) return [{ id: "legacy", label: "Chave original", api_key: legacy }];
+    if (legacy) return [{ id: "legacy", label: "Chave original", api_key: legacy, provider: "gemini" }];
   }
   return [];
 }
 
+const escapeNotice = (s: string) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+
 async function markKey(sb: any, k: KeyRow, ge: GeminiError, nextLabel?: string) {
   if (k.id === "legacy") return;
-  const base = { last_error: ge.message.slice(0, 300), last_error_at: new Date().toISOString() };
+  const base = { last_error: ge.message.replaceAll(k.api_key, "[chave]").slice(0, 300), last_error_at: new Date().toISOString() };
   if (ge.kind === "day" || ge.kind === "minute") {
-    const until = ge.kind === "day" ? nextDailyReset() : new Date(Date.now() + Math.max(ge.retryAfterSec ?? 0, 60) * 1000).toISOString();
+    const until = ge.kind === "day" && k.provider === "gemini" ? nextDailyReset() : new Date(Date.now() + Math.max(ge.retryAfterSec ?? 0, ge.kind === "day" ? 12 * 3600 : 60) * 1000).toISOString();
     const { data } = await sb.from("api_keys").update({ ...base, status: "exhausted", exhausted_until: until }).eq("id", k.id).eq("status", "active").select("id");
     if (data?.length && ge.kind === "day") {
-      await notify(sb, `🔑 A chave <b>${k.label}</b> esgotou a cota de hoje.${nextLabel ? ` Passei para <b>${nextLabel}</b>.` : " ⚠️ Não há outra chave ativa — cadastre mais uma no app (Configurações)."}`);
+      await notify(sb, `🔑 A chave <b>${escapeNotice(k.label)}</b> (${providerName(k.provider)}) está sem cota.${nextLabel ? ` Passei para <b>${escapeNotice(nextLabel)}</b>.` : " ⚠️ Não há outra chave ativa — cadastre mais uma no app (Configurações)."}`);
     }
   } else if (ge.kind === "invalid") {
     const { data } = await sb.from("api_keys").update({ ...base, status: "invalid" }).eq("id", k.id).neq("status", "invalid").select("id");
-    if (data?.length) await notify(sb, `🔑 A chave <b>${k.label}</b> foi recusada pelo Google (inválida ou suspensa).${nextLabel ? ` Passei para <b>${nextLabel}</b>.` : ""}`);
+    if (data?.length) await notify(sb, `🔑 A chave <b>${escapeNotice(k.label)}</b> foi recusada por ${providerName(k.provider)}.${nextLabel ? ` Passei para <b>${escapeNotice(nextLabel)}</b>.` : ""}`);
   } else {
     await sb.from("api_keys").update(base).eq("id", k.id);
   }
 }
 
-// Executa `work` com a primeira chave disponível; se falhar por cota/chave, troca para a próxima.
-export async function withKeys<T>(sb: any, work: (apiKey: string) => Promise<T>):
-  Promise<{ ok: true; value: T; keyLabel: string } | { ok: false; error: string }> {
-  const keys = await availableKeys(sb);
-  if (!keys.length) return { ok: false, error: "nenhuma chave de API disponível (todas esgotadas, inválidas ou desativadas)" };
+type KeyResult<T> = Promise<{ ok: true; value: T; keyLabel: string } | { ok: false; error: string }>;
+
+// Mantém a análise de vídeo do Gemini e compartilha o rodízio com a análise de texto.
+async function runKeys<T>(sb: any, keys: KeyRow[], work: (key: KeyRow) => Promise<T>, skipProviderFailures = false): KeyResult<T> {
+  if (!keys.length) return { ok: false, error: "nenhuma chave de API disponível para esta análise" };
   const errors: string[] = [];
+  const unavailable = new Set<string>();
   for (let i = 0; i < keys.length; i++) {
     const k = keys[i];
+    if (unavailable.has(k.provider)) continue;
     try {
-      const value = await work(k.api_key);
-      if (k.id !== "legacy") await sb.rpc("api_key_touch", { p_id: k.id });
+      const value = await work(k);
+      if (k.id !== "legacy") {
+        await sb.rpc("api_key_touch", { p_id: k.id });
+        await sb.from("api_keys").update({ last_error: null, last_error_at: null }).eq("id", k.id);
+      }
       return { ok: true, value, keyLabel: k.label };
     } catch (e) {
-      const ge = e instanceof GeminiError ? e : new GeminiError(0, String(e), "", "transient");
-      errors.push(`${k.label}: ${ge.message}`);
-      await markKey(sb, k, ge, keys[i + 1]?.label);
+      const ge = e instanceof GeminiError ? e : new GeminiError(0, "falha na análise", "", "transient");
+      errors.push(`${providerName(k.provider)} / ${k.label}: ${ge.message.replaceAll(k.api_key, "[chave]")}`);
+      if (skipProviderFailures && (ge.kind === "transient" || ge.kind === "model") && keys.some((next, n) => n > i && next.provider !== k.provider)) {
+        unavailable.add(k.provider);
+      }
+      await markKey(sb, k, ge, keys.slice(i + 1).find((next) => !unavailable.has(next.provider))?.label);
     }
   }
   return { ok: false, error: errors.join(" | ").slice(0, 600) };
+}
+
+export async function withKeys<T>(sb: any, work: (apiKey: string) => Promise<T>): KeyResult<T> {
+  return runKeys(sb, await availableKeys(sb), (k) => work(k.api_key));
+}
+
+export async function generateTextWithKeys(sb: any, prompt: string, schema: unknown, timeoutMs = 30000) {
+  const providers = Object.keys(TEXT_PROVIDERS);
+  await sb.from("api_keys").update({ status: "active", exhausted_until: null })
+    .in("provider", providers).eq("status", "exhausted").lte("exhausted_until", new Date().toISOString());
+  const { data } = await sb.from("api_keys").select("id,label,api_key,provider")
+    .in("provider", providers).eq("enabled", true).eq("status", "active")
+    .order("priority").order("created_at");
+  const alternatives = (data ?? []) as KeyRow[];
+  alternatives.sort((a, b) => providers.indexOf(a.provider) - providers.indexOf(b.provider));
+  const keys = [...await availableKeys(sb), ...alternatives];
+  return runKeys(sb, keys, (key) => key.provider === "gemini"
+    ? tryModels((m) => generate(key.api_key, m, [{ text: prompt }], { responseSchema: schema }, alternatives.length ? Math.min(timeoutMs, 10000) : timeoutMs))
+    : generateAlternative(key, prompt, schema, timeoutMs), alternatives.length > 0);
 }
 
 export async function testKey(apiKey: string) {

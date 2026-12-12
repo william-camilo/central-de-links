@@ -219,6 +219,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .key-meta{font-size:11px;color:var(--ink-faint);line-height:1.45;word-break:break-word}
 .form-card{display:flex;flex-direction:column;gap:8px;background:#141A28;border:1px solid #2A3350;border-radius:14px;padding:14px}
 .inp{height:42px;border-radius:10px;background:var(--bg);border:1px solid var(--card-border);color:var(--ink);font-size:13px;padding:0 12px;font-family:inherit;width:100%}
+.form-card [hidden]{display:none!important}
 .hint{font-size:11.5px;color:var(--ink-mute);line-height:1.5}
 .msg{font-size:12px;line-height:1.45;border-radius:10px;padding:9px 11px}
 .msg.ok{background:rgba(52,211,153,0.1);color:var(--good)}
@@ -1467,7 +1468,12 @@ function renderRevisar(){
 }
 
 // ---------- configurações: chaves de API ----------
-var keysState = { list: null, error: null, busy: false, msg: null };
+var keysState = { list: null, error: null, busy: false, msg: null, provider: 'gemini', other: '' };
+var keyProviders = [
+  ['gemini','Gemini (Google)'], ['grok','Grok (xAI)'], ['groq','Groq'],
+  ['openrouter','OpenRouter'], ['cerebras','Cerebras'], ['mistral','Mistral'],
+  ['openai','OpenAI'], ['anthropic','Anthropic (Claude)'], ['other','Outro provedor']
+];
 
 function fmtWhen(iso){
   if(!iso) return '';
@@ -1477,8 +1483,10 @@ function fmtWhen(iso){
 
 function keyPill(k){
   if(!k.enabled) return '<span class="pill off">Desligada</span>';
-  if(k.status === 'invalid') return '<span class="pill bad">Recusada pelo Google</span>';
+  if(k.can_test === false) return '<span class="pill off">Cadastrada • sem integração</span>';
+  if(k.status === 'invalid') return '<span class="pill bad">Recusada pelo provedor</span>';
   if(k.status === 'exhausted') return '<span class="pill warn">Esgotada até '+esc(fmtWhen(k.exhausted_until))+'</span>';
+  if(k.status !== 'exhausted' && k.last_error) return '<span class="pill warn">Falha recente</span>';
   return '<span class="pill ok">Ativa</span>';
 }
 
@@ -1493,7 +1501,7 @@ function loadKeys(){
 function renderConfig(){
   var html = '<div class="topbar"><a href="#/" class="backbtn" aria-label="Voltar">'+ICO.back+'</a></div>';
   html += '<div class="tema-head"><div class="title-row"><h1>Configurações</h1></div>'
-    + '<div class="meta">Chaves de API do Google (Gemini). O app usa a primeira ativa; quando ela esgota a cota do dia ou é recusada, passa sozinho para a próxima e te avisa no Telegram.</div></div>';
+    + '<div class="meta">Gerencie até 30 chaves por provedor. O Gemini tem prioridade; se falhar, outros provedores ativos podem analisar o texto e classificar os links. A análise completa de vídeos usa Gemini. OpenRouter usa modelos gratuitos.</div></div>';
 
   if(keysState.msg){ html += '<div class="msg '+(keysState.msg.ok?'ok':'err')+'">'+esc(keysState.msg.text)+'</div>'; }
 
@@ -1502,29 +1510,49 @@ function renderConfig(){
       ? '<div class="msg err">'+esc(keysState.error)+'</div><button class="btn-soft" id="btn-keys-retry" type="button">Tentar de novo</button>'
       : stateBlock(keysState.busy ? 'Carregando chaves…' : 'As chaves ficam protegidas pelo PIN do app.<br><button class="btn-soft primary" id="btn-keys-open" type="button" style="margin-top:10px">Ver chaves</button>');
   } else {
-    html += '<div class="section-label">Chaves cadastradas ('+keysState.list.length+')</div>';
-    keysState.list.forEach(function(k, i){
-      html += '<div class="key-card" data-id="'+esc(k.id)+'">'
-        + '<div class="key-top"><b>'+(i+1)+'. '+esc(k.label)+'</b>'+keyPill(k)+'<span class="key-mask">'+esc(k.masked)+'</span></div>'
-        + '<div class="key-meta">'+Number(k.uses||0)+' uso'+(Number(k.uses)===1?'':'s')
-        + (k.last_used_at ? ' · último em '+esc(fmtWhen(k.last_used_at)) : '')
-        + (k.last_error ? '<br>Último erro ('+esc(fmtWhen(k.last_error_at))+'): '+esc(String(k.last_error).slice(0,160)) : '')
-        + '</div>'
-        + '<div class="row" style="display:flex;flex-wrap:wrap;gap:6px">'
-        + '<button class="btn-soft" data-act="test" type="button">Testar</button>'
-        + (i>0 ? '<button class="btn-soft" data-act="first" type="button">Usar primeiro</button>' : '')
-        + '<button class="btn-soft" data-act="toggle" data-enabled="'+(k.enabled?'0':'1')+'" type="button">'+(k.enabled?'Desligar':'Ligar')+'</button>'
-        + '<button class="btn-soft danger" data-act="remove" type="button">Remover</button>'
-        + '</div></div>';
-    });
-
+    var other = keysState.provider === 'other';
     html += '<div class="form-card">'
-      + '<div class="section-label">Adicionar chave</div>'
+      + '<div class="section-label">Adicionar chave de API</div>'
+      + '<label class="field">Provedor<select class="inp" id="key-provider">'+keyProviders.map(function(item){
+        return '<option value="'+esc(item[0])+'"'+(keysState.provider===item[0]?' selected':'')+'>'+esc(item[1])+'</option>';
+      }).join('')+'</select></label>'
+      + '<label class="field" id="key-other-field"'+(other?'':' hidden')+'>Nome do provedor<input class="inp" id="key-other" type="text" maxlength="60" placeholder="Ex.: Hugging Face" value="'+esc(keysState.other)+'"></label>'
       + '<label class="field">Nome da chave<input class="inp" id="key-label" type="text" maxlength="40" placeholder="Nome (ex.: Conta 2)"></label>'
-      + '<label class="field">Chave do Google AI Studio<input class="inp" id="key-value" type="password" autocomplete="off" placeholder="Cole a chave do Google AI Studio"></label>'
-      + '<button class="btn-soft primary" id="btn-key-add" type="button"'+(keysState.busy?' disabled':'')+'>'+(keysState.busy?'Testando…':'Testar e salvar')+'</button>'
-      + '<div class="hint">A chave é testada com o Google antes de salvar e nunca volta inteira para o navegador. Crie em aistudio.google.com → Get API key.</div>'
+      + '<label class="field">Chave de API<input class="inp" id="key-value" type="password" autocomplete="off" placeholder="Cole sua chave de API" maxlength="4096"></label>'
+      + '<button class="btn-soft primary" id="btn-key-add" type="button"'+(keysState.busy?' disabled':'')+'>'+(keysState.busy?'Aguarde…':other?'Salvar chave':'Testar e salvar')+'</button>'
+      + '<div class="hint" id="key-provider-hint">'+(other?'Provedor personalizado: cadastro disponível, sem teste automático ou uso na análise.':'A chave é validada no provedor escolhido e nunca volta inteira para o navegador. Seu plano de API determina eventuais cobranças.')+'</div>'
       + '</div>';
+
+    html += '<div class="section-label">Chaves cadastradas ('+keysState.list.length+')</div>';
+    var groups = new Map();
+    keysState.list.forEach(function(k){
+      var provider = k.provider || 'gemini';
+      if(!groups.has(provider)) groups.set(provider,[]);
+      groups.get(provider).push(k);
+    });
+    var providerOrder = ['gemini','groq','openrouter','cerebras','mistral','grok','openai','anthropic'];
+    Array.from(groups.keys()).sort(function(a,b){
+      var ai=providerOrder.indexOf(a), bi=providerOrder.indexOf(b);
+      return (ai<0?providerOrder.length:ai)-(bi<0?providerOrder.length:bi) || a.localeCompare(b);
+    }).forEach(function(provider){
+      var items=groups.get(provider);
+      html += '<div class="section-label">'+esc(items[0].provider_name || 'Gemini')+' ('+items.length+'/30)</div>';
+      items.forEach(function(k,i){
+        var disabled = keysState.busy?' disabled':'';
+        html += '<div class="key-card" data-id="'+esc(k.id)+'">'
+          + '<div class="key-top"><b>'+(i+1)+'. '+esc(k.label)+'</b>'+keyPill(k)+'<span class="key-mask">'+esc(k.masked)+'</span></div>'
+          + '<div class="key-meta">'+Number(k.uses||0)+' uso'+(Number(k.uses)===1?'':'s')
+          + (k.last_used_at ? ' · último em '+esc(fmtWhen(k.last_used_at)) : '')
+          + (k.last_error ? '<br>Último erro ('+esc(fmtWhen(k.last_error_at))+'): '+esc(String(k.last_error).slice(0,160)) : '')
+          + '</div>'
+          + '<div class="row" style="display:flex;flex-wrap:wrap;gap:6px">'
+          + (k.can_test!==false ? '<button class="btn-soft" data-act="test" type="button"'+disabled+'>Testar</button>' : '')
+          + (i>0 && k.can_test!==false ? '<button class="btn-soft" data-act="first" type="button"'+disabled+'>Usar primeiro</button>' : '')
+          + '<button class="btn-soft" data-act="toggle" data-enabled="'+(k.enabled?'0':'1')+'" type="button"'+disabled+'>'+(k.enabled?'Desligar':'Ligar')+'</button>'
+          + '<button class="btn-soft danger" data-act="remove" type="button"'+disabled+'>Remover</button>'
+          + '</div></div>';
+      });
+    });
   }
   html += '<details class="danger-details"><summary>Zona de risco</summary><div class="danger-zone"><div class="txt"><b>Excluir toda a biblioteca</b>Apaga todos os temas e links. Exige confirmação e PIN.</div><button class="danger-btn" id="btn-delete-all" type="button">'+ICO.trash+'Excluir tudo</button></div></details>';
   configEl.innerHTML = html;
@@ -1538,7 +1566,7 @@ function renderConfig(){
     return callAdmin(action, payload).then(function(j){
       if(j.keys) keysState.list = j.keys;
       var t = j.test;
-      keysState.msg = t ? { ok: !!t.ok, text: t.ok ? (okText||'Pronto.')+' A chave '+t.detail+'.' : 'Salvo, mas o teste falhou: '+t.detail } : { ok: true, text: okText||'Pronto.' };
+      keysState.msg = t ? { ok: !!t.ok, text: t.ok ? (okText||'Pronto.')+' '+t.detail+'.' : (action==='keys_add'?'Salvo, mas o teste falhou: ':'Teste falhou: ')+t.detail } : { ok: true, text: okText||'Pronto.' };
     }).catch(function(err){ keysState.msg = { ok:false, text: err.message }; })
       .then(function(){ keysState.busy = false; renderConfig(); });
   }
@@ -1552,19 +1580,34 @@ function renderConfig(){
         else if(a === 'first') act('keys_first', { id: id }, 'Essa chave agora é a primeira da fila.');
         else if(a === 'toggle') act('keys_toggle', { id: id, enabled: btn.getAttribute('data-enabled') === '1' }, 'Atualizado.');
         else if(a === 'remove'){
-          if(window.confirm('Remover esta chave do app? (Ela continua existindo na sua conta Google.)')) act('keys_remove', { id: id }, 'Chave removida.');
+          if(window.confirm('Remover esta chave do app? (Ela continua existindo na sua conta do provedor.)')) act('keys_remove', { id: id }, 'Chave removida.');
         }
       });
     });
   });
 
+  var providerSelect = document.getElementById('key-provider');
   var add = document.getElementById('btn-key-add');
-  if(add){
+  if(providerSelect && add){
+    var otherInput = document.getElementById('key-other');
+    providerSelect.addEventListener('change', function(){
+      keysState.provider = providerSelect.value;
+      var other = keysState.provider === 'other';
+      document.getElementById('key-other-field').hidden = !other;
+      add.textContent = other?'Salvar chave':'Testar e salvar';
+      document.getElementById('key-provider-hint').textContent = other
+        ? 'Provedor personalizado: cadastro disponível, sem teste automático ou uso na análise.'
+        : 'A chave é validada no provedor escolhido e nunca volta inteira para o navegador. Seu plano de API determina eventuais cobranças.';
+    });
+    otherInput.addEventListener('input', function(){ keysState.other = otherInput.value; });
     add.addEventListener('click', function(){
       var key = (document.getElementById('key-value').value || '').trim();
       var label = (document.getElementById('key-label').value || '').trim();
       if(!key){ keysState.msg = { ok:false, text:'Cole a chave antes de salvar.' }; renderConfig(); return; }
-      act('keys_add', { api_key: key, label: label }, 'Chave adicionada.');
+      if(keysState.provider === 'other' && !keysState.other.trim()){
+        keysState.msg = { ok:false, text:'Informe o nome do provedor.' }; renderConfig(); return;
+      }
+      act('keys_add', { api_key: key, label: label, provider: keysState.provider, provider_name: keysState.other }, 'Chave adicionada.');
     });
   }
 }

@@ -4,24 +4,33 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { CORS, jres, checkPin } from "./pin.ts";
-import { testKey, PALETTE, norm } from "./keys.ts";
+import { testProviderKey, canTestProvider, providerName, PALETTE, norm } from "./keys.ts";
 import { InputError, readBody, organizationAction } from "./organization.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const sb = createClient(SUPABASE_URL, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-const MAX_KEYS = 30;
+const MAX_KEYS = 30; // por provedor
 
 const mask = (k: string) => (k.length > 10 ? `${k.slice(0, 4)}…${k.slice(-4)}` : "••••");
 
+function inputProvider(b: any): string | null {
+  const provider = String(b.provider ?? "gemini").trim().toLowerCase();
+  if (canTestProvider(provider)) return provider;
+  if (provider !== "other") return null;
+  const name = String(b.provider_name ?? "").trim().replace(/\s+/g, " ").toLowerCase();
+  return /^[\p{L}\p{N}][\p{L}\p{N} ._+&()-]{0,59}$/u.test(name) ? "other:" + name : null;
+}
+
 async function listKeys() {
-  const { data } = await sb.from("api_keys").select("id,label,api_key,priority,enabled,status,exhausted_until,uses,last_used_at,last_error,last_error_at,created_at")
-    .eq("provider", "gemini").order("priority").order("created_at");
+  const { data, error } = await sb.from("api_keys").select("id,provider,label,api_key,priority,enabled,status,exhausted_until,uses,last_used_at,last_error,last_error_at,created_at")
+    .order("provider").order("priority").order("created_at");
+  if (error) throw error;
   const now = Date.now();
   return (data ?? []).map((k: any) => ({
-    id: k.id, label: k.label, masked: mask(k.api_key), priority: k.priority, enabled: k.enabled,
+    id: k.id, provider: k.provider, provider_name: providerName(k.provider), can_test: canTestProvider(k.provider), label: k.label, masked: mask(k.api_key), priority: k.priority, enabled: k.enabled,
     status: k.status === "exhausted" && k.exhausted_until && new Date(k.exhausted_until).getTime() <= now ? "active" : k.status,
     exhausted_until: k.exhausted_until, uses: k.uses, last_used_at: k.last_used_at,
-    last_error: k.last_error, last_error_at: k.last_error_at,
+    last_error: k.last_error?.replaceAll(k.api_key, "[chave]"), last_error_at: k.last_error_at,
   }));
 }
 
@@ -66,22 +75,30 @@ Deno.serve(async (req: Request) => {
         return jres({ ok: true, keys: await listKeys() });
 
       case "keys_add": {
+        const provider = inputProvider(b);
+        if (!provider) return jres({ error: "Selecione um provedor ou informe seu nome." }, 400);
         const key = String(b.api_key ?? "").trim();
         const label = String(b.label ?? "").trim().slice(0, 40);
-        if (!/^[A-Za-z0-9_.\-]{20,300}$/.test(key)) return jres({ error: "Isso não parece uma chave de API do Google (AI Studio)." }, 400);
-        const { count } = await sb.from("api_keys").select("id", { count: "exact", head: true }).eq("provider", "gemini");
-        if ((count ?? 0) >= MAX_KEYS) return jres({ error: `Limite de ${MAX_KEYS} chaves.` }, 400);
-        const t = await testKey(key);
-        if (!t.ok && t.kind === "invalid") return jres({ error: `O Google recusou essa chave: ${t.detail}` }, 400);
-        const { data: last } = await sb.from("api_keys").select("priority").eq("provider", "gemini").order("priority", { ascending: false }).limit(1).maybeSingle();
+        const valid = provider === "gemini" ? /^[A-Za-z0-9_.\-]{20,300}$/.test(key) : /^[\x21-\x7E]{8,4096}$/.test(key);
+        if (!valid) return jres({ error: "Formato de chave de API inválido." }, 400);
+        const { count, error: countError } = await sb.from("api_keys").select("id", { count: "exact", head: true }).eq("provider", provider);
+        if (countError) throw countError;
+        if ((count ?? 0) >= MAX_KEYS) return jres({ error: `Limite de ${MAX_KEYS} chaves de ${providerName(provider)}.` }, 400);
+        const t = await testProviderKey(provider, key);
+        if (t && !t.ok && t.kind === "invalid") return jres({ error: `${providerName(provider)} recusou essa chave: ${t.detail}` }, 400);
+        const { data: last, error: priorityError } = await sb.from("api_keys").select("priority").eq("provider", provider).order("priority", { ascending: false }).limit(1).maybeSingle();
+        if (priorityError) throw priorityError;
         const row: Record<string, unknown> = {
-          provider: "gemini", api_key: key, label: label || `Chave ${(count ?? 0) + 1}`,
+          provider, api_key: key, label: label || `${providerName(provider)} ${(count ?? 0) + 1}`,
           priority: (last?.priority ?? 0) + 1,
         };
-        if (!t.ok && (t.kind === "day" || t.kind === "minute")) {
-          row.status = "exhausted";
-          row.exhausted_until = new Date(Date.now() + (t.kind === "day" ? 12 * 3600 : 120) * 1000).toISOString();
+        if (t && !t.ok) {
           row.last_error = t.detail;
+          row.last_error_at = new Date().toISOString();
+          if (t.kind === "day" || t.kind === "minute") {
+            row.status = "exhausted";
+            row.exhausted_until = new Date(Date.now() + (t.kind === "day" ? 12 * 3600 : 120) * 1000).toISOString();
+          }
         }
         const { error } = await sb.from("api_keys").insert(row);
         if (error) {
@@ -92,17 +109,20 @@ Deno.serve(async (req: Request) => {
       }
 
       case "keys_test": {
-        const { data: k } = await sb.from("api_keys").select("id,api_key").eq("id", b.id).maybeSingle();
+        const { data: k, error: readError } = await sb.from("api_keys").select("id,api_key,provider").eq("id", b.id).maybeSingle();
+        if (readError) throw readError;
         if (!k) return jres({ error: "Chave não encontrada." }, 404);
-        const t = await testKey(k.api_key);
+        const t = await testProviderKey(k.provider, k.api_key);
+        if (!t) return jres({ error: "Este provedor ainda não tem validação automática." }, 400);
         const patch: Record<string, unknown> = t.ok
-          ? { status: "active", exhausted_until: null, last_error: null }
+          ? { status: "active", exhausted_until: null, last_error: null, last_error_at: null }
           : t.kind === "invalid"
           ? { status: "invalid", last_error: t.detail, last_error_at: new Date().toISOString() }
           : t.kind === "day" || t.kind === "minute"
           ? { status: "exhausted", exhausted_until: new Date(Date.now() + (t.kind === "day" ? 12 * 3600 : 120) * 1000).toISOString(), last_error: t.detail, last_error_at: new Date().toISOString() }
           : { last_error: t.detail, last_error_at: new Date().toISOString() };
-        await sb.from("api_keys").update(patch).eq("id", k.id);
+        const { error } = await sb.from("api_keys").update(patch).eq("id", k.id);
+        if (error) throw error;
         return jres({ ok: true, test: t, keys: await listKeys() });
       }
 
@@ -113,14 +133,25 @@ Deno.serve(async (req: Request) => {
       }
 
       case "keys_first": {
-        const { data: first } = await sb.from("api_keys").select("priority").eq("provider", "gemini").order("priority").limit(1).maybeSingle();
-        await sb.from("api_keys").update({ priority: (first?.priority ?? 1) - 1 }).eq("id", b.id);
+        const { data: k, error: readError } = await sb.from("api_keys").select("id,provider").eq("id", b.id).maybeSingle();
+        if (readError) throw readError;
+        if (!k) return jres({ error: "Chave não encontrada." }, 404);
+        const { data: first, error: priorityError } = await sb.from("api_keys").select("priority").eq("provider", k.provider).order("priority").limit(1).maybeSingle();
+        if (priorityError) throw priorityError;
+        const { error } = await sb.from("api_keys").update({ priority: (first?.priority ?? 1) - 1 }).eq("id", b.id);
+        if (error) throw error;
         return jres({ ok: true, keys: await listKeys() });
       }
 
       case "keys_remove": {
-        const { count } = await sb.from("api_keys").select("id", { count: "exact", head: true }).eq("provider", "gemini");
-        if ((count ?? 0) <= 1) return jres({ error: "Não dá para remover a última chave: o app ficaria sem IA." }, 400);
+        const { data: k, error: readError } = await sb.from("api_keys").select("id,provider").eq("id", b.id).maybeSingle();
+        if (readError) throw readError;
+        if (!k) return jres({ error: "Chave não encontrada." }, 404);
+        if (k.provider === "gemini") {
+          const { count, error: countError } = await sb.from("api_keys").select("id", { count: "exact", head: true }).eq("provider", "gemini");
+          if (countError) throw countError;
+          if ((count ?? 0) <= 1) return jres({ error: "Mantenha ao menos uma chave do Gemini para a análise completa dos vídeos." }, 400);
+        }
         const { error } = await sb.from("api_keys").delete().eq("id", b.id);
         if (error) throw error;
         return jres({ ok: true, keys: await listKeys() });
@@ -164,6 +195,10 @@ Deno.serve(async (req: Request) => {
     }
   } catch (e) {
     if (e instanceof InputError) return jres({ error: e.message }, e.status);
+    if (action.startsWith("keys_")) {
+      console.error("manage-admin", action, "falha na operação de chaves");
+      return jres({ error: "Não foi possível concluir a operação. Tente novamente." }, 500);
+    }
     console.error("manage-admin", action, e);
     return jres({ error: String((e as any)?.message ?? e) }, 500);
   }
