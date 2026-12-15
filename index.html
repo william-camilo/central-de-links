@@ -683,7 +683,7 @@ function wireImageDownloadButtons(root){
 
 // ---------- data ----------
 function loadLinksPage(offset,acc){
-  return sb.from('links').select('id,category_id,raw_url,normalized_url,title,caption,summary,transcript,media_type,created_at,processed_at,video_status,screen_text,tools_cited,needs_review,pending_category,review_reason,category_confidence,category_locked,summary_inferred,cited_links(id,url,label),link_images(id,url,position)').eq('status','processed').order('processed_at',{ascending:false}).order('id').range(offset,offset+499).then(function(res){
+  return sb.from('links').select('id,category_id,raw_url,normalized_url,title,caption,summary,media_type,created_at,processed_at,video_status,tools_cited,needs_review,pending_category,review_reason,category_confidence,category_locked,summary_inferred,cited_links(id,url,label),link_images(id,url,position)').eq('status','processed').order('processed_at',{ascending:false}).order('id').range(offset,offset+499).then(function(res){
     if(res.error)throw res.error;
     var rows=res.data||[],all=acc.concat(rows);
     return rows.length===500?loadLinksPage(offset+500,all):{data:all};
@@ -750,6 +750,7 @@ var personal = { folders: [], links: {} };
 var personalReady = false;
 var activeTopic = '', topicView = false, filterAnalysis = 'all';
 var searchQuery = '', filterCategory = '', filterType = 'all', sortOrder = 'recent', visibleLimit = 12;
+var searchServerIds = null, searchServerTimer = null;
 var libraryView = 'all', activeFolder = '';
 var selectedLinks=new Set(),bulkUndo=null;
 var temaPageId='',temaVisibleLimit=24;
@@ -846,6 +847,25 @@ function searchTerms(query){
   var words=normalizeSearch(query).replace(/sem aparecer/g,'faceless').trim().split(/\s+/).filter(Boolean);
   var meaningful=words.filter(function(t){return !/^(a|o|as|os|um|uma|uns|umas|de|do|da|dos|das|em|no|na|nos|nas|para|por|e)$/.test(t);});
   return meaningful.length?meaningful:words;
+}
+function refreshServerSearch(){
+  var query=searchQuery;
+  if(!sb || !query.trim()){ searchServerIds=null; return; }
+  var terms=searchTerms(query),parts=[];
+  terms.forEach(function(t){ (SEARCH_ALIASES[t]||[t]).forEach(function(w){
+    var clean=String(w).replace(/[%_,()\\]/g,' ').trim();
+    if(clean) parts.push('transcript.ilike.%'+clean+'%');
+  });});
+  if(!parts.length){ searchServerIds=null; return; }
+  sb.from('links').select('id').eq('status','processed').or(parts.join(',')).limit(2000).then(function(res){
+    if(searchQuery!==query) return;
+    searchServerIds = res.error ? null : new Set((res.data||[]).map(function(r){return r.id;}));
+    if(document.getElementById('library-results')) updateResults();
+  });
+}
+function scheduleServerSearch(){
+  clearTimeout(searchServerTimer);
+  searchServerTimer=setTimeout(refreshServerSearch,350);
 }
 function matchesQuery(text,terms){return terms.every(function(t){return (SEARCH_ALIASES[t]||[t]).some(function(word){return text.indexOf(word)!==-1;});});}
 function searchSnippet(l){
@@ -1111,7 +1131,7 @@ function renderHome(){
   homeEl.innerHTML=html;
   syncSelection(filtered);
   var input=document.getElementById('search-input');
-  input.addEventListener('input',function(){searchQuery=input.value;document.getElementById('global-search-input').value=searchQuery;visibleLimit=12;updateResults();});
+  input.addEventListener('input',function(){searchQuery=input.value;document.getElementById('global-search-input').value=searchQuery;visibleLimit=12;updateResults();scheduleServerSearch();});
   document.getElementById('category-filter').addEventListener('change',function(e){filterCategory=e.target.value;visibleLimit=12;updateResults();});
   document.getElementById('analysis-filter').addEventListener('change',function(e){filterAnalysis=e.target.value;visibleLimit=12;updateResults();});
   document.getElementById('sort-order').addEventListener('change',function(e){sortOrder=e.target.value;updateResults();});
@@ -1126,7 +1146,7 @@ function filteredLibrary(){
   var items=state.links.filter(function(l){
     var m=metadata(l.id),c=catById(l.category_id);
     var format=isVideo(l.media_type)?'video':/image|photo|carousel|carrossel/i.test(l.media_type||'')?'image':'link';
-     return matchesAnalysis(l,filterAnalysis)&&(!activeTopic||linkTopics(l).indexOf(activeTopic)!==-1)&&(libraryView!=='favorites'||m.favorite)&&(libraryView!=='folder'||folderIds.has(m.folder))&&(libraryView!=='inbox'||!m.folder)&&(!categoryIds||(filterCategory==='__uncategorized'?!c:categoryIds.has(l.category_id)))&&(filterType==='all'||filterType===format)&&matchesQuery(searchableText(l,m,c),terms);
+     return matchesAnalysis(l,filterAnalysis)&&(!activeTopic||linkTopics(l).indexOf(activeTopic)!==-1)&&(libraryView!=='favorites'||m.favorite)&&(libraryView!=='folder'||folderIds.has(m.folder))&&(libraryView!=='inbox'||!m.folder)&&(!categoryIds||(filterCategory==='__uncategorized'?!c:categoryIds.has(l.category_id)))&&(filterType==='all'||filterType===format)&&(matchesQuery(searchableText(l,m,c),terms)||(searchServerIds&&searchServerIds.has(l.id)));
   });
   return sortOrder==='title'?items.slice().sort(function(a,b){return (a.title||'').localeCompare(b.title||'','pt-BR');}):items;
 }
@@ -1243,6 +1263,7 @@ document.addEventListener('change',function(e){
 });
 function globalSearch(){
   searchQuery=document.getElementById('global-search-input').value;
+  scheduleServerSearch();
   activeTopic='';topicView=false;libraryView='all';activeFolder='';filterCategory='';filterType='all';filterAnalysis='all';visibleLimit=12;
   if(location.hash!=='#/')location.hash='#/';
   else {renderHome();navigation();}
@@ -1327,22 +1348,36 @@ function videoSection(l){
   if(st !== 'done'){ return html; }
   html += '<div class="vid-status"><span aria-hidden="true">✓</span><span>Vídeo analisado - resumo gerado por IA a partir do vídeo. Confira comandos e detalhes no original.</span></div>';
   var tools = Array.isArray(l.tools_cited) ? l.tools_cited : [];
-  var screen = Array.isArray(l.screen_text) ? l.screen_text : [];
   if(tools.length){
     html += '<div><div class="item-label">FERRAMENTAS CITADAS</div><div class="tool-chips">'
       + tools.map(function(t){ return '<span class="tool-chip">'+esc(t)+'</span>'; }).join('')
       + '</div></div>';
   }
-  if(screen.length){
-    html += '<details class="vid-details"><summary>Textos que aparecem na tela ('+screen.length+')</summary>'
-      + '<div class="vid-body"><p>Trechos extraídos da tela, na ordem capturada. Podem conter erros de leitura ou comandos incompletos.</p><ul>'+screen.map(function(t){ return '<li><span>'+esc(t)+'</span> <button type="button" class="vid-copy" data-copy-excerpt="'+esc(t)+'">Copiar trecho</button></li>'; }).join('')+'</ul></div></details>';
-  }
+  html += '<details class="vid-details" data-screen-id="'+esc(l.id)+'"><summary>Textos que aparecem na tela</summary>'
+    + '<div class="vid-body">Abrindo.</div></details>';
   html += '<details class="vid-details" data-transcript-id="'+esc(l.id)+'"><summary>Transcrição da fala</summary>'
     + '<div class="vid-body">Abrindo.</div></details>';
   return html;
 }
 
 function wireTranscripts(root){
+  root.querySelectorAll('details[data-screen-id]').forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if(!d.open || d.getAttribute('data-loaded')){ return; }
+      var body = d.querySelector('.vid-body');
+      body.textContent = 'Carregando textos da tela.';
+      sb.from('links').select('screen_text').eq('id', d.getAttribute('data-screen-id')).maybeSingle()
+        .then(function(res){
+          var screen = res && res.data && Array.isArray(res.data.screen_text) ? res.data.screen_text : [];
+          if(res.error){ body.textContent = 'Não consegui carregar agora.'; return; }
+          d.setAttribute('data-loaded','1');
+          if(!screen.length){ body.textContent = 'Sem textos capturados neste vídeo.'; return; }
+          body.innerHTML = '<p>Trechos extraídos da tela, na ordem capturada. Podem conter erros de leitura ou comandos incompletos.</p><ul>'
+            + screen.map(function(t){ return '<li><span>'+esc(t)+'</span> <button type="button" class="vid-copy" data-copy-excerpt="'+esc(t)+'">Copiar trecho</button></li>'; }).join('')
+            + '</ul>';
+        });
+    });
+  });
   root.querySelectorAll('details[data-transcript-id]').forEach(function(d){
     d.addEventListener('toggle', function(){
       if(!d.open || d.getAttribute('data-loaded')){ return; }
