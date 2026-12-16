@@ -16,6 +16,9 @@ ctx.link=all;
 for(const q of ['palavrasonafala','TEXTOSONATELA','ferramentasoaqui','referenciaunica','EXAMPLE.COM']){
  ctx.query=q;assert.equal(check('matchesQuery(searchableText(link,{tags:[]},null),searchTerms(query))'),true);
 }
+assert.ok(check("accentVariants('animacao').includes('animação')"));
+assert.ok(check("accentVariants('inteligencia').includes('inteligência')"));
+assert.ok(check("accentVariants('foto').length<=60"));
 assert.equal(check('Object.keys(window.CENTRAL_GUIDES).length'),10);
 assert.equal(check('TOPICS.length'),6);
 const visuals=ctx.window.CENTRAL_GUIDES['f6c7f0d2-e3bf-4b90-825f-d27213ecc59e'].visualExamples;
@@ -52,7 +55,7 @@ assert.equal(guideRenders,1);
  const calls=[],dataset=Array.from({length:1001},(_,id)=>({id}));
  const query={select(){return this;},eq(){return this;},order(){return this;},range(start,end){calls.push([start,end]);return Promise.resolve({data:dataset.slice(start,end+1)});}};
  const paging=vm.createContext({sb:{from:()=>query}});
- vm.runInContext(html.slice(html.indexOf('function loadLinksPage('),html.indexOf('function loadData(')),paging);
+ vm.runInContext(html.slice(html.indexOf('var LINK_COLUMNS'),html.indexOf('function loadData(')),paging);
  const result=await vm.runInContext('loadLinksPage(0,[])',paging);
  assert.equal(result.data.length,1001);
  assert.deepEqual(calls,[[0,499],[500,999],[1000,1499]]);
